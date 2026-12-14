@@ -184,6 +184,7 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
   <p class="hint">音より記号が早く着くと感じたら＋、遅く着くと感じたら−。Bluetoothイヤホンでは＋150〜250 msが目安です。</p>
 
   <button id="startBtn" class="primary" type="button">スタート</button>
+  <button id="demoBtn" class="secondary" type="button">おてほんを1回聞く（自動演奏）</button>
   <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしいで★3（曲ごとに一番多いものを数えます）。★が2つふえるごとに新しい曲が開きます。<br>操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
 
   <h2 id="hEns">みんなで合奏（オンライン）</h2>
@@ -275,7 +276,7 @@ const rootStyle = getComputedStyle(document.documentElement);
 const tok = n => rootStyle.getPropertyValue(n).trim();
 const LANE_COL = [tok('--lane-0'), tok('--lane-1'), tok('--lane-2')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-14-6';   // 公開のたびに上げる
+const VERSION = '2026-12-14-7';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -1128,7 +1129,7 @@ function visTime(){
   return ac.currentTime - S.start - lat - sel.off / 1000;
 }
 function startGame(opt){
-  const o = opt && opt.net ? opt : {};
+  const o = opt && (opt.net || opt.demo) ? opt : {};
   if(o.net){ if(!ac) initAudio(); }           // 合奏中は音の出口を作り直さない（タップなしで始まるため）
   else { if(ac){ try{ ac.close(); }catch(e){} } initAudio(); }
   ac.resume();
@@ -1139,7 +1140,7 @@ function startGame(opt){
   let start = ac.currentTime + .25 + lead;
   if(o.net) start = ac.currentTime + (o.startAt - net.offset - pnow()) / 1000 - (ac.outputLatency || ac.baseLatency || 0);   // 全端末で同じ時刻に音が出るようにそろえる
   S = {
-    net:!!o.net, song, built, evIdx:0, start, spb:song.spb, bpb:song.bpb, lead,
+    net:!!o.net, auto:!!o.demo, song, built, evIdx:0, start, spb:song.spb, bpb:song.bpb, lead,
     wave:reduceMotion ? null : GIMMICK[song.gim || 'none'], prog:0,
     notes:built.ch[pk].filter(n => keepNote(n, sel.level)).map(n => { n.sel = true; return {t:n.t, end:n.end, lane:n.lane, snd:n.snd, st:0, ht:0}; }),
     winP:WINDOWS[sel.level][0], winG:WINDOWS[sel.level][1],
@@ -1149,7 +1150,7 @@ function startGame(opt){
   };
   $('menu').hidden = true; $('result').hidden = true; $('room').hidden = true; $('game').hidden = false; $('pauseDlg').hidden = true;
   $('pauseBtn').hidden = S.net; $('others').textContent = '';
-  $('partLbl').textContent = song.title + '｜' + partsOf(song).find(p => p.id === sel.part).name;
+  $('partLbl').textContent = (S.auto ? 'おてほん｜' : '') + song.title + '｜' + partsOf(song).find(p => p.id === sel.part).name;
   resize();
   clearInterval(timer); timer = setInterval(pump, 30);
   cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
@@ -1191,7 +1192,7 @@ function endHold(lane, now, done){
   for(const gn of n.live || []) if(gn){ gn.gain.cancelScheduledValues(ac.currentTime); gn.gain.setTargetAtTime(0, ac.currentTime, .03); }
 }
 function press(lane){
-  if(!S || S.paused || S.done) return;
+  if(!S || S.paused || S.done || S.auto) return;
   const now = visTime(); S.flash[lane] = now; S.down[lane]++;
   for(let i = S.head; i < S.notes.length; i++){
     const n = S.notes[i];
@@ -1217,7 +1218,7 @@ function frame(){
     pump();
     for(let i = S.head; i < S.notes.length; i++){
       const n = S.notes[i];
-      if(AUTO && n.st === 0 && n.t <= now){ judge(n, 'perfect', now); continue; }
+      if((AUTO || S.auto) && n.st === 0 && n.t <= now){ judge(n, 'perfect', now); continue; }
       if(n.t > now - S.winG) break;
       if(n.st === 0) judge(n, 'miss', now);
     }
@@ -1407,6 +1408,7 @@ function stopAll(){
 }
 function finish(){
   S.done = true;
+  if(S.auto){ toMenu(); return; }   // おてほんは記録せずメニューへもどる
   const total = S.notes.length || 1, acc = (S.np + S.ng * .5) / (total + S.ne * .5);
   const rank = acc >= .95 ? 'S' : acc >= .85 ? 'A' : acc >= .7 ? 'B' : 'C';
   const score = Math.round(S.score), key = 'br3.best.' + S.song.id + '.' + sel.part + '.' + sel.level;
@@ -1488,11 +1490,12 @@ window.addEventListener('resize', () => { if(!$('game').hidden) resize(); });
 document.addEventListener('visibilitychange', () => { if(document.hidden) pause(); else if(ac && net.on) ac.resume(); });
 $('pauseBtn').addEventListener('click', pause);
 $('resumeBtn').addEventListener('click', resume);
-$('retryBtn').addEventListener('click', () => startGame());
+$('retryBtn').addEventListener('click', () => startGame(S && S.auto ? {demo:true} : undefined));
 $('quitBtn').addEventListener('click', toMenu);
 $('againBtn').addEventListener('click', () => { if(S && S.tail) clearTimeout(S.tail); startGame(); });
 $('backBtn').addEventListener('click', toMenu);
 $('startBtn').addEventListener('click', () => startGame());
+$('demoBtn').addEventListener('click', () => startGame({demo:true}));
 
 function radio(box, items, current, onPick, label, opt){
   box.textContent = '';
@@ -1524,7 +1527,7 @@ function showParts(){
 if(!(sel.level in LEVELS)) sel.level = 0;
 function showSongs(){
   const inCat = ORDER.filter(x => sel.cat === 'すべて' || x.cat === sel.cat);
-  const open = inCat.filter(isOpen), list = open.concat(inCat.filter(x => !isOpen(x)).slice(0, 3));   // 次に開く曲を3つまで予告
+  const open = inCat.filter(isOpen), list = open;   // まだ開いていない曲は見せない（何が増えるかはお楽しみ）
   if(!isOpen(SONGS[sel.song]) || (open.length && !open.includes(SONGS[sel.song]))) sel.song = SONGS.indexOf(open[0] || ORDER[0]);
   radio($('songList'), list, list.indexOf(SONGS[sel.song]), it => { sel.song = SONGS.indexOf(it); store.set('br.songId', it.id); showParts(); },
     x => isOpen(x) ? [x.title, x.composer + '／' + x.feel] : [x.title, '合計★' + ((ORDER.indexOf(x) - 9) * 2) + 'で開く（あと★' + ((ORDER.indexOf(x) - 9) * 2 - totalStars()) + '）'],
