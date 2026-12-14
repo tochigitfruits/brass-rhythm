@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b24">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ブラスリズム">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ブラスリズム｜名曲集</title>
 <style>
 :root{
@@ -73,6 +81,20 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
 .resline{text-align:center;margin:var(--space-1) 0;font-size:16px}
 .resline .medal{width:32px;height:32px;font-size:15px;vertical-align:middle;margin-right:var(--space-2)}
 #resNew{color:var(--color-primary);font-weight:700}
+.ens{display:grid;gap:var(--space-2)}
+.ens label{font-size:15px;color:var(--color-muted);margin-top:var(--space-2)}
+.ens input[type=text],.ens select{min-height:var(--tap-min);padding:0 var(--space-3);font:inherit;font-size:16px;color:var(--color-text);background:var(--color-surface);border:2px solid var(--color-border);border-radius:var(--radius-md);width:100%}
+.ens input:focus-visible,.ens select:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px}
+.ens .secondary{margin-top:0}
+.ens .check{display:flex;align-items:center;gap:var(--space-3);min-height:var(--tap-min);color:var(--color-text);font-size:16px}
+.ens .check input{width:24px;height:24px;flex:none}
+.err{color:var(--color-miss);min-height:1.7em;margin:0}
+h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums;line-height:1.2}
+.roomsong{font-size:20px;font-weight:700;margin:0}
+.members{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2)}
+.members li{background:var(--color-surface);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);overflow-wrap:anywhere}
+.members li.me{border:2px solid var(--color-primary)}
+.others{font-size:13px;line-height:1.4;color:var(--color-muted);font-variant-numeric:tabular-nums;white-space:pre}
 .adjust{display:flex;align-items:center;gap:var(--space-3)}
 .adjust button{
   width:56px;height:var(--tap-min);font-size:22px;line-height:1;
@@ -163,12 +185,50 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
 
   <button id="startBtn" class="primary" type="button">スタート</button>
   <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしいで★3（曲ごとに一番多いものを数えます）。★が2つふえるごとに新しい曲が開きます。<br>操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
+
+  <h2 id="hEns">みんなで合奏（オンライン）</h2>
+  <p class="hint">部屋をつくって4けたの番号を伝えると、別々の端末で同じ曲を同時に演奏できます（8人まで）。</p>
+  <div class="ens" role="group" aria-labelledby="hEns">
+    <label for="ensName">なまえ（12文字まで）</label>
+    <input id="ensName" type="text" maxlength="12" autocomplete="nickname">
+    <button id="ensCreate" class="secondary" type="button">上で選んだ曲で部屋をつくる</button>
+    <label for="ensCode">部屋の番号（4けた）</label>
+    <input id="ensCode" type="text" inputmode="numeric" maxlength="4" autocomplete="off">
+    <button id="ensJoin" class="secondary" type="button">この番号の部屋に入る</button>
+    <p id="ensErr" class="err" role="alert"></p>
+  </div>
+
+  <h2 id="hVer">アプリの更新</h2>
+  <p class="hint">いまの版：<span id="verLbl"></span>。新しい版が出ているのに変わらないときは、下のボタンで読み込み直します（記録は消えません）。</p>
+  <button id="reloadBtn" class="secondary" type="button">最新版を読み込み直す</button>
+</main>
+
+<main id="room" class="screen" hidden>
+  <p class="eyebrow">合奏の部屋</p>
+  <h1>部屋の番号<span id="roomCode" class="code"></span></h1>
+  <p class="hint">この番号を、いっしょに演奏する人に伝えてください。</p>
+  <h2>曲</h2>
+  <p id="roomSong" class="roomsong"></p>
+  <div id="roomHost" class="ens" hidden>
+    <label for="roomSongSel">曲を変える</label>
+    <select id="roomSongSel"></select>
+    <label for="roomLevelSel">むずかしさ</label>
+    <select id="roomLevelSel"></select>
+    <label class="check"><input type="checkbox" id="roomNear"> 同じ場所で合奏する（各自の端末は自分のパートだけ鳴らす）</label>
+  </div>
+  <h2 id="hRoomPart">自分のパート</h2>
+  <div id="roomParts" class="choices cols2" role="radiogroup" aria-labelledby="hRoomPart"></div>
+  <h2>メンバー</h2>
+  <ul id="roomMembers" class="members"></ul>
+  <p id="roomStatus" class="hint" role="status"></p>
+  <button id="roomStart" class="primary" type="button" hidden>合奏をはじめる</button>
+  <button id="roomLeave" class="secondary" type="button">部屋を出る</button>
 </main>
 
 <div id="game" class="screen" hidden>
   <canvas id="cv" aria-label="リズムゲームの画面。左が丸、中央が三角、右が四角です"></canvas>
   <div class="hud">
-    <div class="score"><span class="lbl">スコア</span><output id="scoreVal">0</output></div>
+    <div class="score"><span class="lbl">スコア</span><output id="scoreVal">0</output><div id="others" class="others"></div></div>
     <div class="mid"><div class="part" id="partLbl"></div><div class="prog"><div id="progBar"></div></div></div>
     <button id="pauseBtn" type="button" aria-label="一時停止">
       <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg>
@@ -198,6 +258,11 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
     <div><dt>MISS</dt><dd id="resM">0</dd></div>
     <div><dt>最大コンボ</dt><dd id="resC">0</dd></div>
   </dl>
+  <div id="resEns" hidden>
+    <h2>合奏の結果</h2>
+    <ul id="ensList" class="members"></ul>
+  </div>
+  <button id="roomBack" class="primary" type="button" hidden>部屋にもどる</button>
   <button id="againBtn" class="primary" type="button">もう一度</button>
   <button id="backBtn" class="secondary" type="button">メニューへもどる</button>
 </main>
@@ -210,6 +275,7 @@ const rootStyle = getComputedStyle(document.documentElement);
 const tok = n => rootStyle.getPropertyValue(n).trim();
 const LANE_COL = [tok('--lane-0'), tok('--lane-1'), tok('--lane-2')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const VERSION = '2026-12-14-6';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -1047,6 +1113,8 @@ sprites = [0, 1, 2].map(makeSprite);
    ===================================================================== */
 const sel = {song:Math.max(0, SONGS.findIndex(x => x.id === store.get('br.songId', ''))), cat:'すべて', part:store.get('br.part', ''), level:store.get('br.level', 0), off:store.get('br.off', 0)};
 let S = null;   // 進行中のゲーム状態
+const pnow = () => performance.timeOrigin + performance.now();
+const net = {on:false, code:'', pid:'', host:false, room:null, players:[], offset:0, rtt:1e9, timer:null, lastStart:0, busy:false, fail:0, shown:'', pending:null};
 let timer = null, raf = 0;
 function partsOf(song){
   return song.leads.map(id => ({id:'L:' + id, name:VOICES[id].name, desc:'メロディ'})).concat([
@@ -1059,15 +1127,19 @@ function visTime(){
   const lat = (ac.outputLatency || ac.baseLatency || 0);
   return ac.currentTime - S.start - lat - sel.off / 1000;
 }
-function startGame(){
-  if(ac){ try{ ac.close(); }catch(e){} }
-  initAudio(); ac.resume();
+function startGame(opt){
+  const o = opt && opt.net ? opt : {};
+  if(o.net){ if(!ac) initAudio(); }           // 合奏中は音の出口を作り直さない（タップなしで始まるため）
+  else { if(ac){ try{ ac.close(); }catch(e){} } initAudio(); }
+  ac.resume();
   const song = SONGS[sel.song], isLead = sel.part.startsWith('L:'), pk = isLead ? 'lead' : sel.part;
   const built = buildSong(song, isLead ? sel.part.slice(2) : song.leads[0]);
-  for(const k in gains) gains[k].gain.value = (k === pk) ? 1.2 : .72;
+  for(const k in gains) gains[k].gain.value = o.mute && o.mute.has(k) ? 0 : (k === pk) ? 1.2 : .72;
   const lead = built.count * built.step0 * song.spb;
+  let start = ac.currentTime + .25 + lead;
+  if(o.net) start = ac.currentTime + (o.startAt - net.offset - pnow()) / 1000 - (ac.outputLatency || ac.baseLatency || 0);   // 全端末で同じ時刻に音が出るようにそろえる
   S = {
-    song, built, evIdx:0, start:ac.currentTime + .25 + lead, spb:song.spb, bpb:song.bpb, lead,
+    net:!!o.net, song, built, evIdx:0, start, spb:song.spb, bpb:song.bpb, lead,
     wave:reduceMotion ? null : GIMMICK[song.gim || 'none'], prog:0,
     notes:built.ch[pk].filter(n => keepNote(n, sel.level)).map(n => { n.sel = true; return {t:n.t, end:n.end, lane:n.lane, snd:n.snd, st:0, ht:0}; }),
     winP:WINDOWS[sel.level][0], winG:WINDOWS[sel.level][1],
@@ -1075,7 +1147,8 @@ function startGame(){
     flash:[0, 0, 0], down:[0, 0, 0], holding:[null, null, null], fx:[], texts:[], paused:false, done:false, shownScore:-1, comboPop:0,
     motes:Array.from({length:reduceMotion ? 0 : 26}, () => ({x:Math.random(), y:Math.random(), s:.3 + Math.random() * .7, r:1 + Math.random() * 2.2}))
   };
-  $('menu').hidden = true; $('result').hidden = true; $('game').hidden = false; $('pauseDlg').hidden = true;
+  $('menu').hidden = true; $('result').hidden = true; $('room').hidden = true; $('game').hidden = false; $('pauseDlg').hidden = true;
+  $('pauseBtn').hidden = S.net; $('others').textContent = '';
   $('partLbl').textContent = song.title + '｜' + partsOf(song).find(p => p.id === sel.part).name;
   resize();
   clearInterval(timer); timer = setInterval(pump, 30);
@@ -1353,17 +1426,20 @@ function finish(){
   const next = openCount() < SONGS.length ? '　次の曲まであと★' + (2 - totalStars() % 2) : '　全曲解放ずみ';
   $('resStars').textContent = 'この曲 ' + starText(p.stars) + '　合計★' + totalStars() + next;
   $('resNew').textContent = news.length ? '新しい曲：' + news.map(x => x.title).join('、') : '';
-  S.tail = setTimeout(stopAll, 1200);
+  S.accPct = Math.round(acc * 100);
+  if(!S.net) S.tail = setTimeout(stopAll, 1200);
   cancelAnimationFrame(raf); clearInterval(timer);
   $('resHead').textContent = S.song.title + '｜' + partsOf(S.song).find(p => p.id === sel.part).name + '｜' + LEVELS[sel.level].name;
   $('resRank').textContent = rank;
   $('resScore').textContent = score.toLocaleString('ja-JP') + ' 点';
   $('resBest').textContent = (score > prev && prev > 0 ? '自己ベスト更新　' : '') + 'このパートの自己ベスト ' + best.toLocaleString('ja-JP') + ' 点　正確さ ' + Math.round(acc * 100) + '%';
   $('resP').textContent = S.np; $('resG').textContent = S.ng; $('resM').textContent = S.nm + (S.ne ? '（空振り ' + S.ne + '）' : ''); $('resC').textContent = S.maxCombo;
-  $('game').hidden = true; $('result').hidden = false; window.scrollTo(0, 0); $('againBtn').focus();
+  $('resEns').hidden = !S.net; $('roomBack').hidden = !S.net; $('againBtn').hidden = S.net;
+  $('game').hidden = true; $('result').hidden = false; window.scrollTo(0, 0); (S.net ? $('roomBack') : $('againBtn')).focus();
+  if(S.net){ renderEns(); netTick(); }
 }
 function pause(){
-  if(!S || S.paused || S.done) return;
+  if(!S || S.paused || S.done || S.net) return;   // 合奏中は止められない
   S.paused = true; ac.suspend();
   for(let l = 0; l < 3; l++){ if(S.holding[l]){ S.holding[l].st = 1; S.holding[l] = null; } S.down[l] = 0; }
   $('pauseDlg').hidden = false; $('resumeBtn').focus();
@@ -1375,8 +1451,9 @@ function resume(){
 }
 function toMenu(){
   if(S && S.tail) clearTimeout(S.tail);
+  if(net.on){ clearInterval(net.timer); net.on = false; }
   stopAll(); S = null;
-  $('game').hidden = true; $('result').hidden = true; $('menu').hidden = false; window.scrollTo(0, 0);
+  $('game').hidden = true; $('result').hidden = true; $('room').hidden = true; $('menu').hidden = false; window.scrollTo(0, 0);
   showCats(); showSongs();
 }
 
@@ -1408,14 +1485,14 @@ document.addEventListener('keydown', e => {
 });
 document.addEventListener('keyup', e => { if(!$('game').hidden && e.key in KEYS) release(KEYS[e.key]); });
 window.addEventListener('resize', () => { if(!$('game').hidden) resize(); });
-document.addEventListener('visibilitychange', () => { if(document.hidden) pause(); });
+document.addEventListener('visibilitychange', () => { if(document.hidden) pause(); else if(ac && net.on) ac.resume(); });
 $('pauseBtn').addEventListener('click', pause);
 $('resumeBtn').addEventListener('click', resume);
-$('retryBtn').addEventListener('click', startGame);
+$('retryBtn').addEventListener('click', () => startGame());
 $('quitBtn').addEventListener('click', toMenu);
 $('againBtn').addEventListener('click', () => { if(S && S.tail) clearTimeout(S.tail); startGame(); });
 $('backBtn').addEventListener('click', toMenu);
-$('startBtn').addEventListener('click', startGame);
+$('startBtn').addEventListener('click', () => startGame());
 
 function radio(box, items, current, onPick, label, opt){
   box.textContent = '';
@@ -1484,6 +1561,144 @@ $('offMinus').addEventListener('click', () => bump(-10));
 $('offPlus').addEventListener('click', () => bump(10));
 if(typeof sel.off !== 'number') sel.off = 0;
 showOff();
+
+/* =====================================================================
+   合奏（オンライン）
+   サーバーは部屋・パート・開始時刻・得点だけを中継する。各端末はサーバーの時計とのずれを測り、同じ時刻に曲を始める。
+   ===================================================================== */
+const LOCAL_API = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
+const qApi = new URLSearchParams(location.search).get('api');
+const API = (qApi && LOCAL_API.test(qApi) ? qApi : /\.workers\.dev$/.test(location.hostname) ? '' : 'https://brass-rhythm.tochigitfruits.workers.dev') + '/api';
+const partKey = id => id.startsWith('L:') ? 'lead' : id;
+async function call(path, body){
+  const t0 = pnow();
+  const r = await fetch(API + path, body ? {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body)} : undefined);
+  const t1 = pnow(), j = await r.json();
+  if(j && j.t && t1 - t0 <= net.rtt){ net.rtt = t1 - t0; net.offset = j.t - (t0 + t1) / 2; }   // 往復が一番短かった回で時計のずれを測る
+  if(!r.ok) throw new Error(j.error || '通信に失敗しました');
+  return j;
+}
+async function enterRoom(create){
+  const name = $('ensName').value.trim() || 'ななし'; store.set('br.name', name);
+  $('ensErr').textContent = '';
+  if(ac){ try{ ac.close(); }catch(e){} } initAudio(); ac.resume();   // タップの中で音の出口を開いておく
+  $('ensCreate').disabled = $('ensJoin').disabled = true;
+  try{
+    net.rtt = 1e9;
+    for(let i = 0; i < 4; i++) await call('/time');
+    const j = create ? await call('/room', {name, song:SONGS[sel.song].id, level:sel.level, part:sel.part}) : await call('/join', {code:$('ensCode').value.trim(), name});
+    Object.assign(net, {on:true, code:j.room.code, pid:j.pid, lastStart:j.room.startAt, fail:0, shown:'', pending:null});
+    $('menu').hidden = true; $('result').hidden = true; $('room').hidden = false; window.scrollTo(0, 0);
+    applyNet(j);
+    clearInterval(net.timer); net.timer = setInterval(netTick, 1200);
+  }catch(e){ $('ensErr').textContent = e.message || '通信に失敗しました'; }
+  $('ensCreate').disabled = $('ensJoin').disabled = false;
+}
+async function netTick(){
+  if(!net.on || net.busy) return;
+  net.busy = true;
+  try{
+    const body = {code:net.code, pid:net.pid, part:sel.part};
+    if(S && S.net){ body.score = Math.round(S.score); body.combo = S.combo; if(S.done){ body.done = 1; body.acc = S.accPct || 0; } }
+    if(net.host && net.pending){ body.set = net.pending; net.pending = null; }
+    applyNet(await call('/sync', body));
+  }catch(e){
+    if(++net.fail > 8){ const msg = e.message; toMenu(); $('ensErr').textContent = '部屋との通信が切れました（' + msg + '）'; }
+  }
+  net.busy = false;
+}
+function applyNet(j){
+  net.fail = 0; net.room = j.room; net.players = j.players; net.host = j.host;
+  const song = SONGS.find(x => x.id === j.room.song) || SONGS[0], ps = partsOf(song);
+  if(!ps.some(p => p.id === sel.part)) sel.part = ps[0].id;
+  if(j.room.state === 'play' && j.room.startAt !== net.lastStart){
+    net.lastStart = j.room.startAt;
+    if(j.room.startAt - (pnow() + net.offset) > 800 && !(S && !S.done)){ startEnsemble(song); return; }
+  }
+  renderRoom(song, ps); renderEns();
+  if(S && S.net && !S.done) $('others').textContent = j.players.filter(p => !p.me).map(p => p.name + ' ' + p.score.toLocaleString('ja-JP')).join('\n');
+}
+function startEnsemble(song){
+  sel.song = SONGS.indexOf(song); sel.level = net.room.level;
+  const mine = partKey(sel.part), mute = new Set();
+  if(net.room.near){   // 同じ場所：ほかの人が受け持つパートは鳴らさない。だれもいないパートはホストの端末だけが鳴らす
+    const taken = new Set(net.players.filter(p => !p.me).map(p => partKey(p.part)));
+    for(const k of ['lead', 'hn', 'tb', 'pc']) if(k !== mine && (taken.has(k) || !net.host)) mute.add(k);
+  }
+  startGame({net:true, mute, startAt:net.room.startAt});
+}
+function renderRoom(song, ps){
+  if($('room').hidden) return;
+  $('roomCode').textContent = net.code;
+  $('roomSong').textContent = song.title + '｜' + LEVELS[net.room.level].name;
+  const key = song.id + '|' + net.host;
+  if(net.shown !== key){
+    net.shown = key;
+    radio($('roomParts'), ps, ps.findIndex(p => p.id === sel.part), it => { sel.part = it.id; netTick(); }, p => [p.name, p.desc]);
+    $('roomHost').hidden = !net.host; $('roomStart').hidden = !net.host;
+    if(net.host){
+      const ss = $('roomSongSel'), ls = $('roomLevelSel'); ss.textContent = ''; ls.textContent = '';
+      ORDER.filter(x => isOpen(x) || x === song).forEach(x => { const op = document.createElement('option'); op.value = x.id; op.textContent = x.title; ss.append(op); });
+      LEVELS.forEach(l => { const op = document.createElement('option'); op.value = l.id; op.textContent = l.name; ls.append(op); });
+      ss.value = song.id; ls.value = net.room.level; $('roomNear').checked = net.room.near;
+    }
+  }
+  const ul = $('roomMembers'); ul.textContent = '';
+  for(const p of net.players){
+    const li = document.createElement('li'), pn = ps.find(x => x.id === p.part);
+    li.textContent = p.name + (p.host ? '（ホスト）' : '') + (p.me ? '（自分）' : '') + '｜' + (pn ? pn.name : 'パートを選んでいます');
+    if(p.me) li.className = 'me';
+    ul.append(li);
+  }
+  $('roomStatus').textContent = net.host ? 'メンバーがそろったら「合奏をはじめる」を押してください。同じメロディを2人で重ねることもできます。' : 'ホストが始めるのを待っています。始まると自動で画面が切り替わります。';
+}
+function renderEns(){
+  if($('result').hidden || !S || !S.net) return;
+  const song = S.song, ps = partsOf(song), ul = $('ensList'); ul.textContent = '';
+  const list = net.players.slice().sort((a, b) => b.score - a.score);
+  list.forEach((p, i) => {
+    const li = document.createElement('li'), pn = ps.find(x => x.id === p.part);
+    li.textContent = (i + 1) + '. ' + p.name + '｜' + (pn ? pn.name : '') + '｜' + (p.done ? p.score.toLocaleString('ja-JP') + ' 点｜正確さ ' + p.acc + '%' : '演奏中…');
+    if(p.me) li.className = 'me';
+    ul.append(li);
+  });
+  const done = list.filter(p => p.done);
+  if(done.length > 1 && done.length === list.length){
+    const li = document.createElement('li');
+    li.textContent = '合奏の正確さ（平均） ' + Math.round(done.reduce((a, p) => a + p.acc, 0) / done.length) + '%';
+    ul.append(li);
+  }
+}
+function hostSet(){
+  net.pending = {song:$('roomSongSel').value, level:+$('roomLevelSel').value, near:$('roomNear').checked};
+  netTick();
+}
+$('ensName').value = store.get('br.name', '');
+$('ensCreate').addEventListener('click', () => enterRoom(true));
+$('ensJoin').addEventListener('click', () => enterRoom(false));
+$('roomSongSel').addEventListener('change', hostSet);
+$('roomLevelSel').addEventListener('change', hostSet);
+$('roomNear').addEventListener('change', hostSet);
+$('roomLeave').addEventListener('click', toMenu);
+$('roomBack').addEventListener('click', () => { $('result').hidden = true; $('room').hidden = false; window.scrollTo(0, 0); net.shown = ''; netTick(); });
+$('roomStart').addEventListener('click', async () => {
+  const song = SONGS.find(x => x.id === net.room.song) || SONGS[0];
+  const bpm = typeof song.tempo === 'number' ? song.tempo : song.tempo[0][1], lead = (song.bpb === 3 ? 3 : 4) * 60 / bpm;
+  $('roomStart').disabled = true;
+  try{ ac.resume(); applyNet(await call('/start', {code:net.code, pid:net.pid, delay:Math.round(lead * 1000 + 3500)})); }
+  catch(e){ $('roomStatus').textContent = e.message; }
+  $('roomStart').disabled = false;
+});
+$('verLbl').textContent = VERSION;
+$('reloadBtn').addEventListener('click', async () => {
+  $('reloadBtn').disabled = true; $('reloadBtn').textContent = '読み込み中…';
+  try{   // 端末に残っている古いファイルを捨ててから開き直す
+    if(window.caches){ const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+    if(navigator.serviceWorker){ const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.unregister())); }
+    await fetch(location.pathname, {cache:'reload'});
+  }catch(e){}
+  location.replace(location.pathname + '?v=' + Date.now());
+});
 window.__br = {SONGS, buildSong, keepNote};
 })();
 </script>

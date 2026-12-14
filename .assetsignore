@@ -1,0 +1,10 @@
+worker
+wrangler.toml
+README.md
+.git
+.github
+.assetsignore
+node_modules
+.wrangler
+.gitignore
+icon.svg.bak

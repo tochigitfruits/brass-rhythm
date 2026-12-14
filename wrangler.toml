@@ -1,0 +1,14 @@
+# ブラスリズム：ゲーム本体（静的ファイル）と合奏サーバー（/api）を1つの Worker で配信する
+name = "brass-rhythm"
+main = "worker/src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "brass-rhythm"
+database_id = "12bb0ad5-2a98-4115-87f0-7f39b2d24602"
