@@ -11,6 +11,7 @@
   --color-text:#f5f4ff; --color-muted:#bfc3e6; --color-border:#414a94;
   --color-primary:#ffd166; --color-primary-contrast:#1b1430;
   --color-miss:#ff9aa8; --color-good:#9be7ff; --color-perfect:#fff2b8;
+  --medal-gold:#f2c230; --medal-silver:#cdd2dc; --medal-bronze:#d08c55;
   --lane-0:#ff7a90; --lane-1:#ffd166; --lane-2:#5fd4ff;
   --sky-1:#070b24; --sky-2:#1a1550; --sky-3:#47236b; --sky-4:#8a3f6c;
   --mount-far:#2a1d55; --mount-near:#120f33; --floor:#06071a;
@@ -59,6 +60,19 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
 .chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-2)}
 .chips button{min-height:44px;padding:0 var(--space-4);background:var(--color-surface);border:2px solid var(--color-border);border-radius:22px;font-size:15px}
 .chips button[aria-checked="true"]{background:var(--color-primary);color:var(--color-primary-contrast);border-color:var(--color-primary);font-weight:700}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin-top:var(--space-1);font-size:14px;color:var(--color-muted);line-height:1.5}
+.stars{color:var(--color-primary);letter-spacing:2px;white-space:nowrap}
+.medals{display:inline-flex;gap:var(--space-1)}
+.medal{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:var(--color-primary-contrast)}
+.medal.gold{background:var(--medal-gold)} .medal.silver{background:var(--medal-silver)} .medal.bronze{background:var(--medal-bronze)}
+.medal.none{border:2px dashed var(--color-border);color:var(--color-muted)}
+.choice.locked{opacity:.6;cursor:default}
+.choice.locked strong::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-1px;background:var(--color-muted);
+  -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg>') center/contain no-repeat;
+  mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7zm2 0h4V5a2 2 0 0 0-4 0z"/></svg>') center/contain no-repeat}
+.resline{text-align:center;margin:var(--space-1) 0;font-size:16px}
+.resline .medal{width:32px;height:32px;font-size:15px;vertical-align:middle;margin-right:var(--space-2)}
+#resNew{color:var(--color-primary);font-weight:700}
 .adjust{display:flex;align-items:center;gap:var(--space-3)}
 .adjust button{
   width:56px;height:var(--tap-min);font-size:22px;line-height:1;
@@ -129,6 +143,7 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
   <h1>ブラスリズム<span>名曲集</span></h1>
 
   <h2 id="hSong">曲</h2>
+  <p id="progSum" class="hint" aria-live="polite"></p>
   <div id="catList" class="chips" role="radiogroup" aria-label="曲の分類"></div>
   <div id="songList" class="choices songs" role="radiogroup" aria-labelledby="hSong"></div>
 
@@ -147,7 +162,7 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
   <p class="hint">音より記号が早く着くと感じたら＋、遅く着くと感じたら−。Bluetoothイヤホンでは＋150〜250 msが目安です。</p>
 
   <button id="startBtn" class="primary" type="button">スタート</button>
-  <p class="hint">操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
+  <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしいで★3（曲ごとに一番多いものを数えます）。★が2つふえるごとに新しい曲が開きます。<br>操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
 </main>
 
 <div id="game" class="screen" hidden>
@@ -174,6 +189,9 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
   <p class="rank" id="resRank" aria-label="ランク"></p>
   <p class="total" id="resScore"></p>
   <p class="best" id="resBest"></p>
+  <p class="resline" id="resMedal"></p>
+  <p class="resline" id="resStars"></p>
+  <p class="resline" id="resNew" role="status"></p>
   <dl class="stats">
     <div><dt>PERFECT</dt><dd id="resP">0</dd></div>
     <div><dt>GOOD</dt><dd id="resG">0</dd></div>
@@ -678,6 +696,32 @@ function shiftChord(name, n){
   const m = /^([A-G])([#b]?)(.*)$/.exec(name);
   return NAMES[(PC[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + n + 24) % 12] + m[3];
 }
+/* 進行の記録：曲ごとに最高得点・★・むずかしさ別のメダルを端末に保存する */
+const ALL_OPEN = /[?&]all\b/.test(location.search);   // 動作確認用：全曲を開く
+const RANKS = ['C', 'B', 'A', 'S'];
+const MEDAL = {S:['金', 'gold'], A:['銀', 'silver'], B:['銅', 'bronze']};
+let prog = store.get('br.prog', {});
+function density(song){   // 1秒あたりのメロディの音数（曲のむずかしさの目安）
+  let notes = 0, steps = 0;
+  for(const t of song.form.split(/\s+/)){
+    if(!t || t === '|') continue;
+    const pm = parseMel(song.sec[t.split('@')[0]].m); notes += pm.notes.length; steps += pm.total;
+  }
+  const bpm = typeof song.tempo === 'number' ? song.tempo : song.tempo.reduce((a, p) => a + p[1], 0) / song.tempo.length;
+  return notes / (steps / song.spb / bpm * 60);
+}
+let ORDER = [];
+const starsOf = id => (prog[id] && prog[id].stars) || 0;
+const totalStars = () => SONGS.reduce((a, x) => a + starsOf(x.id), 0);
+const openCount = () => ALL_OPEN ? SONGS.length : Math.min(SONGS.length, 10 + Math.floor(totalStars() / 2));   // ★2つで1曲ふえる
+const isOpen = song => ORDER.indexOf(song) < openCount();
+const starText = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+function medalEl(rank, label){
+  const m = document.createElement('span'), d = MEDAL[rank];
+  m.className = 'medal ' + (d ? d[1] : 'none'); m.textContent = d ? d[0] : '';
+  m.setAttribute('role', 'img'); m.setAttribute('aria-label', label + (d ? d[0] + 'メダル' : 'メダルなし'));
+  return m;
+}
 function buildSong(song, leadId){
   const spb = song.spb, bpb = song.bpb, bar = spb * bpb, half = spb / 2, so = song.stab || half, hE = spb === 6 ? 2 : half;
   const tokens = song.form.split(/\s+/).filter(Boolean), secs = {};
@@ -921,6 +965,8 @@ function snare(at, v){
 function cymbal(at, v){ noise(at, .9, 'highpass', 5200, .5, .26 * v); }
 function hat(at, v){ noise(at, .05, 'highpass', 7500, .5, .3 * v); }
 const VOICE = {cl:reed, tp:brass, fl:flute, gl:bell};
+ORDER = SONGS.map(x => [x, density(x)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+SONGS.forEach(x => { x.lv = Math.floor(ORDER.indexOf(x) / 10) + 1; });
 
 /* =====================================================================
    画面まわり（奥行きのある舞台）
@@ -1025,7 +1071,7 @@ function startGame(){
     wave:reduceMotion ? null : GIMMICK[song.gim || 'none'], prog:0,
     notes:built.ch[pk].filter(n => keepNote(n, sel.level)).map(n => { n.sel = true; return {t:n.t, end:n.end, lane:n.lane, snd:n.snd, st:0, ht:0}; }),
     winP:WINDOWS[sel.level][0], winG:WINDOWS[sel.level][1],
-    head:0, score:0, combo:0, maxCombo:0, np:0, ng:0, nm:0,
+    head:0, score:0, combo:0, maxCombo:0, np:0, ng:0, nm:0, ne:0,
     flash:[0, 0, 0], down:[0, 0, 0], holding:[null, null, null], fx:[], texts:[], paused:false, done:false, shownScore:-1, comboPop:0,
     motes:Array.from({length:reduceMotion ? 0 : 26}, () => ({x:Math.random(), y:Math.random(), s:.3 + Math.random() * .7, r:1 + Math.random() * 2.2}))
   };
@@ -1081,6 +1127,7 @@ function press(lane){
       judge(n, Math.abs(n.t - now) <= S.winP ? 'perfect' : 'good', now); return;
     }
   }
+  if(now > 0 && !S.holding[lane]){ S.ne++; S.combo = 0; }   // 空振り：コンボが切れ、正確さも下がる（でたらめな連打の対策）
 }
 function release(lane){
   if(!S) return;
@@ -1287,17 +1334,32 @@ function stopAll(){
 }
 function finish(){
   S.done = true;
-  const total = S.notes.length || 1, acc = (S.np + S.ng * .5) / total;
+  const total = S.notes.length || 1, acc = (S.np + S.ng * .5) / (total + S.ne * .5);
   const rank = acc >= .95 ? 'S' : acc >= .85 ? 'A' : acc >= .7 ? 'B' : 'C';
   const score = Math.round(S.score), key = 'br3.best.' + S.song.id + '.' + sel.part + '.' + sel.level;
   const prev = store.get(key, 0), best = Math.max(prev, score); store.set(key, best);
+  let news = [];
+  const p = prog[S.song.id] || {best:0, stars:0, lv:{}};
+  if(!AUTO){
+    const before = openCount(), ri = RANKS.indexOf(rank), cur = p.lv[sel.level];
+    p.best = Math.max(p.best, score);
+    if(cur === undefined || ri > RANKS.indexOf(cur)) p.lv[sel.level] = rank;
+    if(ri >= 1) p.stars = Math.max(p.stars, sel.level + 1);
+    prog[S.song.id] = p; store.set('br.prog', prog);
+    news = ORDER.slice(before, openCount());
+  }
+  const rm = $('resMedal'); rm.textContent = '';
+  rm.append(medalEl(rank, ''), MEDAL[rank] ? MEDAL[rank][0] + 'メダル獲得' : 'メダルなし（正確さ70%以上で銅、85%で銀、95%で金）');
+  const next = openCount() < SONGS.length ? '　次の曲まであと★' + (2 - totalStars() % 2) : '　全曲解放ずみ';
+  $('resStars').textContent = 'この曲 ' + starText(p.stars) + '　合計★' + totalStars() + next;
+  $('resNew').textContent = news.length ? '新しい曲：' + news.map(x => x.title).join('、') : '';
   S.tail = setTimeout(stopAll, 1200);
   cancelAnimationFrame(raf); clearInterval(timer);
   $('resHead').textContent = S.song.title + '｜' + partsOf(S.song).find(p => p.id === sel.part).name + '｜' + LEVELS[sel.level].name;
   $('resRank').textContent = rank;
   $('resScore').textContent = score.toLocaleString('ja-JP') + ' 点';
-  $('resBest').textContent = (score > prev && prev > 0 ? '自己ベスト更新　' : '') + '自己ベスト ' + best.toLocaleString('ja-JP') + ' 点　正確さ ' + Math.round(acc * 100) + '%';
-  $('resP').textContent = S.np; $('resG').textContent = S.ng; $('resM').textContent = S.nm; $('resC').textContent = S.maxCombo;
+  $('resBest').textContent = (score > prev && prev > 0 ? '自己ベスト更新　' : '') + 'このパートの自己ベスト ' + best.toLocaleString('ja-JP') + ' 点　正確さ ' + Math.round(acc * 100) + '%';
+  $('resP').textContent = S.np; $('resG').textContent = S.ng; $('resM').textContent = S.nm + (S.ne ? '（空振り ' + S.ne + '）' : ''); $('resC').textContent = S.maxCombo;
   $('game').hidden = true; $('result').hidden = false; window.scrollTo(0, 0); $('againBtn').focus();
 }
 function pause(){
@@ -1315,6 +1377,7 @@ function toMenu(){
   if(S && S.tail) clearTimeout(S.tail);
   stopAll(); S = null;
   $('game').hidden = true; $('result').hidden = true; $('menu').hidden = false; window.scrollTo(0, 0);
+  showCats(); showSongs();
 }
 
 /* =====================================================================
@@ -1354,7 +1417,7 @@ $('againBtn').addEventListener('click', () => { if(S && S.tail) clearTimeout(S.t
 $('backBtn').addEventListener('click', toMenu);
 $('startBtn').addEventListener('click', startGame);
 
-function radio(box, items, current, onPick, label){
+function radio(box, items, current, onPick, label, opt){
   box.textContent = '';
   items.forEach((it, i) => {
     const b = document.createElement('button');
@@ -1362,8 +1425,11 @@ function radio(box, items, current, onPick, label){
     const st = document.createElement('strong'); st.textContent = label(it)[0];
     const sm = document.createElement('small'); sm.textContent = label(it)[1];
     b.append(st, sm);
+    const locked = !!(opt && opt.locked && opt.locked(it));
+    if(opt && opt.extra){ const x = opt.extra(it); if(x) b.append(x); }
+    if(locked){ b.setAttribute('aria-disabled', 'true'); b.classList.add('locked'); }
     const on = () => [...box.children].forEach((c, j) => { c.setAttribute('aria-checked', j === i ? 'true' : 'false'); c.tabIndex = j === i ? 0 : -1; });
-    b.addEventListener('click', () => { on(); onPick(it, i); });
+    b.addEventListener('click', () => { if(locked) return; on(); onPick(it, i); });
     b.addEventListener('keydown', e => {
       const d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
       if(!d) return; e.preventDefault();
@@ -1380,16 +1446,30 @@ function showParts(){
 }
 if(!(sel.level in LEVELS)) sel.level = 0;
 function showSongs(){
-  const list = SONGS.filter(x => sel.cat === 'すべて' || x.cat === sel.cat);
-  if(!list.includes(SONGS[sel.song])) sel.song = SONGS.indexOf(list[0]);
-  radio($('songList'), list, list.indexOf(SONGS[sel.song]), it => { sel.song = SONGS.indexOf(it); store.set('br.songId', it.id); showParts(); }, x => [x.title, x.composer + '／' + x.feel]);
+  const inCat = ORDER.filter(x => sel.cat === 'すべて' || x.cat === sel.cat);
+  const open = inCat.filter(isOpen), list = open.concat(inCat.filter(x => !isOpen(x)).slice(0, 3));   // 次に開く曲を3つまで予告
+  if(!isOpen(SONGS[sel.song]) || (open.length && !open.includes(SONGS[sel.song]))) sel.song = SONGS.indexOf(open[0] || ORDER[0]);
+  radio($('songList'), list, list.indexOf(SONGS[sel.song]), it => { sel.song = SONGS.indexOf(it); store.set('br.songId', it.id); showParts(); },
+    x => isOpen(x) ? [x.title, x.composer + '／' + x.feel] : [x.title, '合計★' + ((ORDER.indexOf(x) - 9) * 2) + 'で開く（あと★' + ((ORDER.indexOf(x) - 9) * 2 - totalStars()) + '）'],
+    {locked:x => !isOpen(x), extra:x => {
+      if(!isOpen(x)) return null;
+      const p = prog[x.id] || {best:0, stars:0, lv:{}}, m = document.createElement('span'); m.className = 'meta';
+      const lv = document.createElement('span'); lv.textContent = '曲レベル ' + '●'.repeat(x.lv) + '○'.repeat(5 - x.lv);
+      const st = document.createElement('span'); st.className = 'stars'; st.textContent = starText(p.stars); st.setAttribute('aria-label', '★' + p.stars + 'こ');
+      const md = document.createElement('span'); md.className = 'medals';
+      LEVELS.forEach(l => md.append(medalEl(p.lv[l.id], l.name + '：')));
+      const bs = document.createElement('span'); bs.textContent = p.best ? '最高 ' + p.best.toLocaleString('ja-JP') + ' 点' : 'まだ遊んでいません';
+      m.append(lv, st, md, bs); return m;
+    }});
+  const ts = totalStars(), oc = openCount();
+  $('progSum').textContent = '★' + ts + '　曲 ' + oc + '／' + SONGS.length + (oc < SONGS.length ? '　次の曲まであと★' + (2 - ts % 2) : '　全曲解放ずみ') + '（メダルは左から かんたん・ふつう・むずかしい）';
   showParts();
 }
 function showCats(){
   const cats = ['すべて'].concat([...new Set(SONGS.map(x => x.cat))]), box = $('catList');
   box.textContent = '';
   cats.forEach(c => {
-    const b = document.createElement('button'), n = c === 'すべて' ? SONGS.length : SONGS.filter(x => x.cat === c).length;
+    const b = document.createElement('button'), n = SONGS.filter(x => (c === 'すべて' || x.cat === c) && isOpen(x)).length;
     b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', c === sel.cat ? 'true' : 'false');
     b.textContent = c + ' ' + n;
     b.addEventListener('click', () => { sel.cat = c; showCats(); showSongs(); });
