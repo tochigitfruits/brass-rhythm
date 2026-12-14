@@ -276,7 +276,7 @@ const rootStyle = getComputedStyle(document.documentElement);
 const tok = n => rootStyle.getPropertyValue(n).trim();
 const LANE_COL = [tok('--lane-0'), tok('--lane-1'), tok('--lane-2')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-14-8';   // 公開のたびに上げる
+const VERSION = '2026-12-14-9';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -389,7 +389,7 @@ const SONGS = [
   { id:'blue-danube', cat:'クラシック', title:'美しく青きドナウ', composer:'ヨハン・シュトラウス2世', feel:'ワルツ',
     leads:['fl', 'cl', 'tp'], bpb:3, spb:2, tempo:176, gim:'wide',
     sec:{
-      A:{m:'r*4 D4*2 | D4 F#4 A4 | A4 r A5 | A5 r F#5 | F#5 r D4 | D4 F#4 A4 | A4 r A5 | A5 r G5 | G5 r C#4 | C#4 E4 B4 | B4 r B5 | B5 r G5 | G5 r C#4 | C#4 E4 B4 | B4 r B5 | B5 r F#5 | F#5 r D4 | D4 F#4 A4 | D5 r D6 | D6 r A5 | A5 r D4 | D4 F#4 A4 | D5 r D6 | D6 r B5 | B5 r E4 | E4 G4 B4 | B4*6 | G#4*4 A4*2 | F#5*6 | D5*4 F#4*2 | F#4*4 E4*2 | B4*4 A4*2 | D4*6',
+      A:{m:'r*4 D4*2 | D4 F#4 A4 | A4 r A5 | A5 r F#5 | F#5 r D4 | D4 F#4 A4 | A4 r A5 | A5 r G5 | G5 r C#4 | C#4 E4 B4 | B4 r B5 | B5 r G5 | G5 r C#4 | C#4 E4 B4 | B4 r B5 | B5 r F#5 | F#5 r D4 | D4 F#4 A4 | D5 r D6 | D6 r A5 | A5 r D4 | D4 F#4 A4 | D5 r D6 | D6 r B5 | B5 r E4 | E4 G4 B4 | B4*6 | B4*2 G#4*2 A4*2 | F#5*6 | F#5*2 D5*2 F#4*2 | F#4*4 E4*2 | B4*4 A4*2 | D4*6',
          c:'N D D D D D D A7 A7 A7 A7 A7 A7 A7 A7 A7 D D D D D D D G Em Em Em A7 D D A7 A7 D'}
     },
     form:'A | A', coda:{chord:'D', beats:[0,3]} },
@@ -987,7 +987,24 @@ const SONGS = [
       S6:{m:'C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A4*1 G4*1 F4*1 F4*1 G4*1 A4*1 A#4*1 C5*1 D5*1 E5*1 F5*1 r*5 F5*2 D5*1 r*1 F5*2 D5*1 r*1 F5*2 D5*1 r*1 F5*1 r*1 G5*1 F5*1 E5*1 D5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 A#4*1 A4*1', c:'Cm7 Cm7 Cm7,C7 Cm7 Fm7 Fm7 Cm7 Cm7'},
       S7:{m:'C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A4*1 G4*1 F4*1 F4*1 G4*1 A4*1 A#4*1 C5*1 D5*1 E5*1 F5*1 F4*1 G4*1 A4*1 A#4*1 C5*1 D5*1 E5*1', c:'Cm7 Cm7 Cm7,Bb Cm,Bb'}
     },
-    form:'S1 S2 S3 | S4 S5 S6 S7', coda:{chord:'Bb', beats:[0]} }
+    form:'S1 S2 S3 | S4 S5 S6 S7', coda:{chord:'Bb', beats:[0]} },
+  { id:'haydn-trumpet-3', cat:'クラシック', title:'トランペット協奏曲 第3楽章', composer:'ハイドン', feel:'トランペットの名曲',
+    leads:['tp', 'cl', 'fl'], bpb:2, spb:4, tempo:126, gim:'snake',
+    sec:{
+      T:{m:'Bb4*6 Eb5*2 | C5*6 Eb5*2 | D5*2 F5*2 Bb4*2 D5*2 | Eb5*4 r*2 Eb5*2 | D5*2 F5*2 Bb4*2 D5*2 | Eb5*4 r*2 Eb5*2 | D5*1 Eb5*1 F5*1 D5*1 Bb4*1 C5*1 D5*1 Bb4*1 | Eb5*6 F5*1 G5*1 | Ab5*2 Ab5*2 G5*2 G5*2 | F5*2 F5*2 Eb5*2 Eb5*2 | D5*1 Eb5*1 F5*1 G5*1 F5*1 Eb5*1 D5*1 C5*1 | Bb4*4 r*4', c:'Eb Ab Bb7 Eb Bb7 Eb Bb7 Eb Bb7,Eb Ab Bb7 Bb'},
+      TV:{m:'Bb4*6 Eb5*2 | C5*6 Eb5*2 | D5*2 F5*2 Bb4*2 D5*2 | Eb5*4 r*2 Eb5*2 | D5*2 F5*2 Bb4*2 D5*2 | Eb5*4 r*2 Eb5*2 | D5*1 Eb5*1 F5*1 D5*1 Bb4*1 C5*1 D5*1 Bb4*1 | Eb5*6 F5*1 G5*1 | Ab5*2 Ab5*2 G5*2 G5*2 | F5*2 F5*2 Eb5*2 Eb5*2 | F5*1 G5*1 Ab5*1 F5*1 D5*1 Eb5*1 F5*1 D5*1 | Eb5*4 r*4', c:'Eb Ab Bb7 Eb Bb7 Eb Bb7 Eb Bb7,Eb Ab Bb7 Eb'},
+      S:{m:'F5*16 | F5*6 D5*1 Bb4*1 | A4*2 C5*2 F4*2 r*2 | F5*6 D5*1 Bb4*1 | A4*2 C5*2 F4*2 r*2 | r*8 | r*8 | G4*1 Bb4*1 Bb4*2 D5*1 Bb4*1 Bb4*2 | G5*4 r*4 | F4*1 Bb4*1 Bb4*2 D5*1 Bb4*1 Bb4*2 | F5*4 r*4 | G4*1 Bb4*1 Bb4*2 Eb5*1 Bb4*1 Bb4*2 | G5*4 r*4 | F4*1 Bb4*1 Bb4*2 D5*1 Bb4*1 Bb4*2 | F5*8 | E5*8 | Eb5*8 | D5*4 Db5*4 | Db5*4 C5*2 Bb4*2 | A4*4 r*4',
+         c:'Bb Bb Bb F Bb F Bb Bb Eb Eb Bb Bb Eb Eb Bb Bb C#dim F7 Gm C7 F'}
+    },
+    form:'T T | T TV S', coda:{chord:'Bb', beats:[0]} },
+  { id:'mahler-9-4', cat:'クラシック', title:'交響曲第9番 第4楽章（アダージョ）', composer:'マーラー', feel:'とてもゆっくり・長押し多め',
+    leads:['cl', 'fl', 'tp'], bpb:4, spb:4, tempo:44, soft:true, pad:true, gim:'wide',
+    sec:{
+      M1:{m:'r*4 Ab3*3 Ab4*1 Ab4*6 A4*1 G4*1 | B4*10 A4*2 Ab4*2 Gb4*2', c:'N N'},
+      M2:{m:'F4*4 F4*3 Eb4*1 Db4*6 C4*2 | Bb3*2 Gb4*2 F4*2 Eb4*2 Db4*4 Ab3*4 | Eb4*4 F4*3 Eb4*1 Gb4*6 Gb4*2 | Gb4*2 F4*2 E4*2 F4*2 Ab4*8', c:'Db,A Gb,Db Ab,Ebm Bbm,Fm'},
+      M3:{m:'Bb4*4 Ab4*3 Gb4*1 E4*6 D4*2 | C4*2 C5*2 B4*2 A4*2 G4*8 | B4*4 A4*3 G#4*1 F#4*8 | Bb4*2 Ab4*2 Gb4*2 F4*2 F4*6 Eb4*2 | Db4*16', c:'Db,A F,C A,F# Ab7 Db'}
+    },
+    form:'M1 M2 | M3' }
 ];
 
 const PC = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
@@ -1108,6 +1125,18 @@ function buildSong(song, leadId){
     for(let b = 0; b < sc.bars; b++){
       const s0 = pos + b * bar, ca = sc.ch[b][0], cb = sc.ch[b][1];
       const chordAt = o => o < bar / 2 ? ca : cb;
+      if(song.pad){   // のばす伴奏：半小節ごとに和音と低音をのばし、打楽器はごく弱く
+        [0, bar / 2].forEach(o => {
+          const c = chordAt(o); if(!c) return;
+          const s = s0 + o, d = dur(s, bar / 2) * .95;
+          add(s, at => bass('tb', c.bass, at, d, v * .8), mk('tb', s, K, {p:c.bass}));
+          const ns = mk('hn', s, K, {p:c.v[2]});
+          for(const n of c.v) add(s, at => horn('hn', n, at, d, v * .5), ns);
+          if(o === 0) add(s, at => kick(at, v * .35), mk('pc', s, K, {lane:0}));
+          else add(s, at => snare(at, v * .12), mk('pc', s, K, {lane:1}));
+        });
+        continue;
+      }
       const bassO = bpb === 4 ? [0, 2 * spb] : bpb === 3 ? [0] : [0, spb];
       const stabO = bpb === 4 ? [spb, 3 * spb] : bpb === 3 ? [spb, 2 * spb] : [so, spb + so];
       bassO.forEach((o, i) => {
