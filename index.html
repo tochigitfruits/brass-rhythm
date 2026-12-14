@@ -415,7 +415,81 @@ const SONGS = [
       A2:{m:WISH_A + 'G4*6', c:'G C A7 D G Em C,D7 G'},
       B:{m:'G4*2 G4 G4 | F#4*4 F#4*2 | G4 F#4 E4 | D4*4 A4*2 | B4 A4 G4 | D5 D4 D4*1 D4 | E4*2 A4 F#4 | G4*4 D4*2', c:'G D Em D G D C,D7 G'}
     },
-    form:'I A B | A B A2', coda:{chord:'G', beats:[0]} }
+    form:'I A B | A B A2', coda:{chord:'G', beats:[0]} },
+  { id:'going-home', cat:'クラシック', title:'家路（新世界より）', composer:'ドヴォルザーク', feel:'ゆったり・長押し多め',
+    leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:72, soft:true, gim:'wide',
+    sec:{
+      A:{m:'E4*3 G4*1 G4*4 | E4*3 D4*1 C4*4 | D4*3 E4*1 G4*3 E4*1 | D4*8 | E4*3 G4*1 G4*4 | E4*3 D4*1 C4*4 | D4*3 E4*1 D4*3 C4*1 | C4*8', c:'C C G7 G7 C C G7 C'},
+      B:{m:'A4*3 C5*1 C5*4 | B4*3 G4*1 A4*4 | A4*3 C5*1 B4*3 G4*1 | A4*8', c:'Am Em Am,Em Am'}
+    },
+    form:'A | B A', coda:{chord:'C', beats:[0]} },
+  { id:'canon', cat:'クラシック', title:'カノン', composer:'パッヘルベル', feel:'おだやか・長押し多め',
+    leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:88, soft:true, gim:'wide',
+    sec:{
+      L1:{m:'F#5*4 E5 | D5 C#5 | B4 A4 | B4 C#5', c:'D,A Bm,F#m G,D G,A'},
+      L2:{m:'D5*4 C#5 | B4 A4 | G4 F#4 | G4 E4', c:'D,A Bm,F#m G,D G,A'},
+      L3:{m:'D4*2 F#4 A4 G4 | F#4 D4 F#4 E4 | D4 B3 D4 A4 | G4 B4 A4 G4 | F#4 D4 E4 C#5 | D5 F#5 A5 A4 | B4 G4 A4 F#4 | D4 D5 D5*3 C#5*1', c:'D,A Bm,F#m G,D G,A D,A Bm,F#m G,D G,A'}
+    },
+    form:'L1 L2 L3 | L3', coda:{chord:'D', beats:[0]} },
+  { id:'jesu-joy', cat:'クラシック', title:'主よ、人の望みの喜びよ', composer:'J.S.バッハ', feel:'流れる3連符',
+    leads:['fl', 'cl', 'gl'], bpb:3, spb:6, tempo:66, soft:true, gim:'sway',
+    sec:{
+      A:{m:'r*2 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | C5 D5 E5 D5 C5 B4 A4 B4 G4 | F#4 G4 A4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | E5 D5 C5 B4 A4 G4 D4 G4 F#4 | G4*18',
+         c:'G G C,G D G G C,D G'}
+    },
+    form:'A | A A', coda:{chord:'G', beats:[0]} },
+  { id:'la-cucaracha', cat:'世界の歌', title:'ラ・クカラーチャ', composer:'メキシコ民謡', feel:'陽気',
+    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:160, lift:true, gim:'snake',
+    sec:{
+      I:{m:'r*5 C4*1 C4 C4', c:'N'},
+      A:{m:CUCA + 'C5*1 Bb4 A4 G4 F4 C4 C4 C4', c:'F F C7 C7 C7 C7,F'},
+      A2:{m:CUCA + 'C5*1 Bb4 A4 G4 F4*4', c:'F F C7 C7 C7 C7,F'}
+    },
+    form:'I A A A | A A A2', coda:{chord:'F', beats:[0,1,2]} },
+  { id:'drunken-sailor', cat:'世界の歌', title:'酔いどれ水夫', composer:'イギリスの船乗り歌', feel:'だんだん速くなる',
+    leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:[[0,150],[1,184]], lift:true, gim:'swell',
+    sec:{
+      V:{m:'A4*2 A4*1 A4 A4*2 A4*1 A4 | A4*2 D4 F4 A4 | G4*2 G4*1 G4 G4*2 G4*1 G4 | G4*2 C4 E4 G4 | A4*2 A4*1 A4 A4*2 A4*1 A4 | A4*2 B4 C5 D5 | C5 A4 G4 E4 | D4*4 D4', c:'Dm Dm C C Dm Dm C Dm'},
+      C:{m:'A4*3 A4*1 A4*3 A4*1 | A4*2 D4 F4 A4 | G4*3 G4*1 G4*3 G4*1 | G4*2 C4 E4 G4 | A4*3 A4*1 A4*3 A4*1 | A4*2 B4 C5 D5 | C5 A4 G4 E4 | D4*4 D4', c:'Dm Dm C C Dm Dm C Dm'}
+    },
+    form:'V C V | C V C', coda:{chord:'Dm', beats:[0,1,2]} },
+  { id:'morning-mood', cat:'クラシック', title:'朝（ペール・ギュント）', composer:'グリーグ', feel:'おだやかな6拍子',
+    leads:['fl', 'cl', 'gl'], bpb:2, spb:6, stab:4, tempo:54, soft:true, gim:'wide',
+    sec:{
+      A:{m:'B4*2 G#4 F#4 E4 F#4 G#4 | B4 G#4 F#4 E4 F#4*1 G#4 F#4 G#4 | B4*2 G#4 B4 C#5 G#4 C#5 | B4 G#4 F#4 E4*6', c:'E E E,A E'}
+    },
+    form:'A A A@4 A@4 | A@7 A@7 A A', coda:{chord:'E', beats:[0]} },
+  { id:'prelude-c', cat:'クラシック', title:'前奏曲 ハ長調（平均律）', composer:'J.S.バッハ', feel:'分散和音が続く',
+    leads:['gl', 'fl', 'cl'], bpb:4, spb:4, tempo:66, soft:true, gim:'sway',
+    sec:{
+      A:{m:preBars(0, 11), c:'C Dm7 G7 C Am D7 G C Am7 D7 G'},
+      B:{m:preBars(11, 19), c:'Edim Dm Bdim C F Dm7 G7 C'}
+    },
+    form:'A | B', coda:{chord:'C', beats:[0]} },
+  { id:'bourree', cat:'クラシック', title:'ブーレ ホ短調', composer:'J.S.バッハ', feel:'きびきびした舞曲',
+    leads:['fl', 'cl', 'tp'], bpb:4, spb:2, tempo:[[0,138],[1,160]], gim:'snake',
+    sec:{
+      I:{m:'r*6 E5*1 F#5', c:'N'},
+      A:{m:BOUR + 'G4*6 E5*1 F#5', c:'Em,B7 Em,Am Em,D Em Em,B7 Em,Am Em,D G'},
+      A2:{m:BOUR + 'G4*8', c:'Em,B7 Em,Am Em,D Em Em,B7 Em,Am Em,D G'}
+    },
+    form:'I A A | A A2', coda:{chord:'G', beats:[0,1,2]} },
+  { id:'brahms-lullaby', cat:'クラシック', title:'ブラームスの子守歌', composer:'ブラームス', feel:'ゆったり3拍子',
+    leads:['fl', 'cl', 'gl'], bpb:3, spb:2, tempo:84, soft:true, gim:'wide',
+    sec:{
+      I:{m:'r*4 E4*1 E4', c:'N'},
+      A:{m:LULL + 'C4*4 E4*1 E4', c:'C C C G7 G7 G7 G7 C F C F C F C G7 C'},
+      A2:{m:LULL + 'C4*6', c:'C C C G7 G7 G7 G7 C F C F C F C G7 C'}
+    },
+    form:'I A | A2', coda:{chord:'C', beats:[0]} },
+  { id:'god-rest-ye', cat:'クリスマス', title:'ゴッド・レスト・イェ・メリー・ジェントルメン', composer:'イギリスのキャロル', feel:'短調で力強い',
+    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:168, gim:'swell',
+    sec:{
+      I:{m:'r*6 E4*2', c:'N'},
+      A:{m:GODR + 'E4*6 E4*2', c:'Em Em,D Em Em Em Em,D Em Em Am G,Em Em D G D Em D G Em,B7 Em'},
+      A2:{m:GODR + 'E4*8', c:'Em Em,D Em Em Em Em,D Em Em Am G,Em Em D G D Em D G Em,B7 Em'}
+    },
+    form:'I A | A2', coda:{chord:'Em', beats:[0,1,2]} }
 ];
 
 const PC = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
