@@ -568,7 +568,79 @@ const SONGS = [
       A:{m:AMAZ + 'G4*4 D4*2', c:'G G C G G D D D G G C G G D7 G G'},
       A2:{m:AMAZ + 'G4*6', c:'G G C G G D D D G G C G G D7 G G'}
     },
-    form:'I A | A2', coda:{chord:'G', beats:[0]} }
+    form:'I A | A2', coda:{chord:'G', beats:[0]} },
+  { id:'clementine', cat:'世界の歌', title:'いとしのクレメンタイン（雪山讃歌）', composer:'アメリカ民謡', feel:'はずむ3拍子',
+    leads:['cl', 'fl', 'tp'], bpb:3, spb:4, tempo:132, gim:'sway',
+    sec:{
+      I:{m:'r*8 F4*3 F4*1', c:'N'},
+      A:{m:CLEM + 'F4*8 F4*3 F4*1', c:'F F F C7 C7 F C7 F'},
+      A2:{m:CLEM + 'F4*12', c:'F F F C7 C7 F C7 F'}
+    },
+    form:'I A A | A A2', coda:{chord:'F', beats:[0]} },
+  { id:'augustin', cat:'世界の歌', title:'かわいいオーガスティン', composer:'オーストリア民謡', feel:'陽気なワルツ',
+    leads:['cl', 'tp', 'fl'], bpb:3, spb:2, tempo:168, lift:true, gim:'wide',
+    sec:{
+      A:{m:AUG, c:'C C G7 C C C G7 C'},
+      B:{m:'D4*2 G3 G3 | E4 C4 C4 | D4 G3 G3 | E4 C4 C4', c:'G7 C G7 C'}
+    },
+    form:'A B A | A B A', coda:{chord:'C', beats:[0]} },
+  { id:'my-bonnie', cat:'世界の歌', title:'マイ・ボニー', composer:'スコットランド民謡', feel:'ゆれる3拍子・長押し多め',
+    leads:['tp', 'cl', 'fl'], bpb:3, spb:2, tempo:152, gim:'wide',
+    sec:{
+      I:{m:'r*4 G4*2', c:'N'},
+      V:{m:'E5*3 D5*1 C5*2 | D5 C5 A4 | G4 E4*4 | r*4 G4*2 | E5*3 D5*1 C5*2 | C5 B4 C5 | D5*6 | r*4 G4*2 | E5*3 D5*1 C5*2 | D5 C5 A4 | G4 E4*4 | r*4 G4*2 | A4 D5 C5 | B4 A4 B4 | C5*6 | C5*6', c:'C F C C C C G7 G7 C F C C F G7 C C'},
+      C:{m:'G4*6 | C5*6 | A4*6 | D5*4 C5*2 | B4 B4 B4 | B4 A4 B4 | C5 D5 E5 | D5*6 | G4*6 | C5*6 | A4*6 | D5*4 C5*2 | B4 B4 B4 | B4 A4 B4 | C5*6 | C5*6', c:'C F F G7 G7 G7 C G7 C F F G7 G7 G7 C C'}
+    },
+    form:'I V | C', coda:{chord:'C', beats:[0]} },
+  { id:'kojo-no-tsuki', cat:'世界の歌', title:'荒城の月', composer:'滝廉太郎', feel:'しっとり短調',
+    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:92, soft:true, gim:'wide',
+    sec:{
+      A:{m:'E4*2 E4 A4 B4 | C5 B4 A4*4 | F4*2 F4 E4 D4 | E4*8', c:'Am Am Dm E'},
+      B:{m:KOJO2, c:'Am Am Dm,E Am'},
+      C:{m:'C5*2 C5 B4 A4 | F4 F4 E4*4 | D4*2 E4 F4*3 F4*1 | E4*8', c:'Am Dm Dm E'}
+    },
+    form:'A B | C B', coda:{chord:'Am', beats:[0]} },
+  { id:'symphony-40', cat:'クラシック', title:'交響曲第40番（冒頭）', composer:'モーツァルト', feel:'速い短調',
+    leads:['cl', 'fl', 'tp'], bpb:4, spb:2, tempo:196, gim:'snake',
+    sec:{
+      I:{m:'r*6 Eb5*1 D5', c:'N'},
+      A:{m:M40 + 'Bb4*2 Bb4*2 r*2 Eb5*1 D5', c:'Gm Gm Cm D7 D7 D7 D7 Gm'},
+      A2:{m:M40 + 'Bb4*2 Bb4*2 r*4', c:'Gm Gm Cm D7 D7 D7 D7 Gm'}
+    },
+    form:'I A A | A A2', coda:{chord:'Gm', beats:[0,1,2]} },
+  { id:'au-clair-de-la-lune', cat:'こどもの歌', title:'月の光に', composer:'フランス民謡', feel:'やさしい',
+    leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:120, lift:true, soft:true, gim:'sway',
+    sec:{
+      A:{m:'C4*2 C4 C4 D4 | E4*4 D4 | C4*2 E4 D4 D4 | C4*8', c:'C C,G7 C,G7 C'},
+      B:{m:'D4*2 D4 D4 D4 | A3*4 A3 | D4*2 C4 B3 A3 | G3*8', c:'G D7 G,D7 G'}
+    },
+    form:'A A B A | A A B A', coda:{chord:'C', beats:[0]} },
+  { id:'london-bridge', cat:'こどもの歌', title:'ロンドン橋', composer:'イギリス民謡', feel:'かんたん',
+    leads:['cl', 'fl', 'gl'], bpb:4, spb:2, tempo:132, lift:true, gim:'sway',
+    sec:{
+      A:{m:'G4*3 A4*1 G4*2 F4 | E4 F4 G4*4 | D4*2 E4 F4*4 | E4*2 F4 G4*4 | G4*3 A4*1 G4*2 F4 | E4 F4 G4*4 | D4*4 G4 | E4*2 C4*6', c:'C C G7 C C C G7 C'}
+    },
+    form:'A A | A A', coda:{chord:'C', beats:[0,1,2]} },
+  { id:'chouchou', cat:'こどもの歌', title:'ちょうちょう', composer:'ドイツ民謡', feel:'かんたん',
+    leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:126, lift:true, gim:'sway',
+    sec:{
+      A:{m:'G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 D4 E4 F4 | G4 G4 G4*4 | G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 E4 G4 G4 | E4*8 | D4*2 D4 D4 D4 | D4 E4 F4*4 | E4*2 E4 E4 E4 | E4 F4 G4*4 | G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 E4 G4 G4 | C4*8',
+         c:'C G7 C C C G7 C C G7 G7 C C C G7 C C'}
+    },
+    form:'A | A', coda:{chord:'C', beats:[0]} },
+  { id:'kogitsune', cat:'こどもの歌', title:'こぎつね', composer:'ドイツ民謡', feel:'かんたん',
+    leads:['cl', 'fl', 'gl'], bpb:4, spb:2, tempo:132, lift:true, gim:'snake',
+    sec:{
+      A:{m:'C4*2 D4 E4 F4 | G4*4 G4 | A4*2 F4 C5 A4 | G4*8 | A4*2 F4 C5 A4 | G4*8 | G4*2 F4 F4 F4 | F4 E4 E4 E4 | E4 D4 E4 D4 | C4 E4 G4*4 | G4*2 F4 F4 F4 | F4 E4 E4 E4 | E4 D4 E4 D4 | C4*8',
+         c:'C C F C F C G7 C G7 C G7 C G7 C'}
+    },
+    form:'A | A', coda:{chord:'C', beats:[0,1,2]} },
+  { id:'frere-jacques', cat:'こどもの歌', title:'フレール・ジャック（グーチョキパー）', composer:'フランス民謡', feel:'かんたん',
+    leads:['gl', 'fl', 'cl'], bpb:4, spb:2, tempo:132, lift:true, gim:'sway',
+    sec:{
+      A:{m:'C4*2 D4 E4 C4 | C4 D4 E4 C4 | E4 F4 G4*4 | E4*2 F4 G4*4 | G4*1 A4 G4 F4 E4*2 C4 | G4*1 A4 G4 F4 E4*2 C4 | C4 G3 C4*4 | C4*2 G3 C4*4', c:'C C C C C C C,G7 C,G7'}
+    },
+    form:'A A | A A', coda:{chord:'C', beats:[0,1,2]} }
 ];
 
 const PC = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
