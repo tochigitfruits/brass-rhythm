@@ -276,7 +276,7 @@ const rootStyle = getComputedStyle(document.documentElement);
 const tok = n => rootStyle.getPropertyValue(n).trim();
 const LANE_COL = [tok('--lane-0'), tok('--lane-1'), tok('--lane-2')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-14-10';   // 公開のたびに上げる
+const VERSION = '2026-12-14-11';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -340,12 +340,21 @@ const preBars = (a, b) => PRE_BARS.slice(a, b).map(s => { const n = s.split(' ')
 
 const SONGS = [
   { id:'mountain-king', cat:'クラシック', title:'山の魔王の宮殿にて', composer:'グリーグ', feel:'だんだん速くなる',
-    leads:['cl', 'tp'], bpb:4, spb:2, tempo:[[0,112],[.5,138],[1,184]], lift:true, gim:'swell',
+    leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:[[0,104],[.4,120],[.7,150],[1,192]], gim:'swell',
     sec:{
-      A:{m:'B3*1 C#4 D4 E4 F#4 D4 F#4*2 | F4*1 C#4 F4*2 E4*1 C4 E4*2 | B3*1 C#4 D4 E4 F#4 D4 F#4 B4 | A4 F#4 D4 F#4 A4*4', c:'Bm C#,C Bm D'},
-      B:{m:'F#4*1 G#4 A#4 B4 C#5 A#4 C#5*2 | D5*1 A#4 D5*2 C#5*1 A#4 C#5*2 | F#4*1 G#4 A#4 B4 C#5 A#4 C#5*2 | D5*1 A#4 D5*2 C#5*4', c:'F# F#aug,F# F# F#aug,F#'}
+      S1:{m:'F#6*7 r*1 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 r*1 F4*1 C#4*1 F4*1 r*1 E4*1 C4*1 E4*1 r*1 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 B4*1 A4*1 F#4*1 D4*1 F#4*1 A4*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 r*1 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1', c:'F#m Bm C#7,Bm Bm D Bm C#7,Bm Bm'},
+      S2:{m:'A5*1 F#5*1 D5*1 F#5*1 A5*4 F#4*1 G#4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*1 r*1 D5*1 A#4*1 D5*1 r*1 C#5*1 A#4*1 C#5*1 r*1 F#4*1 G#4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*1 r*1 D5*1 A#4*1 D5*1 r*1 C#5*4 F#5*1 G#5*1 A#5*1 B5*1 C#6*1 A#5*1 C#6*1 r*1 D6*1 A#5*1 D6*1 r*1 C#6*1 A#5*1 C#6*1 r*1 F#5*1 G#5*1 A#5*1 B5*1 C#6*1 A#5*1 C#6*1 r*1', c:'D F# Bb,F# F# Bb,F#m F# Bb,F# F#'},
+      S3:{m:'D6*1 A#5*1 D6*1 r*1 C#6*4 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 r*1 F4*1 C#4*1 F4*1 r*1 E4*1 C4*1 E4*1 r*1 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 B4*1 A4*1 F#4*1 D4*1 F#4*1 A4*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 r*1 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1', c:'Bb,F#m Bm C#7,Bm Bm D Bm C#7,Bm Bm,Bm7'},
+      S4:{m:'A3*1 F#3*1 D3*1 F#3*1 A3*4 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 r*1 F4*1 C#4*1 F4*1 r*1 E4*1 C4*1 E4*1 r*1 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 B4*1 A4*1 F#4*1 D4*1 F#4*1 A4*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 r*1 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1', c:'F#m7,Bm7 Bm C#7,F#m7 Bm D Bm Bm Bm'},
+      S5:{m:'A5*1 F#5*1 D5*1 F#5*1 A5*4 F#4*1 G#4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*2 D5*1 A#4*1 D5*2 C#5*1 A#4*1 C#5*2 F#4*1 G#4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*2 D5*1 A#4*1 D5*2 C#5*4 F#5*1 G#5*1 A#5*1 B5*1 C#6*1 A#5*1 C#6*1 r*1 D6*1 A#5*1 D6*1 r*1 C#6*1 A#5*1 C#6*1 r*1 F#5*1 G#5*1 A#5*1 B5*1 C#6*1 A#5*1 C#6*1 r*1', c:'D F# Daug,F# F# Daug,F# F# Daug,F# F#'},
+      S6:{m:'D6*1 A#5*1 D6*1 r*1 C#6*4 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 r*1 F4*1 C#4*1 F4*1 r*1 E4*1 C4*1 F4*1 r*1 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 B4*1 A4*1 F#4*1 E4*1 F#4*1 A4*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*2 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*2 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1', c:'Daug,F# Bm Bm Bm D Bm Bm Bm,Bm7'},
+      S7:{m:'F#4*1 D4*1 F#4*1 B4*1 B3*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 r*1 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1 A5*1 F#5*1 D5*1 F#5*1 A5*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 r*1 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1', c:'Bm Bm7 Bm7 Bm7 D Bm7 Bm7 Bm7'},
+      S8:{m:'A4*1 F#4*1 D4*1 F#4*1 A4*4 F#4*1 G#4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*2 D5*1 A#4*1 D5*2 C#5*1 A#4*1 C#5*2 F#4*1 G4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*2 D5*1 A#4*1 D5*2 C#5*4 F#4*1 G#4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*2 D#5*1 A#4*1 D#5*2 C#5*1 A#4*1 C#5*2 F#4*1 G4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*2', c:'Bm7 F#7,F# Daug,F#7 F#7 Daug,F#m F# Ebm7,F# F#'},
+      S9:{m:'D6*1 A#5*1 D6*2 C#6*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*2 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 B4*1 F#5*1 B5*1 A5*1 F#5*1 D5*1 F#5*1 A5*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 r*1 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1', c:'Bm,F#m Bm7 Bm7 Bm7 D Bm7 C#7,Bm7 Bm7'},
+      S10:{m:'F#5*1 D5*1 F#5*1 B5*1 B4*4 r*2 B5*1 r*7 B5*1 r*5 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 B4*1 A#4*1 F#4*1 A#4*1 C#5*1 B4*4 r*2 B5*1 r*7 B5*1 r*5 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1', c:'Bm7 Bdim Bdim G,Bm F#,Bm Bdim Bdim G,Bm'},
+      S11:{m:'A#5*1 F#5*1 A#5*1 C#6*1 B5*4 r*2 B5*1 r*7 B5*1 r*7 B5*2 B5*2 B5*2 B5*2 B5*2 B5*2 B5*2 r*18 B5*2 r*4', c:'F#,Bm Bdim Bdim Bdim Bdim Bm Bm Bm'}
     },
-    form:'A A B B A A | A A B B A A', coda:{chord:'Bm', beats:[0,2,4,5,6,8]} },
+    form:'S1 S2 S3 S4 S5 | S6 S7 S8 S9 S10 S11', coda:{chord:'Bm', beats:[0]} },
   { id:'ode-to-joy', cat:'クラシック', title:'歓喜の歌', composer:'ベートーヴェン（交響曲第9番）', feel:'堂々と',
     leads:['tp', 'fl', 'cl'], bpb:4, spb:2, tempo:[[0,120],[1,138]], lift:true, gim:'sway',
     sec:{
@@ -353,46 +362,65 @@ const SONGS = [
       A2:{m:'F#4*2 F#4 G4 A4 | A4 G4 F#4 E4 | D4 D4 E4 F#4 | E4*3 D4*1 D4*4', c:'D A D A,D'},
       B:{m:'E4*2 E4 F#4 D4 | E4 F#4*1 G4 F#4*2 D4 | E4 F#4*1 G4 F#4*2 E4 | D4 E4 A3 F#4', c:'A,D A,D A,D E7,A'}
     },
-    form:'A A2 B A2 | A A2 B A2', coda:{chord:'D', beats:[0,2]} },
+    form:'A A2 B A2 B A2 | A A2 B A2 B A2 B A2', coda:{chord:'D', beats:[0,2]} },
   { id:'turkish-march', cat:'クラシック', title:'トルコ行進曲', composer:'モーツァルト', feel:'細かく軽快',
-    leads:['fl', 'cl', 'gl'], bpb:2, spb:4, tempo:116, gim:'snake',
+    leads:['fl', 'cl', 'tp'], bpb:2, spb:4, tempo:132, gim:'snake',
     sec:{
-      I:{m:'r*4 B4*1 A4 G#4 A4', c:'N'},
-      A1:{m:TURK_A + 'E5*4 B4*1 A4 G#4 A4', c:'Am Am Am Am Em Em B7 Em'},
-      A2:{m:TURK_A + 'E5*4 E5*2 F5*2', c:'Am Am Am Am Em Em B7 Em'},
-      B:{m:'G5*2 G5 A5*1 G5 F5 E5 | D5*4 E5*2 F5 | G5*2 G5 A5*1 G5 F5 E5 | D5*4 C5*2 D5 | E5*2 E5 F5*1 E5 D5 C5 | B4*4 C5*2 D5 | E5*2 E5 F5*1 E5 D5 C5 | B4*4 B4*1 A4 G#4 A4', c:'C G C G Am E Am E'},
-      R1:{m:TURK_R + 'E5*2 F5*2', c:'Am Am Am Am Am,E Am,Dm Am,E Am'},
-      R2:{m:TURK_R + 'r*4', c:'Am Am Am Am Am,E Am,Dm Am,E Am'}
+      S1:{m:'r*4 B4*1 A4*1 G#4*1 A4*1 C5*1 r*3 D5*1 C5*1 B4*1 C5*1 E5*1 r*3 F5*1 E5*1 D#5*1 E5*1 B5*1 A5*1 G#5*1 A5*1 B5*1 A5*1 G#5*1 A5*1 C6*4 A5*1 r*1 C6*1 r*1 B5*1 r*1 A5*1 r*1 G5*1 r*1 A5*1 r*1 B5*1 r*1 A5*1 r*1 G5*1 r*1 A5*1 r*1 B5*1 r*1 A5*1 r*1 G5*1 r*1 F#5*1 r*1', c:'Bm7 Am Am Am Am E,Em E,Em E,B7'},
+      S2:{m:'E5*4 E5*1 r*1 F5*1 r*1 G5*1 r*1 G5*1 r*1 A5*1 G5*1 F5*1 E5*1 D5*4 E5*1 r*1 F5*1 r*1 G5*1 r*1 G5*1 r*1 A5*1 G5*1 F5*1 E5*1 D5*4 C5*1 r*1 D5*1 r*1 E5*1 r*1 E5*1 r*1 F5*1 E5*1 D5*1 C5*1 B4*4 C5*1 r*1 D5*1 r*1 E5*1 r*1 E5*1 r*1 F5*1 E5*1 D5*1 C5*1', c:'A,Dm7 C,A7 G,Dm7 C,A7 G,Bm7 Am,Dm7 E,Bm7 Am,Dm7'},
+      S3:{m:'B4*4 B4*1 A4*1 G#4*1 A4*1 C5*1 r*3 D5*1 C5*1 B4*1 C5*1 E5*1 r*3 F5*1 E5*1 D#5*1 E5*1 B5*1 A5*1 G#5*1 A5*1 B5*1 A5*1 G#5*1 A5*1 C6*2 r*2 A5*1 r*1 B5*1 r*1 C6*1 r*1 B5*1 r*1 A5*1 r*1 G#5*1 r*1 A5*1 r*1 E5*1 r*1 F5*1 r*1 D5*1 r*1 C5*4 B4*3 A4*1', c:'E,Bm7 Am Am Am F7,B7 Am,Dm Am,Bdim Am,E'},
+      S4:{m:'B4*1 r*3 A5*1 r*1 B5*1 r*1 C#6*4 A5*1 r*1 B5*1 r*1 C#6*1 r*1 B5*1 r*1 A5*1 r*1 G#5*1 r*1 F#5*1 r*1 G#5*1 r*1 A5*1 r*1 B5*1 r*1 G#5*2 E5*1 r*1 A5*1 r*1 B5*1 r*1 C#6*4 A5*1 r*1 B5*1 r*1 C#6*1 r*1 B5*1 r*1 A5*1 r*1 G#5*1 r*1 F#5*1 r*1 B5*1 r*1 G#5*1 r*1 E5*1 r*1', c:'A A A,D D,B7 E,A A A,D Bm7,E'},
+      S5:{m:'A5*4 C#6*1 D6*1 C#6*1 B5*1 A5*1 B5*1 A5*1 G#5*1 F#5*1 A5*1 G#5*1 F#5*1 F5*1 F#5*1 G#5*1 F5*1 C#5*1 D#5*1 F5*1 C#5*1 F#5*1 F5*1 F#5*1 G#5*1 A5*1 G#5*1 A5*1 B5*1 C#6*1 C6*1 C#6*1 C6*1 C#6*1 D6*1 C#6*1 B5*1 A5*1 B5*1 A5*1 G#5*1 F#5*1 A5*1 G#5*1 F#5*1 E5*1 F#5*1 G#5*1 E5*1 C#5*1 D#5*1 E5*1 C#5*1 D#5*1 E5*1 F#5*1 D#5*1 C5*1 C#5*1 D#5*1 C5*1', c:'A,C#m7 F#m C#7 F#m,A C#,C#m7 F#m C#m,A Abm7,Cdim'},
+      S6:{m:'C#5*4 E5*1 D5*1 C#5*1 B4*1 A4*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 G#5*1 A5*1 A5*1 G#5*1 F#5*1 E5*1 E5*1 D5*1 C#5*1 B4*1 A4*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 G#5*1 A5*1 A#5*2 B5*1 r*1 E5*1 D5*1 C#5*1 B4*1 A4*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 G#5*1 A5*1 A5*1 G#5*1 F#5*1 E5*1 E5*1 D5*1 C#5*1 B4*1 C#5*1 E5*1 A4*1 C#5*1 B4*1 D5*1 G#4*1 B4*1', c:'A,C#m7 A,F#m7 E7 A,F#m7 E7 A,F#m7 E7 F#m7,E7'},
+      S7:{m:'A4*4 C#6*1 D6*1 C#6*1 B5*1 A5*1 B5*1 A5*1 G#5*1 F#5*1 A5*1 G#5*1 F#5*1 F5*1 F#5*1 G#5*1 F5*1 C#5*1 D#5*1 F5*1 C#5*1 F#5*1 F5*1 F#5*1 G#5*1 A5*1 G#5*1 A5*1 B5*1 C#6*1 C6*1 C#6*1 C6*1 C#6*1 C6*1 C#6*1 A#5*1 D6*1 C#6*1 D6*1 C#6*1 D6*1 C#6*1 D6*1 C#6*1 D6*1 C#6*1 B5*1 A5*1 G#5*1 A5*1 B5*1 G#5*1 A5*1 B5*1 C#6*1 F#5*1 F5*1 F#5*1 G#5*1 F5*1', c:'A,C#m7 F#m C#7 F#m,A C#m,F#7 Bm7 Bm7,Abm F#m,C#7'},
+      S8:{m:'F#5*4 A5*1 r*1 B5*1 r*1 C#6*4 A5*1 r*1 B5*1 r*1 C#6*1 r*1 B5*1 r*1 A5*1 r*1 G#5*1 r*1 F#5*1 r*1 G#5*1 r*1 A5*1 r*1 B5*1 r*1 G#5*2 E5*1 r*1 A5*1 r*1 B5*1 r*1 C#6*4 A5*1 r*1 B5*1 r*1 C#6*1 r*1 B5*1 r*1 A5*1 r*1 G#5*1 r*1 F#5*1 r*1 B5*1 r*1 G#5*1 r*1 E5*1 r*1', c:'F#m,A A A,D D,B7 E,A A A,D Bm7,E'},
+      S9:{m:'A5*4 B4*1 A4*1 G#4*1 A4*1 C5*1 r*3 D5*1 C5*1 B4*1 C5*1 E5*1 r*3 F5*1 E5*1 D#5*1 E5*1 B5*1 A5*1 G#5*1 A5*1 B5*1 A5*1 G#5*1 A5*1 C6*4 A5*1 r*1 C6*1 r*1 B5*1 r*1 A5*1 r*1 G5*1 r*1 A5*1 r*1 B5*1 r*1 A5*1 r*1 G5*1 r*1 A5*1 r*1 B5*1 r*1 A5*1 r*1 G5*1 r*1 F#5*1 r*1', c:'A,Bm7 Am Am Am Am E,Em E,Em E,B7'},
+      S10:{m:'B4*1 r*3 A4*1 A5*1 B4*1 B5*1 C#5*1 C#6*1 r*2 A4*1 A5*1 B4*1 B5*1 C#5*1 C#6*1 B4*1 B5*1 A4*1 A5*1 G#4*1 G#5*1 F#4*1 F#5*1 G#4*1 G#5*1 A4*1 A5*1 B4*1 B5*1 G#4*1 G#5*1 E4*1 E5*1 A4*1 A5*1 B4*1 B5*1 C#5*1 C#6*1 r*2 A4*1 A5*1 B4*1 B5*1 C#5*1 C#6*1 B4*1 B5*1 A4*1 A5*1 G#4*1 G#5*1 F#4*1 F#5*1 B4*1 B5*1 G#4*1 G#5*1 E4*1 E5*1', c:'A A A,D D,B7 E,A A A,D Bm7,E'},
+      S11:{m:'A5*4 A5*4 C#6*3 C#6*1 C#6*8 C#6*8 D6*1 C#6*1 B5*1 C#6*1 D6*1 C#6*1 B5*1 C#6*1 D6*8 D6*1 r*1 D6*1 r*1 D6*1 r*1 D6*1 r*1 B5*6 E6*1 r*1 C#6*4', c:'A A A A A,D D,A A,E C#m7,A'},
+      S12:{m:'r*4 C#6*8 D6*1 C#6*1 B5*1 C#6*1 D6*1 C#6*1 B5*1 C#6*1 D6*8 D6*1 r*7 C#6*1 r*1 C#6*1 r*1 C#6*1 r*1 C#6*1 r*1 A5*4 C#6*2 r*1 C#6*1 C#6*8 C#6*4', c:'A A A,D D,A A,C#m7 E,A A A'},
+      S13:{m:'r*4 D6*1 C#6*1 B5*1 C#6*1 D6*1 C#6*1 B5*1 C#6*1 D6*8 D6*1 r*1 D6*1 r*1 D6*1 r*1 D6*1 r*1 B5*6 E6*1 r*1 C#6*8 C#6*8 D6*1 C#6*1 B5*1 C#6*1 D6*1 C#6*1 B5*1 C#6*1 D6*4', c:'A A,D D,A A,E C#m7,A A A A,D'},
+      S14:{m:'r*4 D6*1 r*7 C#6*1 r*1 C#6*1 r*1 C#6*1 r*1 C#6*1 r*1 A5*6 C#6*1 r*1 A5*6 E6*1 r*1 A5*6 C#6*1 r*1 A5*1 r*1 C#6*1 r*1 A5*1 r*1 E6*1 r*1 A5*2 r*2 A5*2 r*2 A5*2 r*2', c:'D,A A,C#m7 C#m7,A A A A A A'}
     },
-    form:'I A1 A2 | B R1 B R2', coda:{chord:'Am', beats:[0,1,2]} },
+    form:'S1 S2 S3 S4 S5 S6 S7 S8 | S9 S2 S3 S10 S11 S12 S13 S14', coda:{chord:'A', beats:[0]} },
   { id:'can-can', cat:'クラシック', title:'天国と地獄（カンカン）', composer:'オッフェンバック', feel:'速いギャロップ',
     leads:['tp', 'cl', 'fl'], bpb:2, spb:2, tempo:[[0,144],[1,176]], lift:true, gim:'snake',
     sec:{
       A:{m:'D4*4 | E4*1 G4 F#4 E4 | A4*2 A4 | A4*1 B4 F#4 G4 | E4*2 E4 | E4*1 G4 F#4 E4 | D4 D5 C#5 B4 | A4 G4 F#4 E4', c:'D A7 D D A7 A7 D A7'},
       A2:{m:'D4*4 | E4*1 G4 F#4 E4 | A4*2 A4 | A4*1 B4 F#4 G4 | E4*2 E4 | E4*1 G4 F#4 E4 | D4 A4 E4 F#4 | D4*2 D4', c:'D A7 D D A7 A7 D,A7 D'}
     },
-    form:'A A2 A A2 | A A2 A A2', coda:{chord:'D', beats:[0,1,2]} },
+    form:'A A2 A A2 A A2 A A2 | A A2 A A2 A A2 A A2', coda:{chord:'D', beats:[0,1,2]} },
   { id:'korobeiniki', cat:'世界の歌', title:'コロブチカ', composer:'ロシア民謡', feel:'だんだん速くなる',
     leads:['cl', 'fl', 'tp'], bpb:4, spb:2, tempo:[[0,116],[1,172]], gim:'swell',
     sec:{
       A:{m:'E5*2 B4*1 C5 D5*2 C5*1 B4 | A4*2 A4*1 C5 E5*2 D5*1 C5 | B4*3 C5*1 D5*2 E5 | C5 A4 A4*4 | r*1 D5*2 F5*1 A5*2 G5*1 F5 | E5*3 C5*1 E5*2 D5*1 C5 | B4*2 B4*1 C5 D5*2 E5 | C5 A4 A4*4', c:'E Am E Am Dm Am E Am'}
     },
-    form:'A A | A A', coda:{chord:'Am', beats:[0,1,2]} },
+    form:'A A A A | A A A A', coda:{chord:'Am', beats:[0,1,2]} },
   { id:'entertainer', cat:'クラシック', title:'エンターテイナー', composer:'ジョプリン', feel:'はずむラグタイム',
-    leads:['cl', 'fl', 'gl'], bpb:2, spb:4, tempo:84, gim:'snake',
+    leads:['cl', 'tp', 'fl'], bpb:2, spb:4, tempo:84, gim:'sway',
     sec:{
-      I:{m:'r*6 D4*1 D#4', c:'N'},
-      A:{m:ENT_1 + 'D4*1 D#4', c:'C C C,G7 C C C D7 G7 C C C,G7 C C C C,G7 C'},
-      A2:{m:ENT_1 + 'r*2', c:'C C C,G7 C C C D7 G7 C C C,G7 C C C C,G7 C'}
+      S1:{m:'D6*1 E6*1 C6*1 A5*2 B5*1 G5*2 D5*1 E5*1 C5*1 A4*2 B4*1 G4*2 D4*1 E4*1 C4*1 r*9 G5*2 D4*1 D#4*1 E4*1 C5*2 E4*1 C5*2 E4*1 C5*6 C6*1 D6*1 D#6*1 E6*1 C6*1 D6*1 E6*2 B5*1 D6*2 C6*6 D4*1 D#4*1', c:'Am,G Am,G Am,Bm7 C,G C,C7 F,C C,G7 C'},
+      S2:{m:'E4*1 C5*2 E4*1 C5*2 E4*1 C5*7 A5*1 G5*1 F#5*1 A5*1 C6*1 E6*2 D6*1 C6*1 A5*1 D6*6 D4*1 D#4*1 E4*1 C5*2 E4*1 C5*2 E4*1 C5*6 C6*1 D6*1 D#6*1 E6*1 C6*1 D6*1 E6*2 B5*1 D6*2 C6*6 C6*1 D6*1', c:'C,C7 F,Am7 D7 G7,Bm7 C,C7 F,C C,G7 C'},
+      S3:{m:'E6*1 C6*1 D6*1 E6*2 C6*1 D6*1 C6*1 E6*1 C6*1 D6*1 E6*2 C6*1 D6*1 C6*1 E6*1 C6*1 D6*1 E6*2 B5*1 D6*2 C6*6 D4*1 D#4*1 E4*1 C5*2 E4*1 C5*2 E4*1 C5*6 C6*1 D6*1 D#6*1 E6*1 C6*1 D6*1 E6*2 B5*1 D6*2 C6*6 D4*1 D#4*1', c:'C,C7 Am,Abaug C,G7 C,Am C,C7 F,C C,G7 C'},
+      S4:{m:'E6*1 C6*1 D6*1 E6*2 C6*1 D6*1 C6*1 E6*1 C6*1 D6*1 E6*2 C6*1 D6*1 C6*1 E6*1 C6*1 D6*1 E6*2 B5*1 D6*2 C6*5 E5*1 F5*1 F#5*1 G5*2 A5*1 G5*2 E5*1 F5*1 F#5*1 G5*2 A5*1 G5*2 E5*1 C5*1 G4*1 A4*1 B4*1 C5*1 D5*1 E5*1 D5*1 C5*1 D5*1 G4*1 E5*1 F5*1 G5*1 A5*1 G5*1 E5*1 F5*1', c:'C,C7 Am,Abaug C,G7 C C C F,Fm C,Am7'},
+      S5:{m:'G5*2 A5*1 G5*2 E5*1 F5*1 F#5*1 G5*2 A5*1 G5*2 G5*1 A5*1 A#5*1 B5*1 B5*2 B5*2 A5*1 F#5*1 D5*1 G5*5 E5*1 F5*1 F#5*1 G5*2 A5*1 G5*2 E5*1 F5*1 F#5*1 G5*2 A5*1 G5*2 E5*1 C5*1 G4*1 A4*1 B4*1 C5*1 D5*1 E5*1 D5*1 C5*1 D5*1 C5*5 G4*1 F#4*1 G4*1', c:'C C,Am7 G,D7 G7,Em7 C C F,Fm C,C7'},
+      S6:{m:'C5*2 A4*1 C5*2 A4*1 C5*1 A4*1 G4*1 C5*1 E5*1 G5*2 E5*1 C5*1 G4*1 A4*2 C5*2 E5*1 D5*2 C5*6 E6*1 F6*1 F#6*1 G5*2 A5*1 G5*2 E5*1 F5*1 F#5*1 G5*2 A5*1 G5*2 E5*1 C5*1 G4*1 A4*1 B4*1 C5*1 D5*1 E5*1 D5*1 C5*1 D5*1 G4*1 E5*1 F5*1 G5*1 A5*1 G5*1 E5*1 F5*1', c:'F,F#dim C D7,G7 C,Em7 C C F,Fm C,Am7'},
+      S7:{m:'C5*2 A4*1 C5*2 A4*1 C5*1 A4*1 G4*1 C5*1 E5*1 G5*2 E5*1 C5*1 G4*1 A4*2 C5*2 E5*1 D5*2 C5*7 D4*1 D#4*1 E4*1 C5*2 E4*1 C5*2 E4*1 C5*6 C6*1 D6*1 D#6*1 E6*1 C6*1 D6*1 E6*2 B5*1 D6*2 C6*6 D4*1 D#4*1', c:'F,F#dim C D7,G7 C C,C7 F,C C,G7 C'},
+      S8:{m:'E6*1 C6*1 D6*1 E6*2 C6*1 D6*1 C6*1 E6*1 C6*1 D6*1 E6*2 C6*1 D6*1 C6*1 E6*1 C6*1 D6*1 E6*2 B5*1 D6*2 C6*4 C6*2 r*2 A5*1 G#5*1 A5*4 C6*2 D6*8 F5*1 E5*1 F5*4 A5*2 A#5*7 G5*1', c:'C,C7 Am,Abaug C,G7 C F Bb,Gm7 Dm7 Gm'},
+      S9:{m:'D5*2 G5*1 D5*2 G5*1 D5*2 C5*4 F5*4 E5*1 G#5*1 B5*1 E6*2 D6*1 B5*1 C6*1 A5*4 A#5*4 A5*1 G#5*1 A5*4 C6*2 D6*8 F5*1 E5*1 F5*4 A5*2 A#5*7 G5*1', c:'Gm F,Dm7 E7 Am,C7 F Bb,Gm7 Dm7 Gm'},
+      S10:{m:'D5*2 G5*1 D5*2 G5*1 D5*2 C5*4 F5*3 F5*1 A5*1 C6*2 G5*2 C5*1 D5*1 E5*1 F5*2 B4*1 C5*1 D5*1 E5*1 F5*1 G5*1 A5*1 G#5*1 A5*4 C6*2 D6*8 F5*1 E5*1 F5*4 A5*2 A#5*7 G5*1', c:'Gm Dm7,C#7 F,C7 F,Em7 F Bb,Gm7 Dm7 Gm'},
+      S11:{m:'D5*2 G5*1 D5*2 G5*1 D5*2 C5*4 F5*3 F5*1 A5*1 C6*2 G5*2 C5*1 D5*1 E5*1 F5*2 r*2 F6*2 r*2 C5*2 A4*1 C5*2 A4*1 C5*1 A4*1 G4*1 C5*1 E5*1 G5*2 E5*1 C5*1 G4*1 A4*2 C5*2 E5*1 D5*2 C5*5 C6*2 r*2', c:'Gm Dm7,C#7 F,C7 F F,F#dim C D7,G7 C'},
+      S12:{m:'F4*2 E4*1 F4*2 E4*1 F4*2 r*1 A4*1 D5*1 A4*1 C5*1 D5*1 C5*1 A4*1 G4*2 F#4*1 G4*2 F#4*1 G4*2 r*1 C5*1 E5*1 C5*1 D5*1 E5*1 D5*1 C5*1 D5*2 C#5*1 D5*2 C#5*1 D5*2 r*1 F5*1 A5*1 F5*1 G5*1 A5*1 G5*1 F5*1 C6*1 C6*1 C6*4 A5*2 G5*2 G4*1 G4*1 G4*2 G4*2', c:'Dm7 F,Dm7 C C G7 G7 Cdim C,Em'},
+      S13:{m:'F4*2 E4*1 F4*2 E4*1 F4*2 r*1 A4*1 D5*1 A4*1 C5*1 D5*1 C5*1 A4*1 G4*2 F#4*1 G4*2 F#4*1 G4*2 r*1 C5*1 E5*1 C5*1 D5*1 E5*1 D5*1 C5*1 A4*1 G#4*1 A4*1 G5*2 F5*2 C5*1 E5*1 D#5*1 E5*1 A5*2 C6*1 G5*1 E5*1 C5*2 C5*2 E5*1 D5*2 C5*3 G4*1 G4*1 G4*2 G4*2', c:'Dm7 F,Dm7 C C Dm7,F Am7 D7,G7 C,Em'},
+      S14:{m:'F4*2 E4*1 F4*2 E4*1 F4*2 r*1 A4*1 D5*1 A4*1 C5*1 D5*1 C5*1 A4*1 G4*2 F#4*1 G4*2 F#4*1 G4*2 r*1 C5*1 E5*1 C5*1 D5*1 E5*1 D5*1 C5*1 A4*1 G#4*1 A4*1 G5*2 F5*2 C5*1 E5*1 D#5*1 E5*1 A5*2 C6*1 G5*1 E5*1 C5*2 C5*2 E5*1 D5*2 C5*5 C6*2 r*2', c:'Dm7 F,Dm7 C C Dm7,F Am7 D7,G7 C'}
     },
-    form:'I A | A2', coda:{chord:'C', beats:[0,1]} },
+    form:'S1 S2 S3 S2 S4 S5 S6 S5 S7 | S2 S8 S9 S10 S9 S11 S12 S13 S12 S14', coda:{chord:'C', beats:[0]} },
   { id:'blue-danube', cat:'クラシック', title:'美しく青きドナウ', composer:'ヨハン・シュトラウス2世', feel:'ワルツ',
     leads:['fl', 'cl', 'tp'], bpb:3, spb:2, tempo:176, gim:'wide',
     sec:{
       A:{m:'r*4 D4*2 | D4 F#4 A4 | A4 r A5 | A5 r F#5 | F#5 r D4 | D4 F#4 A4 | A4 r A5 | A5 r G5 | G5 r C#4 | C#4 E4 B4 | B4 r B5 | B5 r G5 | G5 r C#4 | C#4 E4 B4 | B4 r B5 | B5 r F#5 | F#5 r D4 | D4 F#4 A4 | D5 r D6 | D6 r A5 | A5 r D4 | D4 F#4 A4 | D5 r D6 | D6 r B5 | B5 r E4 | E4 G4 B4 | B4*6 | B4*2 G#4*2 A4*2 | F#5*6 | F#5*2 D5*2 F#4*2 | F#4*4 E4*2 | B4*4 A4*2 | D4*6',
          c:'N D D D D D D A7 A7 A7 A7 A7 A7 A7 A7 A7 D D D D D D D G Em Em Em A7 D D A7 A7 D'}
     },
-    form:'A | A', coda:{chord:'D', beats:[0,3]} },
+    form:'A A | A', coda:{chord:'D', beats:[0,3]} },
   { id:'jingle-bells', cat:'クリスマス', title:'ジングルベル', composer:'ピアポント', feel:'明るく速い',
     leads:['tp', 'gl', 'cl'], bpb:4, spb:2, tempo:196, gim:'sway',
     sec:{
@@ -400,55 +428,62 @@ const SONGS = [
       C1:{m:JB_C + 'B4*2 A4 A4 B4 | A4*4 D5*4', c:'G G G G C G A7 D7'},
       C2:{m:JB_C + 'D5*2 D5 C5 A4 | G4*8', c:'G G G G C G D7 G'}
     },
-    form:'V C1 C2 | C1 C2', coda:{chord:'G', beats:[0,1,2]} },
-  { id:'jupiter', cat:'クラシック', title:'木星', composer:'ホルスト（組曲「惑星」）', feel:'ゆったり歌う',
-    leads:['tp', 'cl', 'fl'], bpb:3, spb:4, tempo:88, soft:true, gim:'wide',
+    form:'V C1 C2 | V C1 C2 C1 C2', coda:{chord:'G', beats:[0,1,2]} },
+  { id:'jupiter', cat:'クラシック', title:'木星', composer:'ホルスト（組曲「惑星」）', feel:'雄大な旋律',
+    leads:['tp', 'cl', 'fl'], bpb:3, spb:2, tempo:84, soft:true, gim:'wide',
     sec:{
-      P1:{m:'r*8 E4*2 G4 | ' + JUP_1 + 'C5*8 G5*2 E5', c:'N F C F C F C C,G C'},
-      P2:{m:'D5*4 D5 C5*2 E5 | D5*4 G4 G5*2 E5 | D5*4 D5 E5*2 G5 | A5*8 A5*2 B5 | C6*4 B5 A5 | G5 C6 E5 | D5*2 C5 D5*4 E5 | G5*8 E4*2 G4', c:'G G G Am Am C G C'},
-      P3:{m:JUP_1 + 'C5*12', c:'F C F C F C C,G C'}
+      S1:{m:'r*4 D4*1 F4*1', c:'Bb'},
+      S2:{m:'G4*3 A#4*1 A4*2 A#4*1 C5*1 A#4*2 A4*2 G4*1 A4*1 G4*2 F4*2 D4*4 D4*1 F4*1 G4*3 A#4*1 A4*2 A#4*1 C5*1 D5*2 D5*2 D5*1 C5*1 A#4*2 C5*2 A#4*4 F4*1 D4*1 C4*3 C4*1 A#3*1 D4*1 C4*2 F4*2 F4*1 D4*1 C4*3 C4*1 D4*1 F4*1 G4*4 G4*1 A4*1 A#4*2 A#4*1 r*1 G4*2 F4*2 A#4*2 D4*2 C4*1 A#3*1 C4*2 D4*2 F4*4 D4*1 F4*1 G4*3 A#4*1 A4*2 A#4*1 C5*1 A#4*2 A4*2 G4*1 A4*1 G4*2 F4*2 D4*4 D4*1 F4*1 G4*3 A#4*1 A4*2 A#4*1 C5*1 D5*2 D5*2 D5*1 C5*1 A#4*2 C5*2 A#4*4 D4*1 F4*1', c:'Eb,Cm7 Bb Eb,F7 Gm,Gm7 Eb,Cm7 Bb Eb Bb F,Gm7 F,Dm7 F,Bb Eb,Cm7 Gm7,Eb Gm7,Bb Cm7 Dm7,Gm7 Eb,F7 Bb,Dm Eb,F7 Gm,Gm7 Eb,F7 Bb Eb,Cm7 Bb'},
+      S3:{m:'G4*3 A#4*1 A4*2 A#4*1 C5*1 A#4*2 A4*2 G4*1 A4*1 G4*2 F4*2 D4*4 D4*1 F4*1 G4*3 A#4*1 A4*2 A#4*1 C5*1 D5*2 D5*2 D5*1 C5*1 A#4*2 C5*2 A#4*4 F4*1 D4*1 C4*3 C4*1 A#3*1 D4*1 C4*2 F4*2 F4*1 D4*1 C4*3 C4*1 D4*1 F4*1 G4*4 G4*1 A4*1 A#4*2 A#4*1 r*1 G4*2 F4*2 A#4*2 D4*2 C4*1 A#3*1 C4*2 D4*2 F4*4 D4*1 F4*1 G4*3 A#4*1 A4*2 A#4*1 C5*1 A#4*2 A4*2 G4*1 A4*1 G4*2 F4*2 D4*4 D4*1 F4*1 G4*3 A#4*1 A4*2 A#4*1 C5*1 D5*2 D5*2 D5*1 C5*1 A#4*2 C5*2 A#4*4 r*2', c:'Eb,Cm7 Bb Eb,F7 Gm,Gm7 Eb,Cm7 Bb Eb Bb F,Gm7 F,Dm7 F,Bb Eb,Cm7 Gm7,Eb Gm7,Bb Cm7 Dm7,Gm7 Eb,F7 Bb,Dm Eb,F7 Gm,Gm7 Eb,F7 Bb Eb,Cm7 Bb'}
     },
-    form:'P1 P2 | P3', coda:{chord:'C', beats:[0]} },
-  { id:'fur-elise', cat:'クラシック', title:'エリーゼのために', composer:'ベートーヴェン', feel:'流れるように',
-    leads:['gl', 'fl', 'cl'], bpb:3, spb:2, tempo:132, soft:true, gim:'sway',
+    form:'S1 S2 | S3', coda:{chord:'Bb', beats:[0]} },
+  { id:'fur-elise', cat:'クラシック', title:'エリーゼのために', composer:'ベートーヴェン', feel:'流れる短調',
+    leads:['fl', 'cl', 'gl'], bpb:3, spb:4, tempo:132, soft:true, gim:'wide',
     sec:{
-      I:{m:'r*4 E5*1 D#5', c:'N'},
-      A1:{m:ELISE + 'A4*2 r*2 E5*1 D#5', c:'E7 Am E Am E7 Am E Am'},
-      A2:{m:ELISE + 'A4*2 r*1 B4 C5 D5', c:'E7 Am E Am E7 Am E Am'},
-      A3:{m:ELISE + 'A4*6', c:'E7 Am E Am E7 Am E Am'},
-      B:{m:'E5*3 G4*1 F5 E5 | D5*3 F4*1 E5 D5 | C5*3 E4*1 D5 C5 | B4*2 r*1 E4 E5 r | r*2 E5*1 D#5 E5 D#5', c:'C G Am E N'}
+      S1:{m:'r*8 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 G#4*2 B4*2 C5*4 r*2 E4*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 C5*2 B4*2', c:'Am Am,Bm7 Am E Am Am,Bm7 Am E,Am'},
+      S2:{m:'A4*8 A4*4 r*2 B4*2 C5*2 D5*2 E5*6 G4*2 F5*2 E5*2 D5*6 F4*2 E5*2 D5*2 C5*6 E4*2 D5*2 C5*2 B4*4 r*2 E4*2 E5*2 r*4 E5*2 E6*2 r*4 D#5*2 E5*4 r*2 D#5*2 E5*2 D#5*2 E5*2 D#5*2', c:'Am Am,C C,Em7 Bdim,Am Am,Em Am Am Am,Eb'},
+      S3:{m:'E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 G#4*2 B4*2 C5*4 r*2 E4*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 C5*2 B4*2 A4*4 r*2 B4*2 C5*2 D5*2 A4*4', c:'Em7,Am Am,Em E,Am Am,Eb Em7,Am Am,Em Abaug,Am Am'},
+      S4:{m:'r*2 C5*2 C5*2 C5*1 F4*1 C5*8 F5*3 E5*1 E5*4 D5*4 A#5*3 A5*1 A5*2 G5*2 F5*2 E5*2 D5*2 C5*2 A#4*4 A4*4 A#4*1 G4*1 A4*1 A#4*1 C5*8 D5*2 D#5*2 E5*6 E5*2 F5*2 A4*2 C5*8 D5*3 B4*1 C5*1 G5*1 G4*1 G5*1', c:'Am,F F,Am Bb,Am7 Gm7,F Am7,F Dm7,Am Dm7,Am7 Am7,C'},
+      S5:{m:'A4*1 G5*1 B4*1 G5*1 C5*1 G5*1 D5*1 G5*1 E5*1 G5*1 C6*1 B5*1 A5*1 G5*1 F5*1 E5*1 D5*1 G5*1 F5*1 D5*1 C5*1 G5*1 G4*1 G5*1 A4*1 G5*1 B4*1 G5*1 C5*1 G5*1 D5*1 G5*1 E5*1 G5*1 C6*1 B5*1 A5*1 G5*1 F5*1 E5*1 D5*1 G5*1 F5*1 D5*1 E5*1 F5*1 E5*1 D#5*1 E5*1 B4*1 E5*1 D#5*1 E5*1 B4*1 E5*1 D#5*1 E5*6 B4*2 E5*2 D#5*2 E5*6 B4*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 D#5*2', c:'Am7,C F,Am7 Am7,C F,E7 Em,Am Em,Am Em,Eb Am,Eb'},
+      S6:{m:'E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 G#4*2 B4*2 C5*4 r*2 E4*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 C5*2 B4*2 A4*4 r*2 B4*2 C5*2 D5*2 E5*4', c:'Em7,Am Am,Em E,Am Am,Eb Em7,Am Am,Em Abaug,Am Am,C'},
+      S7:{m:'r*2 G4*2 F5*2 E5*2 D5*6 F4*2 E5*2 D5*2 C5*6 E4*2 D5*2 C5*2 B4*4 r*2 E4*2 E5*2 r*4 E5*2 E6*2 r*4 D#5*2 E5*2 r*4 D#5*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4', c:'C,Em7 Bdim,Am Am,Em Am Am,Eb Am,Eb Em7,Am Am,Em'},
+      S8:{m:'r*2 E4*2 G#4*2 B4*2 C5*4 r*2 E4*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 C5*2 B4*2 A4*4 r*8 C#5*12 D5*8 E5*2 F5*2 F5*4', c:'E,Am Am,Eb Em7,Am Am,Em Abaug,Am Am,A7 A7,Dm Dm'},
+      S9:{m:'r*4 F5*4 E5*12 D5*8 C5*2 B4*2 A4*8 A4*4 A4*4 C5*4 B4*4 A4*12 C#5*12 D5*8 E5*2 F5*2 F5*4', c:'Dm,Am Am,Dm7 Dm7,D7 Adim,Am Am Am,A7 A7,Dm Dm'},
+      S10:{m:'r*4 F5*4 F5*12 D#5*8 D5*2 C5*2 A#4*8 A4*4 G#4*8 G#4*4 A4*8 r*4 B4*4 r*8 A3*1 C4*1 r*1 E4*1 A4*1 C5*1 r*1 E5*1 D5*1 C5*1 r*1 B4*1 A4*1 C5*1 r*1 E5*1', c:'Dm,Bb Bb,Cm7 Cm7,Bb Bb,Bb7 Bdim,Am Am,E Am Am'},
+      S11:{m:'A5*1 C6*1 r*1 E6*1 D6*1 C6*1 r*1 B5*1 A5*1 C6*1 r*1 E6*1 A6*1 C7*1 r*1 E7*1 D7*1 C7*1 r*1 B6*1 A#6*1 A6*1 r*1 G#6*1 G6*1 F#6*1 r*1 F6*1 E6*1 D#6*1 r*1 D6*1 C#6*1 C6*1 r*1 B5*1 A#5*1 A5*1 r*1 G#5*1 G5*1 F#5*1 r*1 F5*1 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 G#4*2 B4*2 C5*4 r*2 E4*2 E5*2 D#5*2 E5*2 D#5*2', c:'Am Am Am7,Bm7 Am7,F7 Em7,Am Am,Em E,Am Am,Eb'},
+      S12:{m:'E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 C5*2 B4*2 A4*4 r*2 B4*2 C5*2 D5*2 E5*6 G4*2 F5*2 E5*2 D5*6 F4*2 E5*2 D5*2 C5*6 E4*2 D5*2 C5*2 B4*4 r*2 E4*2 E5*2 r*4 E5*2', c:'Em7,Am Am,Em Abaug,Am Am,C C,Em7 Bdim,Am Am,Em Am'},
+      S13:{m:'E6*2 r*4 D#5*2 E5*2 r*4 D#5*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 G#4*2 B4*2 C5*4 r*2 E4*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4', c:'Am,Eb Am,Eb Em7,Am Am,Em E,Am Am,Eb Em7,Am Am,Em'},
+      S14:{m:'r*2 E4*2 C5*2 B4*2 A4*4', c:'Abaug,Am'}
     },
-    form:'I A1 A2 | B A1 A2 B A3', coda:{chord:'Am', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S6 S7 | S8 S9 S10 S11 S12 S13 S14', coda:{chord:'Am', beats:[0]} },
   { id:'twinkle', cat:'こどもの歌', title:'きらきら星', composer:'フランス民謡', feel:'やさしい',
     leads:['gl', 'fl', 'cl'], bpb:4, spb:2, tempo:126, lift:true, gim:'sway',
     sec:{
       A:{m:'C4*2 C4 G4 G4 | A4 A4 G4*4 | F4*2 F4 E4 E4 | D4 D4 C4*4', c:'C F,C F,C G7,C'},
       B:{m:'G4*2 G4 F4 F4 | E4 E4 D4*4 | G4*2 G4 F4 F4 | E4 E4 D4*4', c:'C,F C,G7 C,F C,G7'}
     },
-    form:'A B A | A B A', coda:{chord:'C', beats:[0,1,2]} },
+    form:'A B A A B A | A B A A B A', coda:{chord:'C', beats:[0,1,2]} },
   { id:'minuet-g', cat:'クラシック', title:'メヌエット ト長調', composer:'ペツォールト（伝バッハ）', feel:'上品な3拍子',
-    leads:['fl', 'cl', 'gl'], bpb:3, spb:2, tempo:138, gim:'sway',
+    leads:['fl', 'cl', 'gl'], bpb:3, spb:2, tempo:126, gim:'sway',
     sec:{
-      A:{m:'D5*2 G4*1 A4 B4 C5 | D5*2 G4 G4 | E5*2 C5*1 D5 E5 F#5 | G5*2 G4 G4 | C5*2 D5*1 C5 B4 A4 | B4*2 C5*1 B4 A4 G4 | F#4*2 G4*1 A4 B4 G4 | A4*6 | D5*2 G4*1 A4 B4 C5 | D5*2 G4 G4 | E5*2 C5*1 D5 E5 F#5 | G5*2 G4 G4 | C5*2 D5*1 C5 B4 A4 | B4*2 C5*1 B4 A4 G4 | A4*2 B4*1 A4 G4 F#4 | G4*6',
-         c:'G G C G Am G D D G G C G Am G D7 G'},
-      B:{m:'B5*2 G5*1 A5 B5 G5 | A5*2 D5*1 E5 F#5 D5 | G5*2 E5*1 F#5 G5 D5 | C#5*2 B4*1 C#5 A4*2 | A4*1 B4 C#5 D5 E5 F#5 | G5*2 F#5 E5 | F#5 A4 C#5 | D5*6 | D5*2 G4*1 F#4 G4*2 | E5*2 G4*1 F#4 G4*2 | D5*2 C5 B4 | A4*1 G4 F#4 G4 A4*2 | D4*1 E4 F#4 G4 A4 B4 | C5*2 B4 A4 | B4*1 D5 G4*2 F#4 | G4*6',
-         c:'G D Em A7 A7 A7 A7 D G C G D D7 D7 G G'}
+      S1:{m:'D5*2 G4*1 A4*1 B4*1 C5*1 D5*2 G4*2 G4*2 E5*2 C5*1 D5*1 E5*1 F#5*1 G5*2 G4*2 G4*2 C5*2 D5*1 C5*1 B4*1 A4*1 B4*2 C5*1 B4*1 A4*1 G4*1 F#4*2 G4*1 A4*1 B4*1 G4*1 B4*1 r*5 D5*2 G4*1 A4*1 B4*1 C5*1 D5*2 G4*2 G4*2 E5*2 C5*1 D5*1 E5*1 F#5*1 G5*2 G4*2 G4*2 C5*2 D5*1 C5*1 B4*1 A4*1 B4*2 C5*1 B4*1 A4*1 G4*1 A4*2 B4*1 A4*1 G4*1 F#4*1 G4*6', c:'G G C G Am G Bm,G D,Am G,Am G C G Am,F#m G Am,D G'},
+      S2:{m:'B5*2 G5*1 A5*1 B5*1 G5*1 A5*2 D5*1 E5*1 F#5*1 D5*1 G5*2 E5*1 F#5*1 G5*1 D5*1 C#5*2 B4*1 C#5*1 A4*2 A4*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 G5*2 F#5*2 E5*2 F#5*2 A4*2 C#5*2 D5*6 D5*2 G4*1 F#4*1 G4*2 E5*2 G4*1 F#4*1 G4*2 D5*2 C5*2 B4*2 A4*1 G4*1 F#4*1 G4*1 A4*2 D4*1 E4*1 F#4*1 G4*1 A4*1 B4*1 C5*2 B4*2 A4*2 B4*1 D5*1 G4*2 F#4*2 G4*6', c:'G D,Bm Em A A,D G,C#m D,F#m D G C G D D C,F#m G,Bm G'}
     },
-    form:'A | B A', coda:{chord:'G', beats:[0]} },
+    form:'S1 S1 | S2 S2', coda:{chord:'G', beats:[0]} },
   { id:'yankee-doodle', cat:'世界の歌', title:'ヤンキー・ドゥードゥル（アルプス一万尺）', composer:'アメリカ民謡', feel:'軽快な行進',
     leads:['fl', 'cl', 'tp'], bpb:2, spb:2, tempo:126, gim:'snake',
     sec:{
       V:{m:'C5*1 C5 D5 E5 | C5 E5 D5 G4 | C5 C5 D5 E5 | C5*2 B4 | C5*1 C5 D5 E5 | F5 E5 D5 C5 | B4 G4 A4 B4 | C5*2 C5', c:'C C,G7 C G7 C F G7 C'},
       C:{m:'A4*1 B4 A4 G4 | A4 B4 C5*2 | G4*1 A4 G4 F4 | E4*2 G4 | A4*1 B4 A4 G4 | A4 B4 C5 A4 | G4 C5 B4 D5 | C5*2 C5', c:'F F C C F F C,G7 C'}
     },
-    form:'V C V C | V C', coda:{chord:'C', beats:[0,1,2]} },
+    form:'V C V C V C | V C V C V C', coda:{chord:'C', beats:[0,1,2]} },
   { id:'saints', cat:'世界の歌', title:'聖者の行進', composer:'アメリカ民謡', feel:'明るいマーチ・長押し多め',
     leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:184, lift:true, gim:'sway',
     sec:{
       A:{m:'r*2 C4 E4 F4 | G4*8 | r*2 C4 E4 F4 | G4*8 | r*2 C4 E4 F4 | G4*4 E4 | C4 E4 | D4*8 | r*2 E4 E4 D4 | C4*6 C4*2 | E4*4 G4 | G4*2 F4*6 | r*4 E4*2 F4 | G4*4 E4 | C4 D4 | C4*8',
          c:'C C C C C C C G7 C C C F F C C,G7 C'}
     },
-    form:'A A | A', coda:{chord:'C', beats:[0,1,2]} },
+    form:'A A | A A A', coda:{chord:'C', beats:[0,1,2]} },
   { id:'oh-susanna', cat:'世界の歌', title:'おおスザンナ', composer:'フォスター', feel:'陽気',
     leads:['cl', 'fl', 'tp'], bpb:4, spb:2, tempo:172, lift:true, gim:'snake',
     sec:{
@@ -458,7 +493,7 @@ const SONGS = [
       CP:{m:SUS_C + 'C4*6 C4*1 D4', c:'F F C G7 C C C,G7 C'},
       C:{m:SUS_C + 'C4*8', c:'F F C G7 C C C,G7 C'}
     },
-    form:'I V1 V2 CP | V1 V2 C', coda:{chord:'C', beats:[0,1,2]} },
+    form:'I V1 V2 CP V1 V2 CP | V1 V2 C', coda:{chord:'C', beats:[0,1,2]} },
   { id:'auld-lang-syne', cat:'世界の歌', title:'蛍の光', composer:'スコットランド民謡', feel:'ゆったり',
     leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:104, gim:'wide',
     sec:{
@@ -467,7 +502,7 @@ const SONGS = [
       CP:{m:AULD_C + 'F4*6 C4*2', c:'F C7 F Bb F C7 Dm,C7 F'},
       C:{m:AULD_C + 'F4*8', c:'F C7 F Bb F C7 Dm,C7 F'}
     },
-    form:'I V CP | V C', coda:{chord:'F', beats:[0]} },
+    form:'I V CP V CP | V C', coda:{chord:'F', beats:[0]} },
   { id:'greensleeves', cat:'世界の歌', title:'グリーンスリーブス', composer:'イングランド民謡', feel:'ゆれる6拍子',
     leads:['fl', 'cl', 'gl'], bpb:2, spb:6, stab:4, tempo:60, soft:true, gim:'wide',
     sec:{
@@ -476,14 +511,14 @@ const SONGS = [
       BP:{m:GRN_B + 'A4*10 A4*2', c:'C G Am E C G Am,E Am'},
       B:{m:GRN_B + 'A4*12', c:'C G Am E C G Am,E Am'}
     },
-    form:'I A BP | A B', coda:{chord:'Am', beats:[0]} },
+    form:'I A BP A BP | A B', coda:{chord:'Am', beats:[0]} },
   { id:'joy-to-the-world', cat:'クリスマス', title:'もろびとこぞりて', composer:'賛美歌（伝ヘンデル）', feel:'はなやか',
     leads:['tp', 'gl', 'fl'], bpb:2, spb:4, tempo:104, gim:'sway',
     sec:{
       A:{m:'D5*4 C#5*3 B4*1 | A4*6 G4*2 | F#4*4 E4*4 | D4*6 A4*2 | B4*6 B4*2 | C#5*6 C#5*2 | D5*6 D5*2 | D5*2 C#5 B4 A4 | A4*3 G4*1 F#4*2 D5*2 | D5*2 C#5 B4 A4 | A4*3 G4*1 F#4*2 F#4*2 | F#4*2 F#4 F#4 F#4*1 G4 | A4*6 G4*1 F#4 | E4*2 E4 E4 E4*1 F#4 | G4*6 F#4*1 E4 | D4*2 D5*4 B4*2 | A4*3 G4*1 F#4*2 G4*2 | F#4*4 E4*4 | D4*8',
          c:'D D D,A7 D G A7 D D D D D D D A7 A7 D D D,A7 D'}
     },
-    form:'A A | A', coda:{chord:'D', beats:[0,1]} },
+    form:'A A A | A A', coda:{chord:'D', beats:[0,1]} },
   { id:'deck-the-halls', cat:'クリスマス', title:'ひいらぎかざろう', composer:'ウェールズ民謡', feel:'はずむ',
     leads:['tp', 'fl', 'gl'], bpb:4, spb:2, tempo:152, lift:true, gim:'snake',
     sec:{
@@ -491,7 +526,7 @@ const SONGS = [
       B:{m:'D4*3 E4*1 F4*2 D4 | E4*3 F4*1 G4*2 D4 | E4*1 F#4 G4*2 A4*1 B4 C5*2 | B4 A4 G4*4', c:'G7 C C,Am D7,G'},
       L:{m:'G4*3 F4*1 E4*2 D4 | C4 D4 E4 C4 | A4*1 A4 A4 A4 G4*3 F4*1 | E4*2 D4 C4*4', c:'C C F,C G7,C'}
     },
-    form:'A A B L | A A B L', coda:{chord:'C', beats:[0,1,2]} },
+    form:'A A B L A A B L | A A B L A A B L', coda:{chord:'C', beats:[0,1,2]} },
   { id:'we-wish-you', cat:'クリスマス', title:'おめでとうクリスマス', composer:'イギリスのキャロル', feel:'速い3拍子',
     leads:['tp', 'gl', 'cl'], bpb:3, spb:2, tempo:168, gim:'sway',
     sec:{
@@ -500,29 +535,34 @@ const SONGS = [
       A2:{m:WISH_A + 'G4*6', c:'G C A7 D G Em C,D7 G'},
       B:{m:'G4*2 G4 G4 | F#4*4 F#4*2 | G4 F#4 E4 | D4*4 A4*2 | B4 A4 G4 | D5 D4 D4*1 D4 | E4*2 A4 F#4 | G4*4 D4*2', c:'G D Em D G D C,D7 G'}
     },
-    form:'I A B | A B A2', coda:{chord:'G', beats:[0]} },
+    form:'I A B A B A B | A B A B A2', coda:{chord:'G', beats:[0]} },
   { id:'going-home', cat:'クラシック', title:'家路（新世界より）', composer:'ドヴォルザーク', feel:'ゆったり・長押し多め',
     leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:72, soft:true, gim:'wide',
     sec:{
       A:{m:'E4*3 G4*1 G4*4 | E4*3 D4*1 C4*4 | D4*3 E4*1 G4*3 E4*1 | D4*8 | E4*3 G4*1 G4*4 | E4*3 D4*1 C4*4 | D4*3 E4*1 D4*3 C4*1 | C4*8', c:'C C G7 G7 C C G7 C'},
       B:{m:'A4*3 C5*1 C5*4 | B4*3 G4*1 A4*4 | A4*3 C5*1 B4*3 G4*1 | A4*8', c:'Am Em Am,Em Am'}
     },
-    form:'A | B A', coda:{chord:'C', beats:[0]} },
-  { id:'canon', cat:'クラシック', title:'カノン', composer:'パッヘルベル', feel:'おだやか・長押し多め',
-    leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:88, soft:true, gim:'wide',
+    form:'A B A | B A', coda:{chord:'C', beats:[0]} },
+  { id:'canon', cat:'クラシック', title:'カノン', composer:'パッヘルベル', feel:'だんだん細かくなる',
+    leads:['fl', 'cl', 'tp'], bpb:4, spb:4, tempo:60, soft:true, gim:'wide',
     sec:{
-      L1:{m:'F#5*4 E5 | D5 C#5 | B4 A4 | B4 C#5', c:'D,A Bm,F#m G,D G,A'},
-      L2:{m:'D5*4 C#5 | B4 A4 | G4 F#4 | G4 E4', c:'D,A Bm,F#m G,D G,A'},
-      L3:{m:'D4*2 F#4 A4 G4 | F#4 D4 F#4 E4 | D4 B3 D4 A4 | G4 B4 A4 G4 | F#4 D4 E4 C#5 | D5 F#5 A5 A4 | B4 G4 A4 F#4 | D4 D5 D5*3 C#5*1', c:'D,A Bm,F#m G,D G,A D,A Bm,F#m G,D G,A'}
+      S1:{m:'r*32 F#5*4 E5*4 D5*4 C#5*4 B4*4 A4*4 B4*4 C#5*4 D5*4 C#5*4 B4*4 A4*4 G4*4 F#4*4 G4*4 E4*4 D4*2 F#4*2 A4*2 G4*2 F#4*2 D4*2 F#4*2 E4*2 D4*2 B3*2 D4*2 A4*2 G4*2 B4*2 A4*2 G4*2', c:'D,Bm G D,Bm G,A7 D,Bm7 G,A7 D,Bm7 G,A7'},
+      S2:{m:'F#4*2 D4*2 E4*2 C#5*2 D5*2 F#5*2 A5*2 A4*2 B4*2 G4*2 A4*2 F#4*2 D4*2 D5*2 D5*3 C#5*1 D5*1 C#5*1 D5*1 D4*1 C#4*1 A4*1 E4*1 F#4*1 D4*1 D5*1 C#5*1 B4*1 C#5*1 F#5*1 A5*1 B5*1 G5*1 F#5*1 E5*1 G5*1 F#5*1 E5*1 D5*1 C#5*1 B4*1 A4*1 G4*1 F#4*1 E4*1 G4*1 F#4*1 E4*1 D4*1 E4*1 F#4*1 G4*1 A4*1 E4*1 A4*1 G4*1 F#4*1 B4*1 A4*1 G4*1 A4*1 G4*1 F#4*1 E4*1 D4*1 B3*1 B4*1 C#5*1 D5*1 C#5*1 B4*1 A4*1 G4*1 F#4*1 E4*1 B4*1 A4*1 B4*1 A4*1 G4*1 F#4*2 F#5*2 E5*4 r*2 D5*2 F#5*4 B5*4 A5*4 B5*4 C#6*4', c:'D,Bm7 G,Em7 D,Bm7 Em7,G D,Bm7 Em7,G D,Bm7 Em7,A7'},
+      S3:{m:'D6*2 D5*2 C#5*4 r*2 B4*2 D5*4 D5*6 D5*2 D5*2 G5*2 E5*2 A5*2 A5*1 F#5*1 A5*1 F#5*1 A5*1 B4*1 E5*1 F#5*1 G5*1 D5*1 F#5*1 F#4*1 B4*1 A4*1 A4*1 G4*1 A4*1 B4*1 A4*1 F#4*1 F#4*1 D4*1 G4*1 A4*1 B4*1 B4*1 B4*1 C#5*1 D5*1 C#5*1 F#5*1 G5*1 A5*1 D5*1 F#5*1 E5*1 E5*1 D5*1 F#5*1 D5*1 D5*1 B4*1 D5*1 D4*1 G4*1 F#4*1 D5*1 C#5*1 D5*1 D5*1 C#5*1 A4*1 A4*1 F#4*1 B4*1 C#5*1 D5*1 D5*1 D5*1 C#5*1 D5*1 E5*1 D5*1 B4*1 D5*2 r*2 C#5*2 r*2 B4*2 r*2 D5*2 r*2 D4*2 r*2 D4*2 r*2 D4*2 r*2 E4*2 r*2', c:'D,Bm7 G,A7 D,Bm7 Em7,A7 D,Bm7 Em7,A7 D,Bm7 Em7,A7'},
+      S4:{m:'r*2 A4*2 r*2 A4*2 r*2 F#4*2 r*2 A4*2 r*2 G4*2 r*2 F#4*2 r*2 G4*2 r*2 E5*2 F#5*1 F#4*1 G4*1 F#4*1 E4*1 E5*1 F#5*1 E5*1 D5*1 F#4*1 D4*1 B4*1 A4*1 A3*1 G3*1 A3*1 B3*1 B4*1 C#5*1 B4*1 A4*1 A3*1 G3*1 A3*1 B3*1 B4*1 A4*1 B4*1 C#5*1 C#4*1 B3*1 C#4*1 D4*1 D5*1 E5*1 D5*1 C#5*1 C#4*1 D4*1 C#4*1 B3*1 B4*1 A4*1 B4*1 C#5*1 C#4*1 F#4*1 E4*1 D4*1 D5*1 E5*1 G5*1 F#5*1 F#4*1 A4*1 F#5*1 D5*1 G5*1 F#5*1 G5*1 E5*1 A4*1 G4*1 A4*1 F#4*1 A4*1 A4*1 A4*1 A4*1 A4*1 A4*1 A4*1 F#4*1 F#4*1 F#4*1 F#4*1 F#4*1 F#4*1 A4*1 A4*1 G4*1 G4*1 G4*1 D5*1 D5*1 D5*1 D5*1 D5*1 D5*1 D5*1 B4*1 B4*1 A4*1 A4*1 E5*1 C#5*1', c:'D,Bm7 G,A7 D,Bm7 G,A7 D,Bm7 G,A7 D,Bm7 G,A7'},
+      S5:{m:'A4*1 F#5*1 F#5*1 F#5*1 E5*1 E5*1 E5*1 E5*1 D5*1 D5*1 D5*1 D5*1 A5*1 A5*1 A5*1 A5*1 B5*1 B5*1 B5*1 B5*1 A5*1 A5*1 A5*1 A5*1 B5*1 B5*1 B5*1 B5*1 C#6*1 C#5*1 C#5*1 C#5*1 D5*1 D4*1 F#4*1 D4*1 C#4*1 C#5*1 E5*1 C#5*1 B4*1 B3*1 D4*1 B3*1 C#4*1 A4*1 G4*1 E4*1 D4*1 G4*1 F#4*1 G4*1 F#4*1 D4*1 F#4*1 A4*1 G4*1 B4*1 A4*1 F#4*1 E4*1 A4*1 G4*1 E4*1 F#4*1 D5*1 D5*1 F#4*1 A4*1 A4*1 C#5*1 A4*1 F#4*1 D5*1 F#5*1 D5*1 F#5*1 F#5*1 E5*1 C#5*1 B4*1 B4*1 B4*1 C#5*1 D5*1 F#5*1 E5*1 F#5*1 G5*1 D5*1 C#5*1 B4*1 A4*1 E4*1 A4*1 A4*1 A4*6 A4*2 D4*6 A4*2 G4*4 A4*4 G4*2 D4*2 D4*3 C#4*1', c:'D,Bm7 G,A7 D,Bm7 Em7,A7 D,Bm7 Bm7,A7 D,Bm7 Em7,A7'},
+      S6:{m:'D4*2 D5*2 C#5*4 B4*4 A4*4 D4*3 E4*1 F#4*4 B4*4 E4*3 E4*1 F#4*3 F#5*1 F#5*1 G5*1 F#5*1 E5*1 D5*3 D5*1 D5*1 E5*1 D5*1 C#5*1 B4*4 D5*4 D5*1 C5*1 B4*1 C5*1 A4*3 A4*1 A4*3 A5*1 A5*1 B5*1 A5*1 G5*1 F#5*3 F#5*1 F#5*1 G5*1 F#5*1 E5*1 D5*1 C5*1 B4*1 C5*1 A4*3 A4*1 G4*2 D5*2 C#5*3 C#5*1 D5*2 D5*4 C#5*4 B4*4 A4*4 G4*4 F#4*5 E4*1 E4*4', c:'D,Bm7 D,Em7 D,Bm7 G,Em7 Bm7 Bm7,A7 Bm7 G,A7'},
+      S7:{m:'F#4*2 F#5*4 E5*2 D5*2 D6*4 C6*2 B5*4 D6*2 A5*2 B5*4 A5*4 A5*4 A4*3 G4*1 F#4*4 F#5*3 E5*1 D5*6 D5*2 D5*4 C#5*4 D5*2 D4*2 C#4*2 C#5*2 B4*2 B3*2 A3*2 A4*2 G4*2 G5*2 F#5*2 F#4*2 E4*2 B4*2 E4*2 E5*2 F#5*2 F#4*2 E4*2 E5*2 D5*2 D4*2 C#4*2 C#5*2 B4*2 B5*2 A5*2 A4*2 G4*3 E5*1 A4*2 A4*2', c:'Bm7 G,A7 D,Bm7 G,A7 D,Bm7 G,A7 D,Bm7 G,A7'},
+      S8:{m:'A4*4 r*12', c:'D'}
     },
-    form:'L1 L2 L3 | L3', coda:{chord:'D', beats:[0]} },
+    form:'S1 S2 S3 S4 | S5 S6 S7 S8', coda:{chord:'D', beats:[0]} },
   { id:'jesu-joy', cat:'クラシック', title:'主よ、人の望みの喜びよ', composer:'J.S.バッハ', feel:'流れる3連符',
     leads:['fl', 'cl', 'gl'], bpb:3, spb:6, tempo:66, soft:true, gim:'sway',
     sec:{
       A:{m:'r*2 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | C5 D5 E5 D5 C5 B4 A4 B4 G4 | F#4 G4 A4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | E5 D5 C5 B4 A4 G4 D4 G4 F#4 | G4*18',
          c:'G G C,G D G G C,D G'}
     },
-    form:'A | A A', coda:{chord:'G', beats:[0]} },
+    form:'A A A | A A', coda:{chord:'G', beats:[0]} },
   { id:'la-cucaracha', cat:'世界の歌', title:'ラ・クカラーチャ', composer:'メキシコ民謡', feel:'陽気',
     leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:160, lift:true, gim:'snake',
     sec:{
@@ -530,35 +570,39 @@ const SONGS = [
       A:{m:CUCA + 'C5*1 Bb4 A4 G4 F4 C4 C4 C4', c:'F F C7 C7 C7 C7,F'},
       A2:{m:CUCA + 'C5*1 Bb4 A4 G4 F4*4', c:'F F C7 C7 C7 C7,F'}
     },
-    form:'I A A A | A A A2', coda:{chord:'F', beats:[0,1,2]} },
+    form:'I A A A A A | A A A A A2', coda:{chord:'F', beats:[0,1,2]} },
   { id:'drunken-sailor', cat:'世界の歌', title:'酔いどれ水夫', composer:'イギリスの船乗り歌', feel:'だんだん速くなる',
     leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:[[0,150],[1,184]], lift:true, gim:'swell',
     sec:{
       V:{m:'A4*2 A4*1 A4 A4*2 A4*1 A4 | A4*2 D4 F4 A4 | G4*2 G4*1 G4 G4*2 G4*1 G4 | G4*2 C4 E4 G4 | A4*2 A4*1 A4 A4*2 A4*1 A4 | A4*2 B4 C5 D5 | C5 A4 G4 E4 | D4*4 D4', c:'Dm Dm C C Dm Dm C Dm'},
       C:{m:'A4*3 A4*1 A4*3 A4*1 | A4*2 D4 F4 A4 | G4*3 G4*1 G4*3 G4*1 | G4*2 C4 E4 G4 | A4*3 A4*1 A4*3 A4*1 | A4*2 B4 C5 D5 | C5 A4 G4 E4 | D4*4 D4', c:'Dm Dm C C Dm Dm C Dm'}
     },
-    form:'V C V | C V C', coda:{chord:'Dm', beats:[0,1,2]} },
+    form:'V C V C V | C V C V C', coda:{chord:'Dm', beats:[0,1,2]} },
   { id:'morning-mood', cat:'クラシック', title:'朝（ペール・ギュント）', composer:'グリーグ', feel:'おだやかな6拍子',
     leads:['fl', 'cl', 'gl'], bpb:2, spb:6, stab:4, tempo:54, soft:true, gim:'wide',
     sec:{
       A:{m:'B4*2 G#4 F#4 E4 F#4 G#4 | B4 G#4 F#4 E4 F#4*1 G#4 F#4 G#4 | B4*2 G#4 B4 C#5 G#4 C#5 | B4 G#4 F#4 E4*6', c:'E E E,A E'}
     },
-    form:'A A A@4 A@4 | A@7 A@7 A A', coda:{chord:'E', beats:[0]} },
+    form:'A A A@4 A@4 A@7 A@7 | A@4 A@4 A@7 A@7 A A', coda:{chord:'E', beats:[0]} },
   { id:'prelude-c', cat:'クラシック', title:'前奏曲 ハ長調（平均律）', composer:'J.S.バッハ', feel:'分散和音が続く',
-    leads:['gl', 'fl', 'cl'], bpb:4, spb:4, tempo:66, soft:true, gim:'sway',
+    leads:['gl', 'fl', 'cl'], bpb:4, spb:4, tempo:66, soft:true, pad:true, gim:'wide',
     sec:{
-      A:{m:preBars(0, 11), c:'C Dm7 G7 C Am D7 G C Am7 D7 G'},
-      B:{m:preBars(11, 19), c:'Edim Dm Bdim C F Dm7 G7 C'}
+      S1:{m:'r*2 G5*1 C6*1 E6*1 G5*1 C6*1 E6*1 r*2 G5*1 C6*1 E6*1 G5*1 C6*1 E6*1 r*2 A5*1 D6*1 F6*1 A5*1 D6*1 F6*1 r*2 A5*1 D6*1 F6*1 A5*1 D6*1 F6*1 r*2 G5*1 D6*1 F6*1 G5*1 D6*1 F6*1 r*2 G5*1 D6*1 F6*1 G5*1 D6*1 F6*1 r*2 G5*1 C6*1 E6*1 G5*1 C6*1 E6*1 r*2 G5*1 C6*1 E6*1 G5*1 C6*1 E6*1 r*2 A5*1 E6*1 A6*1 A5*1 E6*1 A6*1 r*2 A5*1 E6*1 A6*1 A5*1 E6*1 A6*1 r*2 F#5*1 A5*1 D6*1 F#5*1 A5*1 D6*1 r*2 F#5*1 A5*1 D6*1 F#5*1 A5*1 D6*1 r*2 G5*1 D6*1 G6*1 G5*1 D6*1 G6*1 r*2 G5*1 D6*1 G6*1 G5*1 D6*1 G6*1 r*2 E5*1 G5*1 C6*1 E5*1 G5*1 C6*1 r*2 E5*1 G5*1 C6*1 E5*1 G5*1 C6*1', c:'C Dm7 G7 C Am7 D7 G C'},
+      S2:{m:'r*2 E5*1 G5*1 C6*1 E5*1 G5*1 C6*1 r*2 E5*1 G5*1 C6*1 E5*1 G5*1 C6*1 r*2 D5*1 F#5*1 C6*1 D5*1 F#5*1 C6*1 r*2 D5*1 F#5*1 C6*1 D5*1 F#5*1 C6*1 r*2 D5*1 G5*1 B5*1 D5*1 G5*1 B5*1 r*2 D5*1 G5*1 B5*1 D5*1 G5*1 B5*1 r*2 E5*1 G5*1 C#6*1 E5*1 G5*1 C#6*1 r*2 E5*1 G5*1 C#6*1 E5*1 G5*1 C#6*1 r*2 D5*1 A5*1 D6*1 D5*1 A5*1 D6*1 r*2 D5*1 A5*1 D6*1 D5*1 A5*1 D6*1 r*2 D5*1 F5*1 B5*1 D5*1 F5*1 B5*1 r*2 D5*1 F5*1 B5*1 D5*1 F5*1 B5*1 r*2 C5*1 G5*1 C6*1 C5*1 G5*1 C6*1 r*2 C5*1 G5*1 C6*1 C5*1 G5*1 C6*1 r*2 A4*1 C5*1 F5*1 A4*1 C5*1 F5*1 r*2 A4*1 C5*1 F5*1 A4*1 C5*1 F5*1', c:'Am7 D7 G Gdim Dm7 Fdim C F'},
+      S3:{m:'r*2 A4*1 C5*1 F5*1 A4*1 C5*1 F5*1 r*2 A4*1 C5*1 F5*1 A4*1 C5*1 F5*1 r*2 G4*1 B4*1 F5*1 G4*1 B4*1 F5*1 r*2 G4*1 B4*1 F5*1 G4*1 B4*1 F5*1 r*2 G4*1 C5*1 E5*1 G4*1 C5*1 E5*1 r*2 G4*1 C5*1 E5*1 G4*1 C5*1 E5*1 r*2 A#4*1 C5*1 E5*1 A#4*1 C5*1 E5*1 r*2 A#4*1 C5*1 E5*1 A#4*1 C5*1 E5*1 r*2 A4*1 C5*1 E5*1 A4*1 C5*1 E5*1 r*2 A4*1 C5*1 E5*1 A4*1 C5*1 E5*1 r*2 A4*1 C5*1 D#5*1 A4*1 C5*1 D#5*1 r*2 A4*1 C5*1 D#5*1 A4*1 C5*1 D#5*1 r*2 B4*1 C5*1 D5*1 B4*1 C5*1 D5*1 r*2 B4*1 C5*1 D5*1 B4*1 C5*1 D5*1 r*2 G4*1 B4*1 D5*1 G4*1 B4*1 D5*1 r*2 G4*1 B4*1 D5*1 G4*1 B4*1 D5*1', c:'Dm7 G7 C C7 F F#dim Fm G7'},
+      S4:{m:'r*2 G4*1 C5*1 E5*1 G4*1 C5*1 E5*1 r*2 G4*1 C5*1 E5*1 G4*1 C5*1 E5*1 r*2 G4*1 C5*1 F5*1 G4*1 C5*1 F5*1 r*2 G4*1 C5*1 F5*1 G4*1 C5*1 F5*1 r*2 G4*1 B4*1 F5*1 G4*1 B4*1 F5*1 r*2 G4*1 B4*1 F5*1 G4*1 B4*1 F5*1 r*2 A4*1 C5*1 F#5*1 A4*1 C5*1 F#5*1 r*2 A4*1 C5*1 F#5*1 A4*1 C5*1 F#5*1 r*2 G4*1 C5*1 G5*1 G4*1 C5*1 G5*1 r*2 G4*1 C5*1 G5*1 G4*1 C5*1 G5*1 r*2 G4*1 C5*1 F5*1 G4*1 C5*1 F5*1 r*2 G4*1 C5*1 F5*1 G4*1 C5*1 F5*1 r*2 G4*1 B4*1 F5*1 G4*1 B4*1 F5*1 r*2 G4*1 B4*1 F5*1 G4*1 B4*1 F5*1 r*2 G4*1 A#4*1 E5*1 G4*1 A#4*1 E5*1 r*2 G4*1 A#4*1 E5*1 G4*1 A#4*1 E5*1', c:'C G7 G7 Cm C G7 G7 C7'},
+      S5:{m:'r*2 F4*1 A4*1 C5*1 F5*1 C5*1 A4*1 C5*1 A4*1 F4*1 A4*1 F4*1 D4*1 F4*1 D4*1 r*2 G5*1 B5*1 D6*1 F6*1 D6*1 B5*1 D6*1 B5*1 G5*1 B5*1 D5*1 F5*1 E5*1 D5*1 C6*16', c:'F,Dm7 C,Em7 C'}
     },
-    form:'A | B', coda:{chord:'C', beats:[0]} },
-  { id:'bourree', cat:'クラシック', title:'ブーレ ホ短調', composer:'J.S.バッハ', feel:'きびきびした舞曲',
-    leads:['fl', 'cl', 'tp'], bpb:4, spb:2, tempo:[[0,138],[1,160]], gim:'snake',
+    form:'S1 S2 | S3 S4 S5', coda:{chord:'C', beats:[0]} },
+  { id:'bourree', cat:'クラシック', title:'ブーレ ホ短調', composer:'J.S.バッハ', feel:'はずむ舞曲',
+    leads:['cl', 'fl', 'tp'], bpb:2, spb:4, tempo:60, gim:'sway',
     sec:{
-      I:{m:'r*6 E5*1 F#5', c:'N'},
-      A:{m:BOUR + 'G4*6 E5*1 F#5', c:'Em,B7 Em,Am Em,D Em Em,B7 Em,Am Em,D G'},
-      A2:{m:BOUR + 'G4*8', c:'Em,B7 Em,Am Em,D Em Em,B7 Em,Am Em,D G'}
+      S1:{m:'r*6 E5*1 F#5*1', c:'Em'},
+      S2:{m:'G5*2 F#5*1 E5*1 D#5*2 E5*1 F#5*1 B4*2 C#5*1 D#5*1 E5*2 D5*1 C5*1 B4*2 r*12 E5*1 F#5*1 G5*2 F#5*1 E5*1 D#5*2 E5*1 F#5*1 B4*2 C#5*1 D#5*1 E5*2 D5*1 C5*1 B4*2 r*12 E5*1 F#5*1', c:'Em,B B,Em G,D G,Em Em,B B,Em C,D G'},
+      S3:{m:'G5*2 F#5*1 E5*1 D#5*2 E5*1 F#5*1 B4*2 C#5*1 D#5*1 E5*2 D5*1 C5*1 B4*2 r*12 E5*1 F#5*1 G5*2 F#5*1 E5*1 D#5*2 E5*1 F#5*1 B4*2 C#5*1 D#5*1 E5*2 D5*1 C5*1 B4*2 r*14', c:'Em,B B,Em G,D G,Em Em,B B,Em C,D G'},
+      S4:{m:'r*6 G5*1 D5*1 E5*2 B4*1 D5*1 C5*2 r*20 G5*1 D5*1 E5*2 B4*1 D5*1 C5*2 A5*1 E5*1 F#5*2 C#5*1 E5*1 D5*2 C#5*1 B4*1 A#4*3 B4*1 B4*6 B5*1 F#5*1 G#5*2 F#5*1 E5*1 A5*2 E5*1 G5*1 F#5*2 E5*1 D5*1 G5*2 D5*1 F5*1 E5*2 A5*1 E5*1 F#5*2 C#5*1 E5*1 D#5*2 B4*4 E5*1 B4*1 C5*2 D5*1 r*29', c:'D,G E,D Am Am,D G,E A,Bb Em,F# Em,B E,A Bm,G Am,F#m B,E Am,Em B,Em B,Em Em'}
     },
-    form:'I A A | A A2', coda:{chord:'G', beats:[0,1,2]} },
+    form:'S1 S2 S3 | S4 S4', coda:{chord:'Em', beats:[0]} },
   { id:'brahms-lullaby', cat:'クラシック', title:'ブラームスの子守歌', composer:'ブラームス', feel:'ゆったり3拍子',
     leads:['fl', 'cl', 'gl'], bpb:3, spb:2, tempo:84, soft:true, gim:'wide',
     sec:{
@@ -566,7 +610,7 @@ const SONGS = [
       A:{m:LULL + 'C4*4 E4*1 E4', c:'C C C G7 G7 G7 G7 C F C F C F C G7 C'},
       A2:{m:LULL + 'C4*6', c:'C C C G7 G7 G7 G7 C F C F C F C G7 C'}
     },
-    form:'I A | A2', coda:{chord:'C', beats:[0]} },
+    form:'I A | A A2', coda:{chord:'C', beats:[0]} },
   { id:'god-rest-ye', cat:'クリスマス', title:'ゴッド・レスト・イェ・メリー・ジェントルメン', composer:'イギリスのキャロル', feel:'短調で力強い',
     leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:168, gim:'swell',
     sec:{
@@ -574,7 +618,7 @@ const SONGS = [
       A:{m:GODR + 'E4*6 E4*2', c:'Em Em,D Em Em Em Em,D Em Em Am G,Em Em D G D Em D G Em,B7 Em'},
       A2:{m:GODR + 'E4*8', c:'Em Em,D Em Em Em Em,D Em Em Am G,Em Em D G D Em D G Em,B7 Em'}
     },
-    form:'I A | A2', coda:{chord:'Em', beats:[0,1,2]} },
+    form:'I A A | A A2', coda:{chord:'Em', beats:[0,1,2]} },
   { id:'o-tannenbaum', cat:'クリスマス', title:'もみの木', composer:'ドイツ民謡', feel:'あたたかい3拍子',
     leads:['tp', 'cl', 'gl'], bpb:3, spb:4, tempo:100, gim:'sway',
     sec:{
@@ -584,14 +628,14 @@ const SONGS = [
       A3:{m:TAN + 'G4*4 F4*8', c:'F F C7 C7,F'},
       M:{m:'C5*2 A4*2 D5*6 C5*2 | C5*2 Bb4*2 Bb4*6 Bb4*2 | Bb4*2 G4*2 C5*6 Bb4*2 | Bb4*2 A4*2 A4*4 r*2 C4*2', c:'Dm C7 C7 F'}
     },
-    form:'I A1 A2 M A1 | A2 M A3', coda:{chord:'F', beats:[0]} },
+    form:'I A1 A2 M A1 A1 A2 M A1 | A1 A2 M A1 A1 A2 M A3', coda:{chord:'F', beats:[0]} },
   { id:'silent-night', cat:'クリスマス', title:'きよしこの夜', composer:'グルーバー', feel:'しずかな6拍子',
     leads:['fl', 'cl', 'gl'], bpb:2, spb:6, stab:4, tempo:50, soft:true, gim:'wide',
     sec:{
       A:{m:'G4*3 A4*1 G4*2 E4*6 | G4*3 A4*1 G4*2 E4*6 | D5*4 D5*2 B4*6 | C5*4 C5*2 G4*6 | A4*4 A4*2 C5*3 B4*1 A4*2 | G4*3 A4*1 G4*2 E4*6 | A4*4 A4*2 C5*3 B4*1 A4*2 | G4*3 A4*1 G4*2 E4*6 | D5*4 D5*2 F5*3 D5*1 B4*2 | C5*6 E5*6 | C5*3 G4*1 E4*2 G4*3 F4*1 D4*2 | C4*12',
          c:'C C G7 C F C F C G7 C C,G7 C'}
     },
-    form:'A | A', coda:{chord:'C', beats:[0]} },
+    form:'A A | A A', coda:{chord:'C', beats:[0]} },
   { id:'first-noel', cat:'クリスマス', title:'牧人ひつじを', composer:'イギリスのキャロル', feel:'のびやかな3拍子',
     leads:['tp', 'fl', 'gl'], bpb:3, spb:2, tempo:104, gim:'sway',
     sec:{
@@ -599,7 +643,7 @@ const SONGS = [
       L:{m:'D4*3 E4*1 F#4 G4 | A4*4 B4*1 C#5 | D5*2 C#5 B4 | A4*4 B4*1 C#5 | ' + NOEL_T + 'F#4*4 F#4*1 E4', c:'D D G D G A7 D D'},
       R:{m:'D4*3 E4*1 F#4 G4 | A4*4 D5*1 C#5 | B4*4 B4*2 | A4*6 | ' + NOEL_T + 'F#4*6', c:'D D G D G A7 D D'}
     },
-    form:'I L L | R', coda:{chord:'D', beats:[0]} },
+    form:'I L L R | L L R R', coda:{chord:'D', beats:[0]} },
   { id:'adeste-fideles', cat:'クリスマス', title:'神の御子は今宵しも', composer:'賛美歌', feel:'堂々と',
     leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:116, gim:'sway',
     sec:{
@@ -608,7 +652,7 @@ const SONGS = [
       B:{m:'D5*4 C5*2 B4 | C5*4 B4 | A4*2 B4 G4 A4 | F#4*3 E4*1 D4*2 G4', c:'G C,G D D'},
       R:{m:'G4*2 F#4 G4 A4 | G4*4 D4*2 B4 | B4 A4 B4 C5 | B4*4 A4*2 B4 | C5 B4 A4 G4 | F#4*4 G4*2 C5 | B4*4 A4*3 G4*1 | G4*8', c:'G G G G,D Am D,C G,D7 G'}
     },
-    form:'I A B | R', coda:{chord:'G', beats:[0]} },
+    form:'I A B R | A B R R', coda:{chord:'G', beats:[0]} },
   { id:'angels-we-have-heard', cat:'クリスマス', title:'荒野の果てに（グローリア）', composer:'フランスのキャロル', feel:'流れるグローリア',
     leads:['tp', 'fl', 'gl'], bpb:4, spb:2, tempo:132, gim:'sway',
     sec:{
@@ -616,14 +660,14 @@ const SONGS = [
       G1:{m:ANG_G, c:'F Bb F C7 F F,C7'},
       G2:{m:ANG_G + ' | F4*8', c:'F Bb F C7 F F,C7 F'}
     },
-    form:'V V G1 G2 | G1 G2', coda:{chord:'F', beats:[0]} },
+    form:'V V G1 G2 V V G1 G2 | V V G1 G2', coda:{chord:'F', beats:[0]} },
   { id:'hark-the-herald', cat:'クリスマス', title:'天には栄え', composer:'メンデルスゾーン', feel:'力強い',
     leads:['tp', 'cl', 'gl'], bpb:4, spb:2, tempo:116, gim:'sway',
     sec:{
       A:{m:'D4*2 G4 G4*3 F#4*1 | G4*2 B4 B4 A4 | D5 D5 D5*3 C5*1 | B4*2 A4 B4*4 | D4*2 G4 G4*3 F#4*1 | G4*2 B4 B4 A4 | D5 A4 A4*3 F#4*1 | F#4*2 E4 D4*4', c:'G G,D G,D D,G G G,D D A7,D'},
       B:{m:'D5*2 D5 D5 G4 | C5 B4 B4 A4 | D5 D5 D5 G4 | C5 B4 B4 A4 | E5 E5 E5 D5 | C5 B4 C5*4 | A4*2 B4*1 C5 D5*3 G4*1 | G4*2 A4 B4*4 | E5*3 E5*1 E5*2 D5 | C5 B4 C5*4 | A4*2 B4*1 C5 D5*3 G4*1 | G4*2 A4 G4*4', c:'G C,D G C,D C Am D7,G D7,G C Am D7,G D7,G'}
     },
-    form:'A | B', coda:{chord:'G', beats:[0]} },
+    form:'A B A B | A B', coda:{chord:'G', beats:[0]} },
   { id:'moldau', cat:'クラシック', title:'モルダウ', composer:'スメタナ', feel:'流れる6拍子',
     leads:['fl', 'cl', 'tp'], bpb:2, spb:6, stab:4, tempo:58, gim:'wide',
     sec:{
@@ -631,21 +675,21 @@ const SONGS = [
       A:{m:MOLD + 'E5*10 B4*2', c:'Em Em Am Em Am Em B7 Em'},
       A2:{m:MOLD + 'E5*12', c:'Em Em Am Em Am Em B7 Em'}
     },
-    form:'I A | A A2', coda:{chord:'Em', beats:[0]} },
+    form:'I A A A | A A A2', coda:{chord:'Em', beats:[0]} },
   { id:'jasmine-flower', cat:'世界の歌', title:'茉莉花（モーリーファ）', composer:'中国民謡', feel:'なめらか',
     leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:104, lift:true, soft:true, gim:'wide',
     sec:{
       A:{m:'E4*2 E4*1 G4 A4 C5 C5 A4 | G4*2 G4*1 A4 G4*4 | E4*2 E4*1 G4 A4 C5 C5 A4 | G4*2 G4*1 A4 G4*4 | G4*2 G4 G4 E4*1 G4 | A4*2 A4 G4*4 | E4*2 D4*1 E4 G4*2 E4*1 D4 | C4*2 C4*1 D4 C4*4 | E4*1 D4 C4 E4 D4*3 E4*1 | G4*2 A4*1 C5 G4*4 | D4*2 E4*1 G4 D4 E4 C4 A3 | G3*4 A3*2 C4 | D4*3 E4*1 C4 D4 C4 A3 | G3*8',
          c:'C C C C C Am C C G C G C Dm C'}
     },
-    form:'A | A', coda:{chord:'C', beats:[0]} },
+    form:'A | A A', coda:{chord:'C', beats:[0]} },
   { id:'sakura', cat:'世界の歌', title:'さくらさくら', composer:'日本古謡', feel:'しっとり',
     leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:100, lift:true, soft:true, gim:'wide',
     sec:{
       A:{m:'A4*2 A4 B4*4 | A4*2 A4 B4*4 | A4*2 B4 C5 B4 | A4 B4*1 A4 F4*4 | E4*2 C4 E4 F4 | E4 E4*1 C4 B3*4 | A4*2 B4 C5 B4 | A4 B4*1 A4 F4*4 | E4*2 C4 E4 F4 | E4 E4*1 C4 B3*4 | A4*2 A4 B4*4 | A4*2 A4 B4*4 | E4*2 F4 B4*1 A4 F4*2 | E4*8',
          c:'Am Am Am Dm Am E Am Dm Am E Am Am Dm Am'}
     },
-    form:'A | A', coda:{chord:'Am', beats:[0]} },
+    form:'A | A A', coda:{chord:'Am', beats:[0]} },
   { id:'amazing-grace', cat:'世界の歌', title:'アメイジング・グレイス', composer:'賛美歌', feel:'ゆったり3拍子・長押し多め',
     leads:['tp', 'cl', 'fl'], bpb:3, spb:2, tempo:92, soft:true, gim:'wide',
     sec:{
@@ -653,7 +697,7 @@ const SONGS = [
       A:{m:AMAZ + 'G4*4 D4*2', c:'G G C G G D D D G G C G G D7 G G'},
       A2:{m:AMAZ + 'G4*6', c:'G G C G G D D D G G C G G D7 G G'}
     },
-    form:'I A | A2', coda:{chord:'G', beats:[0]} },
+    form:'I A | A A2', coda:{chord:'G', beats:[0]} },
   { id:'clementine', cat:'世界の歌', title:'いとしのクレメンタイン（雪山讃歌）', composer:'アメリカ民謡', feel:'はずむ3拍子',
     leads:['cl', 'fl', 'tp'], bpb:3, spb:4, tempo:132, gim:'sway',
     sec:{
@@ -661,14 +705,14 @@ const SONGS = [
       A:{m:CLEM + 'F4*8 F4*3 F4*1', c:'F F F C7 C7 F C7 F'},
       A2:{m:CLEM + 'F4*12', c:'F F F C7 C7 F C7 F'}
     },
-    form:'I A A | A A2', coda:{chord:'F', beats:[0]} },
+    form:'I A A A A | A A A A A2', coda:{chord:'F', beats:[0]} },
   { id:'augustin', cat:'世界の歌', title:'かわいいオーガスティン', composer:'オーストリア民謡', feel:'陽気なワルツ',
     leads:['cl', 'tp', 'fl'], bpb:3, spb:2, tempo:168, lift:true, gim:'wide',
     sec:{
       A:{m:AUG, c:'C C G7 C C C G7 C'},
       B:{m:'D4*2 G3 G3 | E4 C4 C4 | D4 G3 G3 | E4 C4 C4', c:'G7 C G7 C'}
     },
-    form:'A B A | A B A', coda:{chord:'C', beats:[0]} },
+    form:'A B A A B A | A B A A B A A B A', coda:{chord:'C', beats:[0]} },
   { id:'my-bonnie', cat:'世界の歌', title:'マイ・ボニー', composer:'スコットランド民謡', feel:'ゆれる3拍子・長押し多め',
     leads:['tp', 'cl', 'fl'], bpb:3, spb:2, tempo:152, gim:'wide',
     sec:{
@@ -676,7 +720,7 @@ const SONGS = [
       V:{m:'E5*3 D5*1 C5*2 | D5 C5 A4 | G4 E4*4 | r*4 G4*2 | E5*3 D5*1 C5*2 | C5 B4 C5 | D5*6 | r*4 G4*2 | E5*3 D5*1 C5*2 | D5 C5 A4 | G4 E4*4 | r*4 G4*2 | A4 D5 C5 | B4 A4 B4 | C5*6 | C5*6', c:'C F C C C C G7 G7 C F C C F G7 C C'},
       C:{m:'G4*6 | C5*6 | A4*6 | D5*4 C5*2 | B4 B4 B4 | B4 A4 B4 | C5 D5 E5 | D5*6 | G4*6 | C5*6 | A4*6 | D5*4 C5*2 | B4 B4 B4 | B4 A4 B4 | C5*6 | C5*6', c:'C F F G7 G7 G7 C G7 C F F G7 G7 G7 C C'}
     },
-    form:'I V | C', coda:{chord:'C', beats:[0]} },
+    form:'I V C | V C C', coda:{chord:'C', beats:[0]} },
   { id:'kojo-no-tsuki', cat:'世界の歌', title:'荒城の月', composer:'滝廉太郎', feel:'しっとり短調',
     leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:92, soft:true, gim:'wide',
     sec:{
@@ -684,214 +728,311 @@ const SONGS = [
       B:{m:KOJO2, c:'Am Am Dm,E Am'},
       C:{m:'C5*2 C5 B4 A4 | F4 F4 E4*4 | D4*2 E4 F4*3 F4*1 | E4*8', c:'Am Dm Dm E'}
     },
-    form:'A B | C B', coda:{chord:'Am', beats:[0]} },
-  { id:'symphony-40', cat:'クラシック', title:'交響曲第40番（冒頭）', composer:'モーツァルト', feel:'速い短調',
-    leads:['cl', 'fl', 'tp'], bpb:4, spb:2, tempo:196, gim:'snake',
-    sec:{
-      I:{m:'r*6 Eb5*1 D5', c:'N'},
-      A:{m:M40 + 'Bb4*2 Bb4*2 r*2 Eb5*1 D5', c:'Gm Gm Cm D7 D7 D7 D7 Gm'},
-      A2:{m:M40 + 'Bb4*2 Bb4*2 r*4', c:'Gm Gm Cm D7 D7 D7 D7 Gm'}
-    },
-    form:'I A A | A A2', coda:{chord:'Gm', beats:[0,1,2]} },
+    form:'A B C B | A B C B A B C B', coda:{chord:'Am', beats:[0]} },
   { id:'au-clair-de-la-lune', cat:'こどもの歌', title:'月の光に', composer:'フランス民謡', feel:'やさしい',
     leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:120, lift:true, soft:true, gim:'sway',
     sec:{
       A:{m:'C4*2 C4 C4 D4 | E4*4 D4 | C4*2 E4 D4 D4 | C4*8', c:'C C,G7 C,G7 C'},
       B:{m:'D4*2 D4 D4 D4 | A3*4 A3 | D4*2 C4 B3 A3 | G3*8', c:'G D7 G,D7 G'}
     },
-    form:'A A B A | A A B A', coda:{chord:'C', beats:[0]} },
+    form:'A A B A | A A B A A A B A', coda:{chord:'C', beats:[0]} },
   { id:'london-bridge', cat:'こどもの歌', title:'ロンドン橋', composer:'イギリス民謡', feel:'かんたん',
     leads:['cl', 'fl', 'gl'], bpb:4, spb:2, tempo:132, lift:true, gim:'sway',
     sec:{
       A:{m:'G4*3 A4*1 G4*2 F4 | E4 F4 G4*4 | D4*2 E4 F4*4 | E4*2 F4 G4*4 | G4*3 A4*1 G4*2 F4 | E4 F4 G4*4 | D4*4 G4 | E4*2 C4*6', c:'C C G7 C C C G7 C'}
     },
-    form:'A A | A A', coda:{chord:'C', beats:[0,1,2]} },
+    form:'A A A | A A A A', coda:{chord:'C', beats:[0,1,2]} },
   { id:'chouchou', cat:'こどもの歌', title:'ちょうちょう', composer:'ドイツ民謡', feel:'かんたん',
     leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:126, lift:true, gim:'sway',
     sec:{
       A:{m:'G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 D4 E4 F4 | G4 G4 G4*4 | G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 E4 G4 G4 | E4*8 | D4*2 D4 D4 D4 | D4 E4 F4*4 | E4*2 E4 E4 E4 | E4 F4 G4*4 | G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 E4 G4 G4 | C4*8',
          c:'C G7 C C C G7 C C G7 G7 C C C G7 C C'}
     },
-    form:'A | A', coda:{chord:'C', beats:[0]} },
+    form:'A A | A A', coda:{chord:'C', beats:[0]} },
   { id:'kogitsune', cat:'こどもの歌', title:'こぎつね', composer:'ドイツ民謡', feel:'かんたん',
     leads:['cl', 'fl', 'gl'], bpb:4, spb:2, tempo:132, lift:true, gim:'snake',
     sec:{
       A:{m:'C4*2 D4 E4 F4 | G4*4 G4 | A4*2 F4 C5 A4 | G4*8 | A4*2 F4 C5 A4 | G4*8 | G4*2 F4 F4 F4 | F4 E4 E4 E4 | E4 D4 E4 D4 | C4 E4 G4*4 | G4*2 F4 F4 F4 | F4 E4 E4 E4 | E4 D4 E4 D4 | C4*8',
          c:'C C F C F C G7 C G7 C G7 C G7 C'}
     },
-    form:'A | A', coda:{chord:'C', beats:[0,1,2]} },
+    form:'A A | A A', coda:{chord:'C', beats:[0,1,2]} },
   { id:'frere-jacques', cat:'こどもの歌', title:'フレール・ジャック（グーチョキパー）', composer:'フランス民謡', feel:'かんたん',
     leads:['gl', 'fl', 'cl'], bpb:4, spb:2, tempo:132, lift:true, gim:'sway',
     sec:{
       A:{m:'C4*2 D4 E4 C4 | C4 D4 E4 C4 | E4 F4 G4*4 | E4*2 F4 G4*4 | G4*1 A4 G4 F4 E4*2 C4 | G4*1 A4 G4 F4 E4*2 C4 | C4 G3 C4*4 | C4*2 G3 C4*4', c:'C C C C C C C,G7 C,G7'}
     },
-    form:'A A | A A', coda:{chord:'C', beats:[0,1,2]} },
+    form:'A A A | A A A A', coda:{chord:'C', beats:[0,1,2]} },
   { id:'stars-and-stripes', cat:'マーチ・吹奏楽', title:'星条旗よ永遠なれ', composer:'スーザ', feel:'行進曲の王様',
     leads:['tp', 'fl', 'cl'], bpb:2, spb:4, tempo:120, gim:'snake',
     sec:{
-      S1:{m:'D#5*4 D5*3 D#5*1 C5*2 D#5*4 F5*2 F#5*2 G5*2 G#5*2 A5*2 A#5*2 r*2 A#4*4 G5*2 r*1 G5*1 G5*2 G5*2 G5*2 r*1 G5*1 G#5*2 G#5*2 F5*1 E5*1 F5*1 G5*1 F5*1 r*1 D#5*1 r*1 D#5*1 r*1 C5*1 r*1 D5*1 r*1 A#4*1 r*1', c:'Eb,Gm Cm,Fm7 Baug,B7 Bb Eb,G7 Cm7,Fm Gm7,F7 Bb,Bb7'},
-      S2:{m:'A#5*2 r*1 A#5*1 A#5*2 A#5*2 A#5*2 r*1 A#5*1 B5*2 B5*2 C6*1 B5*1 C6*1 D#6*1 D6*2 C6*2 B5*6 B5*2 A#5*2 r*1 A#5*1 D#6*1 r*2 C6*1 A#5*1 r*1 A5*1 r*1 A#5*1 r*1 G5*1 r*1 F5*2 A#4*1 A4*1 A#4*1 A4*1 A#4*2 F5*2 A#4*1 A4*1 A#4*1 A4*1 A#4*2', c:'Eb,Bb7 Eb,G Cm7 G Eb,Cm7 Eb Bb7 Bb7'},
-      S3:{m:'A#5*2 r*1 A#5*1 D#6*1 r*2 C6*1 A#5*1 r*1 A5*1 r*1 A#5*1 r*1 F#5*1 r*1 F5*2 A4*1 G4*1 A4*1 G4*1 A4*2 A#4*2 r*2 A#4*4 G5*2 r*1 G5*1 G5*2 G5*2 G5*2 r*1 G5*1 G#5*2 G#5*2 F5*1 E5*1 F5*1 G5*1 F5*1 r*1 D#5*1 r*1 D#5*1 r*1 C5*1 r*1 D5*1 r*1 A#4*1 r*1', c:'Eb,Cm7 Eb,Ebm F7 Bb Eb,G7 Cm7,Fm Gm7,F7 Bb,Bb7'},
-      S4:{m:'A#5*2 r*1 A#5*1 A#5*2 A#5*2 A#5*2 r*1 A#5*1 B5*2 B5*2 C6*1 B5*1 C6*1 D#6*1 D6*2 C6*2 B5*6 B5*2 A#5*2 r*1 A#5*1 D#6*1 r*2 C6*1 A#5*1 r*1 A5*1 r*1 A#5*1 r*1 G5*1 r*1 F5*2 A#4*1 A4*1 A#4*1 A4*1 A#4*2 F5*2 A#4*1 A4*1 A#4*1 A4*1 A#4*2', c:'Eb,Bb7 Eb,G Cm7 G Eb,Cm7 Eb Bb7 Bb7'},
-      S5:{m:'A#5*2 r*1 A#5*1 D#6*1 r*2 C6*1 A#5*1 r*1 A5*1 r*1 A#5*1 r*1 F#5*1 r*1 F5*2 A4*1 G4*1 A4*1 G4*1 A4*2 A#4*2 r*2 A#5*3 G#5*1 G5*4 C6*3 A#5*1 D5*4 C5*4 A#4*4 G#5*4 G5*4 F5*3 G5*1', c:'Eb,Cm7 Eb,Ebm F7 Bb,Bb7 Eb,Cm7 Bb7,Cm7 Bb7,Ab Eb,Gm7'},
-      S6:{m:'G#5*2 C6*4 D#6*2 F6*4 D#6*4 G5*8 F5*4 A#5*3 G#5*1 G5*4 C6*3 A#5*1 D5*4 C5*4 A#4*4 G#5*4 G5*4 F5*3 G5*1', c:'Ab F7,Adim Eb Bb7 Eb,Cm7 Bb7,Cm7 Bb7,Ab Eb,Bbm'},
-      S7:{m:'G#5*2 C6*2 F6*3 D#6*1 G5*2 A#5*2 D#5*3 G5*1 F5*8 D#5*2 r*2 A#5*3 G#5*1 G5*4 C6*3 A#5*1 D5*4 C5*4 A#4*4 G#5*4 G5*4 F5*3 G5*1', c:'Ab,Fdim Eb Bb7 Eb,Bb7 Eb,Cm7 Bb7,Cm7 Bb7,Ab Eb,Gm7'},
-      S8:{m:'G#5*2 C6*4 D#6*2 F6*4 D#6*4 G5*8 F5*4 A#5*3 G#5*1 G5*4 C6*3 A#5*1 D5*4 C5*4 A#4*4 G#5*4 G5*4 F5*3 G5*1', c:'Ab F7,Adim Eb Bb7 Eb,Cm7 Bb7,Cm7 Bb7,Ab Eb,Bbm'},
-      S9:{m:'G#5*2 C6*2 F6*3 D#6*1 G5*2 A#5*2 D#5*3 G5*1 F5*8 D#5*2 r*2 D#5*4', c:'Ab,Fdim Eb Bb7 Eb'}
+      S1:{m:'D#5*4 D5*3 D#5*1 C5*2 D#5*4 F5*2 F#5*2 G5*2 G#5*2 A5*2 A#5*2 r*2 A#4*4 G5*2 r*1 G5*1 G5*2 G5*2 G5*2 r*1 G5*1 G#5*2 G#5*2 F5*1 E5*1 F5*1 G5*1 F5*1 r*1 D#5*1 r*1 D#5*1 r*1 C5*1 r*1 D5*1 r*1 A#4*1 r*1', c:'Eb,Dm Cm,Fm7 Baug,B7 Bb,Bbm Eb,G7 Cm,Fm Gm7,F7 Bb,Bb7'},
+      S2:{m:'A#5*2 r*1 A#5*1 A#5*2 A#5*2 A#5*2 r*1 A#5*1 B5*2 B5*2 C6*1 B5*1 C6*1 D#6*1 D6*2 C6*2 B5*6 B5*2 A#5*2 r*1 A#5*1 D#6*1 r*2 C6*1 A#5*1 r*1 A5*1 r*1 A#5*1 r*1 G5*1 r*1 F5*2 A#4*1 A4*1 A#4*1 A4*1 A#4*2 F5*2 A#4*1 A4*1 A#4*1 A4*1 A#4*2', c:'Eb,Bbm7 Eb,G Cm G Eb,Cm7 Eb Bb7,Bbm7 Bb7,Bbm7'},
+      S3:{m:'A#5*2 r*1 A#5*1 D#6*1 r*2 C6*1 A#5*1 r*1 A5*1 r*1 A#5*1 r*1 F#5*1 r*1 F5*2 A4*1 G4*1 A4*1 G4*1 A4*2 A#4*2 r*2 A#4*4 G5*2 r*1 G5*1 G5*2 G5*2 G5*2 r*1 G5*1 G#5*2 G#5*2 F5*1 E5*1 F5*1 G5*1 F5*1 r*1 D#5*1 r*1 D#5*1 r*1 C5*1 r*1 D5*1 r*1 A#4*1 r*1', c:'Eb,Cm7 Eb,Ebm F7 Bb Eb,G7 Cm,Fm Gm7,F7 Bb,Bb7'},
+      S4:{m:'A#5*2 r*1 A#5*1 D#6*1 r*2 C6*1 A#5*1 r*1 A5*1 r*1 A#5*1 r*1 F#5*1 r*1 F5*2 A4*1 G4*1 A4*1 G4*1 A4*2 A#4*2 r*2 A#5*3 G#5*1 G5*4 C6*3 A#5*1 D5*4 C5*4 A#4*4 G#5*4 G5*4 F5*3 G5*1', c:'Eb,Cm7 Eb,Ebm F7 Bb,Bb7 Eb,Cm7 Bb7,Cm7 Bb7,Ab Eb,Gm7'},
+      S5:{m:'G#5*2 C6*4 D#6*2 F6*4 D#6*4 G5*8 F5*4 A#5*3 G#5*1 G5*4 C6*3 A#5*1 D5*4 C5*4 A#4*4 G#5*4 G5*4 F5*3 G5*1', c:'Ab F7,Adim Eb Bb7 Eb,Cm7 Bb7,Cm7 Bb7,Ab Eb,Bbm'},
+      S6:{m:'G#5*2 C6*2 F6*3 D#6*1 G5*2 A#5*2 D#5*3 G5*1 F5*8 D#5*2 r*2 A#5*3 G#5*1 G5*4 C6*3 A#5*1 D5*4 C5*4 A#4*4 G#5*4 G5*4 F5*3 G5*1', c:'Ab,Fdim Eb Bb7 Eb,Bb7 Eb,Cm7 Bb7,Cm7 Bb7,Ab Eb,Gm7'},
+      S7:{m:'G#5*2 C6*2 F6*3 D#6*1 G5*2 A#5*2 D#5*3 G5*1 F5*8 D#5*2 r*2 D#5*4 D#5*4 C#5*2 C5*2 C5*4 B4*2 C5*2 C5*12 B4*2 C5*2', c:'Ab,Fdim Eb Bb7 Eb Ab Ab Ab Ab'},
+      S8:{m:'C5*4 B4*2 C5*2 D#5*4 C5*3 D#5*1 C#5*8 A#4*4 A#4*4 A#4*4 A4*2 A#4*2 A#4*4 A4*2 A#4*2 C#5*12 C5*2 A#4*2', c:'Ab Ab Eb7 Eb7 Eb7 Eb7 Eb7 Eb7'},
+      S9:{m:'C5*2 D#5*6 F5*6 F5*2 A#4*12 D#5*4 D#5*4 C#5*2 C5*2 C5*4 B4*2 C5*2 C5*12 B4*2 C5*2', c:'Ab C#,Bbm7 Eb Eb Ab Ab Ab Ab'},
+      S10:{m:'C5*4 B4*2 C5*2 C#5*2 C5*2 A#4*3 G5*1 A#4*8 G#4*4 G#4*4 G#4*4 G4*2 G#4*2 B4*4 A#4*2 G#4*2 G#5*10 G#4*2 A#4*2 C5*2', c:'C7 C7 Bbm,Cm7 Fm C#m,Bbm7 E,Abm Ab Ab,Cm7'},
+      S11:{m:'D#5*1 r*1 G#4*2 A#4*2 C5*2 D#5*1 r*1 D#4*2 F4*2 C5*2 A#4*8 G#4*2 r*18 F5*2 E5*2 r*4 F5*2 G5*2 E5*4 r*4', c:'Ab,Cm7 Ab,Fm7 Eb7 Ab Ab,Eb E E,Bbm C7,Cm'},
+      S12:{m:'r*12 G#5*2 G5*2 r*4 G#5*2 A#5*2 G5*4 D#4*1 G4*1 A#4*1 C#5*1 E5*3 E5*1 E5*1 r*1 E5*1 r*1 E5*1 r*1 D#5*1 r*1 D5*1 r*1 C#5*1 r*1 C5*2 B4*2 A#4*2 A4*2 G#4*2 F#4*2 F4*1 A4*1 C5*1 D#5*1', c:'Ab,Eb Gm Gm,C#m Eb,Eb7 E Eb,C# Ab,Eb F#,F7'},
+      S13:{m:'F#5*3 F#5*1 F#5*1 r*1 F#5*1 r*1 F#5*1 r*1 F5*1 r*1 E5*1 r*1 D#5*1 r*1 D5*1 r*1 C#5*1 r*1 C5*1 r*1 B4*1 r*1 A#4*1 r*1 G#4*1 r*1 G4*1 A#4*1 D#5*1 G5*1 A#5*3 A#5*1 A#5*1 r*1 A#5*1 r*1 A#5*2 A#5*2 G4*1 A#4*1 D#5*1 G5*1 A#5*3 A#5*1 A#5*1 r*1 A#5*1 r*1 A#5*2 A#5*2 G4*1 A#4*1 D#5*1 G5*1', c:'F# F7,Eb C#,Ab Ab,Eb Bbm7 Eb7,Eb Bbm7 Eb7,Eb'},
+      S14:{m:'A#5*3 A#5*1 A5*3 A5*1 G#5*3 G#5*1 G5*3 G5*1 F#5*3 F#5*1 F5*3 F5*1 E5*2 D#5*2 F5*2 D#5*2 D#6*4 C#6*2 C6*2 C6*4 B5*2 C6*2 C6*12 B5*2 C6*2', c:'Bbm,Am Ab,Gm F#,Fm Eb,Fm Ab Ab Ab Ab'},
+      S15:{m:'C6*4 B5*2 C6*2 D#6*4 C6*3 D#6*1 C#6*8 A#5*4 A#5*4 A#5*4 A5*2 A#5*2 A#5*4 A5*2 A#5*2 C#6*12 C6*2 A#5*2', c:'Ab Ab Eb7 Eb7 Eb7 Eb7 Eb7 Eb7,Cm7'},
+      S16:{m:'C6*2 D#6*6 F6*6 F6*2 A#5*12 D#6*4 D#6*4 C#6*2 C6*2 C6*4 B5*2 C6*2 C6*12 B5*2 C6*2', c:'Ab C#,Bbm7 Eb Eb Ab Ab Ab Ab'},
+      S17:{m:'C6*4 B5*2 C6*2 C#6*2 C6*2 A#5*3 G6*1 A#5*8 G#5*4 G#5*4 G#5*4 G5*2 G#5*2 B5*4 A#5*2 G#5*2 G#6*10 G#5*2 A#5*2 C6*2', c:'C7 C7 Bbm,Cm7 Fm C#m,Bbm7 E,Abm Ab Ab,Cm7'},
+      S18:{m:'D#6*1 r*1 G#5*2 A#5*2 C6*2 D#6*1 r*1 D#5*2 F5*2 C6*2 A#5*8 G#5*2 r*18 F5*2 E5*2 r*4 F5*2 G5*2 E5*4 r*4', c:'Ab,Cm7 Ab,Fm7 Eb7 Ab Ab,Eb E E,Bbm C7,Cm'},
+      S19:{m:'D#6*1 r*1 G#5*2 A#5*2 C6*2 D#6*1 r*1 D#5*2 F5*2 C6*2 A#5*8 G#5*2 r*2 G#5*2 r*2', c:'Ab,Cm7 Ab,Fm7 Eb7 Ab'}
     },
-    form:'S1 S2 S3 S4 | S5 S6 S7 S8 S9', coda:{chord:'Eb', beats:[0]} },
+    form:'S1 S2 S3 S2 S4 S5 S6 S5 S7 S8 S9 S10 S11 | S12 S13 S14 S15 S16 S17 S18 S12 S13 S14 S15 S16 S17 S19', coda:{chord:'Ab', beats:[0]} },
   { id:'washington-post', cat:'マーチ・吹奏楽', title:'ワシントン・ポスト', composer:'スーザ', feel:'はずむ6拍子の行進曲',
     leads:['tp', 'cl', 'fl'], bpb:2, spb:6, stab:4, tempo:120, gim:'sway',
     sec:{
-      S1:{m:'D5*4 D#5*2 E5*10 D#5*2 D5*4 C#5*2 D5*4 D#5*2 E5*10 D#5*2 D5*4 C#5*2 D5*4 D#5*2 E5*4 D#5*2 D5*4 C#5*2 C5*4 B4*2 A4*4 r*2 D5*4 r*6 D4*2 D4*2 C#4*2 D4*2', c:'D,Em Em,G D,Em Em,G D,Em G,C Am,D D,G'},
-      S2:{m:'E4*2 r*4 E4*6 F#4*2 r*4 F#4*6 A4*2 r*4 G4*10 G4*2 G4*2 F#4*2 E4*2 D4*2 r*2 D#4*2 E4*2 r*2 D#4*2 D4*4 D4*2 D4*2 D4*2 D4*2 D4*2 r*2 D#4*2 E4*2 r*2 D#4*2 D4*4 D4*2 D4*2 C#4*2 D4*2', c:'Am D7 G G,Em7 D7 D7,D G,Em7 G'},
+      S1:{m:'D5*4 D#5*2 E5*10 D#5*2 D5*4 C#5*2 D5*4 D#5*2 E5*10 D#5*2 D5*4 C#5*2 D5*4 D#5*2 E5*4 D#5*2 D5*4 C#5*2 C5*4 B4*2 A4*4 r*2 D5*4 r*6 D4*2 D4*2 C#4*2 D4*2', c:'D,Em C,G D,Em C,G D,C G,C Am,D D,G'},
+      S2:{m:'E4*2 r*4 E4*6 F#4*2 r*4 F#4*6 A4*2 r*4 G4*10 G4*2 G4*2 F#4*2 E4*2 D4*2 r*2 D#4*2 E4*2 r*2 D#4*2 D4*4 D4*2 D4*2 D4*2 D4*2 D4*2 r*2 D#4*2 E4*2 r*2 D#4*2 D4*4 D4*2 D4*2 C#4*2 D4*2', c:'Am7 D7 G G,Em7 D7 D7,D G,Em7 G'},
       S3:{m:'E4*2 r*4 E4*6 F#4*2 r*4 F#4*6 A4*2 r*4 G4*10 G4*2 G4*2 F#4*2 G4*2 F#4*4 F#4*2 F#4*2 G4*2 G#4*2 A4*4 A4*2 A4*2 B4*2 C#5*2 D5*2 r*2 C#5*2 D5*2 r*2 C#5*2 D5*4 D4*2 D4*2 C#4*2 D4*2', c:'A7 D7 Bm7,G Gm D Am7,A7 D D,G'},
-      S4:{m:'E4*2 r*4 E4*6 F#4*2 r*4 F#4*6 A4*2 r*4 G4*10 G4*2 G4*2 F#4*2 E4*2 D4*2 r*2 D#4*2 E4*2 r*2 D#4*2 D4*4 D4*2 D4*2 D4*2 D4*2 D4*2 r*2 D#4*2 E4*2 r*2 D#4*2 D4*4 D4*2 D4*2 C#4*2 D4*2', c:'Am D7 G G,Em7 D7 D7,D G,Em7 G'},
-      S5:{m:'E4*2 r*4 E4*6 F#4*2 r*4 F#4*6 A4*2 r*4 G4*10 G4*2 G4*2 F#4*2 G4*2 F#4*4 F#4*2 F#4*2 G4*2 G#4*2 A4*4 A4*2 A4*2 B4*2 C#5*2 D5*2 r*2 C#5*2 D5*2 r*2 C#5*2 D5*4 D4*2 D4*4 D4*2', c:'A7 D7 Bm7,G Gm D Am7,A7 D D'},
-      S6:{m:'D4*6 F#4*4 A4*2 E5*6 E5*6 E5*16 D5*2 D5*2 B4*2 D5*2 E5*16 C5*2 C5*2 A4*2 C5*2 E5*16 D5*2 B4*4 G4*2', c:'D7 F#m7,Em7 Em7 Em7,G F#m7,Em7 Am,D7 Em7 Em7,G'},
-      S7:{m:'D4*6 F#4*4 A4*2 E5*6 E5*6 E5*16 D5*2 D5*2 B4*2 D5*2 G5*6 G4*4 A4*2 B4*6 G4*6 A4*12 G4*4 G4*2 G4*2 F#4*2 E4*2', c:'D7 F#m7,Em7 Em7 Em7,G Eb G D7 G,Em7'},
-      S8:{m:'D4*6 F#4*4 A4*2 E5*6 E5*6 E5*16 D5*2 D5*2 B4*2 D5*2 E5*16 C5*2 C5*2 A4*2 C5*2 E5*16 D5*2 B4*4 G4*2', c:'D7 F#m7,Em7 Em7 Em7,G F#m7,Em7 Am,D7 Em7 Em7,G'},
-      S9:{m:'D4*6 F#4*4 A4*2 E5*6 E5*6 E5*16 D5*2 D5*2 B4*2 D5*2 G5*6 G4*4 A4*2 B4*6 G4*6', c:'D7 F#m7,Em7 Em7 Em7,G Eb G'}
+      S4:{m:'E4*2 r*4 E4*6 F#4*2 r*4 F#4*6 A4*2 r*4 G4*10 G4*2 G4*2 F#4*2 G4*2 F#4*4 F#4*2 F#4*2 G4*2 G#4*2 A4*4 A4*2 A4*2 B4*2 C#5*2 D5*2 r*2 C#5*2 D5*2 r*2 C#5*2 D5*4 D4*2 D4*4 D4*2', c:'A7 D7 Bm7,G Gm D Am7,A7 D D'},
+      S5:{m:'D4*6 F#4*4 A4*2 E5*6 E5*6 E5*16 D5*2 D5*2 B4*2 D5*2 E5*16 C5*2 C5*2 A4*2 C5*2 E5*16 D5*2 B4*4 G4*2', c:'D7 F#m7,Em7 Em7 Em7,G F#m7,Em7 Am7,D7 Em7 Em7,G'},
+      S6:{m:'D4*6 F#4*4 A4*2 E5*6 E5*6 E5*16 D5*2 D5*2 B4*2 D5*2 G5*6 G4*4 A4*2 B4*6 G4*6 A4*12 G4*4 G4*2 G4*2 F#4*2 E4*2', c:'D7 F#m7,Em7 Em7 Em7,G Eb G D7 G,Em'},
+      S7:{m:'D4*6 F#4*4 A4*2 E5*6 E5*6 E5*16 D5*2 D5*2 B4*2 D5*2 G5*6 G4*4 A4*2 B4*6 G4*6 A4*12 G4*4 G3*2 F#3*4 G3*2', c:'D7 F#m7,Em7 Em7 Em7,G Eb G D7 G,F#m'},
+      S8:{m:'E3*2 r*2 G3*2 F#3*4 G3*2 F3*6 B2*6 C3*6 D3*6 E3*4 G3*2 F#3*4 G3*2 E3*1 r*1 G3*1 r*1 C4*1 r*1 E4*1 r*1 C4*1 r*1 G3*1 r*1 F3*6 B2*6 G3*16 G3*2 F#3*4 G3*2', c:'C,Em G7 C,G7 C,Em C G7 C C'},
+      S9:{m:'A3*2 r*2 A3*2 G#3*4 A3*2 A3*2 r*2 A3*2 G#3*4 A3*2 A3*6 F4*6 E4*4 C#4*2 D4*4 A3*2 G3*2 r*2 G3*2 F#3*4 G3*2 A3*2 r*2 A3*2 B3*2 r*2 G3*2 C4*4 r*12 G3*2 F#3*4 G3*2', c:'F,Am7 A7 Dm A7,Dm C Am7,G7 C,F#m G,F#m'},
+      S10:{m:'A3*2 r*2 A3*2 G#3*4 A3*2 A3*2 r*2 A3*2 G#3*4 A3*2 A3*6 F4*6 E4*4 C#4*2 D4*4 A3*2 G3*2 r*2 G3*2 F#3*4 G3*2 A3*2 r*2 A3*2 B3*2 r*2 G3*2 C4*4 r*12 G5*2 F#5*4 G5*2', c:'F,Am7 A7 Dm A7,Dm C Am7,G7 C,F#m G,F#m'},
+      S11:{m:'G4*4 r*12 G5*2 F#5*4 G5*2 G4*4 r*12 G5*2 F#5*4 G5*2 G4*4 G4*2 G#4*4 G#4*2 A4*4 A4*2 A#4*4 A#4*2 B4*4 r*2 G5*4 r*6 G5*2 F#5*4 G5*2', c:'G,F#m G,F#m G,F#m G,F#m G,Ab Am,Bb Bm,G G,F#m'},
+      S12:{m:'E5*2 r*2 G5*2 F#5*4 G5*2 F5*6 B4*6 C5*6 D5*6 E5*4 G5*2 F#5*4 G5*2 E4*1 r*1 G4*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 r*1 G4*1 r*1 F5*6 B4*6 G5*16 G5*2 F#5*4 G5*2', c:'C G7 C,G7 C C G7 C C'},
+      S13:{m:'A5*2 r*2 A5*2 G#5*4 A5*2 A5*2 r*2 A5*2 G#5*4 A5*2 A5*6 F6*6 E6*2 r*2 C#6*2 D6*2 r*2 A5*2 G5*2 r*2 G5*2 F#5*4 G5*2 A5*2 r*2 A5*2 B5*2 r*2 G5*2 C6*2 r*14 G5*2 F#5*4 G5*2', c:'F,Am7 A7 Dm A7,Dm C D7,G7 C,F#m G,F#m'},
+      S14:{m:'A5*2 r*2 A5*2 G#5*4 A5*2 A5*2 r*2 A5*2 G#5*4 A5*2 A5*6 F6*6 E6*2 r*2 C#6*2 D6*2 r*2 A5*2 G5*2 r*2 G5*2 F#5*4 G5*2 A5*2 r*2 A5*2 B5*2 r*2 G5*2 C6*4 r*6 B4*2 C5*4 r*2 C5*4 r*2', c:'F,Am7 A7 Dm A7,Dm C D7,G7 C,Bm C'}
     },
-    form:'S1 S2 S3 S4 | S5 S6 S7 S8 S9', coda:{chord:'G', beats:[0]} },
+    form:'S1 S2 S3 S2 S4 S5 S6 S5 S7 | S8 S9 S8 S10 S11 S12 S13 S11 S12 S14', coda:{chord:'C', beats:[0]} },
   { id:'liberty-bell', cat:'マーチ・吹奏楽', title:'自由の鐘', composer:'スーザ', feel:'6拍子の行進曲',
     leads:['tp', 'cl', 'fl'], bpb:2, spb:6, stab:4, tempo:120, gim:'sway',
     sec:{
-      S1:{m:'F5*4 E5*2 D5*4 C#5*2 C5*4 B4*2 A#4*4 A4*2 G4*1 r*1 A4*1 r*1 A#4*1 r*1 A4*4 G4*2 C4*4 r*6 C5*2 A4*2 r*2 A4*2 A4*2 G#4*2 A4*2 F5*2 r*2 C5*2 C5*2 r*2 A4*2 A#4*4 A#4*2 A#4*4 C5*2 D5*10 A#4*2', c:'F,Dm F,Gm Gm7,F C F F Edim,Gm7 Em7,C7'},
-      S2:{m:'G4*2 r*2 G4*2 G4*2 F#4*2 G4*2 E5*2 r*2 D5*2 D5*2 r*2 A#4*2 A4*2 r*2 A4*2 A4*2 r*2 A#4*2 C5*10 C5*2 A4*2 r*2 A4*2 A4*2 G#4*2 A4*2 A5*2 r*2 F5*2 F5*2 r*2 C5*2 B4*2 r*2 G5*2 G5*2 r*2 G5*2 G5*10 F5*2', c:'C7 C7 F,Am7 F,Dm7 F F Em7,G7 G7'},
-      S3:{m:'E5*2 r*2 G5*2 G5*2 F#5*2 G5*2 D5*2 r*2 G5*2 G5*2 F#5*2 G5*2 C5*2 r*2 B4*2 C5*2 r*2 B4*2 C5*6 C5*6 A4*2 r*2 A4*2 A4*2 G#4*2 A4*2 F5*2 r*2 C5*2 C5*2 r*2 A4*2 A#4*4 A#4*2 A#4*4 C5*2 D5*10 A#4*2', c:'C G7 C C F F Edim,Gm7 Em7,C7'},
-      S4:{m:'G4*2 r*2 G4*2 G4*2 F#4*2 G4*2 E5*2 r*2 D5*2 D5*2 r*2 A#4*2 A4*2 r*2 A4*2 A4*2 r*2 A#4*2 C5*10 C5*2 A4*2 r*2 A4*2 A4*2 G#4*2 A4*2 A5*2 r*2 F5*2 F5*2 r*2 C5*2 B4*2 r*2 G5*2 G5*2 r*2 G5*2 G5*10 F5*2', c:'C7 C7 F,Am7 F,Dm7 F F Em7,G7 G7'},
-      S5:{m:'E5*2 r*2 G5*2 G5*2 F#5*2 G5*2 D5*2 r*2 G5*2 G5*2 F#5*2 G5*2 C5*2 r*2 B4*2 C5*2 r*2 B4*2 C5*6 A#4*6 A4*2 G#4*2 A4*2 D5*4 C5*2 A4*6 F4*6 D4*6 G4*6 F4*10 F4*2', c:'C G7 C C,Bb F,Dm7 F Bb,C7 F'},
-      S6:{m:'G4*2 A4*2 A#4*2 E5*4 D5*2 C5*6 F5*6 E5*6 D5*6 C5*10 C5*2 D5*2 r*2 D5*2 E5*1 r*1 C#5*2 D5*2 E5*6 E5*6 F5*4 F5*2 A5*1 r*1 F5*2 G5*2 A5*10 A5*2', c:'C7 F,Fm C,G7 C Bb A7 Dm,Gm7 A7'},
-      S7:{m:'A5*1 r*5 D5*2 r*2 A#4*2 A4*6 F4*6 G4*6 E4*6 F4*10 C5*2 A4*2 G#4*2 A4*2 D5*4 C5*2 A4*6 F4*6 D4*6 G4*6 F4*10 F4*2', c:'Gm7 F C7 F F,Dm7 F Bb,C7 F'},
-      S8:{m:'G4*2 A4*2 A#4*2 E5*4 D5*2 C5*6 F5*6 E5*6 D5*6 C5*10 C5*2 D5*2 r*2 D5*2 E5*1 r*1 C#5*2 D5*2 E5*6 E5*6 F5*4 F5*2 A5*1 r*1 F5*2 G5*2 A5*10 A5*2', c:'C7 F,Fm C,G7 C Bb A7 Dm,Gm7 A7'},
-      S9:{m:'A5*1 r*5 D5*2 r*2 A#4*2 A4*6 F4*6 G4*6 E4*6 F4*10 F4*2 D5*6 D#5*6 E5*6 F5*6', c:'Gm7 F C7 F Bb,Cm7 Bbdim,Gm7'}
+      S1:{m:'F5*4 E5*2 D5*4 C#5*2 C5*4 B4*2 A#4*4 A4*2 G4*1 r*1 A4*1 r*1 A#4*1 r*1 A4*4 G4*2 C4*4 r*6 C5*2 A4*2 r*2 A4*2 A4*2 G#4*2 A4*2 F5*2 r*2 C5*2 C5*2 r*2 A4*2 A#4*4 A#4*2 A#4*4 C5*2 D5*10 A#4*2', c:'Bb F,Bb Gm7,Dm Cm F F Edim,Gm7 Em7,Cm7'},
+      S2:{m:'G4*2 r*2 G4*2 G4*2 F#4*2 G4*2 E5*2 r*2 D5*2 D5*2 r*2 A#4*2 A4*2 r*2 A4*2 A4*2 r*2 A#4*2 C5*10 C5*2 A4*2 r*2 A4*2 A4*2 G#4*2 A4*2 A5*2 r*2 F5*2 F5*2 r*2 C5*2 B4*2 r*2 G5*2 G5*2 r*2 G5*2 G5*10 F5*2', c:'C7 C7,Cm7 F,Am7 F,Dm7 F F Em7,G7 G7'},
+      S3:{m:'E5*2 r*2 G5*2 G5*2 F#5*2 G5*2 D5*2 r*2 G5*2 G5*2 F#5*2 G5*2 C5*2 r*2 B4*2 C5*2 r*2 B4*2 C5*6 C5*6 A4*2 r*2 A4*2 A4*2 G#4*2 A4*2 F5*2 r*2 C5*2 C5*2 r*2 A4*2 A#4*4 A#4*2 A#4*4 C5*2 D5*10 A#4*2', c:'C7 G7 C7 C7 F F Edim,Gm7 Em7,Cm7'},
+      S4:{m:'E5*2 r*2 G5*2 G5*2 F#5*2 G5*2 D5*2 r*2 G5*2 G5*2 F#5*2 G5*2 C5*2 r*2 B4*2 C5*2 r*2 B4*2 C5*6 A#4*6 A4*2 G#4*2 A4*2 D5*4 C5*2 A4*6 F4*6 D4*6 G4*6 F4*10 F4*2', c:'C7 G7 C7 C7,Bb F,Dm7 F Bb,C7 F'},
+      S5:{m:'G4*2 A4*2 A#4*2 E5*4 D5*2 C5*6 F5*6 E5*6 D5*6 C5*10 C5*2 D5*2 r*2 D5*2 E5*1 r*1 C#5*2 D5*2 E5*6 E5*6 F5*4 F5*2 A5*1 r*1 F5*2 G5*2 A5*10 A5*2', c:'C7 F,Fm C7,G7 C7 Bb A,A7 Dm,Gm7 A'},
+      S6:{m:'A5*1 r*5 D5*2 r*2 A#4*2 A4*6 F4*6 G4*6 E4*6 F4*10 C5*2 A4*2 G#4*2 A4*2 D5*4 C5*2 A4*6 F4*6 D4*6 G4*6 F4*10 F4*2', c:'Gm7 F C7 F F,Dm7 F Bb,C7 F'},
+      S7:{m:'A5*1 r*5 D5*2 r*2 A#4*2 A4*6 F4*6 G4*6 E4*6 F4*10 F4*2 D5*6 D#5*6 E5*6 F5*6 D6*2 r*2 D6*2 D6*2 r*2 C#6*2 D6*10 F4*2', c:'Gm7 F C7 F Bb,Cm7 Bbdim,Bb Bb Bb'},
+      S8:{m:'D5*6 D#5*6 E5*6 F5*6 D#6*2 r*2 D#6*2 D#6*2 r*2 D6*2 D#6*10 D5*2 C5*6 B4*6 C5*4 F4*2 E4*4 F4*2 D5*6 C#5*6 D5*4 F4*2 E4*4 F4*2', c:'Bb,Cm7 Bbdim,Bb F7,Dm7 F7 F7,Fdim F Bb,Bbdim Bb'},
+      S9:{m:'A4*6 C5*6 A#4*4 C5*2 G4*4 A#4*2 A4*4 A#4*2 G4*4 A4*2 F4*4 G4*2 D#4*4 F4*2 D5*6 D#5*6 E5*6 F5*6 D6*2 r*2 D6*2 D6*2 r*2 C#6*2 D6*10 F4*2', c:'F C7 F7,Gm7 F7 Bb,Cm7 Bbdim,Bb Bb Bb'},
+      S10:{m:'G4*6 D#5*6 D5*4 A#4*2 C5*4 A4*2 A#4*12 A#4*4 r*12 D#5*2 D#5*2 D5*2 C5*2 A#4*6 r*10 D#5*1 r*1 D#5*1 r*1 D5*1 r*1 C5*1 r*1 A#4*4 r*8', c:'Eb,Cm7 Gm7,F7 Bb Bb,Gm7 Ebdim Gm7 Ebm,Ebdim Gm7'},
+      S11:{m:'r*4 D#5*2 D#5*2 D5*2 C5*2 A#4*4 A#4*2 C5*2 A#4*2 C5*2 D5*4 r*2 D6*4 r*2 D7*4 r*12 G5*1 r*1 G5*1 r*1 F5*1 r*1 D#5*1 r*1 D5*4 r*12 G5*2 G5*2 F5*2 D#5*2 D5*4 r*8', c:'Ebdim Gm7,Cm7 D D,Bb Am7,F7 Bb Am7,F7 Bb'},
+      S12:{m:'r*4 G5*2 G5*2 F5*2 D#5*2 D5*4 D5*2 E5*2 D5*2 E5*2 F5*4 r*2 F6*4 r*2 F7*4 r*18 E5*2 F5*4 C6*2 F6*6 r*10 E5*2 F5*4 C6*2 F6*6', c:'Am7,F7 Bb,F#7 F F F#,F#7 F F#,F#7 F'},
+      S13:{m:'E5*12 F5*12 F#5*12 F5*6 D#5*6 D5*6 D#5*6 E5*6 F5*6 D6*2 r*2 D6*2 D6*2 r*2 C#6*2 D6*10 F5*2', c:'Bbdim,F#7 Bb Cdim F7,Eb Bb,Cm7 Bbdim,Bb Bb Bb'},
+      S14:{m:'D5*6 D#5*6 E5*6 F5*6 D#6*2 r*2 D#6*2 D#6*2 r*2 D6*2 D#6*10 D6*2 C6*6 B5*6 C6*4 F5*2 E5*4 F5*2 D6*6 C#6*6 D6*4 F5*2 E5*4 F5*2', c:'Bb,Cm7 Bbdim,Bb F7,Ab F7,Adim F7,Fdim F,Em Bb,Bbdim Bb,Em'},
+      S15:{m:'A5*6 C6*6 A#5*4 C6*2 G5*4 A#5*2 A5*4 A#5*2 G5*4 A5*2 F5*4 G5*2 D#5*4 F5*2 D5*6 D#5*6 E5*6 F5*6 D6*2 r*2 D6*2 D6*2 r*2 C#6*2 D6*10 F5*2', c:'F C7 F7,Gm7 F7 Bb,Cm7 Bbdim,Bb Bb Bb'},
+      S16:{m:'G5*6 D#6*6 D6*4 A#5*2 C6*4 A5*2 A#5*16 r*12 D#5*2 D#5*2 D5*2 C5*2 A#4*6 r*10 D#5*1 r*1 D#5*1 r*1 D5*1 r*1 C5*1 r*1 A#4*4 r*8', c:'Eb,Cm7 Bb,F7 Bb Bb,Gm7 Ebdim Gm7 Ebm,Ebdim Gm7'},
+      S17:{m:'G5*6 D#6*6 D6*4 A#5*2 C6*4 A5*2 A#5*16 r*2 A#5*4 r*2', c:'Eb,Cm7 Bb,F7 Bb Bb'}
     },
-    form:'S1 S2 S3 S4 | S5 S6 S7 S8 S9', coda:{chord:'Gm7', beats:[0]} },
+    form:'S1 S2 S3 S2 S4 S5 S6 S5 S7 S8 S9 S8 S10 | S11 S12 S13 S14 S15 S14 S16 S11 S12 S13 S14 S15 S14 S17', coda:{chord:'Bb', beats:[0]} },
   { id:'el-capitan', cat:'マーチ・吹奏楽', title:'エル・カピタン', composer:'スーザ', feel:'6拍子の行進曲',
     leads:['tp', 'cl', 'fl'], bpb:2, spb:6, stab:4, tempo:120, gim:'snake',
     sec:{
-      S1:{m:'E5*1 r*1 D5*1 r*1 C5*1 r*1 D#5*4 C5*2 G5*4 F#5*2 G5*4 F5*2 E5*2 D5*2 C5*2 B4*4 C5*2 D5*4 r*2 G5*4 G4*2 C5*2 r*4 D5*6 E5*2 r*2 C5*2 E5*2 r*2 E5*2 G5*2 r*2 C5*2 E5*2 D5*2 C5*2 F5*2 r*2 F5*2 F5*2 r*2 F5*2', c:'C,Cm C C,Em Dm,G C,Em7 C C G7'},
-      S2:{m:'D5*2 r*4 E5*6 F5*2 r*2 D5*2 F5*2 r*2 F5*2 G5*2 r*2 F5*2 D5*2 C5*2 B4*2 E5*2 r*2 E5*2 E5*4 E5*2 A5*2 r*4 C5*6 B4*6 A4*6 A5*2 r*4 C5*6 B4*6 A4*6', c:'G7,C G7,F G7 C Am7 E,Am7 Am7 E,Am7'},
-      S3:{m:'A5*2 r*4 E5*6 D5*6 C5*6 B4*6 A4*6 G4*10 G4*2 A5*6 B5*6 C6*6 E6*6 G6*16 E5*1 r*1 E5*1 r*1 D5*1 r*1 C5*1 r*1', c:'Am7 E7,Am7 G,Am7 G F,G7 C,Am7 C C'},
-      S4:{m:'B4*1 r*3 G4*2 B4*2 r*2 G4*2 B4*4 F5*1 r*1 F5*1 r*1 E5*1 r*1 D5*1 r*1 E5*1 r*3 C5*1 r*1 E5*1 r*3 C5*1 r*1 E5*6 G5*6 A5*6 B5*6 C6*6 E6*6 A6*16 C5*2 C5*2 D5*2 D#5*2', c:'G7 G7 C C F,G7 C,Am7 Dm7 Dm7,F#dim'},
-      S5:{m:'E5*2 r*2 C5*2 E5*2 r*2 C5*2 D5*2 r*4 G5*6 C5*2 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*2 G5*1 r*1 G5*1 r*1 G5*1 r*1 G5*2 G5*2 A5*6 B5*6 C6*6 E6*6 G6*16 E5*1 r*1 E5*1 r*1 D5*1 r*1 C5*1 r*1', c:'C Dm7,G7 C,C#m Em7,G F,G7 C,Am7 C C'},
-      S6:{m:'B4*2 r*2 G4*2 B4*1 r*3 G4*2 B4*4 F5*1 r*1 F5*1 r*1 E5*1 r*1 D5*2 E5*1 r*3 C5*1 r*1 E5*1 r*3 C5*1 r*1 E5*6 G5*6 A5*6 B5*6 C6*6 E6*6 A6*16 C5*2 C5*2 D5*2 D#5*2', c:'G7 G7 C C F,G7 C,Am7 Dm7 Dm7,F#dim'},
-      S7:{m:'E5*2 r*2 C5*2 E5*2 r*2 C5*2 D5*2 r*4 G5*6 C5*2 G4*2 G4*2 G4*2 G4*2 B4*2 C5*4 r*2 C5*4 C4*2', c:'C Dm7,G7 C,G7 C'}
+      S1:{m:'E5*1 r*1 D5*1 r*1 C5*1 r*1 D#5*4 C5*2 G5*4 F#5*2 G5*4 F5*2 E5*2 D5*2 C5*2 B4*4 C5*2 D5*4 r*2 G5*4 G4*2 C5*2 r*4 D5*6 E5*2 r*2 C5*2 E5*2 r*2 E5*2 G5*2 r*2 C5*2 E5*2 D5*2 C5*2 F5*2 r*2 F5*2 F5*2 r*2 F5*2', c:'C,Cm C C,Bm Dm,G C,Em7 C C,Am7 G7'},
+      S2:{m:'D5*2 r*4 E5*6 F5*2 r*2 D5*2 F5*2 r*2 F5*2 G5*2 r*2 F5*2 D5*2 C5*2 B4*2 E5*2 r*2 E5*2 E5*4 E5*2 A5*2 r*4 C5*6 B4*6 A4*6 A5*2 r*4 C5*6 B4*6 A4*6', c:'G7,Am7 G7,F G7 C Am E,Am Am E,Am'},
+      S3:{m:'A5*2 r*4 E5*6 D5*6 C5*6 B4*6 A4*6 G4*10 G4*2 A5*6 B5*6 C6*6 E6*6 G6*16 E5*1 r*1 E5*1 r*1 D5*1 r*1 C5*1 r*1', c:'Am E7,Am G,Am G F,G7 C,Am Am7 Am7'},
+      S4:{m:'B4*1 r*3 G4*2 B4*2 r*2 G4*2 B4*4 F5*1 r*1 F5*1 r*1 E5*1 r*1 D5*1 r*1 E5*1 r*3 C5*1 r*1 E5*1 r*3 C5*1 r*1 E5*6 G5*6 A5*6 B5*6 C6*6 E6*6 A6*16 C5*2 C5*2 D5*2 D#5*2', c:'G7 G7 C,Am7 C,Am7 F,G7 C,Am F,Dm7 F,F#dim'},
+      S5:{m:'E5*2 r*2 C5*2 E5*2 r*2 C5*2 D5*2 r*4 G5*6 C5*2 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*2 G5*1 r*1 G5*1 r*1 G5*1 r*1 G5*2 G5*2 A5*6 B5*6 C6*6 E6*6 G6*16 E5*1 r*1 E5*1 r*1 D5*1 r*1 C5*1 r*1', c:'Am7 Dm7,G7 C,A Em7,G F,G7 C,Am Am7 Am7'},
+      S6:{m:'B4*2 r*2 G4*2 B4*1 r*3 G4*2 B4*4 F5*1 r*1 F5*1 r*1 E5*1 r*1 D5*2 E5*1 r*3 C5*1 r*1 E5*1 r*3 C5*1 r*1 E5*6 G5*6 A5*6 B5*6 C6*6 E6*6 A6*16 C5*2 C5*2 D5*2 D#5*2', c:'G7 G7 C,Am7 C,Am7 F,G7 C,Am F,Dm7 F,F#dim'},
+      S7:{m:'E5*2 r*2 C5*2 E5*2 r*2 C5*2 D5*2 r*4 G5*6 C5*2 G4*2 G4*2 G4*2 G4*2 B4*2 C5*4 r*2 C5*4 C4*2 A4*3 A4*1 A4*3 A4*1 A4*2 A4*2 A4*2 A4*2 A4*1 G#4*1 A4*2 r*2 A5*2 A5*6 A4*2 A#4*1 A4*1 A#4*2 r*2 A#5*2 A#5*6 A#4*2', c:'Am7 Dm7,G7 C,G7 C F,Dm7 Dm7,F F,Am7 C7'},
+      S8:{m:'C5*1 B4*1 C5*2 r*2 C6*2 C6*6 A#5*2 A5*3 A4*1 A4*3 A4*1 A4*2 A4*2 A4*2 A4*2 A4*1 G#4*1 A4*2 r*2 A5*2 A5*6 A4*2 C5*1 B4*1 C5*2 r*2 C5*2 B4*1 A4*1 B4*2 r*2 B4*2 C5*2 r*2 C6*4 C5*4 C6*4 A4*3 A4*1 A4*3 A4*1 A4*2 A4*2 A4*2 A4*2', c:'F F,Am Dm7,F F Am7,G7 Am7,Am C7,F Dm7,Am'},
+      S9:{m:'A4*1 G#4*1 A4*2 r*2 A5*2 A5*6 A4*2 A#4*1 A4*1 A#4*2 r*2 A#5*2 A#5*6 A#4*2 C5*1 B4*1 C5*2 r*2 C6*2 C6*6 A#5*2 A5*3 A4*1 A4*3 A4*1 A4*2 A4*2 A4*2 A4*2 A4*1 G#4*1 A4*2 r*2 A5*2 A5*6 A4*2 B4*1 A#4*1 B4*2 r*2 B4*2 B4*4 E5*4', c:'F F,C7 C7,F F,C7 F,Dm7 Dm7,F F,E7 E7'},
+      S10:{m:'E5*8 F5*1 A5*1 F5*1 A5*1 F5*1 A5*1 F5*1 A5*1 E5*1 A5*1 E5*1 A5*1 E5*1 A5*1 E5*1 A5*1 F5*1 A5*1 F5*1 A5*1 F5*1 A5*1 F5*1 A5*1 E5*1 A5*1 F5*1 A5*1 E5*1 A5*1 F5*1 A5*1 E5*1 A5*1 F5*1 A5*1 E5*1 A5*1 F5*1 A5*1 E5*4 E6*8 E6*4 F6*8 E6*4 A5*4 D6*2 A5*2 A5*4 r*2 A5*2 G5*2 F5*2', c:'A Dm7,A Dm7 A,Dm7 A C7,F Am,Dm7 F'},
+      S11:{m:'A#5*8 A5*4 G5*4 A5*2 C6*2 C6*4 r*2 C6*2 G6*2 C6*2 F6*8 E6*4 A5*4 D6*2 A5*2 A5*4 r*2 A5*2 G5*2 F5*2 C#6*10 E5*1 r*1 G5*1 r*1 C6*1 r*1 F5*2 F5*1 F5*1 F5*2 F5*2 F5*2 F5*2 A5*2 C6*2', c:'C7,Am7 Am7,F C7,F F,Am Dm7,F F,Bbm C7,F F'},
+      S12:{m:'F6*8 E6*4 A5*4 D6*2 A5*2 A5*4 r*2 A5*2 G5*2 F5*2 A#5*8 A5*4 G5*4 A5*2 C6*2 C6*4 r*2 C6*2 G6*2 C6*2 F6*8 E6*4 A5*4 D6*2 A5*2 A5*4 r*2 A5*2 G5*2 F5*2', c:'F Dm7,Am Am7,C7 C7 F,C7 F Am,Dm7 F'},
+      S13:{m:'C#6*8 C#6*2 E5*2 G5*1 r*1 C6*1 r*1 F6*8 F6*2 r*10', c:'Bbm F F'}
     },
-    form:'S1 S2 S3 | S4 S5 S6 S7', coda:{chord:'C', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S6 | S7 S8 S9 S10 S11 S12 S13', coda:{chord:'F', beats:[0]} },
   { id:'king-cotton', cat:'マーチ・吹奏楽', title:'キング・コットン', composer:'スーザ', feel:'6拍子の行進曲',
     leads:['tp', 'cl', 'fl'], bpb:2, spb:6, stab:4, tempo:120, gim:'sway',
     sec:{
-      S1:{m:'A#5*4 C6*2 D#6*1 r*1 D6*1 r*1 C6*1 r*1 A#5*4 D6*2 F6*1 r*1 D#6*1 r*1 D6*1 r*1 D#6*4 F6*2 G6*1 r*1 F6*1 r*1 D#6*1 r*1 A#5*4 r*6 A#4*2 C5*2 r*2 A#4*1 r*1 G4*1 r*1 F4*1 r*1 D#4*1 r*1 G4*2 r*2 C5*1 r*1 G4*1 r*3 A#3*2 G4*2 r*2 G4*2 G4*2 F4*2 G4*2 G#4*10 A#4*2', c:'Bb,Cm Bb,Dm7 Eb Bb Cm7,Eb Cm7,Eb Eb,Gm7 Bb7'},
-      S2:{m:'D5*2 r*2 C5*2 G#4*2 G4*2 F4*2 G#4*2 r*2 D5*2 G#4*2 r*2 A#3*2 G#4*2 r*2 G#4*2 G#4*2 G4*2 G#4*2 A#4*10 G4*2 G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 G#4*2 r*2 G#4*2 G#4*2 G4*2 F4*2 G#4*2 r*2 G#4*2 G#4*2 G4*2 F4*2', c:'Bb7 Bb7,Bb Bb7 Eb Cm Cm Fm7 Fm7'},
-      S3:{m:'G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 F5*2 r*2 D5*2 D#5*1 r*1 D5*1 r*1 C5*1 r*1 A#4*4 r*2 A#5*2 r*2 A#4*2 C5*2 r*2 A#4*1 r*1 G4*1 r*1 F4*1 r*1 D#4*1 r*1 G4*2 r*2 C5*1 r*1 G4*1 r*3 A#3*2 G4*2 r*2 G4*2 G4*2 F4*2 G4*2 G#4*10 A#4*2', c:'Cm Cm Bb,F7 Bb Cm7,Eb Cm7,Eb Eb,Gm7 Bb7'},
-      S4:{m:'D5*2 r*2 C5*2 G#4*2 G4*2 F4*2 G#4*2 r*2 D5*2 G#4*2 r*2 A#3*2 G#4*2 r*2 G#4*2 G#4*2 G4*2 G#4*2 A#4*10 G4*2 G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 G#4*2 r*2 G#4*2 G#4*2 G4*2 F4*2 G#4*2 r*2 G#4*2 G#4*2 G4*2 F4*2', c:'Bb7 Bb7,Bb Bb7 Eb Cm Cm Fm7 Fm7'},
-      S5:{m:'G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 F5*2 r*2 D5*2 D#5*1 r*1 D5*1 r*1 C5*1 r*1 A#4*4 r*2 A#5*2 r*2 A#4*2 D#5*1 r*1 D5*1 r*1 D#5*1 r*1 G5*2 r*2 F5*2 D#5*1 r*3 D5*1 r*1 D#5*1 r*3 G5*1 r*1 A#5*4 G#5*2 F5*2 r*2 G5*2 D#5*10 D#5*2', c:'Cm Cm Bb,F7 Bb Eb,Gm7 Eb Bb7,Gm7 Ebm,Eb'},
-      S6:{m:'F5*2 E5*2 F5*2 G5*2 r*2 F5*2 D#5*2 r*2 G5*2 D#6*2 r*2 D6*2 C6*4 B5*2 C6*2 r*2 D6*2 A#5*10 A#5*2 D#6*2 r*2 D#6*2 D6*4 C6*2 A#5*2 r*2 A#5*1 r*1 G#5*4 G5*2 F5*2 r*2 G#5*2 G5*4 F5*2 D#5*4 D5*2 C5*4 A#4*2', c:'Bb7,Gm7 Eb,Cm F7,Dm7 Bbm,Bb Cm,Bb7 Gm,Fm7 Ddim,Eb Eb,Cm'},
-      S7:{m:'D#5*2 r*2 D#5*2 D#6*4 C6*2 A#5*4 C6*2 G#5*4 F5*2 G5*4 D#5*2 F5*4 D5*2 D#5*4 r*2 A#5*4 r*2 D#5*1 r*1 D5*1 r*1 D#5*1 r*1 G5*2 r*2 F5*2 D#5*1 r*3 D5*1 r*1 D#5*1 r*3 G5*1 r*1 A#5*4 G#5*2 F5*2 r*2 G5*2 D#5*10 D#5*2', c:'Eb,Ab C7,Fm Eb,Bb7 Eb,Bb Eb,Gm7 Eb Bb7,Gm7 Ebm,Eb'},
-      S8:{m:'F5*2 E5*2 F5*2 G5*2 r*2 F5*2 D#5*2 r*2 G5*2 D#6*2 r*2 D6*2 C6*4 B5*2 C6*2 r*2 D6*2 A#5*10 A#5*2 D#6*2 r*2 D#6*2 D6*4 C6*2 A#5*2 r*2 A#5*1 r*1 G#5*4 G5*2 F5*2 r*2 G#5*2 G5*4 F5*2 D#5*4 D5*2 C5*4 A#4*2', c:'Bb7,Gm7 Eb,Cm F7,Dm7 Bbm,Bb Cm,Bb7 Gm,Fm7 Ddim,Eb Eb,Cm'},
-      S9:{m:'D#5*2 r*2 D#5*2 D#6*4 C6*2 A#5*4 C6*2 G#5*4 F5*2 G5*4 D#5*2 F5*4 D5*2 D#5*4 D#4*2 F4*4 E4*2 D#4*2 r*2 G#4*2 G4*2 r*2 G#4*2 C5*6 G#5*6', c:'Eb,Ab C7,Fm Eb,Bb7 Eb,Bb Ab Ab'}
+      S1:{m:'A#5*4 C6*2 D#6*1 r*1 D6*1 r*1 C6*1 r*1 A#5*4 D6*2 F6*1 r*1 D#6*1 r*1 D6*1 r*1 D#6*4 F6*2 G6*1 r*1 F6*1 r*1 D#6*1 r*1 A#5*4 r*6 A#4*2 C5*2 r*2 A#4*1 r*1 G4*1 r*1 F4*1 r*1 D#4*1 r*1 G4*2 r*2 C5*1 r*1 G4*1 r*3 A#3*2 G4*2 r*2 G4*2 G4*2 F4*2 G4*2 G#4*10 A#4*2', c:'Bb,Cm Bb,Fm7 Eb Bb Cm7,Eb Cm7,Eb Eb,Gm7 Bb7'},
+      S2:{m:'D5*2 r*2 C5*2 G#4*2 G4*2 F4*2 G#4*2 r*2 D5*2 G#4*2 r*2 A#3*2 G#4*2 r*2 G#4*2 G#4*2 G4*2 G#4*2 A#4*10 G4*2 G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 G#4*2 r*2 G#4*2 G#4*2 G4*2 F4*2 G#4*2 r*2 G#4*2 G#4*2 G4*2 F4*2', c:'Bb7 Bb7,Bb Bb7 Eb Cm Cm Fm Fm,Fm7'},
+      S3:{m:'G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 F5*2 r*2 D5*2 D#5*1 r*1 D5*1 r*1 C5*1 r*1 A#4*4 r*2 A#5*2 r*2 A#4*2 C5*2 r*2 A#4*1 r*1 G4*1 r*1 F4*1 r*1 D#4*1 r*1 G4*2 r*2 C5*1 r*1 G4*1 r*3 A#3*2 G4*2 r*2 G4*2 G4*2 F4*2 G4*2 G#4*10 A#4*2', c:'Cm Cm Bb7,F7 Bb7 Cm7,Eb Cm7,Eb Eb,Gm7 Bb7'},
+      S4:{m:'G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 G5*2 r*2 D#5*2 D#5*2 r*2 C5*2 F5*2 r*2 D5*2 D#5*1 r*1 D5*1 r*1 C5*1 r*1 A#4*4 r*2 A#5*2 r*2 A#4*2 D#5*1 r*1 D5*1 r*1 D#5*1 r*1 G5*2 r*2 F5*2 D#5*1 r*3 D5*1 r*1 D#5*1 r*3 G5*1 r*1 A#5*4 G#5*2 F5*2 r*2 G5*2 D#5*10 D#5*2', c:'Cm Cm Bb7,F7 Bb7 Eb,Gm7 Eb Bb7,Gm7 Ebm,Eb'},
+      S5:{m:'F5*2 E5*2 F5*2 G5*2 r*2 F5*2 D#5*2 r*2 G5*2 D#6*2 r*2 D6*2 C6*4 B5*2 C6*2 r*2 D6*2 A#5*10 A#5*2 D#6*2 r*2 D#6*2 D6*4 C6*2 A#5*2 r*2 A#5*1 r*1 G#5*4 G5*2 F5*2 r*2 G#5*2 G5*4 F5*2 D#5*4 D5*2 C5*4 A#4*2', c:'Bb7,Gm7 Eb,Cm F7,Dm7 Bbm7,Bb7 Cm,Bb7 Gm,Fm7 Ddim,Cm Ab'},
+      S6:{m:'D#5*2 r*2 D#5*2 D#6*4 C6*2 A#5*4 C6*2 G#5*4 F5*2 G5*4 D#5*2 F5*4 D5*2 D#5*4 r*2 A#5*4 r*2 D#5*1 r*1 D5*1 r*1 D#5*1 r*1 G5*2 r*2 F5*2 D#5*1 r*3 D5*1 r*1 D#5*1 r*3 G5*1 r*1 A#5*4 G#5*2 F5*2 r*2 G5*2 D#5*10 D#5*2', c:'Eb,Ab C7,Fm Eb,Bb7 Eb,Bb7 Eb,Gm7 Eb Bb7,Gm7 Ebm,Eb'},
+      S7:{m:'D#5*2 r*2 D#5*2 D#6*4 C6*2 A#5*4 C6*2 G#5*4 F5*2 G5*4 D#5*2 F5*4 D5*2 D#5*4 D#4*2 F4*4 E4*2 D#4*2 r*2 G#4*2 G4*2 r*2 G#4*2 C5*6 G#5*6 G5*6 F5*6 C5*12', c:'Eb,Ab C7,Fm Eb,Bb7 Eb,Fm Ab Ab Ab,Fm7 Ab'},
+      S8:{m:'G#4*2 r*2 A#4*2 C5*2 r*2 G#4*2 F5*6 C#5*6 C5*12 A#4*4 D#4*2 F4*4 E4*2 D#4*2 r*2 G#4*2 G4*2 r*2 G#4*2 C5*6 G#5*6 G5*6 C5*6 F5*10 G5*2', c:'Fm C# Ab,Dm7 Eb,Gdim Ab Ab,Fm C Bbm7'},
+      S9:{m:'G#5*4 G5*2 G#5*4 F5*2 D#5*6 C5*6 A#4*12 G#4*4 D#4*2 F4*4 E4*2 D#4*2 r*2 G#4*2 G4*2 r*2 G#4*2 C5*6 G#5*6 G5*6 F5*6 C5*12', c:'Ddim,Fdim Ab Eb7 Ab,Fm Ab Ab Ab,Fm7 Ab'},
+      S10:{m:'G#5*4 G5*2 G#5*4 F5*2 D#5*6 C5*6 A#4*12 G#4*4 C5*2 D#5*4 G#5*2 G5*4 r*2 C5*4 r*2 D#6*1 r*1 D6*1 r*1 C6*1 r*1 D#6*2 r*4 D#6*1 r*1 D6*1 r*1 C6*1 r*1 D#6*2 r*4 G3*4 r*2 C3*4 r*2', c:'Ddim,Fdim Ab Eb7 Ab,Ab7 Gm,Cm Ab,Cm Ab,Cm Gm,Cm'},
+      S11:{m:'A#5*4 r*2 D#5*4 r*2 F#6*1 r*1 F6*1 r*1 D#6*1 r*1 F#6*2 r*4 F#6*1 r*1 F6*1 r*1 D#6*1 r*1 F#6*2 r*4 A#3*4 r*2 D#3*4 r*2 B5*10 A#5*2 B5*4 A#5*2 B5*2 r*4 B5*10 A#5*2 B5*4 A#5*2 B5*2 r*4', c:'Bb,Eb B,Ebm B,Ebm Bb,Eb B,Abm7 Abm7,B B,Abm7 Abm7,B'},
+      S12:{m:'B5*4 A#5*2 B5*4 A#5*2 B5*6 C#6*6 D#6*2 r*4 D#6*2 r*8 D#5*2 F5*4 E5*2 D#5*4 G#5*2 G5*4 G#5*2 C6*6 G#6*6 G6*6 F6*6 C6*12', c:'Abm7,Ebaug Abm,C#m Eb Eb,Fm Ab Ab Cm,Fm7 Ab'},
+      S13:{m:'G#5*4 A#5*2 C6*4 G#5*2 F6*6 C#6*6 C6*10 C#6*1 r*1 A#5*4 D#5*2 F5*4 E5*2 D#5*4 G#5*2 G5*4 G#5*2 C6*6 G#6*6 G6*6 C6*6 F6*10 G6*2', c:'Fm C# Fm7,Ab Eb,Gm7 Ab Ab,Fm C C#'},
+      S14:{m:'G#6*4 G6*2 G#6*4 F6*2 D#6*6 C6*6 A#5*10 C6*1 r*1 G#5*4 C5*2 D#5*4 G#5*2 G5*4 r*2 C5*4 r*2 D#6*1 r*1 D6*1 r*1 C6*1 r*1 D#6*2 r*4 D#6*1 r*1 D6*1 r*1 C6*1 r*1 D#6*2 r*4 G3*4 r*2 C3*4 r*2', c:'Abdim,Fdim Ab Eb7,Gdim Ab,Ab7 Gm,Cm Ab,Cm Ab,Cm Gm,Cm'},
+      S15:{m:'G#6*4 G6*2 G#6*4 F6*2 D#6*6 C6*6 A#5*10 C6*1 r*1 G#5*4 r*2 G#5*4 r*2', c:'Abdim,Fdim Ab Eb7,Gdim Ab'}
     },
-    form:'S1 S2 S3 S4 | S5 S6 S7 S8 S9', coda:{chord:'Ab', beats:[0]} },
+    form:'S1 S2 S3 S2 S4 S5 S6 S5 S7 S8 | S9 S8 S10 S11 S12 S13 S14 S11 S12 S13 S15', coda:{chord:'Ab', beats:[0]} },
   { id:'hands-across-the-sea', cat:'マーチ・吹奏楽', title:'海を越える握手', composer:'スーザ', feel:'さっそうとした行進曲',
     leads:['tp', 'cl', 'fl'], bpb:2, spb:4, tempo:120, gim:'snake',
     sec:{
-      S1:{m:'F4*1 E4*1 D4*1 C#4*1 C4*1 r*1 F4*1 r*1 A4*1 r*1 A4*1 r*1 A#4*4 A4*1 A#4*1 C5*1 r*1 F4*1 r*1 G4*1 r*1 E4*2 r*2 A4*2 r*2 F4*1 r*3 G4*1 F4*1 D4*1 A#3*1 A3*2 F4*1 r*1 F3*1 E3*1 F3*1 A3*1 C4*1 r*1 G3*1 G3*1 G3*1 r*1 A3*1 r*1 F3*2 r*2 G3*1 E3*1 F3*1 G3*1', c:'Dm,F C#aug,Bbm F,Gdim C7,A Dm,Gm7 F C7 F'},
-      S2:{m:'A3*1 r*1 A3*1 A3*1 A3*1 r*1 A3*1 r*1 A3*2 D4*1 r*1 D4*1 D4*1 D4*1 D4*1 D4*1 r*1 D4*1 D4*1 D4*1 r*1 F4*1 r*1 E4*4 A4*2 r*2 F4*1 r*3 G4*1 F4*1 D4*1 A#3*1 A3*2 F4*1 r*1 F3*1 E3*1 F3*1 A3*1 C4*1 r*1 G3*1 G3*1 G3*1 r*1 A3*1 r*1 F3*2 r*2 G3*1 E3*1 F3*1 G3*1', c:'F,Am Dm,Dm7 G7 C,A Dm,Gm7 F C7 F'},
-      S3:{m:'A3*1 r*1 A3*1 A3*1 A3*1 r*1 A3*1 r*1 A3*1 r*1 A4*1 r*1 G4*1 r*1 F4*1 r*1 E4*1 r*1 E4*1 E4*1 E4*1 r*1 B3*1 r*1 E4*2 r*2 A4*2 r*2 E4*2 r*1 C5*1 D5*3 A#4*1 A4*2 r*1 G#4*1 A4*4 C5*2 F5*2 C5*2 r*1 A#4*1 A4*2 r*1 G#4*1 A4*4', c:'F,Dm Am,Am7 E7 C7,A C7,Bb F F F'},
-      S4:{m:'r*2 F4*2 A4*2 C5*2 F5*2 r*1 E5*1 F5*4 D5*3 E5*1 F5*2 D5*2 G5*10 r*2 F5*2 G5*2 A5*2 r*1 G#5*1 A5*4 D5*2 A5*2 D5*2 E5*2 F5*2 r*1 E5*1 F5*4', c:'F Dm G7 C,Am7 C7,Am7 F,A7 Dm,A7 Dm,F7'},
-      S5:{m:'A#4*2 F5*2 A#4*2 B4*2 C5*3 F5*1 C5*2 D5*2 A#4*3 A4*1 A#4*2 G4*2 F4*10 r*1 C5*1 D5*3 A#4*1 A4*2 r*1 G#4*1 A4*4 C5*2 F5*2 C5*2 r*1 A#4*1 A4*2 r*1 G#4*1 A4*4', c:'Bb F,Dm7 C7 F,Dm7 F,Bb F F F'},
-      S6:{m:'r*2 F4*2 A4*2 C5*2 F5*2 r*1 E5*1 F5*4 D5*3 E5*1 F5*2 D5*2 G5*10 r*2 F5*2 G5*2 A5*2 r*1 G#5*1 A5*4 D5*2 A5*2 D5*2 E5*2 F5*2 r*1 E5*1 F5*4', c:'F Dm G7 C,Am7 C7,Am7 F,A7 Dm,A7 Dm,F7'},
-      S7:{m:'A#4*2 F5*2 A#4*2 B4*2 C5*3 F5*1 C5*2 D5*2 A#4*3 A4*1 A#4*2 G4*2 F4*10 r*2 F3*4 A#3*3 C4*1 D4*3 C4*1 A#3*4 F3*4 A#3*2 D5*1 C5*1 A#4*2 D5*1 C5*1', c:'Bb F,Dm7 C7 F,Dm7 F Bb Bb Bb'},
-      S8:{m:'A#4*2 r*2 F3*4 C4*3 D4*1 D#4*3 D4*1 C4*4 F3*4 C4*2 D#5*1 D5*1 C5*2 D#5*1 D5*1 C5*2 r*2 F3*4 D4*3 D#4*1 F4*3 E4*1 F4*3 E4*1 F4*3 D4*1 D#4*3 F4*1 G4*3 F#4*1', c:'Bb F7 F7 F7 F7 Bb Bb Eb'},
-      S9:{m:'G4*3 F#4*1 G4*3 D#4*1 F4*3 A#4*1 G4*3 D#4*1 C4*4 C4*4 A#3*8', c:'Eb Gm7,Cm7 F7 Bb'}
+      S1:{m:'F4*1 E4*1 D4*1 C#4*1 C4*1 r*1 F4*1 r*1 A4*1 r*1 A4*1 r*1 A#4*4 A4*1 A#4*1 C5*1 r*1 F4*1 r*1 G4*1 r*1 E4*2 r*2 A4*2 r*2 F4*1 r*3 G4*1 F4*1 D4*1 A#3*1 A3*2 F4*1 r*1 F3*1 E3*1 F3*1 A3*1 C4*1 r*1 G3*1 G3*1 G3*1 r*1 A3*1 r*1 F3*2 r*2 G3*1 E3*1 F3*1 G3*1', c:'Bb,F C#aug,Bbm F,Gdim C7,A Dm,Gm7 F C7,Cm7 F'},
+      S2:{m:'A3*1 r*1 A3*1 A3*1 A3*1 r*1 A3*1 r*1 A3*2 D4*1 r*1 D4*1 D4*1 D4*1 D4*1 D4*1 r*1 D4*1 D4*1 D4*1 r*1 F4*1 r*1 E4*4 A4*2 r*2 F4*1 r*3 G4*1 F4*1 D4*1 A#3*1 A3*2 F4*1 r*1 F3*1 E3*1 F3*1 A3*1 C4*1 r*1 G3*1 G3*1 G3*1 r*1 A3*1 r*1 F3*2 r*2 G3*1 E3*1 F3*1 G3*1', c:'F,Am Dm,Dm7 G7 C7,A Dm,Gm7 F C7,Cm7 F'},
+      S3:{m:'A3*1 r*1 A3*1 A3*1 A3*1 r*1 A3*1 r*1 A3*1 r*1 A4*1 r*1 G4*1 r*1 F4*1 r*1 E4*1 r*1 E4*1 E4*1 E4*1 r*1 B3*1 r*1 E4*2 r*2 A4*2 r*2 E4*2 r*1 C5*1 D5*3 A#4*1 A4*2 r*1 G#4*1 A4*4 C5*2 F5*2 C5*2 r*1 A#4*1 A4*2 r*1 G#4*1 A4*4', c:'F,Dm Am,Am7 E7 C7,A C7,Bb F F,Cm7 F'},
+      S4:{m:'r*2 F4*2 A4*2 C5*2 F5*2 r*1 E5*1 F5*4 D5*3 E5*1 F5*2 D5*2 G5*10 r*2 F5*2 G5*2 A5*2 r*1 G#5*1 A5*4 D5*2 A5*2 D5*2 E5*2 F5*2 r*1 E5*1 F5*4', c:'F Dm G7 C7 C7,Am7 F,A7 Dm,A7 Dm,F7'},
+      S5:{m:'A#4*2 F5*2 A#4*2 B4*2 C5*3 F5*1 C5*2 D5*2 A#4*3 A4*1 A#4*2 G4*2 F4*10 r*1 C5*1 D5*3 A#4*1 A4*2 r*1 G#4*1 A4*4 C5*2 F5*2 C5*2 r*1 A#4*1 A4*2 r*1 G#4*1 A4*4', c:'Bb F,Dm7 C7 F,Dm7 F,Bb F F,Cm7 F'},
+      S6:{m:'A#4*2 F5*2 A#4*2 B4*2 C5*3 F5*1 C5*2 D5*2 A#4*3 A4*1 A#4*2 G4*2 F4*10 r*2 F3*4 A#3*3 C4*1 D4*3 C4*1 A#3*4 F3*4 A#3*2 D5*1 C5*1 A#4*2 D5*1 C5*1', c:'Bb F,Dm7 C7 F,Dm7 F Bb Bb Bb'},
+      S7:{m:'A#4*2 r*2 F3*4 C4*3 D4*1 D#4*3 D4*1 C4*4 F3*4 C4*2 D#5*1 D5*1 C5*2 D#5*1 D5*1 C5*2 r*2 F3*4 D4*3 D#4*1 F4*3 E4*1 F4*3 E4*1 F4*3 D4*1 D#4*3 F4*1 G4*3 F#4*1', c:'Bb F7 F7 F7 F7 Bb Bb Eb'},
+      S8:{m:'G4*3 F#4*1 G4*3 D#4*1 F4*3 A#4*1 G4*3 D#4*1 C4*4 C4*4 A#3*10 r*2 F3*4 A#3*3 C4*1 D4*3 C4*1 A#3*4 F3*4 A#3*2 D5*1 C5*1 A#4*2 D5*1 C5*1', c:'Eb Gm7,Cm7 F7 Bb Bb,F Bb Bb Bb'},
+      S9:{m:'G4*3 F#4*1 G4*3 D#4*1 F4*3 A#4*1 G4*3 D#4*1 C4*4 C4*4 A#3*10 r*10 G#4*2 D4*2 G4*2 C4*2 G4*2 C4*2 G4*2 r*4 G4*1 r*1', c:'Eb Gm7,Cm7 F7 Bb Bb,Cm Bm,Bdim Cm Cm,G7'},
+      S10:{m:'C5*1 r*11 A#4*2 E4*2 A4*2 D4*2 A4*2 D4*2 A4*2 r*4 A4*2 D5*2 r*14 D#5*6 D5*2 C5*6 D5*2', c:'Cm,Dm C#,C#dim Dm Dm,A7 Dm,F Eb,Dm Cm,Dm7 Cm,Dm7'},
+      S11:{m:'D#5*6 D5*2 C5*2 D5*2 D#5*2 F5*2 F#5*2 D#5*2 r*4 F#4*1 F4*1 D#4*1 r*1 C5*2 A#4*2 A4*2 F4*2 G4*2 A4*2 A#4*3 C5*1 D5*3 C5*1 A#4*4 F4*4 A#4*8', c:'Cm,Dm7 Dm7,F Ebm Ebm,Bb F,Gm Bb Bb Bb'},
+      S12:{m:'A#4*4 F4*4 C5*3 D5*1 D#5*3 D5*1 C5*4 F4*4 C5*8 C5*4 F4*4 D5*3 D#5*1 F5*3 E5*1 F5*3 E5*1 F5*3 D5*1 D#5*3 F5*1 G5*3 F#5*1', c:'Bb Dm7,F7 F7 F7 F7 Bb Bb Eb'},
+      S13:{m:'G5*3 F#5*1 G5*3 D#5*1 F5*3 A#5*1 G5*3 D#5*1 C5*4 C5*4 A#4*8 A#4*2 r*6 A#4*2 r*2 A#5*2 r*2', c:'Eb Gm7,Cm F7 Bb Bb,Cm Bb'}
     },
-    form:'S1 S2 S3 S4 | S5 S6 S7 S8 S9', coda:{chord:'Bb', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S4 S6 | S7 S8 S7 S9 S10 S11 S12 S13', coda:{chord:'Bb', beats:[0]} },
   { id:'gladiator', cat:'マーチ・吹奏楽', title:'剣闘士', composer:'スーザ', feel:'力強い行進曲',
     leads:['tp', 'cl', 'fl'], bpb:2, spb:4, tempo:120, gim:'swell',
     sec:{
-      S1:{m:'r*6 F5*2 r*6 F5*2 r*2 F5*2 G5*4 F5*2 D5*2 A4*3 D5*1 A#4*10 G4*2 E4*3 A4*1 D4*10 F4*2 A4*2 D5*2', c:'Am,Bb Am,Ddim Dm,A7 Dm Gm7 A7 Dm Dm'},
+      S1:{m:'r*6 F5*2 r*6 F5*2 r*2 F5*2 G5*4 F5*2 D5*2 A4*3 D5*1 A#4*10 G4*2 E4*3 A4*1 D4*10 F4*2 A4*2 D5*2', c:'Dm,Bb Dm,Ddim Dm,A7 Dm Gm7 A7 Dm Dm'},
       S2:{m:'D#5*6 D#5*2 E5*6 E5*2 A4*10 D5*2 A4*3 D5*1 A#4*10 G4*2 E4*3 A4*1 D4*10 F4*2 A4*2 D5*2', c:'Eb E7 A Dm Gm7 A7 Dm Dm'},
-      S3:{m:'F5*6 E5*2 F5*6 E5*2 A5*2 r*2 A5*2 r*4 D5*2 A4*3 D5*1 A#4*10 G4*2 E4*3 A4*1 D4*10 F4*2 A4*2 D5*2', c:'Bb7,E7 Bb7,E7 A Dm Gm7 A7 Dm Dm'},
-      S4:{m:'D#5*6 D#5*2 E5*6 E5*2 A4*10 D5*2 A4*3 D5*1 A#4*10 G4*2 E4*3 A4*1 D4*10 F4*2 A4*2 D5*2', c:'Eb E7 A Dm Gm7 A7 Dm Dm'},
-      S5:{m:'F5*6 E5*2 F5*6 E5*2 A5*2 r*2 A5*2 r*4 A5*1 r*1 G#5*1 r*1 A5*1 r*1 A#5*6 C6*1 r*1 D6*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 A5*6 A#5*1 r*1 C6*1 r*1 B5*1 r*1 C6*1 r*1 D6*1 r*1', c:'Bb7,E7 Bb7,E7 A Am,F C7 C7 F F,Dm7'},
-      S6:{m:'G5*6 A5*1 r*1 A#5*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 G6*3 F6*1 E6*3 F6*1 C6*2 C6*2 D6*3 A5*1 A#5*6 C6*1 r*1 D6*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 A5*6 A#5*1 r*1 C6*1 r*1 B5*1 r*1 C6*1 r*1 D6*1 r*1', c:'C7 C7 F,Fdim F,Dm C7 C7 F F,Dm7'},
-      S7:{m:'G5*6 A5*1 r*1 A#5*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 F6*11 E6*1 D6*3 C6*1 A#5*6 C6*1 r*1 D6*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 A5*6 A#5*1 r*1 C6*1 r*1 B5*1 r*1 C6*1 r*1 D6*1 r*1', c:'C7 C7 F F,Dm C7 C7 F F,Dm7'},
-      S8:{m:'G5*6 A5*1 r*1 A#5*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 G6*3 F6*1 E6*3 F6*1 C6*2 C6*2 D6*3 A5*1 A#5*6 C6*1 r*1 D6*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 A5*6 A#5*1 r*1 C6*1 r*1 B5*1 r*1 C6*1 r*1 D6*1 r*1', c:'C7 C7 F,Fdim F,Dm C7 C7 F F,Dm7'},
-      S9:{m:'G5*6 A5*1 r*1 A#5*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 F6*10 D4*2 D#4*2 E4*2', c:'C7 C7 F Dm7,Eb'}
+      S3:{m:'F5*6 E5*2 F5*6 E5*2 A5*2 r*2 A5*2 r*4 D5*2 A4*3 D5*1 A#4*10 G4*2 E4*3 A4*1 D4*10 F4*2 A4*2 D5*2', c:'Bb7,Ddim Bb7,Ddim A Dm Gm7 A7 Dm Dm'},
+      S4:{m:'F5*6 E5*2 F5*6 E5*2 A5*2 r*2 A5*2 r*4 A5*1 r*1 G#5*1 r*1 A5*1 r*1 A#5*6 C6*1 r*1 D6*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 A5*6 A#5*1 r*1 C6*1 r*1 B5*1 r*1 C6*1 r*1 D6*1 r*1', c:'Bb7,Ddim Bb7,Ddim A Dm C7 C7 F F,Dm7'},
+      S5:{m:'G5*6 A5*1 r*1 A#5*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 G6*3 F6*1 E6*3 F6*1 C6*2 C6*2 D6*3 A5*1 A#5*6 C6*1 r*1 D6*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 A5*6 A#5*1 r*1 C6*1 r*1 B5*1 r*1 C6*1 r*1 D6*1 r*1', c:'C7 C7 Gm7,Fdim F,Dm C7 C7 F F,Dm7'},
+      S6:{m:'G5*6 A5*1 r*1 A#5*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 F6*11 E6*1 D6*3 C6*1 A#5*6 C6*1 r*1 D6*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 A5*6 A#5*1 r*1 C6*1 r*1 B5*1 r*1 C6*1 r*1 D6*1 r*1', c:'C7 C7 F F,Bb C7 C7 F F,Dm7'},
+      S7:{m:'G5*6 A5*1 r*1 A#5*1 r*1 C6*1 r*1 D6*1 r*1 E6*1 r*1 F6*10 D4*2 D#4*2 E4*2 F4*4 G4*3 A4*1 A#4*4 D5*4 F5*10 D#5*2 B4*3 C5*1', c:'C7 C7 F Dm7,Eb Bb,Gm7 Bb F7 F7'},
+      S8:{m:'D5*10 C5*2 G4*3 A4*1 G4*12 F4*4 F4*4 G4*3 A4*1 A#4*4 D5*4 G5*10 F5*2 D#5*2 F#4*2', c:'Dm Dm7,F7 Edim Gm7,Bb Bb,Gm7 Bb Eb Eb,Ebm'},
+      S9:{m:'A#4*3 F4*1 D5*3 C5*1 D#5*4 A4*4 A#4*2 r*8 D4*2 D#4*2 E4*2 F4*4 G4*3 A4*1 A#4*4 D5*4 F5*10 D#5*2 B4*3 C5*1', c:'Bb F7 Bb,Eb Bb,Eb Bb,Gm7 Bb F7 F7'},
+      S10:{m:'A#4*3 F4*1 D5*3 C5*1 D#5*4 A4*4 A#4*2 r*8 D#5*1 D5*1 D5*1 C5*1 C5*1 A#4*1 A4*10 D5*1 C5*1 C5*1 A#4*1 A#4*1 A4*1 G4*10 D#5*1 D5*1 D5*1 C5*1 C5*1 A#4*1', c:'Bb F7 Bb,Cm Dm,Dm7 Eb,Dm Dm7,Cm7 Dm,Gm Gm7,Dm7'},
+      S11:{m:'A4*10 D5*1 C5*1 C5*1 A#4*1 A#4*1 A4*1 G4*10 G5*1 F#5*1 G5*1 A5*1 A#5*1 C6*1 D6*10 G5*1 F#5*1 G5*1 A5*1 A#5*1 C6*1 D6*10 D5*1 D5*1 D5*1 r*1 D5*1 D5*1', c:'Eb,Dm Dm7,Cm7 Dm,Gm Gm,Cm7 Gm7 D,Cm7 Gm7 Dm'},
+      S12:{m:'D5*2 D5*1 D5*1 D5*2 D5*1 D5*1 D5*1 D4*1 D5*1 D4*1 D5*1 D4*1 D5*1 D4*1 D5*1 r*1 D5*2 D#5*2 E5*2 F5*4 G5*3 A5*1 A#5*4 D6*4 F6*10 D#6*2 B5*3 C6*1 D6*8', c:'Dm Dm Dm,Eb Bb,Gm7 Bb F7 F7 Dm7'},
+      S13:{m:'r*2 C6*2 G5*3 A5*1 G5*12 F5*4 F5*4 G5*3 A5*1 A#5*4 D6*4 G6*10 F6*2 D#6*2 F#5*2 A#5*3 F5*1 D6*3 C6*1', c:'Dm7,F7 Edim Gm7,Bb Bb,Gm7 Bb Eb Eb,Ebm Bb'},
+      S14:{m:'D#6*4 A5*4 A#5*2 r*8 D#5*1 D5*1 D5*1 C5*1 C5*1 A#4*1 A4*10 D5*1 C5*1 C5*1 A#4*1 A#4*1 A4*1 G4*10 D#5*1 D5*1 D5*1 C5*1 C5*1 A#4*1 A4*8', c:'F7 Bb,Cm Dm,Dm7 Eb,Dm Dm7,Cm7 Dm,Gm Gm7,Dm7 Eb,Dm'},
+      S15:{m:'r*2 D5*1 C5*1 C5*1 A#4*1 A#4*1 A4*1 G4*10 G5*1 F#5*1 G5*1 A5*1 A#5*1 C6*1 D6*10 G5*1 F#5*1 G5*1 A5*1 A#5*1 C6*1 D6*10 D5*1 D5*1 D5*1 r*1 D5*1 D5*1 D5*2 D5*1 D5*1 D5*2 D5*1 D5*1', c:'Dm7,Cm7 Dm,Gm Gm,Cm7 Gm7 D,Cm7 Gm7 Dm Dm'},
+      S16:{m:'D5*1 D4*1 D5*1 D4*1 D5*1 D4*1 D5*1 D4*1 D5*1 r*1 D5*2 D#5*2 E5*2 F5*4 G5*3 A5*1 A#5*4 D6*4 F6*10 D#6*2 B5*3 C6*1 D6*10 C6*2 G5*3 A5*1', c:'Dm Dm,Eb Bb,Gm7 Bb F7 F7 Dm7 Dm7,F7'},
+      S17:{m:'G5*12 F5*4 F5*4 G5*3 A5*1 A#5*4 D6*4 G6*10 F6*2 D#6*2 F#5*2 A#5*3 F5*1 D6*3 C6*1 D#6*4 A5*4', c:'Edim Gm7,Bb Bb,Gm7 Bb Eb Eb,Ebm Bb F7'},
+      S18:{m:'A#5*8 A#5*2 r*6', c:'Bb Bb'}
     },
-    form:'S1 S2 S3 S4 | S5 S6 S7 S8 S9', coda:{chord:'Eb', beats:[0]} },
+    form:'S1 S2 S3 S2 S4 S5 S6 S5 S7 S8 | S9 S8 S10 S11 S12 S13 S14 S15 S16 S17 S18', coda:{chord:'Bb', beats:[0]} },
   { id:'invincible-eagle', cat:'マーチ・吹奏楽', title:'無敵の鷲', composer:'スーザ', feel:'6拍子の行進曲',
     leads:['tp', 'cl', 'fl'], bpb:2, spb:6, stab:4, tempo:120, gim:'sway',
     sec:{
-      S1:{m:'D5*6 B4*4 B3*1 r*1 D4*1 r*1 C#4*1 r*1 D4*1 r*1 B3*2 r*2 B4*2 A4*6 F#4*4 F#4*1 r*1 A4*1 r*1 G#4*1 r*1 A4*1 r*1 F#4*2 r*2 F#4*2 G4*2 r*2 G4*2 F#4*2 r*2 F#4*2 E4*2 r*2 E4*2 D4*2 r*2 D4*2 A4*4 r*2 A4*4 r*6 F#4*2 G4*4 G#4*2', c:'D,G D,Bm D,Bm7 D,F#m G,F#m Em,D A F#m,G'},
-      S2:{m:'A4*4 F#4*2 D5*1 r*1 C#5*1 r*1 B4*1 r*1 A4*1 r*3 F#4*1 r*1 D4*1 r*3 F#4*1 r*1 E4*12 D4*2 r*2 F#4*2 D4*2 r*2 F#4*2 B4*12 A4*2 r*2 F#4*2 D4*2 r*2 F#4*2 E4*12 D4*4 F#4*2 G4*4 G#4*2', c:'D,Bm7 D A7 D G D A7 D,A7'},
-      S3:{m:'A4*1 r*1 G4*1 r*1 F#4*1 r*1 D5*1 r*1 C#5*1 r*1 B4*1 r*1 A4*1 r*3 F#4*1 r*1 D4*1 r*3 F#4*1 r*1 E4*12 D4*2 r*2 F#4*2 D4*2 r*2 F#4*2 A4*2 r*2 F#4*2 A4*2 r*2 B4*2 C#5*2 B4*2 A4*2 B4*2 r*2 B4*2 A4*4 r*2 A4*4 r*6 F#4*2 G4*4 G#4*2', c:'D,Bm7 D A7 D,Bm7 D,Dm A,E7 A F#m,G'},
-      S4:{m:'A4*4 F#4*2 D5*1 r*1 C#5*1 r*1 B4*1 r*1 A4*1 r*3 F#4*1 r*1 D4*1 r*3 F#4*1 r*1 E4*12 D4*2 r*2 F#4*2 D4*2 r*2 F#4*2 B4*12 A4*2 r*2 F#4*2 D4*2 r*2 F#4*2 E4*12 D4*4 F#4*2 G4*4 G#4*2', c:'D,Bm7 D A7 D G D A7 D,A7'},
-      S5:{m:'A4*1 r*1 G4*1 r*1 F#4*1 r*1 D5*1 r*1 C#5*1 r*1 B4*1 r*1 A4*1 r*3 F#4*1 r*1 D4*1 r*3 F#4*1 r*1 E4*12 D4*2 r*2 F#4*2 D4*2 r*2 F#4*2 A4*2 r*2 F#4*2 A4*2 r*2 B4*2 C#5*2 B4*2 A4*2 B4*2 r*2 B4*2 A4*4 r*2 A4*4 r*6 A4*2 G#4*4 A4*2', c:'D,Bm7 D A7 D,Bm7 D,Dm A,E7 A A,Abm'},
-      S6:{m:'B4*6 A4*6 C#5*6 D5*6 D4*2 r*4 F#4*8 D4*2 C#4*2 D4*2 E4*2 F#4*2 E4*2 r*4 G4*8 E4*2 D#4*2 E4*2 F#4*2 G4*2 F#4*4 r*2 F#5*4 r*2 A4*4 A4*2 G#4*4 A4*2', c:'G,D A7,D D D A7 A7 D D'},
-      S7:{m:'B4*6 A4*6 C#5*6 D5*6 D4*2 r*4 F#4*8 D4*2 C#4*2 D4*2 E4*2 F#4*2 G4*2 r*4 B4*6 B4*1 r*1 A4*1 r*1 G4*1 r*1 A#4*1 r*1 A4*1 r*1 G4*1 r*1 F#4*2 E4*2 D4*2 E4*2 r*2 E4*2 D4*2 r*2 A4*2 G#4*4 A4*2', c:'G,D A7,D D D,D7 G Em7,Edim D,A7 D,Abm'},
-      S8:{m:'B4*6 A4*6 C#5*6 D5*6 D4*2 r*4 F#4*8 D4*2 C#4*2 D4*2 E4*2 F#4*2 E4*2 r*4 G4*8 E4*2 D#4*2 E4*2 F#4*2 G4*2 F#4*4 r*2 F#5*4 r*2 A4*4 A4*2 G#4*4 A4*2', c:'G,D A7,D D D A7 A7 D D'},
-      S9:{m:'B4*6 A4*6 C#5*6 D5*6 D4*2 r*4 F#4*8 D4*2 C#4*2 D4*2 E4*2 F#4*2 G4*2 r*4 B4*6 B4*1 r*1 A4*1 r*1 G4*1 r*1 A#4*1 r*1 A4*1 r*1 G4*1 r*1', c:'G,D A7,D D D,D7 G Em7,Edim'}
+      S1:{m:'D5*6 B4*4 B3*1 r*1 D4*1 r*1 C#4*1 r*1 D4*1 r*1 B3*2 r*2 B4*2 A4*6 F#4*4 F#4*1 r*1 A4*1 r*1 G#4*1 r*1 A4*1 r*1 F#4*2 r*2 F#4*2 G4*2 r*2 G4*2 F#4*2 r*2 F#4*2 E4*2 r*2 E4*2 D4*2 r*2 D4*2 A4*4 r*2 A4*4 r*6 F#4*2 G4*4 G#4*2', c:'D,G G,Bm D,Bm D,Bm G,Bm Em,D Am,A7 Bm,G'},
+      S2:{m:'A4*4 F#4*2 D5*1 r*1 C#5*1 r*1 B4*1 r*1 A4*1 r*3 F#4*1 r*1 D4*1 r*3 F#4*1 r*1 E4*12 D4*2 r*2 F#4*2 D4*2 r*2 F#4*2 B4*12 A4*2 r*2 F#4*2 D4*2 r*2 F#4*2 E4*12 D4*4 F#4*2 G4*4 G#4*2', c:'D,Bm7 D A7 D G D A7 D,C#dim'},
+      S3:{m:'A4*1 r*1 G4*1 r*1 F#4*1 r*1 D5*1 r*1 C#5*1 r*1 B4*1 r*1 A4*1 r*3 F#4*1 r*1 D4*1 r*3 F#4*1 r*1 E4*12 D4*2 r*2 F#4*2 D4*2 r*2 F#4*2 A4*2 r*2 F#4*2 A4*2 r*2 B4*2 C#5*2 B4*2 A4*2 B4*2 r*2 B4*2 A4*4 r*2 A4*4 r*6 F#4*2 G4*4 G#4*2', c:'D,Bm7 D A7 D,Bm D,Dm A7,E7 A,A7 Bm,G'},
+      S4:{m:'A4*1 r*1 G4*1 r*1 F#4*1 r*1 D5*1 r*1 C#5*1 r*1 B4*1 r*1 A4*1 r*3 F#4*1 r*1 D4*1 r*3 F#4*1 r*1 E4*12 D4*2 r*2 F#4*2 D4*2 r*2 F#4*2 A4*2 r*2 F#4*2 A4*2 r*2 B4*2 C#5*2 B4*2 A4*2 B4*2 r*2 B4*2 A4*4 r*2 A4*4 r*6 A4*2 G#4*4 A4*2', c:'D,Bm7 D A7 D,Bm D,Dm A7,E7 A,A7 Am,Abm'},
+      S5:{m:'B4*6 A4*6 C#5*6 D5*6 D4*2 r*4 F#4*8 D4*2 C#4*2 D4*2 E4*2 F#4*2 E4*2 r*4 G4*8 E4*2 D#4*2 E4*2 F#4*2 G4*2 F#4*4 r*2 F#5*4 r*2 A4*4 A4*2 G#4*4 A4*2', c:'G,D C#dim,D D D A7 A7,Am7 D D'},
+      S6:{m:'B4*6 A4*6 C#5*6 D5*6 D4*2 r*4 F#4*8 D4*2 C#4*2 D4*2 E4*2 F#4*2 G4*2 r*4 B4*6 B4*1 r*1 A4*1 r*1 G4*1 r*1 A#4*1 r*1 A4*1 r*1 G4*1 r*1 F#4*2 E4*2 D4*2 E4*2 r*2 E4*2 D4*2 r*2 A4*2 G#4*4 A4*2', c:'G,D C#dim,D D D,D7 G Em7,Edim D,Am7 D,Abm'},
+      S7:{m:'B4*6 A4*6 C#5*6 D5*6 D4*2 r*4 F#4*8 D4*2 C#4*2 D4*2 E4*2 F#4*2 G4*2 r*4 B4*6 B4*1 r*1 A4*1 r*1 G4*1 r*1 A#4*1 r*1 A4*1 r*1 G4*1 r*1 F#4*2 E4*2 D4*2 E4*2 r*2 E4*2 D4*4 r*2 D4*4 C4*2', c:'G,D C#dim,D D D,D7 G Em7,Edim D,Am7 D,G'},
+      S8:{m:'B3*6 D4*6 B4*6 B4*6 B4*2 r*4 B4*12 A4*4 G4*2 F#4*6 E4*6 C4*6 E4*6 B3*12 B3*6 D4*4 C#4*2', c:'G G G G,Bm7 D7,Em7 D7,Em7 G G'},
+      S9:{m:'C4*6 D4*6 C5*6 C5*6 C5*2 r*4 C5*12 B4*4 A4*2 G4*6 F#4*4 G4*2 A4*6 E4*6 A4*18 D4*4 C4*2', c:'D7,D D7,C D7 D7,Bm7 Em7 Am,A7 D D,D7'},
+      S10:{m:'B3*6 D4*6 B4*6 B4*6 B4*2 r*4 B4*12 A4*4 G4*2 F#4*6 E4*6 F4*4 E4*2 F4*4 E4*2 C5*18 G4*4 D#4*2', c:'G G G G,Bm7 Abm7,Em7 E7,Em7 Am Adim,Cm'},
+      S11:{m:'D4*6 C#4*4 D4*2 D#4*6 G4*6 D5*2 r*4 G4*6 G4*6 F#4*4 G4*2 B4*6 D4*6 A4*6 D4*6 G4*16 B4*2 B4*4 B4*2', c:'G Cm G C,Cm G D G G,Bm'},
+      S12:{m:'B4*12 A#4*12 B4*6 B4*6 B4*6 A#4*6 A4*12 G#4*12 A4*6 A4*6 A4*6 G#4*6', c:'Em7 C7 Em7,B Em7,C#dim Dm Bb7 Dm,A7 Dm,Bdim'},
+      S13:{m:'G4*6 C5*6 A#4*6 G#4*6 G4*6 D#4*6 G4*6 D#4*6 G4*6 D#4*6 A#4*6 G4*6 D5*2 r*4 D5*10 D5*2 D5*4 D5*2', c:'Cm,Ab Eb,Fm7 Eb,Ab Eb,Ab Eb,Cm Gm,Eb7 D D'},
+      S14:{m:'D5*2 r*4 D5*10 D5*2 D5*4 D5*2 D5*4 r*2 D5*4 r*2 D5*4 r*2 D5*4 C5*2 B4*6 D5*6 B5*6 B5*6 B5*2 r*4 B5*12 A5*4 G5*2', c:'D D D D G G G G,Bm7'},
+      S15:{m:'F#5*6 E5*6 C5*6 E5*6 B4*18 D5*4 C#5*2 C5*6 D5*6 C6*6 C6*6 C6*2 r*4 C6*12 B5*4 A5*2', c:'D7,Em7 D7,Em7 G G D7,D D7,C D7,C D7,Bm7'},
+      S16:{m:'G5*6 F#5*4 G5*2 A5*6 E5*6 A5*18 D5*4 C5*2 B4*6 D5*6 B5*6 B5*6 B5*2 r*4 B5*12 A5*4 G5*2', c:'Em7 Am,A7 D D,D7 G G G G,Bm7'},
+      S17:{m:'F#5*6 E5*6 F5*4 E5*2 F5*4 E5*2 C6*18 G5*4 D#5*2 D5*6 C#5*4 D5*2 D#5*6 G5*6 D6*2 r*4 G5*12 F#5*4 G5*2', c:'Abm7,Em7 Ddim,Em7 Am Adim,Cm G Cm G Em7,Cdim'},
+      S18:{m:'B5*6 D5*6 A5*6 D5*6 G5*16 B4*2 B4*4 B4*2 B4*12 A#4*12 B4*6 B4*6 B4*6 A#4*6', c:'G D7,D G G,Bm Em7 C7 Em7,B Em7,C#dim'},
+      S19:{m:'A4*12 G#4*12 A4*6 A4*6 A4*6 G#4*6 G4*6 C5*6 A#4*6 G#4*6 G4*6 D#4*6 G4*6 D#4*6', c:'Dm Bb7 Dm,A7 Dm,Bdim Cm,Ab Eb,Fm7 Eb,Ab Eb,Ab'},
+      S20:{m:'G4*6 D#4*6 A#4*6 G4*6 D5*2 r*4 D5*10 D5*2 D5*4 D5*2 D5*2 r*4 D5*10 D5*2 D5*4 D5*2 D5*4 r*2 D5*4 r*2 D5*4 r*2 D5*4 C5*2', c:'Eb,Cm Gm,Eb7 D D D D D D'},
+      S21:{m:'B4*6 D5*6 B5*6 B5*6 B5*2 r*4 B5*12 A5*4 G5*2 F#5*6 E5*6 C5*6 E5*6 B4*18 D5*4 C#5*2', c:'G G G G,Bm7 D7,Em7 D7,Em7 G G'},
+      S22:{m:'C5*6 D5*6 C6*6 C6*6 C6*2 r*4 C6*12 B5*4 A5*2 G5*6 F#5*4 G5*2 A5*6 E5*6 A5*18 D5*4 C5*2', c:'D7,D D7,C D7,C D7,Bm7 Em7 Am,A7 D D,D7'},
+      S23:{m:'B4*6 D5*6 B5*6 B5*6 B5*2 r*4 B5*12 A5*4 G5*2 F#5*6 E5*6 F5*4 E5*2 F5*4 E5*2 C6*18 G5*4 D#5*2', c:'G G G G,Bm7 Abm7,Em7 Ddim,Em7 Am Adim,Cm'},
+      S24:{m:'D5*6 C#5*4 D5*2 D#5*6 G5*6 D6*2 r*4 G5*12 F#5*4 G5*2 B5*6 D5*6 A5*6 D5*6 G5*16 r*2 G5*4 r*2', c:'G Cm G Em7,Cdim G D7,D G G'}
     },
-    form:'S1 S2 S3 S4 | S5 S6 S7 S8 S9', coda:{chord:'Edim', beats:[0]} },
+    form:'S1 S2 S3 S2 S4 S5 S6 S5 S7 S8 S9 S10 S11 | S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24', coda:{chord:'G', beats:[0]} },
   { id:'vivaldi-spring', cat:'クラシック', title:'四季「春」第1楽章', composer:'ヴィヴァルディ', feel:'明るく軽やか',
     leads:['fl', 'cl', 'tp'], bpb:4, spb:4, tempo:100, gim:'sway',
     sec:{
       S1:{m:'r*14 E5*2 G#5*2 G#5*2 G#5*2 F#5*1 E5*1 B5*6 B5*1 A5*1 G#5*2 G#5*2 G#5*2 F#5*1 E5*1 B5*6 B5*1 A5*1 G#5*2 A5*1 B5*1 A5*2 G#5*2 F#5*2 D#5*2 B4*2 E5*2 G#5*2 G#5*2 G#5*2 F#5*1 E5*1 B5*6 B5*1 A5*1 G#5*2 G#5*2 G#5*2 F#5*1 E5*1 B5*6 B5*1 A5*1 G#5*2 A5*1 B5*1 A5*2 G#5*2 F#5*4 r*2 E5*2 B5*2 A5*1 G#5*1 A5*2 B5*2 C#6*2 B5*4 E5*2', c:'E E E C#m7,B E E C#m7,Abm7 E'},
       S2:{m:'B5*2 A5*1 G#5*1 A5*2 B5*2 C#6*2 B5*4 E5*2 C#6*2 B5*4 A5*2 G#5*2 F#5*1 E5*1 F#5*4 E5*4 r*2 E5*2 B5*2 A5*1 G#5*1 A5*2 B5*2 C#6*2 B5*4 E5*2 B5*2 A5*1 G#5*1 A5*2 B5*2 C#6*2 B5*4 E5*2 C#6*2 B5*4 A5*2 G#5*2 F#5*1 E5*1 F#5*4 B5*4 B5*4 B5*4 B5*4 B5*4 B5*4 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1', c:'E C#m7,E E E E E E E'},
-      S3:{m:'B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 C#6*1 D#6*1 E6*1 D#6*1 C#6*1 B5*1 B5*1 G#5*1 B5*1 E5*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 C#6*1 D#6*1 E6*1 D#6*1 C#6*1 B5*1 A5*1 G#5*1 E6*1 E5*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 B5*5 E6*1 B5*1 C#6*1 B5*5 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*2 r*3 E6*1 B5*1 C#6*1', c:'E,Abm E E E E E E,C#m7 C#m7,E'},
-      S4:{m:'B5*5 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 E6*2 E5*2 E6*2 r*2 E6*1 r*3 E6*1 r*3 E6*2 r*2 E6*2 r*2 E6*1 r*3 E6*1 r*3 E6*4 r*2 E5*2 B5*2 A5*1 G#5*1 A5*2 B5*2 C#6*2 B5*4 E5*2 B5*2 A5*1 G#5*1 A5*2 B5*2 C#6*2 B5*4 E5*2 C#6*2 B5*4 A5*2 G#5*2 F#5*1 E5*1 F#5*4', c:'E,C#m7 C#m7,E E E E E C#m7,E'}
+      S3:{m:'B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 C#6*1 D#6*1 E6*1 D#6*1 C#6*1 B5*1 B5*1 G#5*1 B5*1 E5*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 B5*1 r*1 C#6*1 D#6*1 E6*1 D#6*1 C#6*1 B5*1 A5*1 G#5*1 E6*1 E5*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 E6*1 r*1 B5*5 E6*1 B5*1 C#6*1 B5*5 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*2 r*3 E6*1 B5*1 C#6*1', c:'E,Abm E E C#m7,E E E C#m7 C#m7,E'},
+      S4:{m:'B5*5 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 E6*2 E5*2 E6*2 r*2 E6*1 r*3 E6*1 r*3 E6*2 r*2 E6*2 r*2 E6*1 r*3 E6*1 r*3 E6*4 r*2 E5*2 B5*2 A5*1 G#5*1 A5*2 B5*2 C#6*2 B5*4 E5*2 B5*2 A5*1 G#5*1 A5*2 B5*2 C#6*2 B5*4 E5*2 C#6*2 B5*4 A5*2 G#5*2 F#5*1 E5*1 F#5*4 E5*2 G#4*1 A4*1 B4*1 A4*1 B4*1 A4*1 G#4*1 A4*1 G#4*1 A4*1 B4*1 A4*1 B4*1 A4*1', c:'C#m7 C#m7,E E E E E C#m7,E E'},
+      S5:{m:'G#4*1 A4*1 G#4*1 A4*1 B4*1 A4*1 B4*1 A4*1 G#4*1 A4*1 G#4*1 A4*1 B4*1 C#5*1 B4*1 C#5*1 D#5*1 E5*1 D#5*1 E5*1 F#5*1 E5*1 F#5*1 E5*1 D#5*1 E5*1 D#5*1 E5*1 F#5*1 E5*1 F#5*1 E5*1 D#5*1 E5*1 D#5*1 E5*1 F#5*1 G#5*1 F#5*1 G#5*1 A5*1 G#5*1 A5*1 G#5*1 F#5*1 A5*1 G#5*1 F#5*1 G#5*2 F#5*1 E5*1 D#5*1 C#5*1 B4*1 A4*1 G#4*1 A4*1 G#4*1 A4*1 B4*1 A4*1 B4*1 A4*1 G#4*1 A4*1 G#4*1 A4*1 B4*1 A4*1 B4*1 A4*1 G#4*1 A4*1 G#4*1 A4*1 B4*1 A4*1 B4*1 A4*1 G#4*4 r*2 G#5*2 A5*8 G#5*8 F#5*8 G#5*8 A5*8', c:'E B Abm7,B7 E E E,B7 E,B E,B7'},
+      S6:{m:'G#5*8 F#5*4 r*2 B4*2 F#5*2 E5*1 D#5*1 E5*2 F#5*2 G#5*2 F#5*4 B4*2 F#5*2 E5*1 D#5*1 E5*2 F#5*2 G#5*2 F#5*4 B4*2 G#5*2 F#5*4 E5*2 D#5*2 C#5*1 B4*1 C#5*4 B4*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 C#5*1 D#5*1 G#5*1 A5*1 B5*1 r*3 C#5*1 D#5*1 G#5*1 A5*1 B5*1 r*3 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 B3*1 A3*1 A3*1 A3*1 A3*1 A3*1 A3*1 A3*1 B5*1 B5*1 E6*1 E6*1 B5*1 B5*1 E6*1 E6*1 B5*1 B5*1 D#6*1 D#6*1 B5*1 B5*1 D#6*1 D#6*1', c:'E,B B,Abm7 B,Abm7 Abm7,F#7 E C#m7 E,A E,Abm'},
+      S7:{m:'C#6*4 A3*1 A3*1 A3*1 A3*1 C#6*1 C#6*1 F#6*1 F#6*1 C#6*1 C#6*1 F#6*1 F#6*1 C#6*1 C#6*1 E6*1 E6*1 C#6*1 C#6*1 E6*1 E6*1 D#6*4 B3*1 B3*1 B3*1 B3*1 D#6*1 D#6*1 G#6*1 G#6*1 D#6*1 D#6*1 G#6*1 G#6*1 D#6*1 D#6*1 F#6*1 F#6*1 D#6*1 D#6*1 F#6*1 F#6*1 E6*4 C#4*1 C#4*1 C#4*1 C#4*1 E6*1 E6*1 G#6*1 G#6*1 E6*1 E6*1 G#6*1 G#6*1 D#6*1 D#6*1 G#6*1 G#6*1 D#6*1 D#6*1 G#6*1 G#6*1 C#6*1 C#6*1 F#6*1 F#6*1 C#6*1 C#6*1 F#6*1 F#6*1 B5*1 B5*1 E6*1 E6*1 B5*1 B5*1 E6*1 E6*1 A5*1 A5*1 D#6*1 D#6*1 A5*1 A5*1 D#6*1 D#6*1 G#5*1 G#5*1 C#6*1 C#6*1 G#5*1 G#5*1 C#6*1 C#6*1 G#5*1 G#5*1 C#6*1 C#6*1 G#5*1 G#5*1 C#6*1 C#6*1 G#5*1 G#5*1 C6*1 C6*1 G#5*1 G#5*1 C6*1 C6*1 C#6*4 r*2 C#5*2', c:'A,F#7 Bbdim,B Ab,Cdim C#m,C#m7 Abm,F#m7 E,B7 C#m7,Abm Abm,C#m'},
+      S8:{m:'G#5*2 F#5*1 E5*1 F#5*2 G#5*2 A5*2 G#5*4 C#5*2 G#5*2 F#5*1 E5*1 F#5*2 G#5*2 A5*2 G#5*4 C#5*2 A5*2 G#5*4 F#5*2 E5*2 D#5*1 C#5*1 D#5*4 C#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 A5*1 r*1 A5*1 r*1 A#5*1 r*1 A#5*1 r*1 B5*1 r*1 B5*1 r*1 C6*1 r*1 C6*1 r*1 C#6*32 C#6*1 D#6*1 C#6*1 D#6*1 C#6*4 C#6*1 D#6*1 C#6*1 D#6*1 C#6*4', c:'C#m7 C#m7 C#m7 C#m7,C#m A,C#m7 C#m C#m7 C#m7'},
+      S9:{m:'r*1 D#6*1 C#6*1 D#6*1 C#6*1 D#6*1 C#6*1 D#6*1 C#6*8 D#6*1 C#6*1 D#6*1 C#6*1 D#6*1 C#6*1 D#6*1 C#6*1 D#6*1 r*7 A5*1 r*1 G#5*2 G#5*2 F#5*1 G#5*1 A5*6 A5*1 G#5*1 F#5*2 F#5*2 F#5*2 E5*1 F#5*1 G#5*6 G#5*1 A5*1 B5*2 B5*2 B5*2 B5*1 A5*1 G#5*2 G#5*2 G#5*2 G#5*1 A5*1 B5*2 B5*2 B5*2 B5*1 A5*1 G#5*2 G#5*2 G#5*2 G#5*1 A5*1 B5*2 B5*2 B5*2 A5*1 G#5*1 F#5*1 r*3 D#5*1 C#5*1 E5*1 D#5*1 F#5*1 E5*1 G#5*1 F#5*1 A5*1 G#5*1 B5*1 A5*1 B4*1 A4*1 C#5*1 B4*1 D#5*1 C#5*1 E5*1 D#5*1', c:'C#m7 C#m7 C#m7,F#m7 B7,E E E E,B E,C#m7'},
+      S10:{m:'F#5*1 E5*1 G#5*1 F#5*1 A5*1 G#5*1 B5*1 A5*1 G#5*1 E5*1 F#5*1 E5*1 G#5*1 E5*1 F#5*1 E5*1 A5*1 E5*1 F#5*1 E5*1 A5*1 E5*1 F#5*1 E5*1 B5*1 E5*1 F#5*1 E5*1 B5*1 E5*1 F#5*1 E5*1 C#6*2 D#6*2 E6*4 E6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 C#6*1 B5*1 E6*1 B5*1 E6*2 E5*2 F#5*4 B5*2 A5*2 A5*2 B5*1 B5*1 C#6*2 B5*4 E5*2 B5*2 A5*1 G#5*1 A5*2 B5*2 C#6*2 B5*4 E5*2 C#6*2 B5*4 A5*2 G#5*2 F#5*1 E5*1 F#5*4 E5*4 r*2 E5*2 B5*2 A5*1 G#5*1 A5*2 B5*2', c:'E F#m7,E F#m7,E C#m7,E E E C#m7,E E'},
+      S11:{m:'C#6*2 B5*4 E5*2 B5*2 A5*1 G#5*1 A5*2 B5*2 C#6*2 B5*4 E5*2 C#6*2 B5*4 A5*2 G#5*2 F#5*1 E5*1 F#5*4 E5*8', c:'E E,C#m7 E'}
     },
-    form:'S1 S2 | S3 S4', coda:{chord:'E', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 | S6 S7 S8 S9 S10 S11', coda:{chord:'E', beats:[0]} },
   { id:'vivaldi-autumn', cat:'クラシック', title:'四季「秋」第1楽章', composer:'ヴィヴァルディ', feel:'はずむ踊り',
-    leads:['fl', 'cl', 'tp'], bpb:4, spb:4, tempo:108, gim:'snake',
+    leads:['fl', 'cl', 'tp'], bpb:4, spb:4, tempo:119, gim:'snake',
     sec:{
-      S1:{m:'A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 A5*2 A5*2 A5*2 A#5*4 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 A5*2 G5*4 r*4 A4*2 A4*2 A4*2 A#4*2 A4*4 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*4 A4*2 A#4*2 A4*2 G4*1 A4*1 A#4*2 A4*2 G4*4 r*4 A5*2 A5*2 A5*2 C6*2 D5*4 D5*2 D5*2 G5*2 G5*2 G5*2 A#5*2 C5*4 C5*2 F5*2', c:'F F Dm,C F F Dm,C F,Gm7 C7,F'},
-      S2:{m:'A5*2 A5*2 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 G5*2 A5*4 r*4 A4*2 A4*2 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*2 G4*1 A4*1 A#4*2 G4*2 F4*4 r*4 A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 A5*2 G5*4 r*4', c:'F F F F F F F F,C'},
-      S3:{m:'A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 A5*2 G5*4 r*4 F6*2 C6*2 C6*2 C6*2 D6*4 C6*2 C6*2 F6*2 C6*2 C6*2 C6*2 D6*4 C6*2 C6*2 D6*4 C6*2 C6*2 F6*2 E6*1 D6*1 C6*2 A#5*2 A5*4 G5*4 F5*4 r*4 F4*2 C4*2 C4*2 C4*2 D4*4 C4*2 C4*2', c:'F F F,C F,Dm7 F,Dm7 Dm7,F F F,Bb'},
-      S4:{m:'F4*2 C4*2 C4*2 C4*2 D4*4 C4*2 C4*2 D4*4 C4*2 C4*2 F4*2 E4*1 D4*1 C4*2 A#3*2 C4*4 A#3*4 A5*2 A5*2 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 G5*2 A5*4 r*4 A4*2 A4*2 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*2 G4*1 A4*1 A#4*2 G4*2 A4*4 r*4 F6*1 C6*1 A5*1 F5*1 F6*1 C6*1 A5*1 F5*1', c:'F,Bb Bb,F F F F F F,Dm7 F'}
+      S1:{m:'A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 A5*2 A5*2 A5*2 A#5*4 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 A5*2 G5*4 r*4 A4*2 A4*2 A4*2 A#4*2 A4*4 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*4 A4*2 A#4*2 A4*2 G4*1 A4*1 A#4*2 A4*2 G4*4 r*4 A5*2 A5*2 A5*2 C6*2 D5*4 D5*2 D5*2 G5*2 G5*2 G5*2 A#5*2 C5*4 C5*2 F5*2', c:'F F,Gm7 Dm,C F F Dm,C F,Gm7 C7,F'},
+      S2:{m:'A5*2 A5*2 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 G5*2 A5*4 r*4 A4*2 A4*2 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*2 G4*1 A4*1 A#4*2 G4*2 F4*4 r*4 A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 A5*2 G5*4 r*4', c:'F F,Dm7 F F Dm7,F F F Gm7,C'},
+      S3:{m:'A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 A5*2 G5*4 r*4 F6*2 C6*2 C6*2 C6*2 D6*4 C6*2 C6*2 F6*2 C6*2 C6*2 C6*2 D6*4 C6*2 C6*2 D6*4 C6*2 C6*2 F6*2 E6*1 D6*1 C6*2 A#5*2 A5*4 G5*4 F5*4 r*4 F4*2 C4*2 C4*2 C4*2 D4*4 C4*2 C4*2', c:'F F Gm7,C F,Dm7 F,Dm7 Dm7 F F,Bb'},
+      S4:{m:'F4*2 C4*2 C4*2 C4*2 D4*4 C4*2 C4*2 D4*4 C4*2 C4*2 F4*2 E4*1 D4*1 C4*2 A#3*2 C4*4 A#3*4 A5*2 A5*2 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 G5*2 A5*4 r*4 A4*2 A4*2 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*2 G4*1 A4*1 A#4*2 G4*2 A4*4 r*4 F6*1 C6*1 A5*1 F5*1 F6*1 C6*1 A5*1 F5*1', c:'F,Bb Bb,Dm7 F F Dm7,F F F,Dm7 F'},
+      S5:{m:'F6*1 C6*1 A5*1 F5*1 F6*1 C6*1 A5*1 F5*1 A5*1 F5*1 F5*1 C5*1 C5*1 A4*1 A4*1 F4*1 F4*1 C4*1 C4*1 A3*1 A3*1 C4*1 C4*1 F4*1 F4*1 A4*1 A4*1 C5*1 C5*1 F5*1 F5*1 A5*1 A5*1 F5*1 F5*1 C5*1 C5*1 A4*1 A4*1 F4*1 F4*1 C4*1 C4*1 A3*1 C4*2 r*2 F6*1 E6*1 D6*1 A5*1 G5*1 r*1 F4*2 E6*1 D6*1 C6*1 G5*1 F5*1 r*1 E4*2 D6*1 C6*1 A#5*1 F5*1 E5*1 r*1 D4*2 C6*1 A#5*1 A5*1 E5*1 D5*1 r*1 C4*2 A#5*1 A5*1 G5*1 D5*1 C5*1 r*1 A#3*2 A5*1 G5*1 F5*1 C5*1 A#4*1 r*1 A3*2 A5*2 A5*2 A5*2 A#5*2 A5*4 G5*1 A5*1 A5*1 A#5*1 A#5*1 C6*1 C6*1 D6*1 D6*1 E6*1 E6*1 F6*1 F6*4 A5*2 A#5*2', c:'F F F Dm7,C7 Gm7,Am7 Gm7,F F C7,F'},
+      S6:{m:'A5*2 r*2 D5*1 A4*1 G4*1 D4*1 C4*1 G4*1 B4*1 D5*1 G5*4 G5*2 F5*1 D5*1 C5*1 G4*1 F4*1 C4*1 B3*1 F4*1 A4*1 C5*1 F5*4 F5*2 E5*1 C5*1 B4*1 F4*1 E4*1 B3*1 A3*1 E4*1 G#4*1 B4*1 E5*4 r*2 G#5*2 A5*2 B5*2 F5*16 D5*1 F5*1 B4*1 D5*1 G#4*1 B4*1 E4*1 G#4*1 C#4*1 A4*1 C#5*1 E5*1 A5*4 r*2 C#6*2 D6*2 E6*2 G5*16 G5*1 A#5*1 E5*1 G5*1 C#5*1 E5*1 G4*1 C#5*1 F#4*2 F#4*1 A4*1 D5*4', c:'F,G7 G7,F F,E7 E7,Dm7 Ddim,Abdim A Bbdim,Am7 A7,D'},
+      S7:{m:'C6*1 D#6*1 C6*1 D#6*1 A5*1 C6*1 A5*1 C6*1 F#5*1 A5*1 F#5*1 A5*1 C5*1 D#5*1 C5*1 D#5*1 A4*1 C5*1 A4*1 C5*1 F#4*1 A4*1 F#4*1 A4*1 A#4*4 C5*4 D5*4 E5*4 F#5*4 G5*4 A5*4 A#5*4 C6*8 A#5*1 A5*1 G5*1 D5*1 C5*1 G4*1 F4*1 C4*1 A#3*1 r*1 G5*2 r*2 F#5*2 r*2 A5*2 r*2 G5*2 r*2 C6*2 r*2 A#5*2 r*2 G#5*2 r*2 G5*2 r*2 D#5*2 r*2 D5*2 r*2 C#5*2 r*2 D5*2 r*2 G#4*2 r*2 F#4*2', c:'Dm7 Dm7,Am7 C7,D F#m,D7 Dm7,Gm7 C7,Cm7 C7,Gm7 Dm,D7'},
+      S8:{m:'D5*2 D5*2 D5*2 D#5*2 D5*4 D5*2 D#5*2 D5*2 D5*2 D5*2 D#5*2 C5*2 C5*2 C5*2 D5*2 A#4*2 A4*1 A#4*1 C5*2 A#4*2 A4*4 r*2 F#5*2 G5*2 G5*2 G5*2 F5*2 D#5*2 D#5*2 D#5*2 D#5*2 F5*2 F5*2 F5*2 D#5*2 D5*2 D5*2 D5*2 D5*2 D#5*2 D#5*2 D#5*2 D5*2 C#5*2 C#5*2 C#5*2 D#5*2 F5*2 F5*2 F5*2 G5*2 F5*2 F5*2 F5*2 G5*2 F5*2 F5*2 F5*2 G5*2 F5*2 E5*1 F5*1 G5*2 E5*2', c:'Cm7,Gm7 Gm7,D7 C7,D G7,Cm F7,Bb Eb,A Dm Dm,Gm7'},
+      S9:{m:'F5*4 r*4 F4*2 F4*2 F4*2 G4*2 F4*2 F4*2 F4*2 G4*2 F4*2 F4*2 F4*2 G4*2 F4*2 E4*1 F4*1 G4*2 E4*2 F4*1 r*3 A3*1 D4*1 D4*1 A4*1 A4*1 D5*1 D5*1 F5*1 F5*1 A5*1 A5*1 F4*1 F4*1 D4*1 D4*1 A3*1 D4*1 D4*1 D4*1 D5*1 D5*1 F5*1 F5*1 A5*1 A5*1 D6*1 D6*1 F4*1 F4*1 D4*1 D4*1 A3*1 D4*1 D4*1 D4*1 D5*1 D5*4 C#5*1 B4*1 C#5*1 E5*1 A5*7 C#5*1 C5*4 A#4*1 A4*1 A#4*1 D5*1 G5*7 A#4*1 A#4*4 A4*1 G4*1 A4*1 C5*1 F5*8', c:'Dm Dm Gm7,Dm Dm Dm Dm,F C7,Gm Bb,F'},
+      S10:{m:'E5*1 C5*1 C4*1 A#5*1 A5*1 F5*1 C4*1 A5*1 G5*1 E5*1 C4*1 A#5*1 A5*1 F5*1 C4*1 A5*1 G5*4 C5*1 D5*1 G5*1 A5*1 C6*2 B5*4 A5*4 G5*4 F5*2 E5*1 C5*1 C4*2 r*1 C6*1 B5*1 A5*1 G3*1 B5*1 A5*1 G5*1 G3*1 A5*1 G5*1 F5*1 G3*1 G5*1 F5*1 E5*1 G3*1 F5*1 E5*1 D5*1 G3*1 E5*1 D5*1 C5*1 G3*1 D5*1 C5*1 B4*1 G5*2 G5*2 G5*2 A5*2 G5*4 G5*2 A5*2 G5*2 G5*2 G5*2 A5*2 G5*4 G5*2 A5*2 G5*2 A5*1 G5*1 F5*2 E5*2 D5*4 r*2 E5*1 F5*1 G5*2 G5*4 E5*1 F5*1', c:'F C,Dm7 G7,Am G,Gm7 G7,Am7 Am7 Am7 G7,C7'},
+      S11:{m:'G5*2 G5*4 F5*1 E5*1 A5*2 G5*4 F5*1 E5*1 A5*2 G5*4 A4*1 A#4*1 C5*2 C5*4 A4*1 A#4*1 C5*2 C5*4 A#4*1 A4*1 D5*2 C5*4 A#4*1 A4*1 D5*2 C5*4 C5*1 D5*1 D#5*2 D#5*4 D5*1 C5*1 D5*2 D5*4 D5*1 E5*1 F5*2 F5*4 E5*1 D5*1 E5*2 E5*4 G5*1 A5*1 A#5*2 A#5*4 A5*1 G5*1 A5*4 F5*1 G5*1 C6*1 D6*1 F6*1 C6*1 A5*1 C6*1 F6*1 C6*1 A5*1 F5*1 F4*4 F5*1 G5*1 C6*1 D6*1 F6*1 C6*1 A5*1 C6*1 F6*1 C6*1 A5*1 F5*1', c:'C7,Am7 Am7,F F,Dm7 Dm7,F7 Bb,G7 C7 F F'},
+      S12:{m:'F4*4 r*4 C5*2 C5*2 C5*2 C5*2 C5*2 C5*2 G#5*4 A#4*2 A#4*2 A#4*2 A#4*2 A#4*2 A#4*2 G5*4 G#4*2 G#4*2 G#4*2 G#4*2 G#4*2 G#4*2 F5*4 G4*2 G4*2 G4*2 G4*2 G#4*2 G#4*2 G#4*2 G#4*2 G#4*2 G#4*2 G#4*2 G#4*2 C5*2 C5*2 C5*2 C5*2 C5*2 C5*2 G#5*4 A#4*2 A#4*2 A#4*2 A#4*2 A#4*2 A#4*2 G5*4 G#4*2 G#4*2 G#4*2 G#4*2 G#4*2 G#4*2 F5*4', c:'F,Fm Fm,Gm Gm,Fm Fm,Em Fm Fm Gm Fm'},
+      S13:{m:'E5*16 D#5*16 D5*16 C#5*16 C5*10 G#5*1 G5*1 G#5*2 G#5*2 r*2 G5*1 F5*1 G5*2 G5*2 r*18 G#5*1 G5*1 G#5*2 G#5*2 r*2 G5*1 F5*1 G5*2 G5*2 r*8', c:'C F7 Bb A7,Bbdim Fm C,Fm C,Fm C,Fm'},
+      S14:{m:'r*16 A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*4 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 A5*2 G5*4 r*4 A5*2 A5*2 A5*2 C6*2 D5*4 D5*2 D5*2 G5*2 G5*2 G5*2 A#5*2 C5*4 C5*2 F5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 A5*2 A5*2 A#5*2 A5*2 G5*1 A5*1 A#5*2 G5*2', c:'C,F F F Dm,C F,Gm7 C7,F F F,Dm7'},
+      S15:{m:'A5*4 r*4 A4*2 A4*2 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*2 A4*2 A4*2 A#4*2 A4*2 G4*1 A4*1 A#4*2 G4*2 F4*8', c:'F F F'}
     },
-    form:'S1 S2 | S3 S4', coda:{chord:'F', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S6 S7 | S8 S9 S10 S11 S12 S13 S14 S15', coda:{chord:'F', beats:[0]} },
   { id:'vivaldi-winter-1', cat:'クラシック', title:'四季「冬」第1楽章', composer:'ヴィヴァルディ', feel:'ふるえる寒さ',
     leads:['cl', 'fl', 'tp'], bpb:4, spb:4, tempo:84, gim:'swell',
     sec:{
       S1:{m:'r*48 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 A#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 G#5*1 r*1 C#5*1 r*1 C#5*1 r*1 C#5*1 r*1 C#5*1 r*1 C#5*1 r*1 C#5*1 r*1 C#5*1 r*1 C#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1', c:'Fm Fm Bbm Bbm Edim Fm Bbm F7'},
       S2:{m:'D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 C6*1 C6*1 G5*1 D#5*1 C6*1 C6*1 G5*1 D#5*1 C6*1 A#5*1 G#5*1 D#5*1 C6*1 A#5*1 G#5*1 D#5*1 D5*1 C5*1 D#5*1 C5*1 D#5*1 C5*1 D#5*1 C5*1 D#5*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 D#6*1 D#6*1 C6*1 G5*1 D#6*1 D#6*1 C6*1 G5*1 D#6*1 D6*1 C6*1 G5*1 D#6*1 D6*1 C6*1 G5*1 F5*1 D#5*1 G5*1 D#5*1 G5*1 D#5*1 G5*1 D#5*1 G5*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1 G4*1 r*1', c:'G7 Cdim Gm7,G7 Cm,Cm7 Cm Cm F7,Cm Cm'},
-      S3:{m:'G6*1 G6*1 D#6*1 C6*1 G6*1 G6*1 D#6*1 C6*1 G6*1 F6*1 D#6*1 B5*1 G6*1 F6*1 D#6*1 B5*1 A5*1 G5*1 C6*1 G5*1 C6*1 G5*1 C6*1 G5*1 C6*1 r*7 C#5*1 r*1 C#5*1 r*1 C#5*1 r*1 C#5*1 r*1 E5*1 r*1 E5*1 r*1 E5*1 r*1 E5*1 r*1 F5*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 E4*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G#5*1 C5*1 G#5*1 C5*1 G#5*1 C5*1 G#5*1 C5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 G5*1 C#5*1 G5*1 C#5*1 G5*1 C#5*1 G5*1 C#5*1 C5*1 C5*1 C5*1 C5*1 C5*1 C5*1 C5*1 C5*1', c:'Cm,G7 Cm Bbm,C Fm,Bbm F7,Bbm C#7,C Fm,Bbm7 Eb7,Ab'}
+      S3:{m:'G6*1 G6*1 D#6*1 C6*1 G6*1 G6*1 D#6*1 C6*1 G6*1 F6*1 D#6*1 B5*1 G6*1 F6*1 D#6*1 B5*1 A5*1 G5*1 C6*1 G5*1 C6*1 G5*1 C6*1 G5*1 C6*1 r*7 C#5*1 r*1 C#5*1 r*1 C#5*1 r*1 C#5*1 r*1 E5*1 r*1 E5*1 r*1 E5*1 r*1 E5*1 r*1 F5*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 F4*1 E4*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G#5*1 C5*1 G#5*1 C5*1 G#5*1 C5*1 G#5*1 C5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 G5*1 C#5*1 G5*1 C#5*1 G5*1 C#5*1 G5*1 C#5*1 C5*1 C5*1 C5*1 C5*1 C5*1 C5*1 C5*1 C5*1', c:'Cm,G7 Cm Bbm,C Fm,Bbm F7,Bbm C#7,C Fm,Bbm7 Eb7,Ab'},
+      S4:{m:'F5*1 C5*1 F5*1 C5*1 F5*1 C5*1 F5*1 C5*1 A#4*1 A#4*1 A#4*1 A#4*1 A#4*1 A#4*1 A#4*1 A#4*1 E5*1 A#4*1 E5*1 A#4*1 E5*1 A#4*1 E5*1 A#4*1 F5*1 F5*1 G5*1 r*1 G5*1 G5*1 G#5*1 F5*1 G#5*1 G#5*1 A#5*1 G5*1 A#5*1 A#5*1 C6*1 G#5*1 C6*2 C6*1 C#6*1 F6*1 C#6*1 F6*1 C#6*1 F6*1 C#6*1 F6*1 C#6*1 F6*1 C#6*1 F6*1 C#6*1 C6*1 G#5*1 C#6*1 D#6*1 F6*1 G#5*1 C#6*1 D#6*1 F6*1 r*1 A#5*1 C6*1 D#6*1 C6*1 D#6*1 C6*1 D#6*1 C6*1 D#6*1 C6*1 D#6*1 C6*1 D#6*1 C6*1 A#5*1 G5*1 C6*1 C#6*1 D#6*1 G5*1 C6*1 C#6*1 D#6*1 r*1 G#5*1 A#5*1 C#6*1 A#5*1 C#6*1 A#5*1 C#6*1 A#5*1 C#6*1 A#5*1 C#6*1 A#5*1 C#6*1 A#5*1 A#5*1 G#5*1 C6*1 G#5*1 G#5*1 G5*1 A#5*1 G5*1 F5*1 A#4*1 C5*1 A#4*1 G5*1 F5*1 A#5*1 F5*1 G5*1 A#4*1 C5*1 A#4*1 G5*1 F5*1 A#5*1 F5*1', c:'C#,Gdim C7,Fm Gm7,Fm7 Fm7 Eb7,Cm7 Cm7,Fm Bbm7,Gm7 C7'},
+      S5:{m:'A#5*1 G#5*1 A#5*1 F5*1 G5*1 C5*1 C#5*1 F4*1 G4*1 E4*1 E4*1 E4*1 E4*1 E4*1 E4*1 E4*1 C5*1 A#4*1 C5*1 A#4*1 F5*1 A#4*1 C5*1 A#4*1 A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 A#5*1 r*3 D5*1 C5*1 F5*1 C5*1 B5*1 B5*1 B5*1 B5*1 B5*1 B5*1 B5*1 B5*1 C6*1 r*3 C6*1 D5*1 G5*1 D5*1 D5*1 D5*1 D5*1 D5*1 D5*1 D5*1 D5*1 D5*1 D#5*1 r*1 D#5*1 r*1 D#5*1 F4*1 D#5*1 F4*1 D#5*1 D#5*1 D#5*1 D#5*1 D#5*1 D#5*1 D#5*1 D#5*1 D#5*1 D5*1 D5*1 D5*1 D5*1 D5*1 D5*1 D5*1 D#5*4 r*20 A#4*1 r*1 A#4*1 r*1 A#4*1 r*1 A#4*1 r*1 A#4*1 r*1 A#4*1 r*1 A#4*1 r*1 A#4*1 r*1', c:'C7 Fm,F7 Bb,G7 Cm,Bb7 Eb,Fm7 Bb,Eb Eb,Fm7 Bbm7,Bb7'},
+      S6:{m:'A#4*1 r*1 A#4*1 r*1 A#4*1 r*1 A#4*1 r*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C5*1 r*1 C5*1 r*1 C5*1 r*1 C5*1 r*1 D#5*1 D#5*1 D#5*1 D#5*1 D#5*1 D#5*1 D#5*1 D#5*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 D5*1 r*1 G#5*1 G#5*1 G#5*1 G#5*1 G#5*1 G#5*1 G#5*1 G#5*1 G5*1 D#6*1 D#6*1 A#5*1 A#5*1 G5*1 G5*1 D#5*1 D#5*2 G5*2 A#5*2 C#6*2 C6*1 F6*1 F6*1 C6*1 C6*1 A5*1 A5*1 F5*1 F5*2 A5*2 C6*2 D#6*2 D6*1 G6*1 G6*1 D6*1 D6*1 B5*1 B5*1 G5*1 G5*2 B5*2 D6*2 F6*2 D#6*1 D#6*1 D#6*1 D#6*1 D#6*1 D#6*1 D#6*1 D#6*1 D#6*1 D6*1 D6*1 D6*1 D6*1 D6*1 D6*1 D6*1 D6*1 r*7 G6*8', c:'Eb,Eb7 Ab,F7 Bb,Bb7 Eb,Eb7 Fm,F7 Gm7,G7 Cm,Dm7 Gdim,Gm'},
+      S7:{m:'G6*8 F6*8 F6*8 D#6*8 C#6*8 C6*8 A#5*8 G#5*8 G5*8 F5*8 E5*1 E5*1 E5*1 E5*1 F5*1 F5*1 F5*1 F5*1 G5*1 G5*1 G5*1 G5*1 G#5*1 G#5*1 G#5*1 G#5*1 A#5*1 A#5*1 A#5*1 A#5*1 G#5*1 G#5*1 G#5*1 G#5*1 G5*1 G5*1 G5*1 G5*1 F5*1 F5*1 F5*1 F5*1 E5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G#5*1 C5*1 G#5*1 C5*1 G#5*1 C5*1 G#5*1 C5*1', c:'Cm,Ddim Gm7,Cm Bbm,Ab Cm7,Fm Baug,C# C Cm7,C C,Fm'},
+      S8:{m:'C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 G5*1 C#5*1 G5*1 C#5*1 G5*1 C#5*1 G5*1 C#5*1 C5*1 C5*1 C5*1 C5*1 C5*1 C5*1 C5*1 C5*1 F5*1 C5*1 F5*1 C5*1 F5*1 C5*1 F5*1 C5*1 A#4*1 A#4*1 A#4*1 A#4*1 A#4*1 A#4*1 A#4*1 A#4*1 G5*1 A#5*1 G5*1 A#5*1 G5*1 A#5*1 G5*1 A#5*1 G#5*1 G#5*1 G#5*1 G#5*1 G#5*1 G#5*1 G#5*1 G#5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 G5*1 F5*1 G#4*1 G#4*1 G#4*1 G#4*1 G#4*1 G#4*1 G#4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 G4*1 F4*16', c:'Bbm7,Eb7 Ab,C# Gdim,C7 Fm,Gdim C,Fm Gdim,C Fm'}
     },
-    form:'S1 | S2 S3', coda:{chord:'Ab', beats:[0]} },
+    form:'S1 S2 S3 S4 | S5 S6 S7 S8', coda:{chord:'Fm', beats:[0]} },
   { id:'vivaldi-winter-2', cat:'クラシック', title:'四季「冬」第2楽章', composer:'ヴィヴァルディ', feel:'暖炉のそばで・ゆったり',
-    leads:['fl', 'cl', 'tp'], bpb:4, spb:4, tempo:54, soft:true, gim:'wide',
+    leads:['fl', 'cl', 'tp'], bpb:4, spb:4, tempo:48, soft:true, gim:'wide',
     sec:{
       S1:{m:'D#5*2 A#5*1 G#5*1 G5*2 F5*1 D#5*1 F5*2 A#4*2 r*2 A#4*2 G#5*1 G5*1 F5*1 D#5*1 D5*2 G#5*2 G#5*2 G5*2 r*2 G5*2 F5*2 G5*1 G#5*1 A#5*2 C6*1 D6*1 D#5*2 F5*1 G5*1 G#5*2 A#5*1 C6*1 D5*2 D#5*1 F5*1 G5*2 G#5*1 A#5*1 C5*2 D5*1 D#5*1 F5*2 G5*1 D#5*1', c:'Eb,Bb Bb7,Eb Gm7,Cm7 Gm7,Fm7'},
-      S2:{m:'D5*5 A#4*1 A4*1 A#4*1 F5*5 A#4*1 A4*1 A#4*1 G5*5 A#4*1 A4*1 A#4*1 A5*5 F5*1 D#5*1 F5*1 A#5*2 A#4*2 r*2 A#5*2 A#5*1 G#5*1 G5*1 F5*1 D#5*1 D5*1 C5*1 A#4*1 C5*6 A#4*2 A#4*4 r*4', c:'Bb Eb,F7 Bb,Fm7 F,Bb'},
-      S3:{m:'A#4*2 F5*1 D#5*1 D5*2 C5*1 A#4*1 C5*2 F4*2 r*2 F4*2 D#5*1 D5*1 C5*1 A#4*1 A4*2 D#5*2 D#5*2 D5*2 r*2 A#4*2 G#5*1 G5*1 F5*1 D#5*1 D5*2 G#5*2 G#5*2 G5*2 r*2 G5*2 C5*2 D5*1 D#5*1 F5*2 G5*1 G#5*1 D5*2 D#5*1 F5*1 G5*2 G#5*1 A#5*1', c:'Bb,F F7,Bb Bb7,Eb Fm7,Gm7'},
-      S4:{m:'D#5*2 F5*1 G5*1 G#5*2 A#5*1 C6*1 D5*4 r*2 D5*1 D#5*1 F5*1 D5*1 C5*1 A#4*1 G5*1 G#5*1 A#5*1 G5*1 F5*2 A#4*2 r*2 D5*1 D#5*1 F5*1 D5*1 C5*1 A#4*1 G5*1 G#5*1 A#5*1 G5*1 F5*2 A#4*2 r*2 F5*1 A#5*1 G5*2 F5*1 D#5*1 D5*3 D#5*1 D#5*8', c:'Cm7,Bb Bb Bb Eb'}
+      S2:{m:'D5*5 A#4*1 A4*1 A#4*1 F5*5 A#4*1 A4*1 A#4*1 G5*5 A#4*1 A4*1 A#4*1 A5*5 F5*1 D#5*1 F5*1 A#5*2 A#4*2 r*2 A#5*2 A#5*1 G#5*1 G5*1 F5*1 D#5*1 D5*1 C5*1 A#4*1 C5*6 A#4*2 A#4*4 r*4', c:'Bb Eb,F7 Bb,Fm7 F7,Bb'},
+      S3:{m:'A#4*2 F5*1 D#5*1 D5*2 C5*1 A#4*1 C5*2 F4*2 r*2 F4*2 D#5*1 D5*1 C5*1 A#4*1 A4*2 D#5*2 D#5*2 D5*2 r*2 A#4*2 G#5*1 G5*1 F5*1 D#5*1 D5*2 G#5*2 G#5*2 G5*2 r*2 G5*2 C5*2 D5*1 D#5*1 F5*2 G5*1 G#5*1 D5*2 D#5*1 F5*1 G5*2 G#5*1 A#5*1', c:'Bb,F7 F7,Bb Bb7,Eb Fm7,Gm7'},
+      S4:{m:'D#5*2 F5*1 G5*1 G#5*2 A#5*1 C6*1 D5*4 r*2 D5*1 D#5*1 F5*1 D5*1 C5*1 A#4*1 G5*1 G#5*1 A#5*1 G5*1 F5*2 A#4*2 r*2 D5*1 D#5*1 F5*1 D5*1 C5*1 A#4*1 G5*1 G#5*1 A#5*1 G5*1 F5*2 A#4*2 r*2 F5*1 A#5*1 G5*2 F5*1 D#5*1 D5*3 D#5*1 D#5*8', c:'Cm7,Bb Bb Bb Eb'},
+      S5:{m:'r*16 D#5*16', c:'Eb Eb'}
     },
-    form:'S1 S2 | S3 S4', coda:{chord:'Eb', beats:[0]} },
+    form:'S1 S2 | S3 S4 S5', coda:{chord:'Eb', beats:[0]} },
   { id:'eine-kleine', cat:'クラシック', title:'アイネ・クライネ・ナハトムジーク', composer:'モーツァルト', feel:'きびきびと',
-    leads:['fl', 'cl', 'tp'], bpb:4, spb:2, tempo:132, gim:'sway',
+    leads:['fl', 'cl', 'tp'], bpb:4, spb:2, tempo:147, gim:'sway',
     sec:{
       S1:{m:'G5*2 r*1 D5*1 G5*2 r*1 D5*1 G5*1 D5*1 G5*1 B5*1 D6*2 r*2 C6*2 r*1 A5*1 C6*2 r*1 A5*1 C6*1 A5*1 F#5*1 A5*1 D5*2 r*2 G5*1 r*1 G5*3 B5*1 A5*1 G5*1 G5*1 A5*1 A5*1 F#5*3 A5*1 C6*1 F#5*1 A5*1 G5*1 G5*3 B5*1 A5*1 G5*1 G5*1 A5*1 G5*1 F#5*3 A5*1', c:'G G,D Am F#dim,D G D7 G Am7,D7'},
       S2:{m:'C6*1 F#5*1 G5*1 G5*1 G5*1 E5*1 G5*1 G5*1 B5*1 G5*1 B5*1 B5*1 D6*1 B5*1 D6*2 r*2 D5*4 E5*4 D5*1 r*1 C5*2 C5*1 r*1 B4*2 B4*1 r*1 A4*2 G4*1 F#4*1 E4*1 F#4*1 G4*1 r*1 A4*1 r*1 B4*1 r*3 D5*4 E5*4 D5*1 C5*1 C5*1 C5*1 C5*1 B4*1', c:'G,Bm7 G Bm,D7 D7,Em7 Am7,D7 Bm,G Bm,C D7,Am7'},
       S3:{m:'B4*1 B4*1 B4*1 A4*1 A4*1 A4*1 G4*1 F#4*1 E4*1 F#4*1 G4*5 G4*1 A4*1 r*1 B4*5 r*1 C5*1 C5*1 A4*1 D5*4 E5*2 F#5*2 G5*2 A5*2 B5*2 C#6*2 D6*3 A5*1 C#6*1 A5*1 C#6*1 A5*1 D6*3 A5*1 C#6*1 A5*1 C#6*1 A5*1 D6*1 D6*2 D6*2', c:'C,D7 G G G,Am7 Bm,Em7 D D D'},
       S4:{m:'D6*2 D6*2 D6*2 D6*2 D6*2 D6*1 C#6*1 A5*1 D6*1 A5*1 C#6*1 A5*1 D6*1 A5*1 C#6*1 A4*1 A4*1 A4*1 A4*2 r*2 A5*3 G5*1 E5*1 r*1 B5*1 r*1 G5*1 r*1 E5*1 r*1 A5*1 r*3 F#5*3 E5*1 C#5*1 r*1 G5*1 r*1 F#5*4 E5*2 r*3 A5*1 A5*1 A5*1 A5*1', c:'Bm7,Em7 A7,F#m7 A7,Am Am,Bm7 Em7,A7 F#7,Em7 D,F#m7 A7,Bm7'},
-      S5:{m:'A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 B5*1 C#6*1 C#6*1 D6*1 r*1 B5*1 B5*1 A5*1 r*1 C#5*1 D5*2 r*1 A5*1 D6*1 C#6*1 B5*1 A5*1 B5*1 C#6*1 B5*1 r*1 A5*1 A5*1 A5*1 A5*1 A5*1 B5*1 C#6*1 B5*1 r*1 A5*1 D6*1 C#6*1 B5*1 A5*1 B5*1 C#6*1 B5*1', c:'Em7,A7 Em7,Bm7 D F#m7,A7 D,Bm7 F#m7,A7'}
+      S5:{m:'A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 A5*1 B5*1 C#6*1 C#6*1 D6*1 r*1 B5*1 B5*1 A5*1 r*1 C#5*1 D5*2 r*1 A5*1 D6*1 C#6*1 B5*1 A5*1 B5*1 C#6*1 B5*1 r*1 A5*1 A5*1 A5*1 A5*1 A5*1 B5*1 C#6*1 B5*1 r*1 A5*1 D6*1 C#6*1 B5*1 A5*1 B5*1 C#6*1 B5*1 r*1 A5*1 A5*1 A5*1 A5*1 A5*1 B5*1 C#6*1 B5*1 r*2 B5*3 A5*1 G5*1', c:'Em7,A7 Em7,Bm7 D F#m7,A7 D,Bm7 F#m7,A7 D,B7 Em7,A7'},
+      S6:{m:'r*3 A5*3 G5*1 F#5*2 r*2 B5*1 D6*1 C#6*1 B5*1 B5*1 A5*1 F#5*1 A5*1 A5*1 G5*1 F#5*1 E5*1 D5*2 r*1 A5*1 D6*1 C#6*1 B5*1 A5*1 B5*1 C#6*1 B5*1 r*1 A5*1 A5*1 A5*1 A5*1 A5*1 B5*1 C#6*1 B5*1 r*1 A5*1 D6*1 C#6*1 B5*1 A5*1 B5*1 C#6*1 B5*1 r*1 A5*1 A5*1 A5*1 A5*1 A5*1 B5*1 C#6*1 B5*1 r*2 B5*1', c:'D,Bm7 Bm7,A7 D D,A7 Em7,D Bm7,A7 Bm7,B7 Em7,A7'},
+      S7:{m:'r*2 A5*1 G5*2 r*2 A5*3 G5*1 F#5*2 r*2 B5*1 D6*1 C#6*1 B5*1 B5*1 A5*1 F#5*1 A5*1 A5*1 G5*1 F#5*1 E5*1 D5*1 A4*1 B4*1 C#5*1 D5*1 D5*1 E5*1 F#5*1 E5*1 F#5*1 C#5*1 D5*1 E5*1 F#5*1 F#5*1 G5*1 A5*1 G5*1 A5*1 A5*1 A#5*1 B5*1 A#5*1 B5*2 r*2 B4*3 E5*1 D5*1 C#5*1 B4*1 A4*1 D5*1 r*1', c:'Em7,G D,Bm7 Bm7,Em7 F#m7,Bm7 Am7,Bm7 Em7,A7 G,Bm7 Bm7'},
+      S8:{m:'F#5*1 r*1 D5*1 r*3 D5*2 r*1 A4*1 D5*2 r*1 A4*1 D5*1 A4*1 D5*1 F#5*1 A5*2 r*2 A5*2 r*1 F#5*1 A5*2 r*1 F#5*1 A5*1 F#5*1 D#5*1 F#5*1 B4*2 r*5 G5*1 C6*1 B5*1 A5*1 G5*1 A5*1 B5*1 A5*1 r*1 G5*1 G5*1 G5*1 G5*1 G5*1 A5*1 B5*1 A5*1 r*1 G5*1 C6*1 B5*1 A5*1 G5*1', c:'D D Ebdim,B7 D7,Am7 Em7 Dm7,Am7 Em7 Dm7,Am7'},
+      S9:{m:'A5*1 B5*1 A5*1 r*1 G5*1 G5*1 G5*1 G5*1 G5*1 A5*1 B5*1 A5*1 r*1 G5*1 C6*1 B5*1 A5*1 G5*1 A5*1 B5*1 A5*1 r*1 G#5*1 G#5*1 G#5*1 G#5*1 G#5*1 B5*1 C6*1 B5*1 r*1 A5*1 C6*1 A#5*1 A5*1 G5*1 G5*1 A5*1 G5*1 r*1 F#5*1 F#5*1 F#5*1 F#5*1 F#5*1 A5*1 B5*1 A5*1 r*1 D#5*1 G5*1 F5*1 D#5*1 D5*1 D5*1 E5*1 D5*1 r*1 C#5*1 C#5*1 C#5*1 C#5*1 C#5*1 E5*1', c:'Am7,Em7 Bm7,D7 D7 Ab7,Ebdim Eb D,F#m7 F#dim,Gm A7'},
+      S10:{m:'F#5*1 E5*1 r*1 D4*1 E4*1 F#4*1 G4*1 A4*1 C5*1 A#4*1 r*1 F#4*1 G4*1 A4*1 A#4*1 C#5*1 E5*1 D5*1 r*1 D5*1 E5*1 F#5*1 G5*1 A5*1 A#5*2 B5*2 C6*2 C#6*2 D6*8 D6*4 F#5*3 G5*1 G5*1 G5*1 G5*1 G5*2 r*1 D5*1 G5*2 r*1 D5*1 G5*1 D5*1 G5*1 B5*1 D6*1', c:'D,Em7 D7,Bm7 Em7,Bm7 G G D7 F#dim,D7 G'},
+      S11:{m:'r*3 C6*2 r*1 A5*1 C6*2 r*1 A5*1 C6*1 A5*1 F#5*1 A5*1 D5*2 r*2 G5*1 r*1 G5*3 B5*1 A5*1 G5*1 G5*1 A5*1 G5*1 F#5*3 A5*1 C6*1 F#5*1 A5*1 G5*1 G5*3 B5*1 A5*1 G5*1 G5*1 A5*1 A5*1 F#5*3 A5*1 C6*1 F#5*1 G5*1 G5*1 G5*1 F#5*1 G5*1 G5*1 B5*1 A5*1 B5*1 B5*1 D6*1', c:'G,D7 Am7,G G,Am7 D7,Bm7 D7,G G,Bm7 D7,Am7 C,Em7'},
+      S12:{m:'C6*1 D6*2 r*2 D5*4 E5*4 D5*1 r*1 C5*2 C5*1 r*1 B4*2 B4*1 r*1 A4*2 G4*1 F#4*1 E4*1 F#4*1 G4*1 r*1 A4*1 r*1 B4*1 r*3 D5*4 E5*4 D5*1 C5*1 C5*1 C5*1 C5*1 B4*1 B4*1 B4*1 B4*1 A4*1 A4*1 A4*1 G4*1 F#4*1 E4*1 F#4*1 G4*3', c:'Bm7,G Em7 D7,Am7 Am7,D C,G Em7,Am7 G F#dim,Em7'},
+      S13:{m:'r*2 A4*1 G4*1 A4*1 r*1 B4*4 B4*1 C5*1 C5*1 A4*1 D5*4 E5*2 F#5*2 G5*2 A5*2 B5*2 C#6*2 D6*3 A5*1 C#6*2 C#6*2 D6*3 A5*1 C#6*2 C#6*2 D6*1 A5*1 C#6*1 A5*1 D6*1 A5*1 C#6*1 A5*1 D6*1 D4*1 D4*1 D4*1 D4*2 r*2 D5*2', c:'D,Bm7 Bm7,D7 Em7,D Bm7,D D,Abdim Am7,D7 B7,Em7 Em7,Bm7'},
+      S14:{m:'r*1 C5*1 A4*1 r*1 E5*1 r*1 C5*1 r*1 A4*1 r*1 D5*1 r*3 B5*3 A5*1 F#5*1 r*1 C6*1 r*1 B5*4 A5*2 r*3 D6*1 D6*1 D6*1 D6*1 D6*1 D6*1 D6*1 D6*1 D6*1 D6*1 D6*1 D6*1 C6*1 A5*1 F#5*1 F#5*1 G5*1 r*1 E5*1 E5*1 D5*1 r*1 F#4*1 G4*2 r*1 D5*1 G5*1 F#5*1 E5*1 D5*1 E5*1 F#5*1', c:'Bm7,Em7 Am7,Bm7 Am7,G Am7,G D7,Bm7 Am7,G Em7,Bm7 G,E7'},
+      S15:{m:'E5*1 r*1 D5*1 D5*1 D5*1 D5*1 D5*1 E5*1 F#5*1 E5*1 r*1 D5*1 G5*1 F#5*1 E5*1 D5*1 E5*1 F#5*1 E5*1 r*1 D5*1 D5*1 D5*1 D5*1 D5*1 E5*1 F#5*1 E5*1 r*2 E5*3 D5*1 C5*2 r*2 D5*3 C5*1 B4*2 r*2 E5*1 F#5*1 G5*1 E5*1 E5*1 D5*1 B4*1 D5*1 D5*1 C5*1 B4*1 A4*1 G4*2 r*1 D5*1 G5*1 F#5*1', c:'Am7,D G,C Em7,D7 Em7 D7,Bm7 G,Em7 D7,Bm7 Am7,E7'},
+      S16:{m:'E5*1 D5*1 E5*1 F#5*1 E5*1 r*1 D5*1 D5*1 D5*1 D5*1 D5*1 E5*1 F#5*1 E5*1 r*1 D5*1 G5*1 F#5*1 E5*1 D5*1 E5*1 F#5*1 E5*1 r*1 D5*1 D5*1 D5*1 D5*1 D5*1 E5*1 F#5*1 E5*1 r*2 E6*3 D6*1 C6*2 r*2 D6*3 C6*1 B5*2 r*2 E5*1 F#5*1 G5*1 E5*1 D5*1 G5*1 B5*1 D6*1 D6*1 C6*1 B5*1 A5*1 G5*1 D4*1', c:'Am7,D Am7 Em7 Em7,Am7 F#m7,Bm7 G,Em7 Am7,D C,D7'},
+      S17:{m:'E4*1 F#4*1 G4*1 G4*1 A4*1 B4*1 A4*1 B4*1 F#4*1 G4*1 A4*1 B4*1 B4*1 C5*1 D5*1 C5*1 D5*1 D5*1 D#5*1 E5*1 D#5*1 E5*2 r*2 E4*3 A4*1 G4*1 F#4*1 E4*1 D4*1 D5*1 C#5*1 C5*1 B4*1 D5*1 C#5*1 C5*1 B4*1 E4*3 A4*1 G4*1 F#4*1 E4*1 D4*1 D5*1 E5*1 F#5*1 G5*1 D5*1 E5*1 F#5*1 G5*1 A5*2 r*2 D6*2 r*1', c:'Am7,Bm7 Am7,C Em7 Em,Am7 G Em7,G G G'},
+      S18:{m:'r*1 G5*2 r*1 D5*1 B4*1 G4*1 B4*1 D5*1 G5*1 D5*1 G5*1 B5*1 D6*2 F#5*2 G5*2 r*1 D5*1 B4*1 G4*1 B4*1 D5*1 G5*1 D5*1 G5*1 B5*1 D6*2 F#5*2 G5*2 r*2 G5*2 r*2 G5*2 G4*1 G4*1 G4*2 r*1', c:'G G G G,Bm7 G G'}
     },
-    form:'S1 S2 | S3 S4 S5', coda:{chord:'A7', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S6 S7 S8 S9 | S10 S11 S12 S13 S14 S15 S16 S17 S18', coda:{chord:'G', beats:[0]} },
   { id:'symphony-25', cat:'クラシック', title:'交響曲第25番', composer:'モーツァルト', feel:'切迫した短調',
     leads:['cl', 'fl', 'tp'], bpb:4, spb:4, tempo:152, gim:'swell',
     sec:{
       S1:{m:'G5*2 G5*4 G5*4 G5*4 G5*2 D5*2 D5*4 D5*4 D5*4 D5*2 D#5*2 D#5*4 D#5*4 D#5*4 D#5*2 F#4*2 F#4*4 F#4*4 F#4*4 F#4*2 G4*2 A#4*2 D5*2 G5*2 A#5*1 A5*1 G5*1 F#5*1 G5*2 r*2 G4*2 A#4*2 D5*2 G5*2 A#5*1 A5*1 G5*1 F#5*1 G5*2 r*2 A4*2 C5*2 F#5*2 A5*2 C6*1 A#5*1 A5*1 G5*1 A5*2 r*2 A4*2 C5*2 F#5*2 A5*2 C6*1 A#5*1 A5*1 G5*1 A5*2 r*2', c:'Gm Dm Eb F# Gm Gm D7,Dm7 D7,Dm7'},
-      S2:{m:'A#4*2 D5*2 G5*2 A#5*2 D6*1 C6*1 A#5*1 A5*1 A#5*2 r*2 A#5*1 A5*1 G5*1 F#5*1 G5*2 r*2 G5*1 F5*1 D#5*1 D5*1 D#5*1 D5*1 C5*1 A#4*1 C5*3 C5*1 A#4*3 A#4*1 A4*3 A4*1 G4*3 G4*1 F#4*2 r*2 D5*2 r*10 G5*2 G5*4 G5*4 G5*4 G5*2 D5*2 D5*4 D5*4 D5*4 D5*2 D#5*2 D#5*4 D#5*4 D#5*4 D#5*2 F#4*2 F#4*4 F#4*4 F#4*4 F#4*2', c:'Gm Gm,Gm7 Bb,Gm D Gm Gm Cm7 D,D7'},
+      S2:{m:'A#4*2 D5*2 G5*2 A#5*2 D6*1 C6*1 A#5*1 A5*1 A#5*2 r*2 A#5*1 A5*1 G5*1 F#5*1 G5*2 r*2 G5*1 F5*1 D#5*1 D5*1 D#5*1 D5*1 C5*1 A#4*1 C5*3 C5*1 A#4*3 A#4*1 A4*3 A4*1 G4*3 G4*1 F#4*2 r*2 D5*2 r*10 G5*2 G5*4 G5*4 G5*4 G5*2 D5*2 D5*4 D5*4 D5*4 D5*2 D#5*2 D#5*4 D#5*4 D#5*4 D#5*2 F#4*2 F#4*4 F#4*4 F#4*4 F#4*2', c:'Gm,Bb Gm,Gm7 Bb,Gm D Gm Gm Cm7 D,D7'},
       S3:{m:'G4*4 D4*4 D4*4 D4*4 r*4 D4*4 D4*4 D4*4 r*4 D#4*4 D#4*4 D#4*4 r*4 C4*4 C4*4 C4*4 r*4 A#3*4 A#3*4 A#3*4 r*4 D4*4 D4*4 D4*4 r*4 G4*4 G4*4 G4*4 r*4 A#4*4 A#4*4 G4*4', c:'Gm Gm Cm7 Am7,D7 Gm Gm Eb7,Gdim Eb7,Gdim'},
       S4:{m:'F#4*6 G4*2 F#4*2 G4*2 F#4*2 G4*2 F#4*6 G4*2 F#4*2 G4*2 F#4*2 G4*2 F#4*4 r*4 F#4*4 r*4 F#4*4 r*12 A#4*16 A#5*16 A5*1 F5*3 F5*1 r*1 F5*1 r*1 F5*2 r*6 A5*1 F5*3 F5*1 r*1 F5*1 r*1 F5*2 r*6', c:'D,Daug D,Daug D D Bb Bb F7 F7'},
       S5:{m:'A#4*16 A#5*16 A5*1 F5*3 F5*1 r*1 F5*1 r*1 F5*2 r*6 A5*1 F5*3 F5*1 r*1 F5*1 r*1 F5*2 r*6 A#4*4 D5*4 F5*4 A#5*4 D6*4 A#5*4 F5*4 D5*4 G5*2 G5*4 G5*4 G5*4 G5*4 G5*4 G5*4 G5*4 G5*2', c:'Bb Bb F7 F7 Bb Bb Eb Eb'},
-      S6:{m:'A4*4 C5*4 D#5*4 A5*4 C6*4 A5*4 D#5*4 C5*4 F5*2 F5*4 F5*4 F5*4 F5*4 F5*4 F5*4 F5*4 F5*2', c:'Dm7,Adim Dm7,Adim Dm Dm'}
+      S6:{m:'A4*4 C5*4 D#5*4 A5*4 C6*4 A5*4 D#5*4 C5*4 F5*2 F5*4 F5*4 F5*4 F5*4 F5*4 F5*4 F5*4 F5*2 G4*4 A#4*4 D5*4 G5*4 A#5*4 G5*4 D5*4 A#4*4 D#5*2 D#5*4 D#5*4 D#5*4 D#5*4 D#5*4 D#5*4 D#5*4 D#5*2', c:'Dm7,Adim Dm7,Adim Dm Dm Gm Gm Cm7 Cm7'},
+      S7:{m:'D#6*4 C6*4 A5*4 F5*4 D#5*4 C5*4 A4*4 F4*4 D6*4 A#5*4 F5*4 D5*4 A#4*4 F4*4 D4*4 A#3*4 C#6*4 A#5*4 F5*4 C#5*4 A#4*4 F4*4 C#4*4 A#3*4 C#6*4 A#5*4 G5*4 E5*4 C#5*4 A#4*4 G4*4 E4*4', c:'Cm,F Cm,F Bb,Dm Bb Bbm Bb,Bbm Bbm,Em Bbm,Edim'},
+      S8:{m:'F4*4 F#4*4 F4*4 E4*4 F4*4 F5*4 F4*4 r*4 C5*1 r*3 A4*1 r*1 A#4*1 r*1 D5*1 r*3 A#4*1 r*1 C5*1 r*1 D#5*1 r*3 C5*1 r*1 D5*1 r*1 F5*1 r*3 D5*1 r*1 C5*1 r*1 C5*1 r*3 A4*1 r*1 A#4*1 r*1 D5*1 r*3 A#4*1 r*1 C5*1 r*1 D#5*1 r*3 C5*1 r*1 D5*1 r*1 F5*1 r*3 D5*1 r*1 C5*1 r*1 A#4*2 A#5*2 A#5*1 r*1 A#5*1 r*1 A#5*2 A5*2 G5*1 r*1 F5*1 r*1 D#5*2 G5*2 G5*1 r*1 G5*1 r*1 G5*2 F5*2 D#5*1 r*1 D5*1 r*1', c:'Bb Bb Bb,Cm7 Bb,Eb Bb,Cm7 Bb,Eb Bb,Gm7 Cm7,Gm7'},
+      S9:{m:'C5*2 D#5*2 D#5*1 r*1 D#5*1 r*1 D#5*2 D5*2 F5*1 r*1 A#4*1 r*1 D5*2 C5*2 A#4*1 r*1 A4*1 r*1 C5*1 r*3 A4*1 r*1 A#4*1 r*1 D5*1 r*3 A#4*1 r*1 C5*1 r*1 D#5*1 r*3 C5*1 r*1 D5*1 r*1 F5*2 D#5*2 D5*1 r*1 C5*1 r*1 C5*1 r*3 A4*1 r*1 A#4*1 r*1 D5*1 r*3 A#4*1 r*1 C5*1 r*1 D#5*1 r*3 C5*1 r*1 D5*1 r*1 F5*2 D#5*2 D5*1 r*1 C5*1 r*1 A#4*2 A#5*2 A#5*1 r*1 A#5*1 r*1 A#5*2 A5*2 G5*1 r*1 F5*1 r*1 D#5*2 G5*2 G5*1 r*1 G5*1 r*1 G5*2 F5*2 D#5*1 r*1 D5*1 r*1 C5*2 D#5*2 D#5*1 r*1 D#5*1 r*1', c:'F7,Bb F7,Bb F7,Bb F7,Bb F,Bb F7,Gm Gm7,Cm7 Gm7,F7'},
+      S10:{m:'D#5*2 D5*2 F5*1 r*1 A#4*1 r*1 D5*2 C5*2 A#4*1 r*1 A4*1 r*1 A#4*2 C5*1 D5*1 D#5*1 F5*1 G5*1 A5*1 A#5*4 r*4 G4*2 A4*1 A#4*1 C5*1 D5*1 D#5*1 F5*1 G5*4 r*4 F5*4 A#5*4 C5*4 A5*4 A#5*4 F5*4 D5*4 A#4*4 A4*4 C5*4 F5*4 A5*4 A#5*4 F5*4 D5*4 A#4*4 A4*4 C5*4 F5*4 A5*4', c:'Gm7,F7 Bb Gm,Eb Gm7,F7 Bb F7 Bb F7'},
+      S11:{m:'A#5*4 A#4*4 C5*4 D5*4 D#5*4 C5*4 A4*4 F#5*4', c:'Bb,Cm Cm,D'}
     },
-    form:'S1 S2 S3 | S4 S5 S6', coda:{chord:'Dm', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 | S6 S7 S8 S9 S10 S11', coda:{chord:'D', beats:[0]} },
   { id:'beethoven-5', cat:'クラシック', title:'交響曲第5番「運命」', composer:'ベートーヴェン', feel:'たたみかける',
     leads:['tp', 'cl', 'fl'], bpb:4, spb:4, tempo:104, gim:'swell',
     sec:{
@@ -899,21 +1040,26 @@ const SONGS = [
       S2:{m:'r*5 G#4*1 G#4*1 G#4*1 F4*12 D#4*1 G#4*1 G#4*1 G#4*1 F4*9 F5*1 F5*1 F5*1 D#5*1 G4*1 C5*1 C5*1 C5*4 B4*1 B4*1 B4*1 D5*1 D5*4 C5*1 C5*1 C5*1 D#5*1 D#5*1 D5*1 D5*1 F5*1 F5*1 E5*1 E5*1 G5*1 G5*1 F5*1 F5*1 G#5*1 G#5*1 G5*1 G5*1 A#5*1 A#5*1 G#5*1 G#5*1 C6*1 C6*1 B5*1 B5*1 D6*1 C6*1 D#6*1 D#6*1 D#6*1 C6*1 G5*1 G5*1 G5*1 D#5*1 C5*1 G4*1 G4*1 D#4*1 C4*1 C4*1 C4*1', c:'Gm7,Fdim Fdim,Bdim Fm7,G7 Cm,Gm7 C7,Fm Cm,Cm7'},
       S3:{m:'B3*1 D6*1 D6*1 D6*1 B5*1 G5*1 F5*1 F5*1 D5*1 B4*1 G4*1 F4*1 D4*1 B3*1 C4*1 C4*1 C4*1 D#6*1 D#6*1 D#6*1 C6*1 A5*1 A5*1 A5*1 F#5*1 D#5*1 D#5*1 D#5*1 C5*1 A4*1 A4*1 A4*1 A5*2 r*6 A#5*2 r*3 A#4*1 A#4*1 A#4*1 r*12 A#4*2 D#5*2 D5*2 D#5*2 F5*2 C5*2 C5*2 A#4*2 A#4*2 D#5*2 D5*2 D#5*2 F5*2 C5*2 C5*2 A#4*2 A#5*2 D#6*2', c:'G7,Cm7 F7 Cm,Cm7 Gm7 Fm7,Cm7 Ab7,Cm7'},
       S4:{m:'D6*2 D#6*2 F6*2 C6*2 C6*2 A#5*2 A#4*2 C5*2 C#5*2 C5*2 A#4*2 C5*2 A#4*2 G#4*2 C#5*2 D#5*2 F5*2 D#5*2 C#5*2 D#5*2 C#5*2 C5*2 D#5*2 F5*2 F#5*2 F5*2 D#5*2 F5*2 F#5*2 F5*2 D#5*2 F5*2 F#5*2 F5*2 D#5*2 F5*2 F#5*2 F5*2 D#5*2 F5*2 F#5*2 F5*2 F#5*2 A5*2 A#5*5 C6*1 A#5*1 G#5*1', c:'Dm7,Cm7 C7,Bbm7 Eb7,Fm7 Fm7,Bb7 Bb7,Eb F7,Bbm7'},
-      S5:{m:'G#5*1 G5*1 F5*1 D#5*1 D#5*1 D5*1 C5*1 D5*1 F5*1 D#5*1 A#4*1 G4*1 D5*1 C5*1 G#4*1 F4*1 C5*1 A#4*1 G4*1 D#4*1 r*1 A5*1 A#5*1 A5*1 A#5*1 A5*1 A#5*1 A5*1 A#5*1 C6*1 A#5*1 G#5*1 G#5*1 G5*1 F5*1 D#5*1 D#5*1 D5*1 C5*1 D5*1 F5*1 D#5*1 A#4*1 G4*1 D5*1 C5*1 G#4*1 F4*1 C5*1 A#4*1 G4*1 D#4*1 D4*1 A#4*1 A#5*1 A#5*1 D#5*1 G6*1 G6*1 G6*1 D#6*1 A#5*1 A#5*1 A#5*1 G5*1 D#5*1 D#5*1 D#5*1 A#4*1 F5*1 F5*1 F5*1 G5*1 G6*1 G6*1 G6*1 D#6*1 A#5*1 A#5*1 A#5*1 G5*1 D#5*1 D#5*1 D#5*1 A#4*1 A#5*1 A#5*1 A#5*1 A#5*2 r*3 A#5*1 A#5*1 A#5*1', c:'Eb,Fm7 Adim,Bb Baug,Cm7 Cm7,Gm Fm7,Cm7 Gm7,Bb7'}
+      S5:{m:'G#5*1 G5*1 F5*1 D#5*1 D#5*1 D5*1 C5*1 D5*1 F5*1 D#5*1 A#4*1 G4*1 D5*1 C5*1 G#4*1 F4*1 C5*1 A#4*1 G4*1 D#4*1 r*1 A5*1 A#5*1 A5*1 A#5*1 A5*1 A#5*1 A5*1 A#5*1 C6*1 A#5*1 G#5*1 G#5*1 G5*1 F5*1 D#5*1 D#5*1 D5*1 C5*1 D5*1 F5*1 D#5*1 A#4*1 G4*1 D5*1 C5*1 G#4*1 F4*1 C5*1 A#4*1 G4*1 D#4*1 D4*1 A#4*1 A#5*1 A#5*1 D#5*1 G6*1 G6*1 G6*1 D#6*1 A#5*1 A#5*1 A#5*1 G5*1 D#5*1 D#5*1 D#5*1 A#4*1 F5*1 F5*1 F5*1 G5*1 G6*1 G6*1 G6*1 D#6*1 A#5*1 A#5*1 A#5*1 G5*1 D#5*1 D#5*1 D#5*1 A#4*1 A#5*1 A#5*1 A#5*1 A#5*2 r*3 A#5*1 A#5*1 A#5*1', c:'Eb,Fm7 Adim,Bb Baug,Cm7 Cm7,Gm Fm7,Cm7 Gm7,Bb7'},
+      S6:{m:'A#5*2 r*3 D6*1 D6*1 D6*1 D#6*2 r*6', c:'Gm7,Cm7'}
     },
-    form:'S1 S2 | S3 S4 S5', coda:{chord:'Bb7', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S6 | S1 S2 S3 S4 S5 S6', coda:{chord:'Eb', beats:[0]} },
   { id:'beethoven-7-2', cat:'クラシック', title:'交響曲第7番 第2楽章', composer:'ベートーヴェン', feel:'歩くような短調',
-    leads:['cl', 'fl', 'tp'], bpb:2, spb:4, tempo:76, soft:true, gim:'wide',
+    leads:['cl', 'fl', 'tp'], bpb:2, spb:2, tempo:76, soft:true, gim:'wide',
     sec:{
-      S1:{m:'r*4 E4*1 r*1 E4*1 r*1 E4*2 r*2 E4*2 r*2 E4*4 E4*1 r*1 E4*1 r*1 E4*2 r*2 E4*2 r*2 E4*4 E4*1 r*1 F#4*1 r*1 G4*2 r*2 G4*2 r*2 G4*4 G4*1 r*1 G4*1 r*1 G4*4 r*4', c:'Am E Em Am Am Am7 G C'},
-      S2:{m:'G4*4 G4*1 r*1 A4*1 r*1 B4*2 r*2 B4*2 r*2 F#4*4 F#4*1 r*1 G#4*1 r*1 A4*2 r*2 A4*2 r*2 E4*4 E4*1 r*1 E4*1 r*1 E4*2 r*2 E4*2 r*2 E4*4 F#4*1 r*1 G#4*1 r*1 A4*4 r*4', c:'C,Am7 B Bm7 A,Am Am E,Am Em,E Am'},
-      S3:{m:'G4*4 G4*1 r*1 A4*1 r*1 B4*2 r*2 B4*2 r*2 F#4*4 F#4*1 r*1 G#4*1 r*1 A4*2 r*2 A4*2 r*2 E4*4 E4*1 r*1 E4*1 r*1 E4*2 r*2 E4*2 r*2 E4*4 F#4*1 r*1 G#4*1 r*1 A4*4 r*4', c:'C,Am7 B Bm7 A,Am Am E,Am Em,E Am'},
-      S4:{m:'E5*4 E5*1 r*1 E5*1 r*1 E5*2 r*2 E5*2 r*2 E5*4 E5*1 r*1 E5*1 B4*1 E5*2 C5*2 E5*2 r*2 E5*4 E5*1 r*1 F#5*1 D5*1 G5*2 E5*2 G5*2 E5*1 r*1 G5*4 G5*1 r*1 G5*1 D5*1 G5*4 E5*4', c:'C,Am E D,Em7 Am C,Am C F,G7 C'},
-      S5:{m:'G5*4 G5*1 r*1 A5*1 r*1 B5*2 r*2 B5*2 r*2 F#5*4 F#5*1 r*1 G#5*1 D5*1 A5*2 C#5*2 A5*2 r*2 E5*4 E5*1 r*1 E5*1 r*1 E5*2 r*2 E5*2 r*2 E5*4 F#5*1 r*1 G#5*1 B4*1 A5*4 C5*1 r*1 C5*1 D5*1', c:'Em,C B Bm7,E7 A,Am C,Am E,Am D,E7 Am,D7'},
-      S6:{m:'G5*4 G5*1 r*1 A5*1 r*1 B5*2 r*2 B5*2 r*2 F#5*4 F#5*1 r*1 G#5*1 D5*1 A5*2 C#5*2 A5*2 r*2 E5*4 E5*1 r*1 E5*1 r*1 E5*2 r*2 E5*2 r*2 E5*4 F#5*1 r*1 G#5*1 B4*1 A5*4 r*4', c:'Em,C B Bm7,E7 A,Am C,Am E,Am D,E7 Am'},
-      S7:{m:'E6*4 E6*1 r*1 E6*1 r*1 E6*2 r*2 E6*2 r*2', c:'Am E'}
+      S1:{m:'r*2 E4*1 E4*1 E4*1 r*1 E4*1 r*1 E4*2 E4*1 E4*1 E4*1 r*1 E4*1 r*1 E4*2 E4*1 F#4*1 G4*1 r*1 G4*1 r*1 G4*2 G4*1 G4*1 G4*2 r*2', c:'Am E Em Am Am Am7 G,Am7 C'},
+      S2:{m:'G4*2 G4*1 A4*1 B4*1 r*1 B4*1 r*1 F#4*2 F#4*1 G#4*1 A4*1 r*1 A4*1 r*1 E4*2 E4*1 E4*1 E4*1 r*1 E4*1 r*1 E4*2 F#4*1 G#4*1 A4*2 r*2', c:'C,Am7 B Bm7 A,Am Am E,Am Em,E Am'},
+      S3:{m:'E5*2 E5*1 E5*1 E5*1 r*1 E5*1 r*1 E5*2 E5*1 E5*1 E5*1 C5*1 E5*1 r*1 E5*2 E5*1 F#5*1 G5*1 E5*1 G5*1 E5*1 G5*2 G5*1 G5*1 G5*2 E5*2', c:'C,Am E D,Em7 Am C,Am Em F,G7 C'},
+      S4:{m:'G5*2 G5*1 A5*1 B5*1 r*1 B5*1 r*1 F#5*2 F#5*1 G#5*1 A5*1 C#5*1 A5*1 r*1 E5*2 E5*1 E5*1 E5*1 r*1 E5*1 r*1 E5*2 F#5*1 G#5*1 A5*2 C5*1 C5*1', c:'Em,C B Bm7,E7 A,Am C,Am E,Am D,E7 Am,D7'},
+      S5:{m:'G5*2 G5*1 A5*1 B5*1 r*1 B5*1 r*1 F#5*2 F#5*1 G#5*1 A5*1 C#5*1 A5*1 r*1 E5*2 E5*1 E5*1 E5*1 r*1 E5*1 r*1 E5*2 F#5*1 G#5*1 A5*2 r*2', c:'Em,C B Bm7,E7 A,Am C,Am E,Am D,E7 Am'},
+      S6:{m:'E6*2 E6*1 E6*1 E6*1 r*1 E6*1 r*1 E6*2 E6*1 E6*1 E6*1 C6*1 E6*1 r*1 E6*2 E6*1 F#6*1 G6*1 E6*1 G6*1 E6*1 G6*2 G6*1 G6*1 G6*2 E6*2', c:'Am E E7,Em7 Am Am Em,C G7 C'},
+      S7:{m:'G6*2 G6*1 A6*1 B6*1 r*1 B6*1 r*1 F#6*2 F#6*1 G#6*1 A6*1 C#6*1 A6*1 r*1 E6*2 E6*1 E6*1 E6*1 r*1 E6*1 r*1 E6*2 F#6*1 G#6*1 A6*2 C6*1 C6*1', c:'C,Am7 B7,B Bm7,E7 A,Am Am E,Eaug Em7,E7 Am'},
+      S8:{m:'G6*2 G6*1 A6*1 B6*1 r*1 B6*1 r*1 F#6*2 F#6*1 G#6*1 A6*1 C#6*1 A6*1 r*1 E6*2 E6*1 E6*1 E6*1 r*1 E6*1 r*1 E6*2 G#6*1 G#6*1 A6*2 A6*2', c:'C,Am7 B7 Bm7 A,Am Am E,Am Em7,E7 Am'},
+      S9:{m:'E8*2 E8*1 E8*1 E8*1 r*1 E8*1 r*1 E8*2 E8*1 E8*1 E8*1 C7*1 E8*1 r*1 E8*2 E8*1 F#8*1 G8*1 r*1 G8*1 r*1 G8*2 G8*1 G8*1 G8*2 E6*1 r*1', c:'Am E,E7 E7,E Am Am C G7,G C'},
+      S10:{m:'G7*2 G7*1 A7*1 B7*1 r*1 B7*1 r*1 F#7*2 F#7*1 G#7*1 A7*1 C#7*1 A7*1 r*1 E7*2 E7*1 E7*1 E7*1 r*1 E7*1 r*1 E7*2 F#7*1 G#7*1 A7*2 E6*1 C6*1', c:'C,Am7 B Bm7 A,Am Am E,Am E7,E Am'},
+      S11:{m:'G7*2 G7*1 A7*1 B7*1 r*1 B7*1 r*1 F#7*2 F#7*1 G#7*1 A7*1 C#7*1 A7*1 r*1 E7*2 E7*1 E7*1 E7*1 r*1 E7*1 r*1 E7*2 F#7*1 G#7*1 A7*2 r*2', c:'C,Am7 B Bm7 A,Am Am E,Am E7 Am'}
     },
-    form:'S1 S2 S3 | S4 S5 S6 S7', coda:{chord:'E', beats:[0]} },
+    form:'S1 S2 S2 S3 S4 S5 | S6 S7 S8 S9 S10 S11', coda:{chord:'Am', beats:[0]} },
   { id:'thunder-lightning', cat:'クラシック', title:'雷鳴と電光', composer:'ヨハン・シュトラウス2世', feel:'速いポルカ',
     leads:['tp', 'fl', 'cl'], bpb:2, spb:4, tempo:132, gim:'snake',
     sec:{
@@ -926,45 +1072,74 @@ const SONGS = [
       S7:{m:'F#5*8 D5*4 B5*3 G5*1 G5*2 D6*2 E6*2 D6*2 C6*2 D5*2 B5*2 D5*2 A5*2 D5*2 G5*2 D5*2 F#5*2 r*2 E5*2 r*2 D#5*2 r*2 E5*2 r*2 D5*4 B5*3 G5*1', c:'D7 G G,Em7 G G Am7 Am7 G'},
       S8:{m:'D5*4 D6*3 B5*1 E6*2 D6*2 A5*2 B5*2 G5*2 D6*2 E6*2 D6*2 G5*2 G5*2 G5*2 r*2 A6*1 G6*1 F6*1 E6*1 D6*2 r*2 F6*1 E6*1 D6*1 C6*1 B5*2 r*2 G6*2 F6*2 D6*2 B5*2 G5*2 r*4 G4*2', c:'G D7,Bm7 G,D G G7,D G7,Bm G7,Bm G'},
       S9:{m:'C5*4 E5*4 A5*7 G5*1 F5*4 B4*2 G4*2 G5*8 F5*4 B4*2 G4*2 G5*8 E5*4 C5*3 A4*1 G4*4 r*2 G4*2', c:'C Am7 G7 G7 G7 G7 C,Am7 C'},
-      S10:{m:'C5*4 E5*4 A5*7 G5*1 F5*4 B4*2 G4*2 G5*8', c:'C Am7 G7 G7'}
+      S10:{m:'C5*4 E5*4 A5*7 G5*1 F5*4 B4*2 G4*2 G5*8 G#5*2 r*2 A5*2 r*2 A#5*2 r*2 B5*2 r*2 D6*2 E6*2 F6*2 F#6*2 G6*2 r*4 G4*2', c:'C Am7 G7 G7 G7 Gm7,G7 G7 G7,G'},
+      S11:{m:'G6*2 r*6 A5*2 r*2 G5*2 r*2 D6*3 C6*1 G5*2 r*2 A5*2 r*2 G5*2 r*2 C6*3 B5*1 G5*2 r*2 A5*2 r*2 G5*2 r*2 G6*4 G5*2 r*2 A5*2 r*2 G5*2 r*2', c:'G7,G D,G D7,C Am7,C Dm7,G7 G7 G7 G7'},
+      S12:{m:'G6*4 G5*2 r*2 A5*2 r*2 G5*2 r*2 D6*3 C6*1 G5*2 r*2 A5*2 r*2 G5*2 r*2 C6*3 B5*1 G5*2 r*2 B5*2 r*2 D6*2 r*2 E6*4 E5*2 r*2 F#6*4 F#5*2 r*2', c:'C Am7,C D7,C Am7,C G G Am7,Em D7,Bm'},
+      S13:{m:'G6*4 G5*2 r*2 G6*2 r*2 C6*4 B5*2 r*2 A5*4 G5*2 r*2 A5*2 r*2 G5*2 r*2 F5*2 G4*2 C5*4 E5*4 A5*7 G5*1 F5*4 B4*2 G4*2', c:'G G,Adim G,D7 G,F Em,G7 C Am7 G7'},
+      S14:{m:'G5*8 F5*4 B4*2 G4*2 G5*8 E5*4 C5*3 A4*1 G4*4 r*2 G4*2 C5*4 E5*4 A5*7 G5*1 F5*4 E5*2 D5*2', c:'G7 G7 G7 C,Am7 C C Am7 Dm'},
+      S15:{m:'B5*6 A5*2 A5*2 r*2 G5*2 r*2 F#5*2 G5*2 C6*2 E5*2 E5*4 D5*4 C5*2 C5*2 C5*2 r*2 D5*2 r*2 D5*2 r*2 D5*2 r*2 D5*2 r*2 D5*2 r*2 D5*2 r*2', c:'G7,Dm Am7,C C C,G7 C D7,Abdim Gm,D Em7,D'},
+      S16:{m:'D5*2 r*2 F#4*2 F#5*1 E5*1 C5*4 F#4*4 C5*4 F#4*4 E5*2 r*1 E5*1 E5*2 r*1 E5*1 E5*6 F#5*1 E5*1 B4*4 G4*4 B4*4 G4*4 E5*2 r*1 E5*1 E5*2 r*1 E5*1', c:'Em7,D7 D7 D7 D7 D7 G G Em7'},
+      S17:{m:'E5*6 F#5*1 E5*1 C5*4 F#5*4 F#5*4 C6*4 F#5*2 r*1 F#5*1 F#5*2 r*1 F#5*1 F#5*5 E5*1 D5*1 C5*1 B4*4 G5*4 G5*4 B5*4 G5*2 r*1 G5*1 G5*2 r*1 G5*1', c:'Em7 D7 D7 D7 D7 G G G'},
+      S18:{m:'G5*6 F#5*1 E5*1 C5*4 F#4*4 C5*4 F#4*4 E5*2 r*1 E5*1 E5*2 r*1 E5*1 E5*6 F#5*1 E5*1 B4*4 G4*4 B4*4 G4*4 E5*2 r*1 E5*1 E5*2 r*1 E5*1', c:'G,Em7 D7 D7 D7 D7 G G Em7'},
+      S19:{m:'E5*6 E5*1 D5*1 C#5*4 G5*4 G5*4 B5*4 A5*3 A5*1 A5*3 A5*1 A5*4 B5*1 A5*1 G#5*1 A5*1 B5*2 G5*2 E5*2 F#5*2 G5*2 A5*2 B5*2 C#6*2 D6*2 D5*2 D5*2 D5*2', c:'Em7 A7 A7 D D,Bm7 Em7 Am7,A7 D'},
+      S20:{m:'D#5*2 D5*2 E5*2 D5*2 F5*6 D5*2 D#5*2 D5*2 E5*2 D5*2 F#5*6 D5*2 G#5*2 r*2 D5*2 r*2 G#5*2 r*2 D5*2 r*2 A5*2 r*4 E6*2 D6*2 C6*2 B5*2 A5*2', c:'D Gm7 D D Abdim,Ddim Abdim,Ddim D7,C C,G'},
+      S21:{m:'C6*2 D5*2 B5*2 D5*2 A5*2 D5*2 G5*2 D5*2 F#5*2 r*2 E5*2 r*2 D#5*2 r*2 E5*2 r*2 D5*4 C6*3 F#5*1 F#5*8 D5*4 B5*3 G5*1 G5*2 D6*2 E6*2 D6*2', c:'G G Am7 Am7 D7 D7 G G,Em7'},
+      S22:{m:'C6*2 D5*2 B5*2 D5*2 A5*2 D5*2 G5*2 D5*2 F#5*2 r*2 E5*2 r*2 D#5*2 r*2 E5*2 r*2 D5*4 B5*3 G5*1 D5*4 D6*3 B5*1 E6*2 D6*2 A5*2 B5*2 G5*2 D6*2 E6*2 D6*2', c:'G G Am7 Am7 G G D7,Bm7 G,D'},
+      S23:{m:'G6*2 G6*2 G6*2 r*2 G5*8 G5*8 A5*4 A#5*4 B5*2 G5*2 D5*2 r*2 G5*8 G5*8 B5*4 A5*4', c:'G G7 Em7,C D,Daug G G7 Em7,C G,D7'},
+      S24:{m:'G5*2 r*2 C#5*2 r*2 G5*2 r*2 C#5*2 r*2 D4*1 E4*1 F#4*1 G4*1 A4*1 B4*1 C5*1 D5*1 C5*1 B4*1 A4*1 B4*1 C5*1 D5*1 E5*1 F#5*1 G5*2 F#5*2 G5*2 F#5*2 G5*2 F#5*2 G5*2 F#5*2 G5*2 r*6 B5*2 r*6', c:'Gdim Gdim D7 D7 G G G G'},
+      S25:{m:'G3*8', c:'G'}
     },
-    form:'S1 S2 S3 S4 S5 | S6 S7 S8 S9 S10', coda:{chord:'G7', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11 S12 | S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25', coda:{chord:'G', beats:[0]} },
   { id:'wedding-march', cat:'クラシック', title:'結婚行進曲', composer:'メンデルスゾーン', feel:'はなやかなファンファーレ',
     leads:['tp', 'cl', 'fl'], bpb:4, spb:4, tempo:120, gim:'sway',
     sec:{
-      S1:{m:'r*12 C4*1 C4*1 r*1 C4*1 C4*8 r*4 C4*1 C4*1 r*1 C4*1 C4*8 r*4 C4*1 C4*1 r*1 C4*1 E4*4 E4*1 E4*1 r*1 E4*1 E4*4 E4*1 E4*1 r*1 E4*1 G4*4 G4*1 G4*1 r*1 G4*1 G4*4 r*4 C6*8 B5*6 F#5*2 A5*4 G5*4 F5*2 r*2 D5*2 r*2 C5*8 D5*4 G4*3 D5*1', c:'C C C C C Am,B7 Em,Dm7 C,G7'},
-      S2:{m:'E5*4 r*6 C5*1 r*1 E5*1 r*1 G5*1 r*1 C6*8 B5*6 F#5*2 A5*4 G5*4 F5*2 r*2 D5*2 r*2 C5*8 E5*4 D5*3 E5*1 D5*8 C5*4 r*8 C4*1 E4*1 r*1 G4*1 C5*4 r*8 E4*1 G4*1 r*1 C5*1 E5*4 r*8 E4*1 G4*1 r*1 C5*1 E5*4 G4*1 C5*1 r*1 E5*1', c:'C Am,B7 Em,Dm7 C,G7 G7,C C C C'},
-      S3:{m:'G5*4 G4*1 C5*1 r*1 E5*1 G5*4 C5*1 E5*1 r*1 G5*1 C6*8 B5*6 F#5*2 A5*4 G5*4 F5*2 r*2 D5*2 r*2 C5*8 D5*4 G4*3 D5*1 E5*4 r*6 C5*1 r*1 E5*1 r*1 G5*1 r*1 C6*8 B5*6 F#5*2 A5*4 G5*4 F5*2 r*2 D5*2 r*2 C5*8 E5*4 D5*3 E5*1', c:'C Am,B7 Em,Dm7 C,G7 C Am,B7 Em,Dm7 C,G7'},
+      S1:{m:'r*12 C4*1 C4*1 r*1 C4*1 C4*8 r*4 C4*1 C4*1 r*1 C4*1 C4*8 r*4 C4*1 C4*1 r*1 C4*1 E4*4 E4*1 E4*1 r*1 E4*1 E4*4 E4*1 E4*1 r*1 E4*1 G4*4 G4*1 G4*1 r*1 G4*1 G4*4 r*4 C6*8 B5*6 F#5*2 A5*4 G5*4 F5*2 r*2 D5*2 r*2 C5*8 D5*4 G4*3 D5*1', c:'C C C C C Am7,B7 Em,Dm7 C,G7'},
+      S2:{m:'E5*4 r*6 C5*1 r*1 E5*1 r*1 G5*1 r*1 C6*8 B5*6 F#5*2 A5*4 G5*4 F5*2 r*2 D5*2 r*2 C5*8 E5*4 D5*3 E5*1 D5*8 C5*4 r*8 C4*1 E4*1 r*1 G4*1 C5*4 r*8 E4*1 G4*1 r*1 C5*1 E5*4 r*8 E4*1 G4*1 r*1 C5*1 E5*4 G4*1 C5*1 r*1 E5*1', c:'C Am7,B7 Em,Dm7 C,G7 G7,C C C C'},
+      S3:{m:'G5*4 G4*1 C5*1 r*1 E5*1 G5*4 C5*1 E5*1 r*1 G5*1 C6*8 B5*6 F#5*2 A5*4 G5*4 F5*2 r*2 D5*2 r*2 C5*8 D5*4 G4*3 D5*1 E5*4 r*6 C5*1 r*1 E5*1 r*1 G5*1 r*1 C6*8 B5*6 F#5*2 A5*4 G5*4 F5*2 r*2 D5*2 r*2 C5*8 E5*4 D5*3 E5*1', c:'C Am7,B7 Em,Dm7 C,G7 C Am7,B7 Em,Dm7 C,G7'},
       S4:{m:'D5*8 C5*4 r*4 C5*8 C5*6 C5*2 E5*4 D5*4 B4*2 r*2 G4*2 r*2 G4*6 C5*2 C5*6 E5*2 E5*4 D5*4 B4*2 r*2 G4*2 r*2 G4*6 E5*2 E5*6 G5*2 G5*8 F5*4 E5*4 D5*4 C#5*3 E5*1 D5*4 A4*3 C5*1', c:'G7,C C Em7,G7 C Em7,G7 C Am7,Dm7 Dm7,D7'},
-      S5:{m:'B4*4 G5*4 A5*4 B5*4 C6*8 B5*6 F#5*2', c:'G,Am Am,B7'}
+      S5:{m:'B4*4 G5*4 A5*4 B5*4 C6*8 B5*6 F#5*2 A5*4 G5*4 F5*2 r*2 D5*2 r*2 C5*8 D5*4 G4*3 D5*1 E5*4 r*6 C5*1 r*1 E5*1 r*1 G5*1 r*1 C6*8 B5*6 F#5*2 A5*4 G5*4 F5*2 r*2 A5*2 r*2 C5*8 E5*4 D5*3 E5*1', c:'G,Am Am7,B7 Em,Dm7 C,G7 C F#dim,B7 A7,Dm7 C,G7'},
+      S6:{m:'D5*8 C5*4 r*3 G4*1 G4*7 B4*1 B4*7 D5*1 D5*7 G5*1 G5*7 E5*1 D5*7 E5*1 E5*7 C5*1 B4*7 D5*1 D5*7 B4*1 A4*7 D5*1 D5*7 B4*1 A4*8 D4*3 D4*1 D4*3 r*1', c:'G7,C Em,G Em7,C Em7,Am7 G Bm7,G D7,D'}
     },
-    form:'S1 S2 | S3 S4 S5', coda:{chord:'B7', beats:[0]} },
+    form:'S1 S2 S3 S4 | S5 S4 S5 S6', coda:{chord:'D', beats:[0]} },
   { id:'marche-militaire', cat:'マーチ・吹奏楽', title:'軍隊行進曲', composer:'シューベルト', feel:'きびきびした行進曲',
     leads:['tp', 'fl', 'cl'], bpb:2, spb:4, tempo:116, gim:'snake',
     sec:{
-      S1:{m:'D4*1 r*1 A3*1 A3*1 G#3*2 A3*2 D4*1 r*1 A3*1 A3*1 G#3*2 A3*2 D4*1 r*1 A3*1 r*1 D4*1 r*1 A3*1 r*1 D4*1 r*1 A3*1 r*1 F#3*1 r*1 A3*1 r*1 D4*1 r*1 A3*1 r*1 D4*1 r*1 F#4*1 r*1 A4*8 A5*4 G5*1 r*1 F#5*1 r*1 E5*4 F#5*1 r*1 E5*1 r*1', c:'D D D D,F#m D A D A7'},
-      S2:{m:'D5*4 E5*1 r*1 F#5*1 r*1 A4*3 B4*1 A4*2 E4*1 r*1 A5*4 G5*1 r*1 F#5*1 r*1 B5*4 A5*1 r*1 F#5*1 r*1 G5*2 A5*1 G5*1 F#5*2 G5*1 F#5*1 E5*1 E5*1 F#5*1 G5*1 A5*1 B5*1 C#6*1 D6*1 E6*2 E6*1 E6*1 D6*1 r*1 E6*1 r*1 F#6*1 r*1 G6*1 r*1 A6*4', c:'D,F#m7 A7 D B7 Em,B7 Em,Bm7 A D,F#m'},
-      S3:{m:'E6*1 r*1 F#6*1 r*1 G6*4 F#6*1 r*1 E6*1 r*1 D6*4 E6*2 E6*1 E6*1 D6*1 r*1 E6*1 r*1 F#6*1 r*1 G6*1 r*1 A6*4 G#6*1 r*1 A6*1 r*1 B6*3 C#7*1 A6*4 A3*2 A3*2 D4*1 r*1 A3*1 A3*1 G#3*2 A3*2 D4*1 r*1 A3*1 A3*1 G#3*2 A3*2', c:'F#m7,A7 D A D A,Em7 A D D'},
-      S4:{m:'D4*1 r*1 A3*1 r*1 D4*1 r*1 A3*1 r*1 D4*1 r*1 A3*1 r*1 F#3*1 r*1 A3*1 r*1 D4*1 r*1 A3*1 r*1 D4*1 r*1 F#4*1 r*1 A4*8 A5*4 G5*1 r*1 F#5*1 r*1 E5*4 F#5*1 r*1 E5*1 r*1 D5*4 E5*1 r*1 F#5*1 r*1 A4*3 B4*1 A4*2 E4*1 r*1', c:'D D,F#m D A D A7 D,F#m7 A7'},
-      S5:{m:'A5*4 G5*1 r*1 F#5*1 r*1 B5*4 A5*1 r*1 F#5*1 r*1 G5*2 A5*1 G5*1 F#5*2 G5*1 F#5*1 E5*1 E5*1 F#5*1 G5*1 A5*1 B5*1 C#6*1 D6*1 E6*2 E6*1 E6*1 D6*1 r*1 E6*1 r*1 F#6*1 r*1 G6*1 r*1 A6*4 E6*1 r*1 F#6*1 r*1 G6*4 F#6*1 r*1 E6*1 r*1 D6*4', c:'D B7 Em,B7 Em,Bm7 A D,F#m F#m7,A7 D'},
-      S6:{m:'E6*2 E6*1 E6*1 D6*1 r*1 E6*1 r*1 F#6*1 r*1 G6*1 r*1 A6*4 G#6*1 r*1 A6*1 r*1 B6*3 C#7*1 A6*2 E6*1 E6*1 E6*2 E6*2 G6*1 r*1 E6*1 E6*1 D#6*2 E6*2 G6*1 r*1 E6*1 E6*1 D#6*2 E6*2 G6*2 E6*2 G6*2 E6*2 G6*2 E6*2 G6*2 E6*2', c:'A D A,Em7 A,Em Em,A Em,A Em Em'},
-      S7:{m:'C6*2 C6*1 C6*1 B5*1 r*1 C6*1 r*1 E6*1 r*1 C6*1 C6*1 B5*1 r*1 C6*1 r*1 E6*1 r*1 C6*1 r*1 E6*1 r*1 C6*1 r*1 E6*1 r*1 C6*1 r*1 E6*1 r*1 C6*1 r*1 E6*4 D#6*1 r*1 D6*1 r*1 C6*4 B5*1 r*1 A5*1 r*1 G#5*4 A5*1 r*1 B5*1 r*1 B5*1 G#5*1 A5*1 B5*1 C6*1 r*1 C#6*1 r*1', c:'C,Em7 Am7,Em7 Am7 Am7 E7 Am E7 Am,Am7'},
-      S8:{m:'D6*4 C#6*1 r*1 C6*1 r*1 B5*4 A5*1 r*1 G5*1 r*1 F#5*4 G5*1 r*1 A5*1 r*1 A5*1 F#5*1 G5*1 A5*1 B5*2 B5*1 B5*1 B5*4 C#6*1 r*1 D#6*1 r*1 E6*1 r*1 F#6*1 r*1 G6*1 r*1 G#6*1 r*1 A6*4 C#7*1 A6*1 B6*1 C#7*1 A6*2 A4*1 A4*1 A4*2 A4*2', c:'D,D7 Em7 D7 G,Em7 Bm,B7 Bm7,Em7 A,E7 A'},
-      S9:{m:'A5*4 G5*1 r*1 F#5*1 r*1 E5*4 F#5*1 r*1 E5*1 r*1 D5*4 E5*1 r*1 F#5*1 r*1 A4*3 B4*1 A4*2 E4*2 A5*4 G5*1 r*1 F#5*1 r*1 B5*4 A5*1 r*1 F#5*1 r*1', c:'D A7 D,F#m7 A7 D B7'}
+      S1:{m:'D3*1 r*1 A2*1 A2*1 G#2*2 A2*2 D3*1 r*1 A2*1 A2*1 G#2*2 A2*2 D3*1 r*1 A2*1 r*1 D3*1 r*1 A2*1 r*1 D3*1 r*1 A2*1 r*1 F#2*1 r*1 A2*1 r*1 D3*1 r*1 A2*1 r*1 D3*1 r*1 F#3*1 r*1 A3*8 A4*4 G4*1 r*1 F#4*1 r*1 E4*4 F#4*1 r*1 E4*1 r*1', c:'D D D D,F#m D A D A7'},
+      S2:{m:'D4*4 E4*1 r*1 F#4*1 r*1 A3*3 B3*1 A3*2 E3*1 r*1 A4*4 G4*1 r*1 F#4*1 r*1 B4*4 A4*1 r*1 F#4*1 r*1 G4*2 A4*1 G4*1 F#4*2 G4*1 F#4*1 E4*1 E4*1 F#4*1 G4*1 A4*1 B4*1 C#5*1 D5*1 E5*2 E5*1 E5*1 D5*1 r*1 E5*1 r*1 F#5*1 r*1 G5*1 r*1 A5*4', c:'D,F#m7 A7 D B7 Em,B7 Em,Bm7 A D,F#m'},
+      S3:{m:'E5*1 r*1 F#5*1 r*1 G5*4 F#5*1 r*1 E5*1 r*1 D5*4 E5*2 E5*1 E5*1 D5*1 r*1 E5*1 r*1 F#5*1 r*1 G5*1 r*1 A5*4 G#5*1 r*1 A5*1 r*1 B5*3 C#6*1 A5*4 A2*2 A2*2 D3*1 r*1 A2*1 A2*1 G#2*2 A2*2 D3*1 r*1 A2*1 A2*1 G#2*2 A2*2', c:'F#m7,A7 D A D E7,Em7 A D D'},
+      S4:{m:'D3*1 r*1 A2*1 r*1 D3*1 r*1 A2*1 r*1 D3*1 r*1 A2*1 r*1 F#2*1 r*1 A2*1 r*1 D3*1 r*1 A2*1 r*1 D3*1 r*1 F#3*1 r*1 A3*8 A4*4 G4*1 r*1 F#4*1 r*1 E4*4 F#4*1 r*1 E4*1 r*1 D4*4 E4*1 r*1 F#4*1 r*1 A3*3 B3*1 A3*2 E3*1 r*1', c:'D D,F#m D A D A7 D,F#m7 A7'},
+      S5:{m:'A4*4 G4*1 r*1 F#4*1 r*1 B4*4 A4*1 r*1 F#4*1 r*1 G4*2 A4*1 G4*1 F#4*2 G4*1 F#4*1 E4*1 E4*1 F#4*1 G4*1 A4*1 B4*1 C#5*1 D5*1 E5*2 E5*1 E5*1 D5*1 r*1 E5*1 r*1 F#5*1 r*1 G5*1 r*1 A5*4 E5*1 r*1 F#5*1 r*1 G5*4 F#5*1 r*1 E5*1 r*1 D5*4', c:'D B7 Em,B7 Em,Bm7 A D,F#m F#m7,A7 D'},
+      S6:{m:'E5*2 E5*1 E5*1 D5*1 r*1 E5*1 r*1 F#5*1 r*1 G5*1 r*1 A5*4 G#5*1 r*1 A5*1 r*1 B5*3 C#6*1 A5*2 E5*1 E5*1 E5*2 E5*2 G5*1 r*1 E5*1 E5*1 D#5*2 E5*2 G5*1 r*1 E5*1 E5*1 D#5*2 E5*2 G5*2 E5*2 G5*2 E5*2 G5*2 E5*2 G5*2 E5*2', c:'A D E7,Em7 A,Em Em,A Em,A Em Em'},
+      S7:{m:'C5*2 C5*1 C5*1 B4*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 C5*1 B4*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 r*1 E5*4 D#5*1 r*1 D5*1 r*1 C5*4 B4*1 r*1 A4*1 r*1 G#4*4 A4*1 r*1 B4*1 r*1 B4*1 G#4*1 A4*1 B4*1 C5*1 r*1 C#5*1 r*1', c:'C,Em7 Am7,Em7 Am7 Am7 E7 Am E7 Am,Am7'},
+      S8:{m:'D5*4 C#5*1 r*1 C5*1 r*1 B4*4 A4*1 r*1 G4*1 r*1 F#4*4 G4*1 r*1 A4*1 r*1 A4*1 F#4*1 G4*1 A4*1 B4*2 B4*1 B4*1 B4*4 C#5*1 r*1 D#5*1 r*1 E5*1 r*1 F#5*1 r*1 G5*1 r*1 G#5*1 r*1 A5*4 C#6*1 A5*1 B5*1 C#6*1 A5*2 A3*1 A3*1 A3*2 A3*2', c:'D,D7 Em7 D7 G,Em7 Bm,B7 Bm7,Em7 A,E7 A'},
+      S9:{m:'A4*4 G4*1 r*1 F#4*1 r*1 E4*4 F#4*1 r*1 E4*1 r*1 D4*4 E4*1 r*1 F#4*1 r*1 A3*3 B3*1 A3*2 E3*2 A4*4 G4*1 r*1 F#4*1 r*1 B4*4 A4*1 r*1 F#4*1 r*1 G4*2 A4*1 G4*1 F#4*2 G4*1 F#4*1 E4*1 E4*1 F#4*1 G4*1 A4*1 B4*1 C#5*1 D5*1', c:'D A7 D,F#m7 A7 D B7 Em,B7 Em,Bm7'},
+      S10:{m:'E5*2 E5*1 E5*1 D5*1 r*1 E5*1 r*1 F#5*1 r*1 G5*1 r*1 A5*4 E5*1 r*1 F#5*1 r*1 G5*4 F#5*1 r*1 E5*1 r*1 D5*4 E5*2 E5*1 E5*1 D5*1 r*1 E5*1 r*1 F#5*1 r*1 G5*1 r*1 A5*4 C#5*1 r*1 D5*1 r*1 E5*3 F#5*1 D5*2 D#5*1 D#5*1 D#5*2 D#5*2', c:'A D,F#m F#m7,A7 D A D,F#m A,A7 Bm7,B7'},
+      S11:{m:'E5*2 E5*1 E5*1 D#5*2 E5*2 G5*1 r*1 E5*1 E5*1 D#5*2 E5*2 G5*2 E5*2 G5*2 E5*2 G5*2 E5*2 G5*2 E5*2 C5*2 C5*1 C5*1 B4*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 C5*1 B4*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 r*1 E5*1 r*1 C5*1 r*1', c:'Em,A Em,A Em Em C,Em7 Am7,Em7 Am7 Am7'},
+      S12:{m:'E5*4 D#5*1 r*1 D5*1 r*1 C5*4 B4*1 r*1 A4*1 r*1 G#4*4 A4*1 r*1 B4*1 r*1 B4*1 G#4*1 A4*1 B4*1 C5*1 r*1 C#5*1 r*1 D5*4 C#5*1 r*1 C5*1 r*1 B4*4 A4*1 r*1 G4*1 r*1 F#4*4 G4*1 r*1 A4*1 r*1 A4*1 F#4*1 G4*1 A4*1 B4*2 B4*1 B4*1', c:'E7 Am E7 Am,Am7 D,D7 Em7 D7 G,Em7'},
+      S13:{m:'B4*4 C#5*1 r*1 D#5*1 r*1 E5*1 r*1 F#5*1 r*1 G5*1 r*1 G#5*1 r*1 A5*4 C#6*1 A5*1 B5*1 C#6*1 A5*2 A3*1 A3*1 A3*2 A3*2 A4*4 G4*1 r*1 F#4*1 r*1 E4*4 F#4*1 r*1 E4*1 r*1 D4*4 E4*1 r*1 F#4*1 r*1 A3*3 B3*1 A3*2 E3*2', c:'Bm,B7 Bm7,Em7 A,E7 A D A7 D,F#m7 A7'},
+      S14:{m:'E5*2 E5*1 E5*1 D5*1 r*1 E5*1 r*1 F#5*1 r*1 G5*1 r*1 A5*4 C#5*1 r*1 D5*1 r*1 E5*3 F#5*1 D5*4 G#2*2 A2*2 D3*2 A2*1 A2*1 G#2*2 A2*2 D3*2 A2*1 A2*1 G#2*2 A2*2 D3*1 r*1 A2*1 r*1 D3*1 r*1 A2*1 r*1 D3*1 r*1 A2*1 r*1 F#2*1 r*1 A2*1 r*1', c:'A D,F#m A,A7 D D D D D,F#m'},
+      S15:{m:'D3*2 A5*1 A5*1 A5*2 A5*2 D6*8', c:'D,A D'}
     },
-    form:'S1 S2 S3 S4 | S5 S6 S7 S8 S9', coda:{chord:'B7', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S6 S7 S8 | S9 S10 S11 S12 S13 S5 S14 S15', coda:{chord:'D', beats:[0]} },
   { id:'maple-leaf-rag', cat:'クラシック', title:'メープルリーフ・ラグ', composer:'ジョプリン', feel:'はずむラグタイム',
     leads:['cl', 'fl', 'gl'], bpb:2, spb:4, tempo:92, gim:'snake',
     sec:{
       S1:{m:'r*9 G#4*1 D#5*1 G#4*1 C5*1 D#5*2 G4*1 D#5*1 G4*1 A#4*1 D#5*5 r*1 G#4*1 D#5*1 G#4*1 C5*1 D#5*2 G4*1 D#5*1 G4*1 A#4*1 D#5*3 r*1 D#5*1 r*1 G#4*1 B4*1 E5*1 r*1 D#5*1 r*1 D#5*1 r*1 G#4*1 B4*1 E5*1 r*1 D#5*1 r*10', c:'Ab Ab,Adim Eb7 Ab,Adim Eb7 E,Ab E,Ab Abm'},
       S2:{m:'r*1 G#4*1 B4*1 G#5*1 r*1 G#5*1 B5*1 G#6*1 G#6*2 G#6*2 G#6*2 G#6*1 G#6*2 D#6*1 F6*1 C6*1 D#6*1 F6*2 G#5*2 A#5*1 B5*1 G#5*1 A#5*1 C6*2 G#5*1 C6*1 G#5*1 A#5*2 G#5*2 r*1 G#5*3 G#5*2 G#5*2 G#5*1 G#5*2 D#5*1 F5*1 C5*1 D#5*1 F5*2 G#4*2 A#4*1 B4*1 G#4*1 A#4*1 C5*2 G#4*1', c:'Abm Ddim Fm7 E,Ab Ab Ddim Fm7 E,Ab'},
       S3:{m:'C5*1 G#4*1 A#4*2 G#4*2 r*3 G#4*1 D#5*1 G#4*1 C5*1 D#5*2 G4*1 D#5*1 G4*1 A#4*1 D#5*5 r*1 G#4*1 D#5*1 G#4*1 C5*1 D#5*2 G4*1 D#5*1 G4*1 A#4*1 D#5*3 r*1 D#5*1 r*1 G#4*1 B4*1 E5*1 r*1 D#5*1 r*1 D#5*1 r*1 G#4*1 B4*1 E5*1 r*1 D#5*1 r*10', c:'Ab Ab,Adim Eb7 Ab,Adim Eb7 E,Ab E,Ab Abm'},
-      S4:{m:'r*1 G#4*1 B4*1 G#5*1 r*1 G#5*1 B5*1 G#6*1 G#6*2 G#6*2 G#6*2 G#6*1 G#6*2 D#6*1 F6*1 C6*1 D#6*1 F6*2 G#5*2 A#5*1 B5*1 G#5*1 A#5*1 C6*2 G#5*1 C6*1 G#5*1 A#5*2 G#5*2 r*1 G#5*3 G#5*2 G#5*2 G#5*1 G#5*2 D#5*1 F5*1 C5*1 D#5*1 F5*2 G#4*2 A#4*1 B4*1 G#4*1 A#4*1 C5*2 G#4*1', c:'Abm Ddim Fm7 E,Ab Ab Ddim Fm7 E,Ab'},
-      S5:{m:'C5*1 G#4*1 A#4*2 G#4*2 r*3 G5*1 D#6*1 G5*1 A#5*1 D6*2 G5*1 C#6*1 G5*1 A#5*1 C6*2 D#5*1 A#5*1 D#5*1 r*1 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1 F5*2 r*1 D#5*1 G5*1 A#4*1 C#5*1 F5*2 D#5*1 G5*1 A#4*1 C#5*1 F5*2 C#5*1 F5*2 r*1 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1', c:'Ab,Adim Eb7 Eb7,Cm7 Ab,Fm7 Fm7 Eb7 Eb7,Bbm7 Ab,Fm7'},
-      S6:{m:'G#5*1 C5*1 D#5*1 F5*2 C5*1 F5*2 r*1 G5*1 D#6*1 G5*1 A#5*1 D6*2 G5*1 C#6*1 G5*1 A#5*1 C6*2 D#5*1 A#5*1 D#5*1 r*1 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1 G#5*2 G#5*2 G5*2 F#5*2 r*1 F4*1 A4*1 C5*1 F5*1 C5*1 A4*1 F4*1 r*1 F4*1 A#4*1 C#5*1 F5*2 C#5*2 C5*2 r*1 C5*1 r*1 A#4*2 D#4*1', c:'Fm7 Eb7 Eb7,Cm7 Ab,Fm7 Ab,Ebm F7 Bbm7 Bb7,Eb7'},
-      S7:{m:'G#4*2 D#5*2 D#5*2 D#5*2 r*1 G5*1 D#6*1 G5*1 A#5*1 D6*2 G5*1 C#6*1 G5*1 A#5*1 C6*2 D#5*1 A#5*1 D#5*1 r*1 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1 F5*2', c:'Ab,Adim Eb7 Eb7,Cm7 Ab,Fm7 Fm7'}
+      S4:{m:'C5*1 G#4*1 A#4*2 G#4*2 r*3 G5*1 D#6*1 G5*1 A#5*1 D6*2 G5*1 C#6*1 G5*1 A#5*1 C6*2 D#5*1 A#5*1 D#5*1 r*1 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1 F5*2 r*1 D#5*1 G5*1 A#4*1 C#5*1 F5*2 D#5*1 G5*1 A#4*1 C#5*1 F5*2 C#5*1 F5*2 r*1 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1', c:'Ab,Adim Eb7 Eb7,Cm7 Ab,Fm7 Fm7,Fm Eb7 Eb7,Bbm7 Ab,Fm7'},
+      S5:{m:'G#5*1 C5*1 D#5*1 F5*2 C5*1 F5*2 r*1 G5*1 D#6*1 G5*1 A#5*1 D6*2 G5*1 C#6*1 G5*1 A#5*1 C6*2 D#5*1 A#5*1 D#5*1 r*1 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1 G#5*2 G#5*2 G5*2 F#5*2 r*1 F4*1 A4*1 C5*1 F5*1 C5*1 A4*1 F4*1 r*1 F4*1 A#4*1 C#5*1 F5*2 C#5*2 C5*2 r*1 C5*1 r*1 A#4*2 D#4*1', c:'Fm7,Fm Eb7 Eb7,Cm7 Ab,Fm7 Ab,F# F7 Bbm7 Bb7,Eb7'},
+      S6:{m:'G#4*2 D#5*2 D#5*2 D#5*2 r*1 G5*1 D#6*1 G5*1 A#5*1 D6*2 G5*1 C#6*1 G5*1 A#5*1 C6*2 D#5*1 A#5*1 D#5*1 r*1 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1 F5*2 r*1 D#5*1 G5*1 A#4*1 C#5*1 F5*2 D#5*1 G5*1 A#4*1 C#5*1 F5*2 C#5*1 F5*2 r*1 C5*1 G#5*1 C5*1 D#5*1 F5*2 C5*1', c:'Ab,Adim Eb7 Eb7,Cm7 Ab,Fm7 Fm7,Fm Eb7 Eb7,Bbm7 Ab,Fm7'},
+      S7:{m:'r*1 G#4*1 C5*1 D#5*1 G#5*2 r*3 G#4*1 D#5*1 G#4*1 C5*1 D#5*2 G4*1 D#5*1 G4*1 A#4*1 D#5*5 r*1 G#4*1 D#5*1 G#4*1 C5*1 D#5*2 G4*1 D#5*1 G4*1 A#4*1 D#5*3 r*1 D#5*1 r*1 G#4*1 B4*1 E5*1 r*1 D#5*1 r*1 D#5*1 r*1 G#4*1 B4*1 E5*1 r*1 D#5*1 r*10', c:'Ab Ab,Adim Eb7 Ab,Adim Eb7 E,Ab E,Ab Abm'},
+      S8:{m:'C5*1 G#4*1 A#4*2 G#4*2 G#5*2 G#5*3 G#5*2 D#5*1 A#4*2 G#5*3 G#5*2 D#5*1 A#4*1 D#5*1 G#4*1 C#5*1 A#4*1 C#5*1 F5*1 G#4*1 C#5*1 F5*1 A#4*1 C#5*1 F5*1 G#4*2 F5*1 A#4*1 F5*1 G#5*3 G#5*2 D#5*1 A#4*2 G#5*3 G#5*2 D#5*1 A#4*1 D#5*1 G#4*1 C#5*1 A#4*1 C#5*1 F5*1 G#4*1 C#5*1 F5*1', c:'Ab Ab7 Fm7,Cm7 C# Bbm7,C# Ab7 Fm7,Cm7 C#'},
+      S9:{m:'A#4*1 C#5*1 F5*1 G#4*2 F5*1 A4*1 F5*1 A#5*3 A#5*2 F5*1 C5*2 A#5*3 A#5*2 F5*1 C5*1 F5*1 r*1 D#5*1 A#5*1 D#5*1 F#5*1 C6*2 D#5*1 A#5*1 D#5*1 F#5*1 C6*2 D#5*1 A#5*2 C#6*2 C#6*2 C6*2 A#5*2 F5*1 C#5*1 D#5*1 F#5*2 A#4*1 F5*2 F5*1 C#5*1 D#5*1 F5*2 C5*1 D#5*1 C#5*1', c:'Bbm7,Fm7 Bb7 Bb7 Ebm,Ab7 Ebm Bbdim,C7 Bbm7,Bb7 Eb7,Ab7'},
+      S10:{m:'r*1 G#5*2 F5*1 G#5*1 F5*1 G#5*1 F5*1 G#5*3 G#5*2 D#5*1 A#4*2 G#5*3 G#5*2 D#5*1 A#4*1 D#5*1 G#4*1 C#5*1 A#4*1 C#5*1 F5*1 G#4*1 C#5*1 F5*1 A#4*1 C#5*1 F5*1 G#4*2 F5*1 A#4*1 F5*1 G#5*3 G#5*2 D#5*1 A#4*2 G#5*3 G#5*2 D#5*1 A#4*1 D#5*1 G#4*1 C#5*1 A#4*1 C#5*1 F5*1 G#4*1 C#5*1 F5*1', c:'C#,Ddim Ab7 Fm7,Cm7 C# Bbm7,C# Ab7 Fm7,Cm7 C#'},
+      S11:{m:'r*1 C#5*1 F5*1 G#5*1 C#6*2 r*2 G#5*2 F5*2 G#5*2 F5*2 G#5*2 A#5*1 C6*2 A#5*1 G#5*1 F5*1 D#5*1 F5*2 C5*5 r*1 D#5*1 F5*1 C5*1 D#5*1 F5*2 C5*1 D#5*2 F5*1 A#4*5 r*1 C#5*1 F5*1 A#4*1 C#5*1 F5*2 C5*2 D#5*1 F5*1 C5*1 D#5*1 F5*2 C5*1', c:'C# C#,Fm C#,Bbm7 Fm7,Ab Ab,F7 Eb7,Eb Eb7 Ab,Fm7'},
+      S12:{m:'r*1 D#5*1 F5*1 C5*1 D#5*1 F5*2 D#5*1 G#5*2 F5*2 G#5*2 F5*2 G#5*2 A#5*1 C6*2 A#5*1 G#5*1 F5*1 G#5*2 F5*2 D#5*1 G#5*2 C5*2 D#5*1 F5*1 C5*1 D#5*1 F5*2 G#4*2 A#4*1 G#4*2 G#4*2 A#4*1 G#4*2 A#4*1 C5*1 G#4*1 A#4*1 C5*2 G#4*2 A#4*1 C5*1 G#4*1 r*1 A#4*2 D#4*1', c:'Ab,Cm7 C#,Fm C#,Bbm7 Fm7,Ab Ab,Fm7 C#,Bb7 Ab Fm,Eb7'},
+      S13:{m:'G#4*2 D#5*2 D#5*2 D#5*2 G#5*2 F5*2 G#5*2 F5*2 G#5*2 A#5*1 C6*2 A#5*1 G#5*1 F5*1 D#5*1 F5*2 C5*5 r*1 D#5*1 F5*1 C5*1 D#5*1 F5*2 C5*1 D#5*2 F5*1 A#4*5 r*1 C#5*1 F5*1 A#4*1 C#5*1 F5*2 C5*2 D#5*1 F5*1 C5*1 D#5*1 F5*2 C5*1', c:'Ab,Cm7 C#,Fm C#,Bbm7 Fm7,Ab Ab,F7 Eb7,Eb Eb7 Ab,Fm7'},
+      S14:{m:'G#4*2 D#5*2 G#5*2 r*2', c:'Ab'}
     },
-    form:'S1 S2 S3 | S4 S5 S6 S7', coda:{chord:'Fm7', beats:[0]} },
+    form:'S1 S2 S3 S2 S4 S5 S6 S5 S7 | S2 S8 S9 S10 S9 S11 S12 S13 S12 S14', coda:{chord:'Ab', beats:[0]} },
   { id:'wooden-soldiers', cat:'クラシック', title:'木の兵隊の行進', composer:'チャイコフスキー', feel:'かわいい行進',
     leads:['fl', 'gl', 'cl'], bpb:2, spb:4, tempo:126, gim:'sway',
     sec:{
@@ -972,22 +1147,17 @@ const SONGS = [
       S2:{m:'D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 E5*2 r*2 F#5*2 r*2 F#5*2 r*2 E5*2 r*1 D5*1 C#5*2 r*1 B4*1 A4*2 r*6', c:'D G,Em7 D G,Em7 D,A D Em7,A A'},
       S3:{m:'A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 B4*2 r*2 C#5*2 r*2 C#5*2 r*2 D5*2 r*1 C#5*1 B4*2 r*1 A4*1 G#4*2 r*6', c:'A Dm A Dm A,E7 C#,F#m Bm7,Bm E7,A'},
       S4:{m:'A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 B4*2 r*2 C#5*2 r*2 C#5*2 r*2 D5*2 r*1 C#5*1 B4*2 r*1 C#5*1 A4*2 r*6', c:'A Dm A Dm A,E7 C#,F#m Bm7,C#m7 A,Bm'},
-      S5:{m:'D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 E5*2 r*2 F#5*2 r*2 F#5*2 r*2 G5*2 r*1 F#5*1 E5*2 r*1 D5*1 E5*2 r*6', c:'D G,Em7 D G,Em7 D,A D D,C#m7 A'},
-      S6:{m:'D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 E5*2 r*2 F#5*2 r*2 F#5*2 r*2 E5*2 r*1 D#5*1 E5*2 r*1 F#5*1 D5*2 r*6', c:'D G,Em7 D G,Em7 D,A D,Bm7 Em7,F#m7 D'}
+      S5:{m:'D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 E5*2 r*2 F#5*2 r*2 F#5*2 r*2 E5*2 r*1 D#5*1 E5*2 r*1 F#5*1 D5*2 r*6', c:'D G,Em7 D G,Em7 D,A D,Bm7 Em7,F#m7 D'}
     },
-    form:'S1 S2 S3 | S4 S5 S6', coda:{chord:'D', beats:[0]} },
+    form:'S1 S2 S3 S4 S1 S5 | S1 S2 S3 S4 S1 S5', coda:{chord:'D', beats:[0]} },
   { id:'neapolitan-dance', cat:'クラシック', title:'ナポリの踊り（白鳥の湖）', composer:'チャイコフスキー', feel:'トランペットの独奏',
     leads:['tp', 'fl', 'cl'], bpb:2, spb:4, tempo:84, gim:'snake',
     sec:{
-      S1:{m:'r*10 C5*1 D5*1 F5*1 E5*1 D5*1 C5*1 E5*1 r*3 E5*4 E5*2 D5*1 E5*1 F5*1 E5*1 D5*1 E5*1 D5*1 r*3 C5*4 C5*2 C5*1 C5*1 D5*1 C5*1 A#4*1 A4*1 C5*1 r*3 A#4*4 A#4*2 A#4*1 A#4*1 C5*1 A#4*1 A4*1 G4*1', c:'Cm7 Cm7 Fm,Abaug C7,Abaug Cm7 Cm7 Fm,Bb7 Cm7'},
-      S2:{m:'A4*1 r*3 F4*4 F4*8 F4*2 r*8 C5*1 D5*1 F5*1 E5*1 D5*1 C5*1 E5*1 r*3 E5*4 E5*2 D5*1 E5*1 F5*1 E5*1 D5*1 E5*1 D5*1 r*3 C5*4 C5*2 C5*1 C5*1 D5*1 C5*1 A#4*1 A4*1', c:'Cm7,Gm7 Bb,Gm7 Cm7 Cm7 Fm,Abaug C7,Abaug Cm7 Cm7'},
-      S3:{m:'C5*1 r*3 A#4*4 A#4*2 A#4*1 A#4*1 C5*1 A#4*1 A4*1 G4*1 F4*8 F4*4 F4*3 F4*1 D5*1 r*3 D5*4 D5*2 E5*1 F5*1 G5*1 F5*1 E5*1 D5*1 D5*1 r*3 C5*4 C5*2 B4*1 C5*1 B4*1 C5*1 E5*1 D5*1', c:'Fm,Bb7 Cm7 Fm7,Gm7 Gm7,Fm Ab,Dm7 Ab,Cm Cm7 Cm7'},
-      S4:{m:'C5*1 r*3 A#4*4 A#4*2 A4*1 A#4*1 A4*1 A#4*1 D5*1 C5*1 F4*8 F4*4 F4*3 F4*1 D5*1 r*3 D5*4 D5*2 E5*1 F5*1 G5*1 F5*1 E5*1 D5*1 D5*1 r*3 C5*4 C5*2 B4*1 C5*1 B4*1 C5*1 E5*1 D5*1', c:'Cm7,Bb Cm7,Bb Fm7,Gm7 Fm7,Gm7 Ab,Dm7 Ab,Cm Cm7 Cm7'},
-      S5:{m:'C5*1 r*3 A#4*4 A#4*2 A4*1 A#4*1 A4*1 A#4*1 D5*1 C5*1 F4*8 F4*6 F5*2 D5*1 r*1 F5*2 D5*1 r*1 F5*2 D5*1 r*1 F5*1 r*1 G5*1 F5*1 E5*1 D5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 A#4*1 A4*1', c:'Cm7,Bb Cm7,Bb Fm7,Gm7 Fm7,Fm Fm7 Fm7 Cm7 Cm7'},
-      S6:{m:'C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A4*1 G4*1 F4*1 F4*1 G4*1 A4*1 A#4*1 C5*1 D5*1 E5*1 F5*1 r*5 F5*2 D5*1 r*1 F5*2 D5*1 r*1 F5*2 D5*1 r*1 F5*1 r*1 G5*1 F5*1 E5*1 D5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 A#4*1 A4*1', c:'Cm7 Cm7 Cm7,C7 Cm7 Fm7 Fm7 Cm7 Cm7'},
-      S7:{m:'C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A4*1 G4*1 F4*1 F4*1 G4*1 A4*1 A#4*1 C5*1 D5*1 E5*1 F5*1 F4*1 G4*1 A4*1 A#4*1 C5*1 D5*1 E5*1', c:'Cm7 Cm7 Cm7,Bb Cm,Bb'}
+      S1:{m:'r*10 C5*1 D5*1 F5*1 E5*1 D5*1 C5*1 E5*1 r*3 E5*4 E5*2 D5*1 E5*1 F5*1 E5*1 D5*1 E5*1 D5*1 r*3 C5*4 C5*2 C5*1 C5*1 D5*1 C5*1 A#4*1 A4*1 C5*1 r*3 A#4*4 A#4*2 A#4*1 A#4*1 C5*1 A#4*1 A4*1 G4*1 A4*1 r*3 F4*4 F4*8 F4*2 r*8 C5*1 D5*1 F5*1 E5*1 D5*1 C5*1 E5*1 r*3 E5*4 E5*2 D5*1 E5*1 F5*1 E5*1 D5*1 E5*1 D5*1 r*3 C5*4 C5*2 C5*1 C5*1 D5*1 C5*1 A#4*1 A4*1 C5*1 r*3 A#4*4 A#4*2 A#4*1 A#4*1 C5*1 A#4*1 A4*1 G4*1 F4*8 F4*4 F4*3 F4*1', c:'Cm7 Cm7 Fm,Abaug C7,Abaug Cm7 Cm7 Fm,Bb7 Cm7 Cm7,Gm7 Bb,Gm7 Cm7 Cm7 Fm,Abaug C7,Abaug Cm7 Cm7 Fm,Bb7 Cm7 Fm7,Gm7 Gm7,Fm'},
+      S2:{m:'D5*1 r*3 D5*4 D5*2 E5*1 F5*1 G5*1 F5*1 E5*1 D5*1 D5*1 r*3 C5*4 C5*2 B4*1 C5*1 B4*1 C5*1 E5*1 D5*1 C5*1 r*3 A#4*4 A#4*2 A4*1 A#4*1 A4*1 A#4*1 D5*1 C5*1 F4*8 F4*4 F4*3 F4*1 D5*1 r*3 D5*4 D5*2 E5*1 F5*1 G5*1 F5*1 E5*1 D5*1 D5*1 r*3 C5*4 C5*2 B4*1 C5*1 B4*1 C5*1 E5*1 D5*1 C5*1 r*3 A#4*4 A#4*2 A4*1 A#4*1 A4*1 A#4*1 D5*1 C5*1 F4*8 F4*6 F5*2', c:'Ab,Dm7 Ab,Cm Cm7 Cm7 Cm7,Bb Cm7,Bb Fm7,Gm7 Fm7,Gm7 Ab,Dm7 Ab,Cm Cm7 Cm7 Cm7,Bb Cm7,Bb Fm7,Gm7 Fm7,Fm'},
+      S3:{m:'D5*1 r*1 F5*2 D5*1 r*1 F5*2 D5*1 r*1 F5*1 r*1 G5*1 F5*1 E5*1 D5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 A#4*1 A4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A4*1 G4*1 F4*1 F4*1 G4*1 A4*1 A#4*1 C5*1 D5*1 E5*1 F5*1 r*5 F5*2 D5*1 r*1 F5*2 D5*1 r*1 F5*2 D5*1 r*1 F5*1 r*1 G5*1 F5*1 E5*1 D5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 C5*1 C5*1 D5*1 C5*1 A#4*1 A4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A#4*1 A#4*1 C5*1 A#4*1 A4*1 G4*1 F4*1 F4*1 G4*1 A4*1 A#4*1 C5*1 D5*1 E5*1 F5*1 F4*1 G4*1 A4*1 A#4*1 C5*1 D5*1 E5*1 F5*1 r*3 F5*1 r*3 F4*1 r*7', c:'Fm7 Fm7 Cm7 Cm7 Cm7 Cm7 Cm7,C7 Cm7 Fm7 Fm7 Cm7 Cm7 Cm7 Cm7 Cm7,Bb Cm,Bb Cm,Cm7 Cm7'}
     },
-    form:'S1 S2 S3 | S4 S5 S6 S7', coda:{chord:'Bb', beats:[0]} },
+    form:'S1 S2 | S1 S2 S3', coda:{chord:'Eb', beats:[0]} },
   { id:'haydn-trumpet-3', cat:'クラシック', title:'トランペット協奏曲 第3楽章', composer:'ハイドン', feel:'トランペットの名曲',
     leads:['tp', 'cl', 'fl'], bpb:2, spb:4, tempo:126, gim:'snake',
     sec:{
@@ -996,7 +1166,7 @@ const SONGS = [
       S:{m:'F5*16 | F5*6 D5*1 Bb4*1 | A4*2 C5*2 F4*2 r*2 | F5*6 D5*1 Bb4*1 | A4*2 C5*2 F4*2 r*2 | r*8 | r*8 | G4*1 Bb4*1 Bb4*2 D5*1 Bb4*1 Bb4*2 | G5*4 r*4 | F4*1 Bb4*1 Bb4*2 D5*1 Bb4*1 Bb4*2 | F5*4 r*4 | G4*1 Bb4*1 Bb4*2 Eb5*1 Bb4*1 Bb4*2 | G5*4 r*4 | F4*1 Bb4*1 Bb4*2 D5*1 Bb4*1 Bb4*2 | F5*8 | E5*8 | Eb5*8 | D5*4 Db5*4 | Db5*4 C5*2 Bb4*2 | A4*4 r*4',
          c:'Bb Bb Bb F Bb F Bb Bb Eb Eb Bb Bb Eb Eb Bb Bb C#dim F7 Gm C7 F'}
     },
-    form:'T T | T TV S', coda:{chord:'Bb', beats:[0]} },
+    form:'T T TV T | T TV T TV S', coda:{chord:'Bb', beats:[0]} },
   { id:'mahler-9-4', cat:'クラシック', title:'交響曲第9番 第4楽章（アダージョ）', composer:'マーラー', feel:'とてもゆっくり・長押し多め',
     leads:['cl', 'fl', 'tp'], bpb:4, spb:4, tempo:44, soft:true, pad:true, gim:'wide',
     sec:{
@@ -1004,7 +1174,7 @@ const SONGS = [
       M2:{m:'F4*4 F4*3 Eb4*1 Db4*6 C4*2 | Bb3*2 Gb4*2 F4*2 Eb4*2 Db4*4 Ab3*4 | Eb4*4 F4*3 Eb4*1 Gb4*6 Gb4*2 | Gb4*2 F4*2 E4*2 F4*2 Ab4*8', c:'Db,A Gb,Db Ab,Ebm Bbm,Fm'},
       M3:{m:'Bb4*4 Ab4*3 Gb4*1 E4*6 D4*2 | C4*2 C5*2 B4*2 A4*2 G4*8 | B4*4 A4*3 G#4*1 F#4*8 | Bb4*2 Ab4*2 Gb4*2 F4*2 F4*6 Eb4*2 | Db4*16', c:'Db,A F,C A,F# Ab7 Db'}
     },
-    form:'M1 M2 | M3' },
+    form:'M1 M2 M3 | M2 M3' },
   { id:'chopin-minute-waltz', cat:'ショパン', title:'子犬のワルツ', composer:'ショパン', feel:'くるくる回る速いワルツ',
     leads:['fl', 'cl', 'gl'], bpb:3, spb:2, tempo:186, gim:'snake',
     sec:{
@@ -1013,21 +1183,32 @@ const SONGS = [
       S3:{m:'A#5*3 G#5*1 F#5*1 F5*1 F5*1 D#5*1 D#5*1 D5*1 D#5*2 A#5*3 G#5*1 F#5*1 F5*1 D#5*1 F5*1 D#5*1 D5*1 D#5*1 E5*1 F5*1 F#5*1 E5*1 F5*1 G#5*1 F#5*1 F5*1 F#5*1 F5*1 E5*1 F5*1 A#5*1 G#5*1 A#5*1 G5*1 G#5*1 C6*1 A#5*1 G#5*1 A#5*1 G#5*1 G5*1 G#5*1 C#6*1', c:'Bbm7,Ab7 Fm7,Ab7 Bbm7,Ab7 Ab7 F7,Fm7 Bbm7 Ab7 Bbm7,C#'},
       S4:{m:'C6*1 A#5*1 G#5*1 F#5*1 F5*1 D#5*1 C#5*1 C5*1 A#4*1 G#4*1 F#4*1 F4*1 D#4*1 C#4*1 C4*1 D#4*1 A#4*1 G#4*1 G4*1 G#4*1 A#4*1 C5*1 C#5*1 D#5*1 F5*1 F#5*1 E5*1 F5*1 G#5*1 F#5*1 F5*1 F#5*1 F5*1 E5*1 F5*1 A#5*1 G#5*1 A#5*1 G5*1 G#5*1 C6*1 A#5*1 G#5*1 A#5*1 G#5*1 G5*1 G#5*1 F6*1', c:'Ab7,Ebm Bbm7,C# Ab7 Bbm7,C# F7 Bbm7 Ab7 Bbm7,Fm'},
       S5:{m:'D#6*1 C#6*1 C6*1 A#5*1 G#5*1 F#5*1 F5*1 D#5*1 C#5*1 C5*1 A#4*1 G#4*1 A4*1 C5*1 A#4*1 F4*1 F#4*1 C4*1 C#4*2 r*2 F5*2 F5*1 F#5*1 E5*1 F5*1 G#5*1 F#5*1 F5*1 F#5*1 F5*1 E5*1 F5*1 A#5*1 G#5*1 A#5*1 G5*1 G#5*1 C6*1 A#5*1 G#5*1 A#5*1 G#5*1 G5*1 G#5*1 C#6*1', c:'Ebm7 C#,Bbm7 Ab7 C# F7,Fm7 Bbm7 Ab7 Bbm7,C#'},
-      S6:{m:'C6*1 A#5*1 G#5*1 F#5*1 F5*1 D#5*1 C#5*1 C5*1 A#4*1 G#4*1 F#4*1 F4*1 D#4*1 C#4*1 C4*1 D#4*1 A#4*1 G#4*1 G4*1 G#4*1 A#4*1 C5*1 C#5*1 D#5*1 F5*1 F#5*1 E5*1 F5*1 G#5*1 F#5*1 F5*1 F#5*1 F5*1 E5*1 F5*1 A#5*1 G#5*1 A#5*1 G5*1 G#5*1 C6*1 A#5*1 G#5*1 A#5*1 G#5*1 G5*1 G#5*1 F6*1', c:'Ab7,Ebm Bbm7,C# Ab7 Bbm7,C# F7 Bbm7 Ab7 Bbm7,Fm'},
-      S7:{m:'D#6*1 C#6*1 C6*1 A#5*1 G#5*1 F#5*1 F5*1 D#5*1 C#5*1 C5*1 A#4*1 G#4*1 A4*1 C5*1 A#4*1 F4*1 F#4*1 C4*1 C#4*2 r*2 G#4*6 D#4*2 G#4*4 E4*2 G#4*4 F4*2 F5*4 F5*2', c:'Ebm7 C#,Bbm7 Ab7 C# Ab7 Ab7 C# C#'},
-      S8:{m:'r*4 A#4*2 F5*4 C5*2 D#5*4 C#5*2 C5*2 D#5*1 C#5*1 A#4*2 G#4*4 D#4*2 G#4*4 E4*2 G#4*4 F4*2 F5*6', c:'Fm7,Ab7 Fm7,Ab7 C# Fm7,Bbm7 Ab7 Ab,Ab7 C# C#7,C#'},
-      S9:{m:'C5*2 B4*2 C5*2 G#5*2 A#4*2 G5*2 A4*2 F#5*2 G#4*2 F5*2 F4*2 A#4*2 G#4*4 D#4*2 G#5*1 r*3 E4*2 G#5*1 r*3 F4*2 G#5*1 r*3 F5*2', c:'Fm Caug,C7 F,Fm Fm,Bbm Ab7 Ab7 C# C#'}
+      S6:{m:'D#6*1 C#6*1 C6*1 A#5*1 G#5*1 F#5*1 F5*1 D#5*1 C#5*1 C5*1 A#4*1 G#4*1 A4*1 C5*1 A#4*1 F4*1 F#4*1 C4*1 C#4*2 r*2 G#4*6 D#4*2 G#4*4 E4*2 G#4*4 F4*2 F5*4 F5*2', c:'Ebm7 C#,Bbm7 Ab7 C# Ab7 Ab7 C# C#'},
+      S7:{m:'r*4 A#4*2 F5*4 C5*2 D#5*4 C#5*2 C5*2 D#5*1 C#5*1 A#4*2 G#4*4 D#4*2 G#4*4 E4*2 G#4*4 F4*2 F5*6', c:'Fm7,Ab7 Fm7,Ab7 C# Fm7,Bbm7 Ab7 Ab,Ab7 C# C#7,C#'},
+      S8:{m:'C5*2 B4*2 C5*2 G#5*2 A#4*2 G5*2 A4*2 F#5*2 G#4*2 F5*2 F4*2 A#4*2 G#4*4 D#4*2 G#5*1 r*3 E4*2 G#5*1 r*3 F4*2 G#5*1 r*3 F5*2', c:'Fm Caug,C7 F,Fm Fm,Bbm Ab7 Ab7 C# C#'},
+      S9:{m:'G#5*1 r*3 A#4*2 G#5*1 r*3 C5*2 G#5*1 r*1 C#5*2 C5*2 G#5*1 r*1 C#5*3 A#4*1 G#5*1 r*3 D#4*2 G#5*1 r*3 E4*2 G#5*1 r*3 F4*2 F5*6', c:'Fm7,Ab7 Fm7,Ab7 C# Fm7,Bbm7 Ab7 Ab7 Fdim,Fm7 Bb7,Ddim'},
+      S10:{m:'F5*4 A#4*2 D#5*4 A4*2 D#5*2 G#4*2 D5*2 F5*2 D#5*2 G#5*2 G#4*24', c:'Fm7,Gdim Ebm7,F#m Ab7 C#,Ab Ab Ab Ab Ab'},
+      S11:{m:'G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 A#4*1 C5*1 C#5*1 D#5*1 F5*1 F#5*1', c:'Fm,Bbm7 Cm7,Ab Fm,Bbm7 Cm7,Ab C#,Bbm7 Bbm7 C#,Bbm7 Bbm7,C#'},
+      S12:{m:'A#5*3 G#5*1 F#5*1 F5*1 F5*1 D#5*1 D#5*1 D5*1 D#5*2 A#5*3 G#5*1 F#5*1 F5*1 F5*1 D#5*1 D5*1 D#5*1 F5*1 B4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 C5*1 A#4*1 G4*1 G#4*1 A#4*1 C5*1 C#5*1 D#5*1 F5*1 F#5*1', c:'Bbm7,Ab7 Fm7,Ab7 Bbm7,Ab7 Ab7,Cdim C#,Bbm7 Bbm7 C#,Bbm7 Bbm7,C#'},
+      S13:{m:'D#6*1 C#6*1 C6*1 A#5*1 G#5*1 F#5*1 F5*1 D#5*1 C#5*1 C5*1 A#4*1 G#4*1 A4*1 C5*1 A#4*1 F4*1 F#4*1 C4*1 C#4*2 r*2 F5*3 F#5*1 E5*1 F5*1 G#5*1 F#5*1 F5*1 F#5*1 F5*1 E5*1 F5*1 A#5*1 G#5*1 A#5*1 G5*1 G#5*1 C6*1 A#5*1 G#5*1 A#5*1 G#5*1 G5*1 G#5*1 C#6*1', c:'Ebm7 C#,Bbm7 Ab7 C# F7,Fm7 Bbm7 Ab7 Bbm7,C#'},
+      S14:{m:'C6*1 A#5*1 G#5*1 F#5*1 F5*1 D#5*1 C#5*1 C5*1 A#4*1 G#4*1 F#4*1 F4*1 D#4*1 C#4*1 C4*1 D#4*1 A#4*1 G#4*1 G4*1 G#4*1 A#4*1 C5*1 C#5*1 D#5*1 F5*1 F#5*1 E5*1 F5*1 G#5*1 F#5*1 F5*1 F#5*1 F5*1 E5*1 F5*1 A#5*1 G#5*1 A#5*1 G5*1 G#5*1 C6*1 A#5*1 G#5*1 A#5*1 G#5*1 G5*1 G#5*1 F7*1', c:'Ab7,Ebm Bbm7,C# Ab7 Bbm7,C# F7 Bbm7 Ab7 Bbm7,Fm'},
+      S15:{m:'D#7*1 C#7*1 C7*1 G#6*1 F#6*1 D#6*1 C#6*1 C6*1 A#5*1 F#5*1 F5*1 C#5*1 C5*1 A#4*1 C5*1 A#4*1 F#4*1 C4*1 C#4*4 r*2', c:'Ebm7 Bbm7,Ebm7 Ab7 C#'}
     },
-    form:'S1 S2 S3 S4 | S5 S6 S7 S8 S9', coda:{chord:'C#', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S4 S6 S7 S8 | S9 S10 S11 S12 S3 S4 S13 S14 S15', coda:{chord:'C#', beats:[0]} },
   { id:'chopin-nocturne-2', cat:'ショパン', title:'ノクターン第2番', composer:'ショパン', feel:'甘くゆったり',
     leads:['fl', 'cl', 'tp'], bpb:4, spb:6, tempo:46, soft:true, gim:'wide',
     sec:{
-      S1:{m:'r*22 A#4*2 G5*8 F5*2 G5*2 F5*6 D#5*4 A#4*2 G5*4 C5*2 C6*4 G5*2 A#5*6 G#5*4 G5*2 F5*6 G5*4 D5*2 D#5*6 C5*6', c:'N Eb C7,Bbm7 Gm7,Cm'},
-      S2:{m:'A#4*2 D6*2 C6*2 A#5*1 G#5*1 G5*1 G#5*1 C5*1 D5*1 D#5*6 r*4 A#4*2 G5*6 F5*1 G5*1 F5*1 E5*1 F5*1 G5*1 F5*1 r*1 D#5*5 F5*1 D#5*1 D5*1 D#5*1 F5*1 G5*1 B4*1 C5*1 C#5*1 C5*1 F5*1 E5*1 G#5*1 G5*1 C#6*1 C6*1 G5*1 A#5*6 G#5*4 G5*2 F5*6 G5*1 r*1 G5*2 D5*2 D#5*6 C5*6', c:'Bb7,Eb Eb C7,Bbm7 Gm7,Cm'},
-      S3:{m:'A#4*2 D6*1 r*1 C6*1 r*1 A#5*1 G#5*1 G5*1 G#5*1 G#5*1 D5*1 D#5*8 D5*2 D#5*2 F5*6 G5*4 F5*2 F5*6 C5*6 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D#5*1 r*1 D5*1 D#5*1 F5*2 D#5*1 r*5 A#4*6 A#5*6 A5*4 G5*2 F5*6 D5*6', c:'Bb7,Eb Gm7,F7 Ab,Eb C7,Gm7'},
-      S4:{m:'D#5*6 D5*1 r*1 C5*1 r*1 D5*1 r*1 A#4*1 r*1 B4*1 r*1 B4*1 r*1 C5*1 r*1 C5*1 r*1 D5*1 G4*1 G5*4 A4*1 A#4*1 B4*1 A#4*1 C#5*1 D5*1 G5*2 F5*1 r*3 D#5*3 F5*1 D#5*1 D5*1 D#5*1 F5*1', c:'Cm,Fm7 Eb'}
+      S1:{m:'r*22 A#3*2 G4*8 F4*2 G4*2 F4*6 D#4*4 A#3*2 G4*4 C4*2 C5*4 G4*2 A#4*6 G#4*4 G4*2 F4*6 G4*4 D4*2 D#4*6 C4*6', c:'N Eb C7,Bbm7 Gm7,Cm'},
+      S2:{m:'A#3*2 D5*2 C5*2 A#4*1 G#4*1 G4*1 G#4*1 C4*1 D4*1 D#4*6 r*4 A#3*2 G4*6 F4*1 G4*1 F4*1 E4*1 F4*1 G4*1 F4*1 r*1 D#4*5 F4*1 D#4*1 D4*1 D#4*1 F4*1 G4*1 B3*1 C4*1 C#4*1 C4*1 F4*1 E4*1 G#4*1 G4*1 C#5*1 C5*1 G4*1 A#4*6 G#4*4 G4*2 F4*6 G4*1 r*1 G4*2 D4*2 D#4*6 C4*6', c:'Bb7,Eb Eb C7,Bbm7 Gm7,Cm'},
+      S3:{m:'A#3*2 D5*1 r*1 C5*1 r*1 A#4*1 G#4*1 G4*1 G#4*1 G#4*1 D4*1 D#4*8 D4*2 D#4*2 F4*6 G4*4 F4*2 F4*6 C4*6 D#4*1 r*1 D#4*1 r*1 D#4*1 r*1 D#4*1 r*1 D4*1 D#4*1 F4*2 D#4*1 r*5 A#3*6 A#4*6 A4*4 G4*2 F4*6 D4*6', c:'Bb7,Eb Gm7,F7 Ab,Eb C7,Gm7'},
+      S4:{m:'D#4*6 D4*1 r*1 C4*1 r*1 D4*1 r*1 A#3*1 r*1 B3*1 r*1 B3*1 r*1 C4*1 r*1 C4*1 r*1 D4*1 G3*1 G4*4 A3*1 A#3*1 B3*1 A#3*1 C#4*1 D4*1 G4*2 F4*1 r*3 D#4*3 F4*1 D#4*1 D4*1 D#4*1 F4*1 G4*1 B3*1 C4*1 C#4*1 C4*1 F4*1 E4*1 G#4*1 G4*1 C#5*1 C5*1 G4*1 A#4*6 G#4*4 G4*2 F4*6 G4*1 r*1 G4*2 D4*2 D#4*6 C4*6', c:'Cm,Fm7 Eb C7,Bbm7 Gm7,Cm'},
+      S5:{m:'A#3*2 D5*2 C#5*1 r*1 C5*1 A#4*1 A4*1 D4*1 D4*1 G4*1 D#4*1 r*7 D4*2 D#4*2 F4*6 G4*4 F4*2 F4*6 C4*6 D#4*1 r*1 D#4*1 D#4*1 D#4*1 r*1 D#4*2 D4*1 D#4*1 F4*2 D#4*1 r*5 A#3*6 A#4*6 A4*4 G4*2 F4*6 D4*6', c:'Bb7,Eb Gm7,F7 Ab,Eb C7,Gm7'},
+      S6:{m:'A#3*1 D5*2 C#5*1 C5*1 B4*1 A#4*1 r*1 G#4*1 B3*1 D4*1 G4*1 D#4*1 r*11 D#4*6 F4*2 D#4*2 F4*2 G4*12 D#4*7 F4*1 D#4*1 F4*1 D#4*1 F4*1 G4*4 D#4*2 D#5*1 r*1 D5*1 r*1 C5*1 r*1 A#4*4 A4*2 G#4*2 C4*2 D4*2 D#4*2 F4*1 D#4*1 D4*1 D#4*1 G5*1 r*1 F5*1 D#5*1 D5*1 C5*1', c:'Bb7,Eb Abm,Eb Abm,Eb Bb7,Cm7'},
+      S7:{m:'B4*2 A#4*2 A4*2 A4*1 G#4*1 G#4*1 G4*1 G4*2 F4*1 r*11 D#4*7 F4*1 F4*1 D#4*1 F4*1 F4*1 G4*6 r*6 D#4*1 r*1 G#3*1 A#3*1 G#3*1 G3*1 G#3*1 B3*1 D#4*1 G#4*1 D#5*1 r*1 G5*2 D#5*2 D#6*4 D6*2 C6*2 B5*2 A#5*2 A5*2 G#5*2 G5*2 D5*2 D#5*2 D#6*6 F5*2 C6*2', c:'Bb7,Eb Abm,Eb Abm,Eb Bb7,F7'},
+      S8:{m:'B5*12 r*4 A#5*12 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 C6*1 A5*1 B5*1 A#5*1 D6*1 C6*1 A#5*1 A5*1 G#5*1 G5*1 F5*1 D5*1 D#5*1 B4*1 A#4*2 G#4*2 C4*2 D4*2', c:'G7,Bb7 Gm,Cm7 Cm7 Cm7,Bb7'},
+      S9:{m:'D#4*2 A#3*2 G4*2 D#4*2 A#3*2 G4*2 D#4*2 A#3*2 G4*2 D#4*2 A#3*2 G4*2 D#4*6 D#5*6 D#3*12', c:'Eb Eb'}
     },
-    form:'S1 S2 | S3 S4', coda:{chord:'Eb', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 | S4 S6 S7 S8 S9', coda:{chord:'Eb', beats:[0]} },
   { id:'chopin-fantaisie-impromptu', cat:'ショパン', title:'幻想即興曲（中間部）', composer:'ショパン', feel:'歌うような旋律',
     leads:['cl', 'fl', 'tp'], bpb:4, spb:4, tempo:84, soft:true, gim:'wide',
     sec:{
@@ -1036,78 +1217,111 @@ const SONGS = [
       S3:{m:'G#4*8 A#4*2 G#4*2 C#5*2 D#5*2 F5*8 G#5*8 F#5*4 F5*4 D#5*3 F5*1 F5*3 C#5*1 G#4*8 A#4*8', c:'Ab,Ab7 C# Ab7,Fm7 Ab,F#'},
       S4:{m:'r*8 B4*2 A#4*2 D#5*2 F5*2 F#5*4 F5*4 D#5*4 F5*4 C#5*6 G#4*1 A#4*1 F5*6 D#5*2 D#5*8 C#5*4 r*2 G#5*2', c:'Bb7 F7,Fm7 C#,Fm7 Ab7,C#'},
       S5:{m:'G#4*8 A#4*3 A4*1 A#4*3 C5*1 G#4*2 r*2 C6*5 A#5*1 G#5*1 E5*1 r*1 C#5*1 A#4*1 G#5*1 D#4*8 C5*1 r*2 A4*1 A#4*3 D#5*1 G#4*4 r*4 A#4*4 C#5*1 C5*1 r*1 A#4*1', c:'Ab,Eb7 Ab,C#m Ab,Eb7 Ab,F#'},
-      S6:{m:'G#4*8 A#4*2 G#4*2 C#5*2 D#5*2 F5*8 G#5*8 F#5*4 F5*4 D#5*3 F5*1 F5*3 C#5*1 G#4*8 A#4*8', c:'Ab,Ab7 C# Ab7,Fm7 Ab,F#'}
+      S6:{m:'r*8 B4*2 A#4*2 D#5*2 F5*2 F#5*4 F5*4 D#5*4 F5*4 C#5*6 G#4*1 A#4*1 F5*6 D#5*2 D#5*16', c:'Bb7 F7,Fm7 C#,Fm7 Ab7'}
     },
-    form:'S1 S2 S3 | S4 S5 S6', coda:{chord:'F#', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 | S3 S4 S5 S3 S6', coda:{chord:'C#', beats:[0]} },
   { id:'chopin-revolutionary', cat:'ショパン', title:'革命のエチュード', composer:'ショパン', feel:'激しい短調',
     leads:['tp', 'cl', 'fl'], bpb:4, spb:4, tempo:126, gim:'swell',
     sec:{
       S1:{m:'B5*8 r*20 G#5*3 G5*1 D6*8 r*20 G#5*3 G5*1 F6*1 r*1 G#6*1 G6*1 F6*1 D6*1 D#6*1 D6*1 B5*1 G5*1 G#5*1 G5*1 F5*1 D5*1 D#5*1 D5*1 B4*1 G4*1 G#4*1 G4*1 F4*1 D4*1 D#4*1 D4*1 r*40', c:'G7 G7,Fm7 G7 G7,Fm7 G7 G7 G7 Dm7,Fm7'},
-      S2:{m:'r*27 C6*1 D6*3 D#6*1 D#6*8 r*3 G5*1 G5*3 G5*1 G#5*8 G5*2 r*1 C6*1 D6*3 D#6*1 D#6*8 r*3 G5*1 G5*3 G5*1 A5*16 D6*1 r*3 G5*4 r*3 G5*1 G#5*3 G5*1 G5*2 C6*1 r*1 F5*4 r*3 F5*1 G5*3 F5*1', c:'Cm Cm Cm Ab,Cm Cm Adim G,Bbm7 F7,Fm7'},
+      S2:{m:'r*27 C6*1 D6*3 D#6*1 D#6*8 r*3 G5*1 G5*3 G5*1 G#5*8 G5*2 r*1 C6*1 D6*3 D#6*1 D#6*8 r*3 G5*1 G5*3 G5*1 A5*16 D6*1 r*3 G5*4 r*3 G5*1 G#5*3 G5*1 G5*2 C6*1 r*1 F5*4 r*3 F5*1 G5*3 F5*1', c:'Cm Cm Cm Ab,Cm Cm Adim G,Bbm7 F,Fm'},
       S3:{m:'E5*15 D#5*1 D#5*4 D5*4 r*35 C6*1 D6*3 D#6*1 D#6*8 r*3 G5*1 G5*3 G5*1 G#5*8 G5*2 r*1 C6*1 D6*3 D#6*1 D#6*8 r*3 G5*1 G5*3 G5*1 A5*16', c:'C G7 Cm Cm Cm Ab,Cm Cm F7'},
       S4:{m:'A#5*6 A#5*4 A#5*4 B5*4 C6*4 C#6*4 D6*2 D#6*2 E6*2 F6*8 D6*4 D6*3 C6*1 A#5*1 r*15 B5*12 D#5*3 F5*1 F#5*12 F#5*3 G#5*1 A5*12 C#5*3 D#5*1 E5*12 E5*3 F#5*1', c:'Bb,Eb C7,Ebm7 Gm7,Dm7 Cm7,Bb7 Abm Ebm F#m C#m'},
-      S5:{m:'G#5*12 G#5*3 A#5*1 B5*2 r*2 A#5*8 A#5*3 C6*1 C#6*2 r*2 C6*4 r*24', c:'Ab7 Bb7 Cm7,C Fm7,C7'}
+      S5:{m:'G#5*12 G#5*3 A#5*1 B5*2 r*2 A#5*8 A#5*3 C6*1 C#6*2 r*2 C6*4 r*24 G#6*8 F6*4 C6*4 A#5*8 G#5*4 r*4 G#6*8 F6*4 C6*4 C6*12 B5*3 C6*1', c:'Ab7 Bb7 Cm7,C Fm,C7 Fm Bbm7,C# Fm Dm7,Fm'},
+      S6:{m:'D6*8 r*20 G#5*3 G5*1 F6*8 r*20 G#5*3 G5*1 G6*1 r*1 G#6*1 G6*1 F6*1 D6*1 D#6*1 D6*1 B5*1 G5*1 G#5*1 G5*1 F5*1 D5*1 D#5*1 D5*1 B4*1 G4*1 G#4*1 G4*1 F4*1 D4*1 D#4*1 D4*1 r*40', c:'G7 G7,Fm7 G7 G7,Fm7 G7 G7 G7 Dm7,Fm7'},
+      S7:{m:'r*27 C6*1 C#6*1 D6*2 D#6*1 D#6*8 r*3 G5*1 G5*3 G5*1 G#5*8 G5*1 B5*1 r*1 C6*1 C#6*1 D6*1 r*1 D#6*1 D#6*8 r*3 G5*1 G5*3 G5*1 A5*16 D6*1 r*3 G5*4 r*1 G5*1 r*1 G5*1 G5*1 G#5*1 r*1 G5*1 G5*1 C6*1 r*2 F5*4 r*1 F5*1 r*1 F5*1 E5*1 F5*1 G5*1 r*1', c:'Cm Cm Cm Ab,Cm Cm Adim G,Eb7 F,Fm'},
+      S8:{m:'F5*1 r*3 D#5*11 D#5*1 D#5*4 D5*4 r*33 B5*1 r*1 C6*1 C#6*1 D6*1 r*1 D#6*1 D#6*8 r*3 G5*1 G5*3 G5*1 G#5*8 G5*1 B5*1 r*1 C6*1 C#6*1 D6*1 F6*1 r*1 D#6*1 r*10 G5*1 G5*3 G5*1 A5*16', c:'Cm,Fm7 G7 Cm Cm Cm Ab,Cm Cm Adim'},
+      S9:{m:'A#5*8 G#5*4 F#5*3 F5*1 F5*8 E5*4 r*4 G#5*8 F#5*4 E5*3 D#5*1 D#5*8 D5*4 r*4 G5*16 G5*14 F5*2 F5*8 D#5*8 D#5*2 F5*1 D#5*1 C#5*3 D#5*1 F5*4 G#4*4', c:'Ebm7,Bbm7 Bbm7,C7 E,Abm7 Abm7,Bb7 Cm7 G,G7 Cm Fm7,C#'},
+      S10:{m:'C5*32 C5*6 B4*2 D5*4 r*20 C5*24 D5*8 E5*16 C5*12 D5*4', c:'Fm7,Cm7 Cm7,Fm7 Dm7 Ab7,Fm7 Cm7,C7 Fm,Ddim C7 Fm'},
+      S11:{m:'E5*1 r*1 G#6*1 G6*1 E6*1 C6*1 C#6*1 C6*1 A#5*1 G5*1 G#5*1 G5*1 E5*1 C5*1 C#5*1 C5*1 A#4*1 G4*1 G#4*1 G4*1 E4*1 C4*1 C#4*1 C4*1 r*40', c:'C,C7 C7 F,Fm C'}
     },
-    form:'S1 S2 | S3 S4 S5', coda:{chord:'C7', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 | S6 S7 S8 S9 S10 S11', coda:{chord:'C', beats:[0]} },
   { id:'chopin-raindrop', cat:'ショパン', title:'雨だれの前奏曲', composer:'ショパン', feel:'しずかに降る雨',
     leads:['cl', 'fl', 'gl'], bpb:4, spb:4, tempo:60, soft:true, gim:'wide',
     sec:{
       S1:{m:'F5*3 C#5*1 G#4*8 A#4*4 C5*12 C#5*4 D#5*3 F5*1 F#5*8 F5*4 F5*6 D#5*2 C#5*4 D#5*1 F5*1 D#5*1 F#5*1 F5*3 C#5*1 G#4*8 A#4*4 C5*12 C#5*4', c:'C#,Bbm7 Ab7 Ab7,Bbm7 Fm7,C# C#,Bbm7 Ab7'},
       S2:{m:'D#5*3 F5*1 F#5*8 F5*4 F5*6 D#5*2 C#5*4 C5*2 C#5*2 D#5*4 D#5*8 F5*4 F#5*2 F5*2 D#5*2 C#5*2 F5*8 D#5*2 B4*2 A#4*2 G#4*2 A#4*3 B4*1 A#4*3 B4*1 G#4*4 D#5*4 C#5*4 E5*4', c:'Ab7,Bbm7 Fm7,C# Ab,C#7 Ebm7,C# Abm,Eb7 Abm,C#m'},
-      S3:{m:'D#5*4 D#5*8 F5*4 F#5*2 F5*2 D#5*2 C#5*2 F5*10 C#5*2 C5*2 A#4*2 C5*3 C#5*1 C5*2 C#5*2 A#4*4 F5*4 D#5*4 F#5*4 F5*2 C#5*2 C5*2 A#4*2 C5*3 C#5*1 C5*3 C#5*1 A#4*4 D#5*4 F5*4 D#5*4', c:'Abm Ebm7,Bbm7 Bbm7,F7 Bbm7,Fm7 Bbm7,F7 Bbm7,Fm7'}
+      S3:{m:'D#5*4 D#5*8 F5*4 F#5*2 F5*2 D#5*2 C#5*2 F5*10 C#5*2 C5*2 A#4*2 C5*3 C#5*1 C5*2 C#5*2 A#4*4 F5*4 D#5*4 F#5*4 F5*2 C#5*2 C5*2 A#4*2 C5*3 C#5*1 C5*3 C#5*1 A#4*4 D#5*4 F5*4 D#5*4', c:'Abm Ebm7,Bbm7 Bbm7,F7 Bbm7,Fm7 Bbm7,F7 Bbm7,Fm7'},
+      S4:{m:'F5*12 D#5*4 F5*3 C#5*1 G#4*8 A#4*4 C5*12 C#5*4 D#5*3 F5*1 F#5*8 F5*4 F5*6 D#5*2 C#5*4 D5*1 E5*1 G#5*1 G5*1 F5*3 C#5*1 G#4*8 A#4*4', c:'C#,Fm7 C#,Bbm7 Ab7,Bbm7 Ab7,Bbm7 Fm7,C# C#,Bbm7'},
+      S5:{m:'C5*12 C#5*4 D#5*3 F5*1 F#5*8 C5*4 D#5*8 r*8', c:'Ab7,Bbm7 Ab7 Ab7,Ab'}
     },
-    form:'S1 | S2 S3', coda:{chord:'Fm7', beats:[0]} },
+    form:'S1 S2 | S3 S4 S5', coda:{chord:'C#', beats:[0]} },
   { id:'chopin-prelude-7', cat:'ショパン', title:'前奏曲第7番', composer:'ショパン', feel:'短くやさしい',
-    leads:['fl', 'gl', 'cl'], bpb:3, spb:4, tempo:66, soft:true, gim:'sway',
+    leads:['fl', 'gl', 'cl'], bpb:3, spb:4, tempo:62, soft:true, gim:'sway',
     sec:{
-      S1:{m:'r*8 E4*4 C#5*3 D5*1 B4*4 B4*4 B4*8 F#5*4 D#5*3 E5*1 A5*4 A5*4 A5*8 C#5*4 A#4*3 B4*1 D5*4 D5*4 D5*8 G#4*4 G#4*3 A4*1 C#5*4 C#5*4', c:'E E7 E7 A A E7 E7 A'},
-      S2:{m:'C#5*8 E4*4 C#5*3 D5*1 B4*4 B4*4 B4*8 F#5*4 D#5*3 E5*1 C#6*4 C#6*4 C#6*8 C#5*4 C#5*3 D5*1 F#5*4 F#5*4 F#5*8 G#4*4 B4*3 A4*1 A5*4 A5*4', c:'A E7 E7 A F#7 Bm7 E7 A'},
-      S3:{m:'A5*8 r*4', c:'A'}
+      S1:{m:'r*8 E4*4', c:'E'},
+      S2:{m:'C#5*3 D5*1 B4*4 B4*4 B4*8 F#5*4 D#5*3 E5*1 A5*4 A5*4 A5*8 C#5*4 A#4*3 B4*1 D5*4 D5*4 D5*8 G#4*4 G#4*3 A4*1 C#5*4 C#5*4 C#5*8 E4*4 C#5*3 D5*1 B4*4 B4*4 B4*8 F#5*4 D#5*3 E5*1 C#6*4 C#6*4 C#6*8 C#5*4 C#5*3 D5*1 F#5*4 F#5*4 F#5*8 G#4*4 B4*3 A4*1 A5*4 A5*4 A5*8 E4*4', c:'E7 E7 A A E7 E7 A A E7 E7 A F#7 Bm7 E7 A A'},
+      S3:{m:'C#5*3 D5*1 B4*4 B4*4 B4*8 F#5*4 D#5*3 E5*1 A5*4 A5*4 A5*8 C#5*4 A#4*3 B4*1 D5*4 D5*4 D5*8 G#4*4 G#4*3 A4*1 C#5*4 C#5*4 C#5*8 E4*4 C#5*3 D5*1 B4*4 B4*4 B4*8 F#5*4 D#5*3 E5*1 C#6*4 C#6*4 C#6*8 C#5*4 C#5*3 D5*1 F#5*4 F#5*4 F#5*8 G#4*4 B4*3 A4*1 A5*4 A5*4 A5*8 r*4', c:'E7 E7 A A E7 E7 A A E7 E7 A F#7 Bm7 E7 A A'}
     },
-    form:'S1 | S2 S3', coda:{chord:'A', beats:[0]} },
+    form:'S1 S2 | S3', coda:{chord:'A', beats:[0]} },
   { id:'air-on-g', cat:'映画で有名な曲', title:'G線上のアリア', composer:'J.S.バッハ', feel:'ゆったり・長押し多め',
     leads:['fl', 'cl', 'tp'], bpb:4, spb:4, tempo:54, soft:true, pad:true, gim:'wide',
     sec:{
-      S1:{m:'F#5*18 B5*1 G5*1 F#5*1 D5*1 C#5*1 D5*1 C#5*4 B4*1 r*3 A5*9 F#5*1 C5*1 B4*1 E5*1 D#5*1 A5*1 G5*1 G5*9 E5*1 B4*1 A4*1 D5*1 C#5*1 G5*1 F#5*1', c:'D,Bm7 Em7,A7 F#m7,B7 Em7,A7'},
-      S2:{m:'F#5*6 G#5*1 A5*1 D5*2 E5*1 F#5*2 E5*1 E5*1 D5*1 C#5*1 B4*1 C#5*1 D5*3 C#5*1 B4*1 A4*8 C#5*1 B4*1 C#5*1 D5*3 C#5*1 B4*1 A4*8 C#5*5 D5*1 C#5*1 A4*1 A5*6 C5*2', c:'D,E7 F#m7,A7 F#m7,A A7,F#m7'},
-      S3:{m:'B4*2 B5*3 A5*1 G5*1 F#5*1 G5*4 F#5*1 E5*1 D5*1 B4*1 A#4*1 B4*1 C#5*3 D5*1 E5*3 F#5*1 G5*4 F#5*2 E5*1 D5*1 C#5*1 B4*1 C#5*1 D5*1 E5*1 r*1 B4*8 D5*5 F#5*1 E5*1 D5*1 B5*6 A5*1 G#5*1', c:'B7,Em7 C#m7,F#7 Em7,Bm7 Bm7,E7'},
-      S4:{m:'F#5*1 A5*1 A4*2 B4*3 C#5*1 D5*1 r*2 B4*1 A4*4 D5*6 F#5*1 E5*1 E5*6 G5*1 F#5*1 F#5*6 A5*1 G5*1 G5*8 A4*5 C#5*1 E5*1 G5*1 G5*1 E5*1 F#5*5 G5*1', c:'Bm7,A7 Bm7,F#m7 F#7,Em7 A7,D7'}
+      S1:{m:'F#5*18 B5*1 G5*1 F#5*1 D5*1 C#5*1 D5*1 C#5*4 B4*1 r*3 A5*9 F#5*1 C5*1 B4*1 E5*1 D#5*1 A5*1 G5*1 G5*9 E5*1 B4*1 A4*1 D5*1 C#5*1 G5*1 F#5*1 F#5*6 G#5*1 A5*1 D5*2 E5*1 F#5*2 E5*1 E5*1 D5*1 C#5*1 B4*1 C#5*1 D5*3 C#5*1 B4*1 A4*8', c:'D,Bm7 Em7,A7 F#m7,B7 Em7,A7 D,E7 F#m7,A7'},
+      S2:{m:'C#5*1 B4*1 C#5*1 D5*3 C#5*1 B4*1 A4*8 C#5*5 D5*1 C#5*1 A4*1 A5*6 C5*2 B4*2 B5*3 A5*1 G5*1 F#5*1 G5*4 F#5*1 E5*1 D5*1 B4*1 A#4*1 B4*1 C#5*3 D5*1 E5*3 F#5*1 G5*4 F#5*2 E5*1 D5*1 C#5*1 B4*1 C#5*1 D5*1 E5*1 r*1 B4*8 D5*5 F#5*1 E5*1 D5*1 B5*6 A5*1 G#5*1 F#5*1 A5*1 A4*2 B4*3 C#5*1 D5*1 r*2 B4*1 A4*4 D5*6 F#5*1 E5*1 E5*6 G5*1 F#5*1 F#5*6 A5*1 G5*1 G5*8 A4*5 C#5*1 E5*1 G5*1 G5*1 E5*1 F#5*5 G5*1 A5*1 r*4 F#5*1 A5*1 C6*1 B5*6 D5*2 C#5*1 E5*1 G5*4 B4*2 A4*2 E5*1 F#5*1 G5*1 F#5*2 E5*1 D5*1 B4*2 C#5*1 D5*2 C#5*1 D5*1 D5*8', c:'F#m7,A A7,F#m7 B7,Em7 C#m7,F#7 Em7,Bm7 Bm7,E7 Bm7,A7 Bm7,F#m7 F#7,Em7 A7,D7 Bm7,G Em7,A7 A7,D'}
     },
-    form:'S1 S2 | S3 S4', coda:{chord:'D7', beats:[0]} },
+    form:'S1 S1 | S2 S2', coda:{chord:'D', beats:[0]} },
   { id:'clair-de-lune', cat:'映画で有名な曲', title:'月の光', composer:'ドビュッシー', feel:'静かな夜',
-    leads:['fl', 'gl', 'cl'], bpb:3, spb:6, tempo:46, soft:true, pad:true, gim:'wide',
+    leads:['fl', 'gl', 'cl'], bpb:3, spb:6, tempo:57, soft:true, pad:true, gim:'wide',
     sec:{
-      S1:{m:'r*4 G#5*8 F5*8 D#5*2 F5*2 D#5*14 C#5*2 D#5*2 C#5*3 F5*6 C#5*5 C5*2 C#5*2 C5*14 A#4*2 C5*2 A#4*2 D#5*2 A#4*2 G#4*2 A#4*2 G#4*4 F#4*2 G#4*2 F#4*6 F4*6', c:'Fm,Bbm7 F#m,F#dim Bbm7 Ebm7,Ab7 Ebm7,Ab7 Ebm7,F7'},
-      S2:{m:'r*2 F4*2 F#4*2 F4*2 A#4*2 F4*2 D#4*2 F4*2 D#4*4 C#4*2 D#4*2 C#4*6 C4*6 r*2 G#3*4 G#5*6 F5*8 D#5*2 F5*2 D#5*14 C#5*2 D#5*2 G#5*6 F5*8 D#5*2 F5*2 D#5*6 C#5*6', c:'Bbm7,Ebm7 Bbm7,Ab7 C#,Bbm7 F#,Ebm7 Bbm7 F#'},
-      S3:{m:'r*2 C#5*2 D#5*2 A#5*3 G#5*6 F5*3 F5*2 D#5*2 F5*2 D#5*3 C#5*6 A#4*3 r*3 F6*5 D#6*2 D#6*2 D#6*2 C#6*2 C#6*2 C#6*2 C6*2 C6*2 C6*3 C#6*3 A#5*6 r*3 F6*5 F#6*2 F6*2 D#6*2 F6*2 D#6*2 C#6*2 D#6*2 C#6*2 C6*2 D#6*1 C#6*3 A#5*6', c:'Bbm7,C#7 Bbm Ebm,Ebm7 F# Ebm Ebm7'}
+      S1:{m:'r*4 G#5*8 F5*8 D#5*2 F5*2 D#5*14 C#5*2 D#5*2 C#5*3 F5*6 C#5*5 C5*2 C#5*2 C5*14 A#4*2 C5*2 A#4*2 D#5*2 A#4*2 G#4*2 A#4*2 G#4*4 F#4*2 G#4*2 F#4*6 F4*6', c:'Fm,C# F#m,F#dim Bbm7 Ebm7,Ab7 Ebm7,Ab7 Ebm7,F7'},
+      S2:{m:'r*2 F4*2 F#4*2 F4*2 A#4*2 F4*2 D#4*2 F4*2 D#4*4 C#4*2 D#4*2 C#4*6 C4*6 r*2 G#3*4 G#5*6 F5*8 D#5*2 F5*2 D#5*14 C#5*2 D#5*2 G#5*6 F5*8 D#5*2 F5*2 D#5*6 C#5*6', c:'Bbm7,Ebm7 Bbm7,Ab7 C# F#,Ebm7 C# F#'},
+      S3:{m:'r*2 C#5*2 D#5*2 A#5*3 G#5*6 F5*3 F5*2 D#5*2 F5*2 D#5*3 C#5*6 A#4*3 r*3 F6*5 D#6*2 D#6*2 D#6*2 C#6*2 C#6*2 C#6*2 C6*2 C6*2 C6*3 C#6*3 A#5*6 r*3 F6*5 F#6*2 F6*2 D#6*2 F6*2 D#6*2 C#6*2 D#6*2 C#6*2 C6*2 D#6*1 C#6*3 A#5*6', c:'Bbm7,C#7 Bbm Ebm,Ebm7 F# Ebm Ebm7'},
+      S4:{m:'r*3 F#5*3 G#5*3 C6*3 A#5*3 F#5*3 r*2 F#5*2 F#5*2 F#5*2 F#5*2 G#5*2 F#5*6 r*3 F#5*3 G#5*3 C#6*3 A#5*3 F#5*3 r*2 F#5*2 F#5*2 F#5*2 F#5*2 G#5*2 F#5*6 r*3 F#5*3 G#5*3 D#6*3 C#6*3 A#5*3 r*2 A#5*2 A#5*2 A#5*2 A#5*2 C6*2 A#5*2 C#6*2 D#6*2', c:'Ab7 Ebdim,Ab7 Bbm7,F# Cdim,Ab7 F#,Ebm7 Ebm7'},
+      S5:{m:'G#6*12 G#6*6 G#6*12 G#5*6 G#4*12 B4*4 C#5*2 G#4*12 B4*4 G#4*2 C#5*4 D#5*2 F5*6 C#5*4 F5*2 G5*2 F5*2 C#5*2 C#5*6 C#4*3 A#3*3', c:'C#,Bbm7 Ab7 C#,Fdim C#,Fdim C# Eb7'},
+      S6:{m:'A#4*12 C5*4 F5*2 A#4*12 C5*4 F5*2 F#5*6 F#5*3 F5*3 D5*3 D#5*3 A#5*5 A#5*6 A#5*1 G#5*5 G#5*1 G#5*12 B5*4 C#6*2 G#5*12 B5*4 G#5*2', c:'F#,Fm F#,Fm Ebm,Bb7 Daug,Ab7 C#,Fdim C#,Fdim'},
+      S7:{m:'C#6*4 G#5*2 E6*4 C#6*2 G#6*4 E6*2 G#6*6 F#6*12 F#6*12 A6*4 C#7*2 F#5*12 A5*4 C#6*2 E6*2 D#6*2 C#6*2 B5*3 A5*5 G#5*2 F#5*2 E5*2 D#5*2 C#5*2 B4*2 A4*2 G#4*4 F#4*2 E4*2', c:'C#m7 Ab7,F#m F#m7 B7,F#m7 F#m7 F#m7'},
+      S8:{m:'D#4*12 F#4*4 A#4*2 D#4*12 F#4*4 A#4*4 F5*2 D#5*2 A#4*6 G#4*6 A#4*2 F5*2 D#5*2 A#4*6 G#4*6 D#5*12 F#5*4 A#5*2 D#5*12 F#5*4 A#5*2', c:'Ebm7,Ab7 Ebm7,Ab7 Ebm7,Ab7 Ebm7,Ab7 Ebm7 Ebm7'},
+      S9:{m:'D#6*24 C#6*6 D#6*6 r*6 G#6*6 F6*8 D#6*2 F6*2 D#6*14 C#6*2 D#6*2 C#6*3 F6*6 C#6*5 C6*2 C#6*2 C6*12', c:'Ebm7 Ebm7 Fm F7,Fm7 Bbm7,Bbm Ab7,Ab'},
+      S10:{m:'r*2 A#5*2 C6*2 A#5*2 D#6*2 A#5*2 G#5*2 A#5*2 G#5*4 F#5*2 G#5*2 F#5*6 F5*8 F5*2 F#5*2 F5*2 A#5*2 F5*2 D#5*2 F5*2 D#5*4 C#5*2 D#5*2 C#5*6 C5*6 r*2 G#3*4 G#5*6 F5*8 D#5*2 F5*2 D#5*12', c:'Ebm7,Fm7 Ab7,F7 Bbm7,Ebm7 Bbm7,Ab7 C#7 F#,Ebm7'},
+      S11:{m:'r*2 C#5*2 D#5*2 G#5*6 F5*8 D#5*2 F5*2 D#5*6 C#5*6 r*2 C#4*2 D#4*2 A#4*6 F4*6 r*2 F#4*2 G#4*2 C#5*6 A#4*6 r*2 A#4*2 C5*2 F5*6 G#4*6 r*4 G#3*1 C#4*1 r*3 G#3*1 C4*1 F4*1 r*4 G#3*1 C#4*1', c:'C#7 Bbm Bbm7 Ebm7 Ab7 C#'},
+      S12:{m:'r*3 G#3*1 C4*1 F4*1 B4*6 C#5*6 r*4 G#4*1 C#5*1 r*3 G#4*1 C5*1 F5*1 r*4 G#4*1 C#5*1 r*3 G#4*1 C5*1 F5*1 B5*6 C#6*6 B5*6 C#6*6 E6*6 G#6*18 G#6*12 r*6', c:'Fdim,C#m7 C# Fdim,C#m7 C#m7,C#m C# C#'}
     },
-    form:'S1 | S2 S3', coda:{chord:'Ebm7', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S6 | S7 S8 S9 S10 S11 S12', coda:{chord:'C#', beats:[0]} },
   { id:'gymnopedie-1', cat:'映画で有名な曲', title:'ジムノペディ第1番', composer:'サティ', feel:'ゆっくり3拍子',
-    leads:['fl', 'cl', 'gl'], bpb:3, spb:2, tempo:74, soft:true, gim:'wide',
+    leads:['fl', 'cl', 'gl'], bpb:3, spb:2, tempo:66, soft:true, gim:'wide',
     sec:{
       S1:{m:'r*2 F#4*4 r*2 F#4*4 r*2 F#4*4 r*2 F#4*4 r*2 F#5*2 A5*2 G5*2 F#5*2 C#5*2 B4*2 C#5*2 D5*2 A4*6', c:'G D G D G,Bm7 D G D'},
       S2:{m:'F#4*2 F#4*6 F#4*6 F#4*6 F#4*4 r*2 F#5*2 A5*2 G5*2 F#5*2 C#5*2 B4*2 C#5*2 D5*2 A4*6', c:'G D G D G,Bm7 D G D'},
       S3:{m:'C#5*6 F#5*6 E4*18 A4*2 B4*2 C5*2 E5*2 D5*2 B4*2 D5*2 C5*2 B4*2', c:'F#m Bm Em7 Em7 Dm Am Em7 Em7'},
-      S4:{m:'D5*10 D5*2 E5*2 F5*2 G5*2 A5*2 C5*2 D5*2', c:'D7 D7 Dm7 D7'}
+      S4:{m:'D5*10 D5*2 E5*2 F5*2 G5*2 A5*2 C5*2 D5*2 E5*2 D5*2 B4*2 D5*10 D5*2 G5*6', c:'D7 D7 Dm7 D7 Em7 D7 D7 Em7'},
+      S5:{m:'F#5*6 B4*2 A4*2 B4*2 C#5*2 D5*2 E5*2 C#5*2 D5*2 E5*2 F#4*4 G4*2 C5*6 D5*6 G5*6', c:'F#m Bm7 A F#m7 F#m7,Em7 Am7 D Em7'},
+      S6:{m:'F5*6 B4*2 C5*2 F5*2 E5*2 D5*2 C5*2 E5*2 D5*2 C5*2 F4*4 G4*2 C5*6 D5*6', c:'Dm Am,Dm7 Am Am Em7 Am7 Dm'}
     },
-    form:'S1 S2 | S3 S4', coda:{chord:'D7', beats:[0]} },
+    form:'S1 S2 S3 | S4 S5 S6', coda:{chord:'Dm', beats:[0]} },
   { id:'moonlight-sonata', cat:'映画で有名な曲', title:'月光ソナタ 第1楽章', composer:'ベートーヴェン', feel:'3連符が続く',
-    leads:['cl', 'fl', 'gl'], bpb:4, spb:6, tempo:54, soft:true, pad:true, gim:'wide',
+    leads:['cl', 'fl', 'gl'], bpb:4, spb:6, tempo:72, soft:true, pad:true, gim:'wide',
     sec:{
-      S1:{m:'G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 A4*2 C#5*2 E5*2 A4*2 C#5*2 E5*2 A4*2 D5*2 F#5*2 A4*2 D5*2 F#5*2 G#4*2 C5*2 F#5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 D#5*2 F#4*2 C5*2 D#5*2', c:'C#m7 C#m7 A,Bm7 C#m,Ab7'},
-      S2:{m:'r*6 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#5*4 G#5*2 G#5*18 G#5*4 G#5*2 G#5*12 A5*12 G#5*12 F#5*6 B5*6', c:'C#m7 Ab7 C#m7,F#m7 E,B7'},
+      S1:{m:'G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 A4*2 C#5*2 E5*2 A4*2 C#5*2 E5*2 A4*2 D5*2 F#5*2 A4*2 D5*2 F#5*2 G#4*2 C5*2 F#5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 D#5*2 F#4*2 C5*2 D#5*2', c:'C#m C#m7 A,F#m C#m,Ab7'},
+      S2:{m:'r*6 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#5*4 G#5*2 G#5*18 G#5*4 G#5*2 G#5*12 A5*12 G#5*12 F#5*6 B5*6', c:'C#m Ab7 C#m,F#m E,B7'},
       S3:{m:'E5*4 E5*2 G#4*2 B4*2 E5*2 G#4*2 B4*2 E5*2 G#4*2 B4*2 E5*2 G4*2 B4*2 E5*2 G4*2 B4*2 E5*2 G4*2 B4*2 E5*2 G5*4 G5*2 G5*18 G5*4 G5*2 G5*18 F#5*6', c:'E Em G7 Em,F#7'},
-      S4:{m:'F#5*12 G5*6 E5*6 F#5*12 F#5*12 B4*2 D5*2 F#5*2 B4*2 D5*2 F#5*2 B4*2 D#5*2 F#5*2 B5*6 C6*18 A#5*6', c:'Bm,Em Bm,F#7 Bm,B Em,C7'}
+      S4:{m:'F#5*12 G5*6 E5*6 F#5*12 F#5*12 B4*2 D5*2 F#5*2 B4*2 D5*2 F#5*2 B4*2 D#5*2 F#5*2 B5*6 C6*18 A#5*6', c:'Bm,Em Bm,F# Bm,B E,C7'},
+      S5:{m:'B5*18 B5*6 C6*18 A#5*6 B5*12 B5*12 B5*12 A5*12', c:'B E,C7 B,Abdim C#7,F#m'},
+      S6:{m:'G5*12 F#5*12 C#5*12 C#5*6 C#5*6 r*10 F#5*2 C#5*2 F#5*2 A5*2 C#6*4 C#6*2 C#6*18 C#6*4 C#6*2', c:'G,Cdim F#m,C# F#m C#7'},
+      S7:{m:'C#6*12 C6*6 C#6*6 D#6*18 D#6*6 E6*12 D#6*6 C#6*6 C6*2 C5*2 D#5*2 G#5*6 A5*6 F#5*6', c:'F#m,Ebm7 Ab7 C#m,Ebm7 Ab,Ab7'},
+      S8:{m:'r*2 C5*2 D#5*2 G#4*2 C5*2 D#5*2 A4*2 C5*2 D#5*2 F#4*2 C5*2 D#5*2 r*2 E5*2 G#5*2 C#6*6 E6*6 C#6*6 r*30 C5*2 A4*2 D#5*2 C5*2 F#5*2 D#5*2 A5*2 F#5*2 C6*2', c:'Ab,Ab7 C#m C#m Ab7'},
+      S9:{m:'r*6 E5*2 C#5*2 G#5*2 E5*2 C#6*2 G#5*2 E6*2 C#6*2 G#5*2 C#5*2 G5*2 E5*2 A#5*2 G5*2 C#6*2 A#5*2 E6*2 C#6*2 G6*2 E6*2 A#6*2 F#5*2 C6*2 A5*2 D#6*2 C6*2 F#6*2 D#6*2 A6*2 F#6*2 C7*2 A6*2 D#7*2 C7*2 F#6*2 A6*2 D#6*2 F#6*2 C6*2 D#6*2 A5*2 C6*2 F#5*2 A5*2 D#5*2', c:'C#m C#m Ab7 Ab7'},
+      S10:{m:'F#5*2 C5*2 D#5*2 A4*2 C5*2 F#4*2 A4*2 D#4*2 F#4*2 C#4*2 F#4*2 A4*2 C4*2 F#4*2 G#4*2 A4*2 G#4*2 F#4*2 D#4*2 F#4*2 A4*2 C#4*2 F#4*2 A4*2 C4*2 F#4*2 G#4*2 A4*2 G#4*2 F#4*2 D4*2 F#4*2 A4*2 C#4*2 F#4*2 A4*2 C4*2 F#4*2 G#4*2 A4*2 G#4*2 F#4*2 C#4*2 E4*2 C#5*2 C#4*2 E4*2 C#5*2', c:'Ab7,Abm7 Ab7,Abm7 Ab7,C#m Ab7,A'},
+      S11:{m:'D#4*2 A4*2 C#5*2 D#4*2 A4*2 C#5*2 D#4*2 G#4*2 C5*2 D#4*2 F#4*2 C5*2 E4*2 G#4*2 C#5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#5*4 G#5*2 G#5*18 G#5*4 G#5*2 G#5*12 A5*12', c:'F#m,Ab7 C#m Ab7 C#m,F#m'},
+      S12:{m:'G#5*12 F#5*6 B5*6 E5*4 E5*2 B4*2 E5*2 G#5*2 B4*2 E5*2 G#5*2 B5*4 B5*2 B5*18 B5*4 B5*2 B5*12 C6*6 C#6*6', c:'E,B7 E B7 E,Ebm7'},
+      S13:{m:'D#6*12 E6*12 D6*12 C6*12 C#6*18 C#6*6 D6*18 C6*6', c:'Ab7,C#m D,Ab7 C#m,C# F#m,D7'},
+      S14:{m:'C#6*18 C#6*6 D6*18 C6*6 C#6*12 C#6*12 B5*18 B5*6', c:'C# F#m,D7 C#,F#m B7,E'},
+      S15:{m:'A5*6 A5*6 G#5*6 G#5*6 F#5*12 G#5*6 A5*6 G#5*12 G#5*12 C#5*6 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2 G#4*2 C#5*2 E5*2', c:'Ebm7,C#m F#m,Abm7 C#m,Ab7 C#m'},
+      S16:{m:'G#4*2 D#5*2 F#5*2 G#4*2 D#5*2 F#5*2 G#4*2 D#5*2 F#5*2 G#4*2 D#5*2 F#5*2 G#4*2 E5*2 C#5*2 G#5*2 E5*2 C#6*2 G#5*2 E6*2 C#6*2 G#6*2 E6*2 C#6*2 C6*2 D#6*2 A5*2 C6*2 F#5*2 A5*2 D#5*2 F#5*2 A4*2 C5*6 C#5*2 E5*2 C#5*2 G#5*2 E5*2 C#6*2 G#5*2 E6*2 C#6*2 G#6*2 E6*2 C#6*2', c:'Ab7 C#m Ab7 C#m'},
+      S17:{m:'C6*2 D#6*2 A5*2 C6*2 F#5*2 A5*2 D#5*2 F#5*2 A4*2 C5*6 C#5*2 G#4*2 C#5*2 E5*2 C#5*2 G#4*2 r*2 E4*2 G#4*2 C#5*2 G#4*2 E4*2 r*2 C#4*2 E4*2 G#4*2 E4*2 C#4*2 r*24 C#5*12', c:'Ab7 C#m C#m C#m'},
+      S18:{m:'C#5*24', c:'C#m'}
     },
-    form:'S1 S2 | S3 S4', coda:{chord:'C7', beats:[0]} },
+    form:'S1 S2 S3 S4 S5 S6 S7 S8 S9 | S10 S11 S12 S13 S14 S15 S16 S17 S18', coda:{chord:'C#m', beats:[0]} },
   { id:'ave-maria-schubert', cat:'映画で有名な曲', title:'アヴェ・マリア', composer:'シューベルト', feel:'とてもゆっくり歌う',
-    leads:['fl', 'cl', 'tp'], bpb:4, spb:4, tempo:58, soft:true, pad:true, gim:'wide',
+    leads:['fl', 'cl', 'tp'], bpb:4, spb:2, tempo:58, soft:true, pad:true, gim:'wide',
     sec:{
-      S1:{m:'A#4*12 A4*2 A#4*2 D5*14 C5*2 A#4*8 r*8 C5*8 D5*1 r*1 A4*2 G4*2 A4*2 A#4*8 r*4 D5*4 D5*6 C5*1 A#4*1 A4*2 G4*2 D5*2 E5*2', c:'Bb,Gm Bb,Dm7 Gm Cm7,F7 Bb Bbaug,Gm'},
-      S2:{m:'D5*8 C#5*6 A4*2 C5*6 A#4*2 A4*1 C5*1 r*1 D5*1 D#5*1 C5*1 r*1 A4*1 A#4*12 D5*2 C5*2 C5*6 A4*2 G4*1 B4*1 r*1 D5*1 F5*1 D5*1 r*1 B4*1 C5*9 G4*1 r*1 A4*1 A#4*1 C5*1 r*1 G4*1 F4*8 r*4 F4*4', c:'Dm,A7 F#dim Gm F,G7 F,C7 F'},
-      S3:{m:'C5*6 C5*2 C5*3 B4*1 C5*3 D5*1 C5*3 D5*1 A#4*4 r*4 A#4*4 C5*6 C5*2 C5*1 B4*1 r*1 C5*1 D#5*1 D5*1 r*1 C5*1 A#4*8 r*4 A#4*4 C5*6 C5*2 D5*3 D#5*1 D#5*1 C5*1 r*1 D5*1 F5*1 r*3 D#5*4 r*6 G4*2', c:'F7 Bb F7 Gm F,D7 Cm7'}
+      S1:{m:'A#4*6 A4*1 A#4*1 D5*7 C5*1 A#4*4 r*4 C5*4 D5*1 A4*1 G4*1 A4*1 A#4*4 r*2 D5*2 D5*3 C5*1 A#4*1 G4*1 D5*1 E5*1', c:'Bb,Gm Bb,Dm7 Gm Cm7,F7 Bb Bbaug,Gm'},
+      S2:{m:'D5*4 C#5*3 A4*1 C5*3 A#4*1 A4*1 D5*1 D#5*1 C5*1 A#4*6 D5*1 C5*1 C5*3 A4*1 G4*1 D5*1 F5*1 D5*1 C5*5 A4*1 C5*1 A#4*1 F4*4 r*2 F4*2', c:'Dm,A7 F#dim Gm F,G7 F,C7 F'},
+      S3:{m:'C5*3 C5*1 C5*2 C5*2 D5*1 r*1 D5*1 r*3 A#4*2 C5*3 C5*1 C5*1 C5*1 D#5*1 D5*1 A#4*4 r*2 A#4*2 C5*3 C5*1 D5*2 D#5*1 D5*1 F5*1 r*1 D#5*2 r*3 G4*1', c:'F7 Bb F7 Gm F,D7 Cm7'},
+      S4:{m:'D5*1 r*2 C5*1 A#4*1 A#4*1 C#5*1 C5*1 C5*6 r*2 A#4*6 A4*1 A#4*1 D5*7 C5*1 A#4*4 r*12', c:'Cm7,Gdim F,F7 Bb,Gm Bb,Dm7 Bb Bb,Bb7'},
+      S5:{m:'r*16', c:'Eb,Ebm Bb'}
     },
-    form:'S1 | S2 S3', coda:{chord:'Cm7', beats:[0]} }
+    form:'S1 S2 | S3 S4 S5', coda:{chord:'Bb', beats:[0]} }
 ];
 
 const PC = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
