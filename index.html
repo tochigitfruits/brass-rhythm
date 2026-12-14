@@ -166,6 +166,7 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 
   <h2 id="hSong">曲</h2>
   <p id="progSum" class="hint" aria-live="polite"></p>
+  <div id="lvList" class="chips" role="radiogroup" aria-label="曲レベル"></div>
   <div id="catList" class="chips" role="radiogroup" aria-label="曲の分類"></div>
   <div id="songList" class="choices songs" role="radiogroup" aria-labelledby="hSong"></div>
 
@@ -185,7 +186,7 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 
   <button id="startBtn" class="primary" type="button">スタート</button>
   <button id="demoBtn" class="secondary" type="button">おてほんを1回聞く（自動演奏）</button>
-  <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしいで★3（曲ごとに一番多いものを数えます）。★が2つふえるごとに新しい曲が開きます。<br>操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
+  <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしいで★3（曲ごとに一番多いものを数えます）。曲はレベル1（やさしい）〜5（むずかしい）に分かれていて、どのレベルからでも遊べます。<br>操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
 
   <h2 id="hEns">みんなで合奏（オンライン）</h2>
   <p class="hint">部屋をつくって4けたの番号を伝えると、別々の端末で同じ曲を同時に演奏できます（8人まで）。</p>
@@ -276,7 +277,7 @@ const rootStyle = getComputedStyle(document.documentElement);
 const tok = n => rootStyle.getPropertyValue(n).trim();
 const LANE_COL = [tok('--lane-0'), tok('--lane-1'), tok('--lane-2')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-14-12';   // 公開のたびに上げる
+const VERSION = '2026-12-14-13';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -1331,7 +1332,25 @@ const SONGS = [
       N4:{m:'r*2 D5*2 E5*2 F#5*2 E5*2 D5*2 E5*3 C#5*1 | B4*8 | B4*2 E5*2 F#5*2 G5*2 F#5*2 E5*2 F#5*3 D5*1 | C#5*4 D5*4 E5*4 F#5*2 G5*2 | A5*10 A5*2 A5*3 F#5*1 | F#5*10 F#5*2 F#5*3 D5*1 | A4*2 F#4*2 D5*2 C#5*2 B4*2 A4*2 E4*2 r*2', c:'D D,A Bm D,G G,D A A,A7 D D,A Bm Bm D,Bm Em,A7'},
       N5:{m:'D5*16 | D5*2 G4*2 B4*2 D5*2 G5*2 D5*2 G5*3 B5*1 | r*2 D5*2 E5*2 F#5*2 E5*2 D5*2 E5*3 C#5*1 | B4*8 | B4*2 E5*2 F#5*2 G5*2 F#5*2 E5*2 F#5*3 D5*1 | C#5*4 D5*4 E5*4 F#5*2 G5*2 | A5*16', c:'G G G G D D,A Bm D,G G,D A A,A7 D D'}
     },
-    form:'N1 N2 N3 | N4 N5', coda:{chord:'D', beats:[0]} }
+    form:'N1 N2 N3 | N4 N5', coda:{chord:'D', beats:[0]} },
+  { id:'turandot-finale', cat:'クラシック', title:'トゥーランドット フィナーレ', composer:'プッチーニ（歌劇「トゥーランドット」）', feel:'壮大な終曲・長押し多め',
+    leads:['tp', 'cl', 'fl'], bpb:2, spb:4, tempo:[[0,58],[.7,54],[1,46]], soft:true, pad:true, gim:'swell',
+    sec:{
+      F1:{m:'G#4*8 C#5*8 | A#4*4 D#5*4 C#5*4 A#4*4 | G#4*8 A#4*4 C#5*4 | A#4*4 G#4*4 F#4*4 D#4*4 | G#4*12 A#4*4 | G#4*16 | G#4*4 A#4*4 G#4*4 F#4*4 | D#4*4 F#4*4 G#4*4 A#4*4 | F#4*8 F#4*6 F#4*2 | F#4*16', c:'F# F# F# F# F# F# F# F# F# F# F# F# F# F# F# F# F# F# F# F#'},
+      F2:{m:'F#4*6 G#4*2 A#4*4 C#5*4 | G#4*16 | F#4*6 G#4*2 A#4*4 C#5*4 | G#4*16 | G#4*8 A#4*8 | G#4*4 G#4*2 F#4*2 D#4*2 F#4*2 C#4*4 | D#4*16 | C#5*6 C#5*2 D#5*4 D#5*4 | D#5*4 C#5*4 C#5*8 | C#5*6 C#5*2 D#5*4 D#5*4 | D#5*4 C#5*4 C#5*8', c:'F# F# C# C# F# F# C# C# C# F# F# F# D#m D#m F# F# B F# F# F# B F#'},
+      F3:{m:'C#5*8 G#4*8 | A#4*4 C#5*4 A#4*4 G#4*4 | F#4*8 D#4*4 F#4*4 | G#4*16 | G#4*5 C#5*1 C#5*1 C#5*1 C#5*4 C#5*4', c:'C# C# C# C# F# F# G# G# G# C#'},
+      F4:{m:'D4*8 E4*2 F#4*2 E4*2 F#4*2 | A4*8 B4*6 F#4*2 | D5*8 B4*6 F#4*2 | A5*16 | A5*4 G#5*8 G5*4', c:'D D D Bm D Bm D D A A7'},
+      F5:{m:'r*2 D5*2 E5*2 F#5*2 E5*2 D5*2 E5*3 C#5*1 | B4*8 | B4*2 E5*2 F#5*2 G5*2 F#5*2 E5*2 F#5*3 D5*1 | C#5*4 D5*4 E5*4 F#5*2 G5*2 | A5*12 A5*3 F#5*1 | F#5*10 F#5*2 F#5*3 D5*1 | A4*2 F#4*2 D5*2 D5*2 D5*2 C#5*2 E5*3 D5*1 | D5*12 B4*3 D5*1 | G5*12 D5*3 B5*1 | A5*16 | A5*16 | A5*16', c:'D D,A Bm D,G G,D A A,A7 D D,A Bm Bm D,Bm Em,A7 D D G G D D D D D D'}
+    },
+    form:'F1 F2 F3 | F4 F5', coda:{chord:'D', beats:[0]} },
+  { id:'heroic-polonaise', cat:'ショパン', title:'英雄ポロネーズ', composer:'ショパン', feel:'堂々とした3拍子',
+    leads:['tp', 'cl', 'fl'], bpb:3, spb:4, tempo:88, gim:'swell',
+    sec:{
+      A1:{m:'F5*3 D#5*1 D#5*6 C5*1 C#5*1 | F5*1 D#5*1 D#5*1 D5*1 C5*6 C5*1 C#5*1 | F5*1 D#5*1 D#5*1 D5*1 F5*1 D#5*1 D#5*1 C#5*1 D#5*2 F#5*2 | F5*2 C5*2 C#5*2 r*6 | F#5*3 F5*1 F5*6 C#5*1 D#5*1 | F#5*1 F5*1 F5*1 E5*1 F5*6 G5*1 G#5*1 | C6*1 G5*1 C6*1 A#5*1 A#5*1 D#5*1 A#5*1 G#5*1 G#5*1 D#5*1 G#5*1 G5*1 | G5*1 D5*1 G5*1 F5*1 F5*1 A#4*1 F5*1 D#5*1 C#5*1 G#4*1 C#5*1 C5*1 | F4*4 G4*2 F4*1 G4*1 G#4*2 G4*1 G#4*1 | G4*2 G4*2 G#4*2 F5*1 D#5*1 D#5*2 G#4*1 G4*1 | F5*4 G5*1 G5*1 F5*1 G5*1 G#5*1 G#5*1 G5*1 G#5*1 | A5*1 A#5*1 C6*1 C#6*1 C6*2 F6*1 D#6*1 D#6*2 C#6*1 C6*1 | A#5*2 A#5*1 C6*1 C#6*2 C#6*1 C6*1 A#5*2 G#5*1 F#5*1 | F5*2 r*10 | r*2 A#5*1 A5*1 A#5*2 C6*2 G#5*2 D#5*2 | F5*2 G#5*2 C#5*2 F5*2 A#4*2 D#5*2', c:'Ab Ab Ab Fm,Bbm Bbm Bbm Eb7 Eb7 Db,Fm Eb7,Ab Db,Fm Eb7,Ab Bbm7,Eb7 Ab Eb7 Db,Eb7'},
+      A2:{m:'F5*3 D#5*1 D#5*6 C5*1 C#5*1 | F5*1 D#5*1 D#5*1 D5*1 C5*6 C5*1 C#5*1 | F5*1 D#5*1 D#5*1 D5*1 F5*1 D#5*1 D#5*1 C#5*1 D#5*2 F#5*2 | F5*2 C5*2 C#5*2 r*6 | F#5*3 F5*1 F5*6 C#5*1 D#5*1 | F#5*1 F5*1 F5*1 E5*1 F5*6 G5*1 G#5*1 | C6*1 G5*1 C6*1 A#5*1 A#5*1 D#5*1 A#5*1 G#5*1 G#5*1 D#5*1 G#5*1 G5*1 | G5*1 D5*1 G5*1 F5*1 F5*1 A#4*1 F5*1 D#5*1 C#5*1 G#4*1 C#5*1 C5*1 | F4*4 G4*2 F4*1 G4*1 G#4*2 G4*1 G#4*1 | G4*2 G4*2 G#4*2 F5*1 D#5*1 D#5*2 G#4*1 G4*1 | F5*4 G5*1 G5*1 F5*1 G5*1 G#5*1 G#5*1 G5*1 G#5*1 | A5*1 A#5*1 C6*1 C#6*1 C6*2 F6*1 D#6*1 D#6*2 C#6*1 C6*1 | A#5*2 A#5*1 C6*1 C#6*2 C#6*1 C6*1 A#5*2 G#5*1 F#5*1 | F5*2 r*10 | r*2 A#5*1 A5*1 A#5*2 C6*2 G#5*2 D#5*2 | F5*2 D#4*2 A#4*4 G#4*2 r*2', c:'Ab Ab Ab Fm,Bbm Bbm Bbm Eb7 Eb7 Db,Fm Eb7,Ab Db,Fm Eb7,Ab Bbm7,Eb7 Ab Eb7 Eb7,Ab'},
+      B:{m:'C5*2 C4*1 C4*1 C4*2 C4*1 C4*1 C4*2 C4*1 C4*1 | C4*2 C4*1 C4*1 C4*2 C4*1 C4*1 C4*2 C4*1 C4*1 | r*2 E5*4 D5*1 E5*1 F5*2 E5*1 D5*1 | E5*2 r*6 C#5*2 D5*2 | D#5*2 D#4*1 D#4*1 D#4*2 D#4*1 D#4*1 D#4*2 D#4*1 D#4*1 | D#4*2 D#4*1 D#4*1 D#4*2 D#4*1 D#4*1 D#4*2 D#4*1 D#4*1 | r*2 G5*4 F#5*1 G5*1 G#5*2 G5*1 F5*1 | G5*2 G4*1 F4*1 D#4*2 G4*1 F4*1 D#4*2 r*2 | F5*8 A#4*4 | C5*6 C5*1 C#5*1 C#5*4 | C5*6 C5*1 C#5*1 C#5*4 | C5*2 D5*1 E5*1 F5*2 G5*2 A#5*1 G#5*1 G5*1 F5*1 | F5*8 A#4*4 | C5*6 C5*1 C#5*1 C#5*4 | C5*6 C5*1 C#5*1 C#5*4 | D5*4 D#5*4 F5*1 G#5*1 C6*1 D#6*1', c:'C C7 C7,Fm C Eb Eb7 Eb7,Ab Eb Db Ab,Bbm Ab,Bbm Ab,Fm Db Ab,Bbm Ab,Bbm Bbm,Eb7'}
+    },
+    form:'A1 A2 | B A2', coda:{chord:'Ab', beats:[0]} }
 ];
 
 const PC = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
@@ -1386,7 +1405,7 @@ function density(song){   // 1秒あたりのメロディの音数（曲のむ�
 let ORDER = [];
 const starsOf = id => (prog[id] && prog[id].stars) || 0;
 const totalStars = () => SONGS.reduce((a, x) => a + starsOf(x.id), 0);
-const openCount = () => ALL_OPEN ? SONGS.length : Math.min(SONGS.length, 10 + Math.floor(totalStars() / 2));   // ★2つで1曲ふえる
+const openCount = () => SONGS.length;   // 全曲いつでも遊べる（レベル別に並べる）
 const isOpen = song => ORDER.indexOf(song) < openCount();
 const starText = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 function medalEl(rank, label){
@@ -1730,7 +1749,7 @@ sprites = [0, 1, 2].map(makeSprite);
 /* =====================================================================
    ゲーム本体
    ===================================================================== */
-const sel = {song:Math.max(0, SONGS.findIndex(x => x.id === store.get('br.songId', ''))), cat:'すべて', part:store.get('br.part', ''), level:store.get('br.level', 0), off:store.get('br.off', 0)};
+const sel = {song:Math.max(0, SONGS.findIndex(x => x.id === store.get('br.songId', ''))), cat:'すべて', lv:+store.get('br.lv', 1) || 0, part:store.get('br.part', ''), level:store.get('br.level', 0), off:store.get('br.off', 0)};
 let S = null;   // 進行中のゲーム状態
 const pnow = () => performance.timeOrigin + performance.now();
 const net = {on:false, code:'', pid:'', host:false, room:null, players:[], offset:0, rtt:1e9, timer:null, lastStart:0, busy:false, fail:0, shown:'', pending:null};
@@ -2043,8 +2062,7 @@ function finish(){
   }
   const rm = $('resMedal'); rm.textContent = '';
   rm.append(medalEl(rank, ''), MEDAL[rank] ? MEDAL[rank][0] + 'メダル獲得' : 'メダルなし（正確さ70%以上で銅、85%で銀、95%で金）');
-  const next = openCount() < SONGS.length ? '　次の曲まであと★' + (2 - totalStars() % 2) : '　全曲解放ずみ';
-  $('resStars').textContent = 'この曲 ' + starText(p.stars) + '　合計★' + totalStars() + next;
+  $('resStars').textContent = 'この曲 ' + starText(p.stars) + '　合計★' + totalStars();
   $('resNew').textContent = news.length ? '新しい曲：' + news.map(x => x.title).join('、') : '';
   S.accPct = Math.round(acc * 100);
   if(!S.net) S.tail = setTimeout(stopAll, 1200);
@@ -2144,7 +2162,7 @@ function showParts(){
 }
 if(!(sel.level in LEVELS)) sel.level = 0;
 function showSongs(){
-  const inCat = ORDER.filter(x => sel.cat === 'すべて' || x.cat === sel.cat);
+  const inCat = ORDER.filter(x => (sel.cat === 'すべて' || x.cat === sel.cat) && (!sel.lv || x.lv === sel.lv));
   const open = inCat.filter(isOpen), list = open;   // まだ開いていない曲は見せない（何が増えるかはお楽しみ）
   if(!isOpen(SONGS[sel.song]) || (open.length && !open.includes(SONGS[sel.song]))) sel.song = SONGS.indexOf(open[0] || ORDER[0]);
   radio($('songList'), list, list.indexOf(SONGS[sel.song]), it => { sel.song = SONGS.indexOf(it); store.set('br.songId', it.id); showParts(); },
@@ -2160,18 +2178,27 @@ function showSongs(){
       m.append(lv, st, md, bs); return m;
     }});
   const ts = totalStars(), oc = openCount();
-  $('progSum').textContent = '★' + ts + '　曲 ' + oc + '／' + SONGS.length + (oc < SONGS.length ? '　次の曲まであと★' + (2 - ts % 2) : '　全曲解放ずみ') + '（メダルは左から かんたん・ふつう・むずかしい）';
+  $('progSum').textContent = '合計★' + ts + '　全' + oc + '曲（メダルは左から かんたん・ふつう・むずかしい）';
   showParts();
 }
 function showCats(){
   const cats = ['すべて'].concat([...new Set(SONGS.map(x => x.cat))]), box = $('catList');
   box.textContent = '';
   cats.forEach(c => {
-    const b = document.createElement('button'), n = SONGS.filter(x => (c === 'すべて' || x.cat === c) && isOpen(x)).length;
+    const b = document.createElement('button'), n = SONGS.filter(x => (c === 'すべて' || x.cat === c) && (!sel.lv || x.lv === sel.lv)).length;
+    if(!n) return;
     b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', c === sel.cat ? 'true' : 'false');
     b.textContent = c + ' ' + n;
     b.addEventListener('click', () => { sel.cat = c; showCats(); showSongs(); });
     box.append(b);
+  });
+  const lb = $('lvList'); lb.textContent = '';
+  [0, 1, 2, 3, 4, 5].forEach(v => {
+    const b = document.createElement('button'), n = SONGS.filter(x => !v || x.lv === v).length;
+    b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', v === sel.lv ? 'true' : 'false');
+    b.textContent = (v ? 'レベル' + v : '全レベル') + ' ' + n;
+    b.addEventListener('click', () => { sel.lv = v; store.set('br.lv', v); if(sel.cat !== 'すべて' && !SONGS.some(x => x.cat === sel.cat && (!v || x.lv === v))) sel.cat = 'すべて'; showCats(); showSongs(); });
+    lb.append(b);
   });
 }
 showCats(); showSongs();
