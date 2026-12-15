@@ -35,13 +35,13 @@
 `main` に push すると、Cloudflare の Worker `brass-rhythm` が自動で作り直されます（設定は `wrangler.toml`）。
 公開のたびに `index.html` の `VERSION` を上げます。メニュー最下部の「最新版を読み込み直す」で端末の古いファイルを捨てて開き直せます。
 
-## 収録曲（83曲）
+## 収録曲（93曲）
 
 1曲は1分半前後です（ワンコーラス、またはワンコーラス＋最後の盛り上がり（大サビ）を1回）。同じ曲を2コーラス続けることはせず、フレーズの区切り（主音で終わる所）で終えます。行進曲は「前奏＋第1マーチ＋第2マーチ＋（中間部）＋最後の盛り上がり」、長いクラシックは主題とその戻り・提示部の終わりなどの区切りまでを収録しています。よく知られた部分と自然な終わりを残すため、一部の曲は2分〜2分半あります（月の光、月光ソナタ、カノン、ピアノソナタ K.545 など）。
 
-1回分がとても短いこどもの歌・クリスマスの歌・世界の歌は、くり返さずに3〜5曲をつなげたメドレーにしています（各曲1回ずつ。曲の間に1小節のつなぎ、曲ごとに速さ・拍子が変わります）。
+1回分がとても短いこどもの歌・クリスマスの歌・世界の歌・ロシア民謡・アジアの民謡は、くり返さずに3〜5曲をつなげたメドレーにしています（各曲1回ずつ。曲の間に1小節のつなぎ、曲ごとに速さ・拍子が変わります）。
 
-### クラシック（38曲）
+### クラシック（35曲）
 
 - 山の魔王の宮殿にて（グリーグ）
 - 歓喜の歌（ベートーヴェン（交響曲第9番））
@@ -69,8 +69,6 @@
 - 雷鳴と電光（ヨハン・シュトラウス2世）
 - 結婚行進曲（メンデルスゾーン）
 - メープルリーフ・ラグ（ジョプリン）
-- 木の兵隊の行進（チャイコフスキー）
-- ナポリの踊り（白鳥の湖）（チャイコフスキー）
 - トランペット協奏曲 第3楽章（ハイドン）
 - 交響曲第9番 第4楽章（アダージョ）（マーラー）
 - 誰も寝てはならぬ（プッチーニ）
@@ -80,7 +78,21 @@
 - ピアノソナタ第15番 ハ長調 K.545 第1楽章（モーツァルト）：くり返しなしで最後まで
 - 「タンホイザー」より 巡礼の合唱（ワーグナー）：主題と結び
 - 「カルメン」より ハバネラ（ビゼー）：第1節と「恋は野の鳥」のリフレイン
+
+### ロシア（12曲）
+
+- 白鳥の湖（情景）（チャイコフスキー）：有名な白鳥の主題
+- 「くるみ割り人形」より トレパック（チャイコフスキー）：全曲
+- 「くるみ割り人形」より 花のワルツ（チャイコフスキー）：ホルンの主題と弦の旋律
 - 「くるみ割り人形」より 葦笛の踊り（チャイコフスキー）：主部・中間部・結び
+- 木の兵隊の行進（チャイコフスキー）
+- ナポリの踊り（白鳥の湖）（チャイコフスキー）
+- 熊蜂の飛行（リムスキー＝コルサコフ）：全曲（とても速いので「かんたん」は拍の頭だけ）
+- 「イーゴリ公」より だったん人の踊り（ボロディン）：娘たちの踊りの旋律
+- 展覧会の絵より「キエフの大門」（ムソルグスキー）：主題・コラール・結び
+- ピアノ協奏曲第2番 第1楽章（ラフマニノフ）：冒頭の和音と第1主題
+- ロシア民謡メドレー1（しっとり）：ヴォルガの舟歌 → 黒い瞳 → ステンカ・ラージン → 白樺
+- ロシア民謡メドレー2（にぎやか）：2つのギター → ブブリチキ → コロブチカ → カリンカ（だんだん速く）
 
 ### ショパン（9曲）
 
@@ -121,11 +133,12 @@
 - 軍隊行進曲（シューベルト）
 - 威風堂々 第1番（エルガー）：冒頭の行進曲の主題と、最後の大きなトリオ（希望と栄光の国）
 
-### 世界の歌（8曲）
+### 世界の歌（9曲）
 
 - 世界の歌メドレー1（にぎやか）：ヤンキー・ドゥードゥル（アルプス一万尺）→ 聖者の行進 → ラ・クカラーチャ → 天国と地獄（カンカン）（オッフェンバック）
-- 世界の歌メドレー2（おどり）：酔いどれ水夫 → コロブチカ → いとしのクレメンタイン（雪山讃歌）→ かわいいオーガスティン
-- 世界の歌メドレー3（しっとり）：さくらさくら → 茉莉花（モーリーファ）→ アメイジング・グレイス
+- 世界の歌メドレー2（おどり）：酔いどれ水夫 → いとしのクレメンタイン（雪山讃歌）→ かわいいオーガスティン
+- アジアの歌メドレー：アリラン → 密陽アリラン（ミリャン・アリラン）→ 鳳陽花鼓 → 茉莉花（モーリーファ）→ さくらさくら
+- アメイジング・グレイス（賛美歌）：1番と最後のフレーズ
 - おおスザンナ（フォスター）
 - 蛍の光（スコットランド民謡）
 - グリーンスリーブス（イングランド民謡）
@@ -199,7 +212,7 @@
 
 ### PDMX（MuseScoreの楽譜データセット）から作った曲
 
-次の7曲は、[PDMX: A Large-Scale Public Domain MusicXML Dataset](https://arxiv.org/abs/2409.10831)（Long et al., 2024、Hugging Face のミラー `openmusic/pdmx` から取得）に含まれる MuseScore の楽譜データから、原曲の旋律を取り出して作りました（和音はこのゲーム用に付けた近似、伴奏は自動）。どの楽譜も投稿者によって CC0（パブリック・ドメイン提供）とされたものです。
+次の24曲（メドレーの中の曲を含む）は、[PDMX: A Large-Scale Public Domain MusicXML Dataset](https://arxiv.org/abs/2409.10831)（Long et al., 2024、Hugging Face のミラー `openmusic/pdmx` から取得）に含まれる MuseScore の楽譜データから、原曲の旋律を取り出して作りました（和音はこのゲーム用に付けた近似、伴奏は自動）。どの楽譜も投稿者によって CC0（パブリック・ドメイン提供）またはパブリック・ドメイン・マークとされたものです。
 
 | 曲 | MuseScore の楽譜（投稿者） | ライセンス |
 |---|---|---|
@@ -209,6 +222,23 @@
 | 「くるみ割り人形」より 葦笛の踊り | Nutcracker Suite, Dance of the Reed Pipes（kpszcz、musescore.com/user/9288831/scores/2796776） | CC0 1.0 |
 | ツァラトゥストラはかく語りき（冒頭） | Also Sprach Zarathustra（smcgill、musescore.com/user/20454/scores/5847164） | CC0 1.0 |
 | 別れの曲（練習曲 作品10-3） | Frédéric Chopin: Étude in E major, Op.10 No.3, "Tristesse"（venson72150、musescore.com/user/33306646/scores/6075555） | CC0 1.0 |
+| 白鳥の湖（情景） | Swan Lake Theme - Tchaikovsky（willdsc、musescore.com/willdsc/scores/5964065） | CC0 1.0 |
+| 「くるみ割り人形」より トレパック | The Nutcracker, 12d. Russian Dance (Trepak, Piano)（Hinci、musescore.com/user/29637645/scores/6149012） | CC0 1.0 |
+| 「くるみ割り人形」より 花のワルツ | The Nutcracker, 13. Waltz of the Flowers (Piano)（Hinci、musescore.com/user/29637645/scores/6159042） | CC0 1.0 |
+| 熊蜂の飛行 | The Flight of the BumbleBee (Hummelflug)（AirComposer、musescore.com/user/23708136/scores/4413561） | CC0 1.0 |
+| 「イーゴリ公」より だったん人の踊り | Le Prince Igor Acte II danse polovtsienne - Borodine（Patrice Reich、musescore.com/patrice_reich/scores/5912041） | CC0 1.0 |
+| 展覧会の絵より「キエフの大門」 | La grande porte de Kiev（georgiushellmer、musescore.com/user/5710691/scores/5931110） | CC0 1.0 |
+| ピアノ協奏曲第2番 第1楽章（ラフマニノフ） | Rachmaninoff - Piano Concerto No. 2（gabriellanzi、musescore.com/user/8833011/scores/4101031） | CC0 1.0 |
+| ヴォルガの舟歌（ロシア民謡メドレー1） | Les bateliers de la Volga（Marc883、musescore.com/user/19862/scores/79494） | CC0 1.0 |
+| 黒い瞳（ロシア民謡メドレー1） | Dark eyes（Judoraft、musescore.com/user/22314592/scores/4934549） | Public Domain Mark |
+| ステンカ・ラージン（ロシア民謡メドレー1） | Stenka Razin - Bass voice and piano accompaniment（Wouter Van Burik、musescore.com/henrymikkelson/scores/6093538） | CC0 1.0 |
+| 白樺（ロシア民謡メドレー1） | The birch tree（TempoValued、musescore.com/user/9008147/scores/4705369） | Public Domain Mark |
+| 2つのギター（ロシア民謡メドレー2） | Two Guitars（RallentandoTinny、musescore.com/user/22764302/scores/4697768） | Public Domain Mark |
+| ブブリチキ（ロシア民謡メドレー2） | Bublitchki（AIJohnsen、musescore.com/user/179734/scores/5823904） | CC0 1.0 |
+| カリンカ（ロシア民謡メドレー2） | Kalinka（Marco Tiddia、musescore.com/user/5315211/scores/5855059） | CC0 1.0 |
+| アリラン（アジアの歌メドレー） | Arirang（Carissa Welch、musescore.com/user/7706637/scores/4851099） | Public Domain Mark |
+| 密陽アリラン（アジアの歌メドレー） | Miryang Arirang（Peter_94、musescore.com/user/11322522/scores/4947191） | Public Domain Mark |
+| 鳳陽花鼓（アジアの歌メドレー） | Il Tamburo di Feng Yang - orchestra（vittoriolicci、musescore.com/user/33382859/scores/5848398） | CC0 1.0 |
 | ノクターン第20番 嬰ハ短調（遺作） | Nocturne No.20 in C-Sharp minor, B.49（janiyaaaaa、musescore.com/user/32306455/scores/5615774） | CC0 1.0 |
 
 ### IMSLP の MIDI から作った曲
