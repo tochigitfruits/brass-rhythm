@@ -35,7 +35,7 @@
 `main` に push すると、Cloudflare の Worker `brass-rhythm` が自動で作り直されます（設定は `wrangler.toml`）。
 公開のたびに `index.html` の `VERSION` を上げます。メニュー最下部の「最新版を読み込み直す」で端末の古いファイルを捨てて開き直せます。
 
-## 収録曲（82曲）
+## 収録曲（83曲）
 
 1曲は1分半前後です（ワンコーラス、またはワンコーラス＋最後の盛り上がり（大サビ）を1回）。同じ曲を2コーラス続けることはせず、フレーズの区切り（主音で終わる所）で終えます。行進曲は「前奏＋第1マーチ＋第2マーチ＋（中間部）＋最後の盛り上がり」、長いクラシックは主題とその戻り・提示部の終わりなどの区切りまでを収録しています。よく知られた部分と自然な終わりを残すため、一部の曲は2分〜2分半あります（月の光、月光ソナタ、カノン、ピアノソナタ K.545 など）。
 
@@ -82,10 +82,11 @@
 - 「カルメン」より ハバネラ（ビゼー）：第1節と「恋は野の鳥」のリフレイン
 - 「くるみ割り人形」より 葦笛の踊り（チャイコフスキー）：主部・中間部・結び
 
-### ショパン（8曲）
+### ショパン（9曲）
 
 - 英雄ポロネーズ
 - ノクターン第20番 嬰ハ短調（遺作）：序奏と主題の再現・結び
+- 別れの曲（練習曲 作品10-3 ホ長調）：冒頭の旋律（第1〜21小節）
 - 子犬のワルツ
 - ノクターン第2番
 - 幻想即興曲（中間部）
@@ -198,7 +199,7 @@
 
 ### PDMX（MuseScoreの楽譜データセット）から作った曲
 
-次の6曲は、[PDMX: A Large-Scale Public Domain MusicXML Dataset](https://arxiv.org/abs/2409.10831)（Long et al., 2024、Hugging Face のミラー `openmusic/pdmx` から取得）に含まれる MuseScore の楽譜データから、原曲の旋律を取り出して作りました（和音はこのゲーム用に付けた近似、伴奏は自動）。どの楽譜も投稿者によって CC0（パブリック・ドメイン提供）とされたものです。
+次の7曲は、[PDMX: A Large-Scale Public Domain MusicXML Dataset](https://arxiv.org/abs/2409.10831)（Long et al., 2024、Hugging Face のミラー `openmusic/pdmx` から取得）に含まれる MuseScore の楽譜データから、原曲の旋律を取り出して作りました（和音はこのゲーム用に付けた近似、伴奏は自動）。どの楽譜も投稿者によって CC0（パブリック・ドメイン提供）とされたものです。
 
 | 曲 | MuseScore の楽譜（投稿者） | ライセンス |
 |---|---|---|
@@ -207,6 +208,7 @@
 | 「カルメン」より ハバネラ | Habanera de Carmen - Ensemble for Spring Concert（RUN3B1ND3R、musescore.com/user/24888041/scores/5979950） | CC0 1.0 |
 | 「くるみ割り人形」より 葦笛の踊り | Nutcracker Suite, Dance of the Reed Pipes（kpszcz、musescore.com/user/9288831/scores/2796776） | CC0 1.0 |
 | ツァラトゥストラはかく語りき（冒頭） | Also Sprach Zarathustra（smcgill、musescore.com/user/20454/scores/5847164） | CC0 1.0 |
+| 別れの曲（練習曲 作品10-3） | Frédéric Chopin: Étude in E major, Op.10 No.3, "Tristesse"（venson72150、musescore.com/user/33306646/scores/6075555） | CC0 1.0 |
 | ノクターン第20番 嬰ハ短調（遺作） | Nocturne No.20 in C-Sharp minor, B.49（janiyaaaaa、musescore.com/user/32306455/scores/5615774） | CC0 1.0 |
 
 ### IMSLP の MIDI から作った曲
