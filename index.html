@@ -289,7 +289,7 @@ const rootStyle = getComputedStyle(document.documentElement);
 const tok = n => rootStyle.getPropertyValue(n).trim();
 const LANE_COL = [tok('--lane-0'), tok('--lane-1'), tok('--lane-2')];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-15-5';   // 公開のたびに上げる
+const VERSION = '2026-12-16-1';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -360,14 +360,6 @@ const SONGS = [
       S3:{m:'B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 r*1 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1 A5*1 F#5*1 D5*1 F#5*1 A5*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 r*1 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1 A4*1 F#4*1 D4*1 F#4*1 A4*4 F#4*1 G#4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*2 D5*1 A#4*1 D5*2 C#5*1 A#4*1 C#5*2 F#4*1 G4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*2 D5*1 A#4*1 D5*2 C#5*4 F#4*1 G#4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*2 D#5*1 A#4*1 D#5*2 C#5*1 A#4*1 C#5*2 F#4*1 G4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*2 D6*1 A#5*1 D6*2 C#6*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*2 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 B4*1 F#5*1 B5*1 A5*1 F#5*1 D5*1 F#5*1 A5*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 r*1 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1 F#5*1 D5*1 F#5*1 B5*1 B4*4 r*2 B5*1 r*7 B5*1 r*5 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 B4*1 A#4*1 F#4*1 A#4*1 C#5*1 B4*4 r*2 B5*1 r*7 B5*1 r*5 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1 A#5*1 F#5*1 A#5*1 C#6*1 B5*4 r*2 B5*1 r*7 B5*1 r*7 B5*2 B5*2 B5*2 B5*2 B5*2 B5*2 B5*2 r*18 B5*2 r*4', c:'Bm7 Bm7 Bm7 D Bm7 Bm7 Bm7 Bm7 F#7,F# Daug,F#7 F#7 Daug,F#m F# Ebm7,F# F# Bm,F#m Bm7 Bm7 Bm7 D Bm7 C#7,Bm7 Bm7 Bm7 Bdim Bdim G,Bm F#,Bm Bdim Bdim G,Bm F#,Bm Bdim Bdim Bdim Bdim Bm Bm Bm'}
     },
     form:'S1 | S3', coda:{chord:'Bm', beats:[0]} },
-  { id:'ode-to-joy', cat:'クラシック', title:'歓喜の歌', composer:'ベートーヴェン（交響曲第9番）', feel:'堂々と',
-    leads:['tp', 'fl', 'cl'], bpb:4, spb:2, tempo:[[0,120],[1,138]], lift:true, gim:'sway',
-    sec:{
-      A:{m:'F#4*2 F#4 G4 A4 | A4 G4 F#4 E4 | D4 D4 E4 F#4 | F#4*3 E4*1 E4*4', c:'D A D D,A'},
-      A2:{m:'F#4*2 F#4 G4 A4 | A4 G4 F#4 E4 | D4 D4 E4 F#4 | E4*3 D4*1 D4*4', c:'D A D A,D'},
-      B:{m:'E4*2 E4 F#4 D4 | E4 F#4*1 G4 F#4*2 D4 | E4 F#4*1 G4 F#4*2 E4 | D4 E4 A3 F#4', c:'A,D A,D A,D E7,A'}
-    },
-    form:'A A2 B A2 | B A2', coda:{chord:'D', beats:[0,2]} },
   { id:'turkish-march', cat:'クラシック', title:'トルコ行進曲', composer:'モーツァルト', feel:'細かく軽快',
     leads:['pf', 'fl', 'cl', 'tp'], bpb:2, spb:4, tempo:132, gim:'snake',
     sec:{
@@ -375,20 +367,6 @@ const SONGS = [
       S3:{m:'C#5*1 C#6*1 r*2 A4*1 A5*1 B4*1 B5*1 C#5*1 C#6*1 B4*1 B5*1 A4*1 A5*1 G#4*1 G#5*1 F#4*1 F#5*1 G#4*1 G#5*1 A4*1 A5*1 B4*1 B5*1 G#4*1 G#5*1 E4*1 E5*1 A4*1 A5*1 B4*1 B5*1 C#5*1 C#6*1 r*2 A4*1 A5*1 B4*1 B5*1 C#5*1 C#6*1 B4*1 B5*1 A4*1 A5*1 G#4*1 G#5*1 F#4*1 F#5*1 B4*1 B5*1 G#4*1 G#5*1 E4*1 E5*1 A5*4 A5*4 C#6*3 C#6*1 C#6*8 C#6*8 D6*1 C#6*1 B5*1 C#6*1 D6*1 C#6*1 B5*1 C#6*1 D6*8 D6*1 r*1 D6*1 r*1 D6*1 r*1 D6*1 r*1 B5*6 E6*1 r*1 C#6*8 C#6*8 D6*1 C#6*1 B5*1 C#6*1 D6*1 C#6*1 B5*1 C#6*1 D6*8 D6*1 r*7 C#6*1 r*1 C#6*1 r*1 C#6*1 r*1 C#6*1 r*1 A5*4 C#6*2 r*1 C#6*1 C#6*8 C#6*8 D6*1 C#6*1 B5*1 C#6*1 D6*1 C#6*1 B5*1 C#6*1 D6*8 D6*1 r*1 D6*1 r*1 D6*1 r*1 D6*1 r*1 B5*6 E6*1 r*1 C#6*8 C#6*8 D6*1 C#6*1 B5*1 C#6*1 D6*1 C#6*1 B5*1 C#6*1 D6*8 D6*1 r*7 C#6*1 r*1 C#6*1 r*1 C#6*1 r*1 C#6*1 r*1 A5*6 C#6*1 r*1 A5*6 E6*1 r*1 A5*6 C#6*1 r*1 A5*1 r*1 C#6*1 r*1 A5*1 r*1 E6*1 r*1 A5*2 r*2 A5*2 r*2 A5*2 r*2', c:'A A,D D,B7 E,A A A,D Bm7,E A A A A A,D D,A A,E C#m7,A A A A,D D,A A,C#m7 E,A A A A A,D D,A A,E C#m7,A A A A,D D,A A,C#m7 C#m7,A A A A A A'}
     },
     form:'S1 | S3', coda:{chord:'A', beats:[0]} },
-  { id:'medley-world-2', cat:'世界の歌', title:'世界の歌メドレー2（おどり）', composer:'イギリス・アメリカ・オーストリア民謡', feel:'酔いどれ水夫 → いとしのクレメンタイン（雪山讃歌） → かわいいオーガスティン',
-    leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:150, lift:true, gim:'swell', medley:['drunken-sailor', 'clementine', 'augustin'],
-    sec:{
-      DsV:{m:'A4*2 A4*1 A4 A4*2 A4*1 A4 | A4*2 D4 F4 A4 | G4*2 G4*1 G4 G4*2 G4*1 G4 | G4*2 C4 E4 G4 | A4*2 A4*1 A4 A4*2 A4*1 A4 | A4*2 B4 C5 D5 | C5 A4 G4 E4 | D4*4 D4', c:'Dm Dm C C Dm Dm C Dm'},
-      DsC:{m:'A4*3 A4*1 A4*3 A4*1 | A4*2 D4 F4 A4 | G4*3 G4*1 G4*3 G4*1 | G4*2 C4 E4 G4 | A4*3 A4*1 A4*3 A4*1 | A4*2 B4 C5 D5 | C5 A4 G4 E4 | D4*4 D4', c:'Dm Dm C C Dm Dm C Dm'},
-      ClI:{bpb:3, spb:4, m:'r*8 F4*3 F4*1', c:'C7'},
-      ClA:{bpb:3, spb:4, m:CLEM + 'F4*8 F4*3 F4*1', c:'F F F C7 C7 F C7 F'},
-      ClA2:{bpb:3, spb:4, m:CLEM + 'F4*12', c:'F F F C7 C7 F C7 F'},
-      AgG:{bpb:3, m:'r*6', c:'G7'},
-      AgA:{bpb:3, m:AUG, c:'C C G7 C C C G7 C'},
-      AgB:{bpb:3, m:'D4*2 G3 G3 | E4 C4 C4 | D4 G3 G3 | E4 C4 C4', c:'G7 C G7 C'}
-    },
-    form:'DsV DsC ClI ClA ClA2 | AgG AgA AgB AgA',
-    tempi:[[150,167],[167,184],132,132,132,168,168,168,168], coda:{chord:'C', beats:[0]} },
   { id:'entertainer', cat:'クラシック', title:'エンターテイナー', composer:'ジョプリン', feel:'はずむラグタイム',
     leads:['pf', 'cl', 'tp', 'fl'], bpb:2, spb:4, tempo:84, gim:'sway',
     sec:{
@@ -397,22 +375,6 @@ const SONGS = [
       S5:{m:'r*6 D4*1 D#4*1 E4*1 C5*2 E4*1 C5*2 E4*1 C5*6 C6*1 D6*1 D#6*1 E6*1 C6*1 D6*1 E6*2 B5*1 D6*2 C6*6 D4*1 D#4*1 E4*1 C5*2 E4*1 C5*2 E4*1 C5*7 A5*1 G5*1 F#5*1 A5*1 C6*1 E6*2 D6*1 C6*1 A5*1 D6*6 D4*1 D#4*1 E4*1 C5*2 E4*1 C5*2 E4*1 C5*6 C6*1 D6*1 D#6*1 E6*1 C6*1 D6*1 E6*2 B5*1 D6*2 C6*6 C6*1 D6*1 E6*1 C6*1 D6*1 E6*2 C6*1 D6*1 C6*1 E6*1 C6*1 D6*1 E6*2 C6*1 D6*1 C6*1 E6*1 C6*1 D6*1 E6*2 B5*1 D6*2 C6*4 C6*2 r*2', c:'C C,C7 F,C C,G7 C C,C7 F,Am7 D7 G7,Bm7 C,C7 F,C C,G7 C C,C7 Am,Abaug C,G7 C'}
     },
     form:'S1 S3 | S5', coda:{chord:'C', beats:[0]} },
-  { id:'blue-danube', cat:'クラシック', title:'美しく青きドナウ', composer:'ヨハン・シュトラウス2世', feel:'ワルツ',
-    leads:['fl', 'cl', 'tp'], bpb:3, spb:2, tempo:176, gim:'wide',
-    sec:{
-      AB:{m:'r*4 D4*2 D4*2 F#4*2 A4*2 D5*2 r*2 D6*2 D6*2 r*2 A5*2 A5*2 r*2 D4*2 D4*2 F#4*2 A4*2 D5*2 r*2 D6*2 D6*2 r*2 B5*2 B5*2 r*2 E4*2 E4*2 G4*2 B4*2 B4*6 B4*2 G#4*2 A4*2 F#5*6 F#5*2 D5*2 F#4*2 F#4*4 E4*2 B4*4 A4*2 D4*6', c:'D D D D D D D G Em Em Em A7 D D A7 A7 D'},
-      A:{m:'r*4 D4*2 | D4 F#4 A4 | A4 r A5 | A5 r F#5 | F#5 r D4 | D4 F#4 A4 | A4 r A5 | A5 r G5 | G5 r C#4 | C#4 E4 B4 | B4 r B5 | B5 r G5 | G5 r C#4 | C#4 E4 B4 | B4 r B5 | B5 r F#5 | F#5 r D4 | D4 F#4 A4 | D5 r D6 | D6 r A5 | A5 r D4 | D4 F#4 A4 | D5 r D6 | D6 r B5 | B5 r E4 | E4 G4 B4 | B4*6 | B4*2 G#4*2 A4*2 | F#5*6 | F#5*2 D5*2 F#4*2 | F#4*4 E4*2 | B4*4 A4*2 | D4*6',
-         c:'N D D D D D D A7 A7 A7 A7 A7 A7 A7 A7 A7 D D D D D D D G Em Em Em A7 D D A7 A7 D'}
-    },
-    form:'A | AB', coda:{chord:'D', beats:[0,3]} },
-  { id:'jingle-bells', cat:'クリスマス', title:'ジングルベル', composer:'ピアポント', feel:'明るく速い',
-    leads:['tp', 'gl', 'cl'], bpb:4, spb:2, tempo:196, gim:'sway',
-    sec:{
-      V:{m:'D4*2 B4 A4 G4 | D4*6 D4*1 D4 | D4*2 B4 A4 G4 | E4*8 | E4*2 C5 B4 A4 | F#4*8 | D5*2 D5 C5 A4 | B4*8 | D4*2 B4 A4 G4 | D4*8 | D4*2 B4 A4 G4 | E4*6 E4*2 | E4 C5 B4 A4 | D5 D5 D5 D5 | E5 D5 C5 A4 | G4*4 D5*4', c:'G G G C Am D7 D7 G G G G C Am G D7 G'},
-      C1:{m:JB_C + 'B4*2 A4 A4 B4 | A4*4 D5*4', c:'G G G G C G A7 D7'},
-      C2:{m:JB_C + 'D5*2 D5 C5 A4 | G4*8', c:'G G G G C G D7 G'}
-    },
-    form:'V C1 C2 | C1 C2', coda:{chord:'G', beats:[0,1,2]} },
   { id:'jupiter', cat:'クラシック', title:'木星', composer:'ホルスト（組曲「惑星」）', feel:'雄大な旋律',
     leads:['tp', 'cl', 'fl'], bpb:3, spb:2, tempo:84, soft:true, gim:'wide',
     sec:{
@@ -429,99 +391,6 @@ const SONGS = [
       S2:{m:'r*2 B4*2 C5*2 D5*2 A4*4 r*2 C5*2 C5*2 C5*1 F4*1 C5*8 F5*3 E5*1 E5*4 D5*4 A#5*3 A5*1 A5*2 G5*2 F5*2 E5*2 D5*2 C5*2 A#4*4 A4*4 A#4*1 G4*1 A4*1 A#4*1 C5*8 D5*2 D#5*2 E5*6 E5*2 F5*2 A4*2 C5*8 D5*3 B4*1 C5*1 G5*1 G4*1 G5*1 A4*1 G5*1 B4*1 G5*1 C5*1 G5*1 D5*1 G5*1 E5*1 G5*1 C6*1 B5*1 A5*1 G5*1 F5*1 E5*1 D5*1 G5*1 F5*1 D5*1 C5*1 G5*1 G4*1 G5*1 A4*1 G5*1 B4*1 G5*1 C5*1 G5*1 D5*1 G5*1 E5*1 G5*1 C6*1 B5*1 A5*1 G5*1 F5*1 E5*1 D5*1 G5*1 F5*1 D5*1 E5*1 F5*1 E5*1 D#5*1 E5*1 B4*1 E5*1 D#5*1 E5*1 B4*1 E5*1 D#5*1 E5*6 B4*2 E5*2 D#5*2 E5*6 B4*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 G#4*2 B4*2 C5*4 r*2 E4*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 C5*2 B4*2 A4*4 r*2 B4*2 C5*2 D5*2 E5*6 G4*2 F5*2 E5*2 D5*6 F4*2 E5*2 D5*2 C5*6 E4*2 D5*2 C5*2 B4*4 r*2 E4*2 E5*2 r*4 E5*2 E6*2 r*4 D#5*2 E5*2 r*4 D#5*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 G#4*2 B4*2 C5*4 r*2 E4*2 E5*2 D#5*2 E5*2 D#5*2 E5*2 B4*2 D5*2 C5*2 A4*4 r*2 C4*2 E4*2 A4*2 B4*4 r*2 E4*2 C5*2 B4*2 A4*4', c:'Am Am,F F,Am Bb,Am7 Gm7,F Am7,F Dm7,Am Dm7,Am7 Am7,C Am7,C F,Am7 Am7,C F,E7 Em,Am Em,Am Em,Eb Am,Eb Em7,Am Am,Em E,Am Am,Eb Em7,Am Am,Em Abaug,Am Am,C C,Em7 Bdim,Am Am,Em Am Am,Eb Am,Eb Em7,Am Am,Em E,Am Am,Eb Em7,Am Am,Em Abaug,Am'}
     },
     form:'S1 | S2', coda:{chord:'Am', beats:[0]} },
-  { id:'medley-kids-1', cat:'こどもの歌', title:'こどもの歌メドレー1（げんき）', composer:'フランス・イギリス・ドイツ民謡', feel:'きらきら星 → ロンドン橋 → フレール・ジャック（グーチョキパー） → こぎつね',
-    leads:['gl', 'fl', 'cl'], bpb:4, spb:2, tempo:126, lift:true, gim:'sway', medley:['twinkle', 'london-bridge', 'frere-jacques', 'kogitsune'],
-    sec:{
-      TwA:{m:'C4*2 C4 G4 G4 | A4 A4 G4*4 | F4*2 F4 E4 E4 | D4 D4 C4*4', c:'C F,C F,C G7,C'},
-      TwB:{m:'G4*2 G4 F4 F4 | E4 E4 D4*4 | G4*2 G4 F4 F4 | E4 E4 D4*4', c:'C,F C,G7 C,F C,G7'},
-      LbG:{m:'r*8', c:'G7'},
-      LbA:{m:'G4*3 A4*1 G4*2 F4 | E4 F4 G4*4 | D4*2 E4 F4*4 | E4*2 F4 G4*4 | G4*3 A4*1 G4*2 F4 | E4 F4 G4*4 | D4*4 G4 | E4*2 C4*6', c:'C C G7 C C C G7 C'},
-      FjG:{m:'r*8', c:'G7'},
-      FjA:{m:'C4*2 D4 E4 C4 | C4 D4 E4 C4 | E4 F4 G4*4 | E4*2 F4 G4*4 | G4*1 A4 G4 F4 E4*2 C4 | G4*1 A4 G4 F4 E4*2 C4 | C4 G3 C4*4 | C4*2 G3 C4*4', c:'C C C C C C C,G7 C,G7'},
-      KoG:{m:'r*8', c:'G7'},
-      KoA:{m:'C4*2 D4 E4 F4 | G4*4 G4 | A4*2 F4 C5 A4 | G4*8 | A4*2 F4 C5 A4 | G4*8 | G4*2 F4 F4 F4 | F4 E4 E4 E4 | E4 D4 E4 D4 | C4 E4 G4*4 | G4*2 F4 F4 F4 | F4 E4 E4 E4 | E4 D4 E4 D4 | C4*8', c:'C C F C F C G7 C G7 C G7 C G7 C'}
-    },
-    form:'TwA TwB TwA LbG LbA FjG FjA | KoG KoA',
-    tempi:[126,126,126,132,132,132,132,132,132], coda:{chord:'C', beats:[0,1,2]} },
-  { id:'minuet-g', cat:'クラシック', title:'メヌエット ト長調', composer:'ペツォールト（伝バッハ）', feel:'上品な3拍子',
-    leads:['pf', 'fl', 'cl', 'gl'], bpb:3, spb:2, tempo:126, gim:'sway',
-    sec:{
-      S1:{m:'D5*2 G4*1 A4*1 B4*1 C5*1 D5*2 G4*2 G4*2 E5*2 C5*1 D5*1 E5*1 F#5*1 G5*2 G4*2 G4*2 C5*2 D5*1 C5*1 B4*1 A4*1 B4*2 C5*1 B4*1 A4*1 G4*1 F#4*2 G4*1 A4*1 B4*1 G4*1 B4*1 r*5 D5*2 G4*1 A4*1 B4*1 C5*1 D5*2 G4*2 G4*2 E5*2 C5*1 D5*1 E5*1 F#5*1 G5*2 G4*2 G4*2 C5*2 D5*1 C5*1 B4*1 A4*1 B4*2 C5*1 B4*1 A4*1 G4*1 A4*2 B4*1 A4*1 G4*1 F#4*1 G4*6', c:'G G C G Am G Bm,G D,Am G,Am G C G Am,F#m G Am,D G'},
-      S2:{m:'B5*2 G5*1 A5*1 B5*1 G5*1 A5*2 D5*1 E5*1 F#5*1 D5*1 G5*2 E5*1 F#5*1 G5*1 D5*1 C#5*2 B4*1 C#5*1 A4*2 A4*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 G5*2 F#5*2 E5*2 F#5*2 A4*2 C#5*2 D5*6 D5*2 G4*1 F#4*1 G4*2 E5*2 G4*1 F#4*1 G4*2 D5*2 C5*2 B4*2 A4*1 G4*1 F#4*1 G4*1 A4*2 D4*1 E4*1 F#4*1 G4*1 A4*1 B4*1 C5*2 B4*2 A4*2 B4*1 D5*1 G4*2 F#4*2 G4*6', c:'G D,Bm Em A A,D G,C#m D,F#m D G C G D D C,F#m G,Bm G'}
-    },
-    form:'S1 | S2', coda:{chord:'G', beats:[0]} },
-  { id:'medley-world-1', cat:'世界の歌', title:'世界の歌メドレー1（にぎやか）', composer:'アメリカ・メキシコ民謡、オッフェンバック', feel:'ヤンキー・ドゥードゥル（アルプス一万尺） → 聖者の行進 → ラ・クカラーチャ → 天国と地獄（カンカン）',
-    leads:['fl', 'cl', 'tp'], bpb:2, spb:2, tempo:126, lift:true, gim:'snake', medley:['yankee-doodle', 'saints', 'la-cucaracha', 'can-can'],
-    sec:{
-      YdV:{m:'C5*1 C5 D5 E5 | C5 E5 D5 G4 | C5 C5 D5 E5 | C5*2 B4 | C5*1 C5 D5 E5 | F5 E5 D5 C5 | B4 G4 A4 B4 | C5*2 C5', c:'C C,G7 C G7 C F G7 C'},
-      YdC:{m:'A4*1 B4 A4 G4 | A4 B4 C5*2 | G4*1 A4 G4 F4 | E4*2 G4 | A4*1 B4 A4 G4 | A4 B4 C5 A4 | G4 C5 B4 D5 | C5*2 C5', c:'F F C C F F C,G7 C'},
-      SaA:{bpb:4, m:'r*2 C4 E4 F4 | G4*8 | r*2 C4 E4 F4 | G4*8 | r*2 C4 E4 F4 | G4*4 E4 | C4 E4 | D4*8 | r*2 E4 E4 D4 | C4*6 C4*2 | E4*4 G4 | G4*2 F4*6 | r*4 E4*2 F4 | G4*4 E4 | C4 D4 | C4*8', c:'C C C C C C C G7 C C C F F C C,G7 C'},
-      CuI:{bpb:4, m:'r*5 C4*1 C4 C4', c:'C7'},
-      CuA:{bpb:4, m:CUCA + 'C5*1 Bb4 A4 G4 F4 C4 C4 C4', c:'F F C7 C7 C7 C7,F'},
-      CuA2:{bpb:4, m:CUCA + 'C5*1 Bb4 A4 G4 F4*4', c:'F F C7 C7 C7 C7,F'},
-      CcG:{m:'r*4', c:'A7'},
-      CcA:{m:'D4*4 | E4*1 G4 F#4 E4 | A4*2 A4 | A4*1 B4 F#4 G4 | E4*2 E4 | E4*1 G4 F#4 E4 | D4 D5 C#5 B4 | A4 G4 F#4 E4', c:'D A7 D D A7 A7 D A7'},
-      CcA2:{m:'D4*4 | E4*1 G4 F#4 E4 | A4*2 A4 | A4*1 B4 F#4 G4 | E4*2 E4 | E4*1 G4 F#4 E4 | D4 A4 E4 F#4 | D4*2 D4', c:'D A7 D D A7 A7 D,A7 D'}
-    },
-    form:'YdV YdC SaA CuI CuA CuA2 CcG CcA CcA2 | CcA CcA2',
-    tempi:[126,126,184,160,160,160,144,[144,152],[152,160],[160,168],[168,176]], coda:{chord:'D', beats:[0,1,2]} },
-  { id:'oh-susanna', cat:'世界の歌', title:'おおスザンナ', composer:'フォスター', feel:'陽気',
-    leads:['cl', 'fl', 'tp'], bpb:4, spb:2, tempo:172, lift:true, gim:'snake',
-    sec:{
-      I:{m:'r*6 C4*1 D4', c:'N'},
-      V1:{m:SUS_V + 'C4*6 C4*1 D4', c:'C C C G7 C C C,G7 C'},
-      V2:{m:SUS_V + 'C4*8', c:'C C C G7 C C C,G7 C'},
-      CP:{m:SUS_C + 'C4*6 C4*1 D4', c:'F F C G7 C C C,G7 C'},
-      C:{m:SUS_C + 'C4*8', c:'F F C G7 C C C,G7 C'}
-    },
-    form:'I V1 V2 CP | C', coda:{chord:'C', beats:[0,1,2]} },
-  { id:'auld-lang-syne', cat:'世界の歌', title:'蛍の光', composer:'スコットランド民謡', feel:'ゆったり',
-    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:104, gim:'wide',
-    sec:{
-      I:{m:'r*6 C4*2', c:'N'},
-      V:{m:'F4*3 F4*1 F4*2 A4 | G4*3 F4*1 G4*2 A4 | F4*3 F4*1 A4*2 C5 | D5*6 D5*2 | C5*3 A4*1 A4*2 F4 | G4*3 F4*1 G4*2 A4 | F4*3 D4*1 D4*2 C4 | F4*6 D5*2', c:'F C7 F Bb F C7 Dm,C7 F'},
-      CP:{m:AULD_C + 'F4*6 C4*2', c:'F C7 F Bb F C7 Dm,C7 F'},
-      C:{m:AULD_C + 'F4*8', c:'F C7 F Bb F C7 Dm,C7 F'}
-    },
-    form:'I V CP | C', coda:{chord:'F', beats:[0]} },
-  { id:'greensleeves', cat:'世界の歌', title:'グリーンスリーブス', composer:'イングランド民謡', feel:'ゆれる6拍子',
-    leads:['fl', 'cl', 'gl'], bpb:2, spb:6, stab:4, tempo:60, soft:true, gim:'wide',
-    sec:{
-      I:{m:'r*10 A4*2', c:'N'},
-      A:{m:GRN_A + 'A4*12', c:'Am G Am E Am G Am,E Am'},
-      BP:{m:GRN_B + 'A4*10 A4*2', c:'C G Am E C G Am,E Am'},
-      B:{m:GRN_B + 'A4*12', c:'C G Am E C G Am,E Am'}
-    },
-    form:'I A BP | B', coda:{chord:'Am', beats:[0]} },
-  { id:'medley-christmas', cat:'クリスマス', title:'クリスマス・メドレー', composer:'クリスマス・キャロル', feel:'ひいらぎかざろう → ゴッド・レスト・イェ・メリー・ジェントルメン → もみの木 → きよしこの夜 → もろびとこぞりて',
-    leads:['tp', 'fl', 'gl', 'cl'], bpb:4, spb:2, tempo:152, gim:'sway', medley:['deck-the-halls', 'god-rest-ye', 'o-tannenbaum', 'silent-night', 'joy-to-the-world'],
-    sec:{
-      DkA:{m:'G4*3 F4*1 E4*2 D4 | C4 D4 E4 C4 | D4*1 E4 F4 D4 E4*3 D4*1 | C4*2 B3 C4*4', c:'C C G7,C G7,C'},
-      DkB:{m:'D4*3 E4*1 F4*2 D4 | E4*3 F4*1 G4*2 D4 | E4*1 F#4 G4*2 A4*1 B4 C5*2 | B4 A4 G4*4', c:'G7 C C,Am D7,G'},
-      DkL:{m:'G4*3 F4*1 E4*2 D4 | C4 D4 E4 C4 | A4*1 A4 A4 A4 G4*3 F4*1 | E4*2 D4 C4*4', c:'C C F,C G7,C'},
-      GrI:{m:'r*6 E4*2', c:'B7'},
-      GrA2:{m:GODR + 'E4*8', c:'Em Em,D Em Em Em Em,D Em Em Am G,Em Em D G D Em D G Em,B7 Em'},
-      TnI:{bpb:3, spb:4, m:'r*10 C4*2', c:'C7'},
-      TnA1:{bpb:3, spb:4, m:TAN + 'G4*4 F4*4 r*2 C4*2', c:'F F C7 C7,F'},
-      TnA2:{bpb:3, spb:4, m:TAN + 'G4*4 F4*4 r*2 C5*2', c:'F F C7 C7,F'},
-      TnM:{bpb:3, spb:4, m:'C5*2 A4*2 D5*6 C5*2 | C5*2 Bb4*2 Bb4*6 Bb4*2 | Bb4*2 G4*2 C5*6 Bb4*2 | Bb4*2 A4*2 A4*4 r*2 C4*2', c:'Dm C7 C7 F'},
-      TnA3:{bpb:3, spb:4, m:TAN + 'G4*4 F4*8', c:'F F C7 C7,F'},
-      SnG:{bpb:2, spb:6, stab:4, soft:true, m:'r*12', c:'G7'},
-      SnA:{bpb:2, spb:6, stab:4, soft:true, m:'G4*3 A4*1 G4*2 E4*6 | G4*3 A4*1 G4*2 E4*6 | D5*4 D5*2 B4*6 | C5*4 C5*2 G4*6 | A4*4 A4*2 C5*3 B4*1 A4*2 | G4*3 A4*1 G4*2 E4*6 | A4*4 A4*2 C5*3 B4*1 A4*2 | G4*3 A4*1 G4*2 E4*6 | D5*4 D5*2 F5*3 D5*1 B4*2 | C5*6 E5*6 | C5*3 G4*1 E4*2 G4*3 F4*1 D4*2 | C4*12', c:'C C G7 C F C F C G7 C C,G7 C'},
-      JyG:{bpb:2, spb:4, m:'r*8', c:'A7'},
-      JyA:{bpb:2, spb:4, m:'D5*4 C#5*3 B4*1 | A4*6 G4*2 | F#4*4 E4*4 | D4*6 A4*2 | B4*6 B4*2 | C#5*6 C#5*2 | D5*6 D5*2 | D5*2 C#5 B4 A4 | A4*3 G4*1 F#4*2 D5*2 | D5*2 C#5 B4 A4 | A4*3 G4*1 F#4*2 F#4*2 | F#4*2 F#4 F#4 F#4*1 G4 | A4*6 G4*1 F#4 | E4*2 E4 E4 E4*1 F#4 | G4*6 F#4*1 E4 | D4*2 D5*4 B4*2 | A4*3 G4*1 F#4*2 G4*2 | F#4*4 E4*4 | D4*8', c:'D D D,A7 D G A7 D D D D D D D A7 A7 D D D,A7 D'}
-    },
-    form:'DkA DkA DkB DkL GrI GrA2 TnI TnA1 TnA2 TnM TnA3 SnG SnA | JyG JyA',
-    tempi:[152,152,152,152,168,168,100,100,100,100,100,50,50,104,104], coda:{chord:'D', beats:[0,1]} },
-  { id:'we-wish-you', cat:'クリスマス', title:'おめでとうクリスマス', composer:'イギリスのキャロル', feel:'速い3拍子',
-    leads:['tp', 'gl', 'cl'], bpb:3, spb:2, tempo:168, gim:'sway',
-    sec:{
-      I:{m:'r*4 D4*2', c:'N'},
-      A:{m:WISH_A + 'G4*4 D4*2', c:'G C A7 D G Em C,D7 G'},
-      A2:{m:WISH_A + 'G4*6', c:'G C A7 D G Em C,D7 G'},
-      B:{m:'G4*2 G4 G4 | F#4*4 F#4*2 | G4 F#4 E4 | D4*4 A4*2 | B4 A4 G4 | D5 D4 D4*1 D4 | E4*2 A4 F#4 | G4*4 D4*2', c:'G D Em D G D C,D7 G'}
-    },
-    form:'I A B A | B A2', coda:{chord:'G', beats:[0]} },
   { id:'going-home', cat:'クラシック', title:'家路（新世界より）', composer:'ドヴォルザーク', feel:'ゆったり・長押し多め',
     leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:72, soft:true, gim:'wide',
     sec:{
@@ -536,14 +405,6 @@ const SONGS = [
       S3:{m:'F#4*2 F#5*4 E5*2 D5*2 D6*4 C6*2 B5*4 D6*2 A5*2 B5*4 A5*4 A5*4 A4*3 G4*1 F#4*4 F#5*3 E5*1 D5*6 D5*2 D5*4 C#5*4 D5*2 D4*2 C#4*2 C#5*2 B4*2 B3*2 A3*2 A4*2 G4*2 G5*2 F#5*2 F#4*2 E4*2 B4*2 E4*2 E5*2 F#5*2 F#4*2 E4*2 E5*2 D5*2 D4*2 C#4*2 C#5*2 B4*2 B5*2 A5*2 A4*2 G4*3 E5*1 A4*2 A4*2 A4*4 r*12', c:'Bm7 G,A7 D,Bm7 G,A7 D,Bm7 G,A7 D,Bm7 G,A7 D'}
     },
     form:'S1 | S3', coda:{chord:'D', beats:[0]} },
-  { id:'jesu-joy', cat:'クラシック', title:'主よ、人の望みの喜びよ', composer:'J.S.バッハ', feel:'流れる3連符',
-    leads:['vn', 'fl', 'cl', 'gl'], bpb:3, spb:6, tempo:66, soft:true, gim:'sway',
-    sec:{
-      A:{m:'r*2 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | C5 D5 E5 D5 C5 B4 A4 B4 G4 | F#4 G4 A4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | E5 D5 C5 B4 A4 G4 D4 G4 F#4 | G4*18',
-         c:'G G C,G D G G C,D G'},
-      E:{m:'E5 D5 C5 B4 A4 G4 D4 G4 F#4 | G4*18', c:'C,D G'}
-    },
-    form:'A E', coda:{chord:'G', beats:[0]} },
   { id:'morning-mood', cat:'クラシック', title:'朝（ペール・ギュント）', composer:'グリーグ', feel:'おだやかな6拍子',
     leads:['fl', 'cl', 'gl'], bpb:2, spb:6, stab:4, tempo:54, soft:true, gim:'wide',
     sec:{
@@ -566,84 +427,6 @@ const SONGS = [
       S4:{m:'r*6 G5*1 D5*1 E5*2 B4*1 D5*1 C5*2 r*20 G5*1 D5*1 E5*2 B4*1 D5*1 C5*2 A5*1 E5*1 F#5*2 C#5*1 E5*1 D5*2 C#5*1 B4*1 A#4*3 B4*1 B4*6 B5*1 F#5*1 G#5*2 F#5*1 E5*1 A5*2 E5*1 G5*1 F#5*2 E5*1 D5*1 G5*2 D5*1 F5*1 E5*2 A5*1 E5*1 F#5*2 C#5*1 E5*1 D#5*2 B4*4 E5*1 B4*1 C5*2 D5*1 r*29', c:'D,G E,D Am Am,D G,E A,Bb Em,F# Em,B E,A Bm,G Am,F#m B,E Am,Em B,Em B,Em Em'}
     },
     form:'S1 S2 S3 | S4', coda:{chord:'Em', beats:[0]} },
-  { id:'first-noel', cat:'クリスマス', title:'牧人ひつじを', composer:'イギリスのキャロル', feel:'のびやかな3拍子',
-    leads:['tp', 'fl', 'gl'], bpb:3, spb:2, tempo:104, gim:'sway',
-    sec:{
-      I:{m:'r*4 F#4*1 E4', c:'N'},
-      L:{m:'D4*3 E4*1 F#4 G4 | A4*4 B4*1 C#5 | D5*2 C#5 B4 | A4*4 B4*1 C#5 | ' + NOEL_T + 'F#4*4 F#4*1 E4', c:'D D G D G A7 D D'},
-      R:{m:'D4*3 E4*1 F#4 G4 | A4*4 D5*1 C#5 | B4*4 B4*2 | A4*6 | ' + NOEL_T + 'F#4*6', c:'D D G D G A7 D D'}
-    },
-    form:'I L L R | R', coda:{chord:'D', beats:[0]} },
-  { id:'adeste-fideles', cat:'クリスマス', title:'神の御子は今宵しも', composer:'賛美歌', feel:'堂々と',
-    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:116, gim:'sway',
-    sec:{
-      I:{m:'r*6 G4*2', c:'N'},
-      A:{m:'G4*4 D4*2 G4 | A4*4 D4 | B4*2 A4 B4 C5 | B4*4 A4*2 G4 | G4*4 F#4*2 E4 | F#4 G4 A4 B4 | F#4*4 E4*3 D4*1 | D4*8', c:'G D G G,D Em D,G D,A7 D'},
-      B:{m:'D5*4 C5*2 B4 | C5*4 B4 | A4*2 B4 G4 A4 | F#4*3 E4*1 D4*2 G4', c:'G C,G D D'},
-      R:{m:'G4*2 F#4 G4 A4 | G4*4 D4*2 B4 | B4 A4 B4 C5 | B4*4 A4*2 B4 | C5 B4 A4 G4 | F#4*4 G4*2 C5 | B4*4 A4*3 G4*1 | G4*8', c:'G G G G,D Am D,C G,D7 G'}
-    },
-    form:'I A B R | R', coda:{chord:'G', beats:[0]} },
-  { id:'angels-we-have-heard', cat:'クリスマス', title:'荒野の果てに（グローリア）', composer:'フランスのキャロル', feel:'流れるグローリア',
-    leads:['tp', 'fl', 'gl'], bpb:4, spb:2, tempo:132, gim:'sway',
-    sec:{
-      V:{m:'A4*2 A4 A4 C5 | C5*3 Bb4*1 A4*4 | A4*2 G4 A4 C5 | A4*3 G4*1 F4*4', c:'F C7,F F C7,F'},
-      G1:{m:ANG_G, c:'F Bb F C7 F F,C7'},
-      G2:{m:ANG_G + ' | F4*8', c:'F Bb F C7 F F,C7 F'}
-    },
-    form:'V V G1 G2 | G1 G2', coda:{chord:'F', beats:[0]} },
-  { id:'hark-the-herald', cat:'クリスマス', title:'天には栄え', composer:'メンデルスゾーン', feel:'力強い',
-    leads:['tp', 'cl', 'gl'], bpb:4, spb:2, tempo:116, gim:'sway',
-    sec:{
-      Bt:{m:'E5*3 E5*1 E5*2 D5*2 C5*2 B4*2 C5*4 A4*2 B4*1 C5*1 D5*3 G4*1 G4*2 A4*2 G4*4', c:'C Am D7,G D7,G'},
-      A:{m:'D4*2 G4 G4*3 F#4*1 | G4*2 B4 B4 A4 | D5 D5 D5*3 C5*1 | B4*2 A4 B4*4 | D4*2 G4 G4*3 F#4*1 | G4*2 B4 B4 A4 | D5 A4 A4*3 F#4*1 | F#4*2 E4 D4*4', c:'G G,D G,D D,G G G,D D A7,D'},
-      B:{m:'D5*2 D5 D5 G4 | C5 B4 B4 A4 | D5 D5 D5 G4 | C5 B4 B4 A4 | E5 E5 E5 D5 | C5 B4 C5*4 | A4*2 B4*1 C5 D5*3 G4*1 | G4*2 A4 B4*4 | E5*3 E5*1 E5*2 D5 | C5 B4 C5*4 | A4*2 B4*1 C5 D5*3 G4*1 | G4*2 A4 G4*4', c:'G C,D G C,D C Am D7,G D7,G C Am D7,G D7,G'}
-    },
-    form:'A | B Bt', coda:{chord:'G', beats:[0]} },
-  { id:'moldau', cat:'クラシック', title:'モルダウ', composer:'スメタナ', feel:'流れる6拍子',
-    leads:['fl', 'cl', 'tp'], bpb:2, spb:6, stab:4, tempo:58, gim:'wide',
-    sec:{
-      I:{m:'r*10 B4*2', c:'N'},
-      A:{m:MOLD + 'E5*10 B4*2', c:'Em Em Am Em Am Em B7 Em'},
-      A2:{m:MOLD + 'E5*12', c:'Em Em Am Em Am Em B7 Em'},
-      T:{m:'A5*4 A5*2 A5*4 A5*2 | G5*4 A5*2 G5*4 G5*2 | F#5*6 F#5*4 F#5*2 | E5*12', c:'Am Em B7 Em'}
-    },
-    form:'I A2 T', coda:{chord:'Em', beats:[0]} },
-  { id:'amazing-grace', cat:'世界の歌', title:'アメイジング・グレイス', composer:'賛美歌（作曲者不詳）', feel:'ゆったり3拍子・長押し多め',
-    leads:['fl', 'cl', 'vn', 'tp'], bpb:3, spb:2, tempo:88, soft:true, gim:'wide',
-    sec:{
-      I:{m:'r*4 D4*2', c:'N'},
-      A:{m:AMAZ + 'G4*4 D4*2', c:'G G C G G D D D G G C G G D7 G G'},
-      F:{m:'G4*4 B4*1 G4 | B4*4 A4*2 | G4*6 | G4*6', c:'G D7 G G'}
-    },
-    form:'I A | F', coda:{chord:'G', beats:[0]} },
-  { id:'my-bonnie', cat:'世界の歌', title:'マイ・ボニー', composer:'スコットランド民謡', feel:'ゆれる3拍子・長押し多め',
-    leads:['tp', 'cl', 'fl'], bpb:3, spb:2, tempo:152, gim:'wide',
-    sec:{
-      I:{m:'r*4 G4*2', c:'N'},
-      V:{m:'E5*3 D5*1 C5*2 | D5 C5 A4 | G4 E4*4 | r*4 G4*2 | E5*3 D5*1 C5*2 | C5 B4 C5 | D5*6 | r*4 G4*2 | E5*3 D5*1 C5*2 | D5 C5 A4 | G4 E4*4 | r*4 G4*2 | A4 D5 C5 | B4 A4 B4 | C5*6 | C5*6', c:'C F C C C C G7 G7 C F C C F G7 C C'},
-      C:{m:'G4*6 | C5*6 | A4*6 | D5*4 C5*2 | B4 B4 B4 | B4 A4 B4 | C5 D5 E5 | D5*6 | G4*6 | C5*6 | A4*6 | D5*4 C5*2 | B4 B4 B4 | B4 A4 B4 | C5*6 | C5*6', c:'C F F G7 G7 G7 C G7 C F F G7 G7 G7 C C'}
-    },
-    form:'I V C | C', coda:{chord:'C', beats:[0]} },
-  { id:'kojo-no-tsuki', cat:'世界の歌', title:'荒城の月', composer:'滝廉太郎', feel:'しっとり短調',
-    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:92, soft:true, gim:'wide',
-    sec:{
-      A:{m:'E4*2 E4 A4 B4 | C5 B4 A4*4 | F4*2 F4 E4 D4 | E4*8', c:'Am Am Dm E'},
-      B:{m:KOJO2, c:'Am Am Dm,E Am'},
-      C:{m:'C5*2 C5 B4 A4 | F4 F4 E4*4 | D4*2 E4 F4*3 F4*1 | E4*8', c:'Am Dm Dm E'}
-    },
-    form:'A B C B | C B', coda:{chord:'Am', beats:[0]} },
-  { id:'medley-kids-2', cat:'こどもの歌', title:'こどもの歌メドレー2（やさしい）', composer:'ドイツ・フランス民謡、ブラームス', feel:'ちょうちょう → 月の光に → ブラームスの子守歌',
-    leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:126, gim:'sway', medley:['chouchou', 'au-clair-de-la-lune', 'brahms-lullaby'],
-    sec:{
-      ChA:{m:'G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 D4 E4 F4 | G4 G4 G4*4 | G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 E4 G4 G4 | E4*8 | D4*2 D4 D4 D4 | D4 E4 F4*4 | E4*2 E4 E4 E4 | E4 F4 G4*4 | G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 E4 G4 G4 | C4*8', c:'C G7 C C C G7 C C G7 G7 C C C G7 C C'},
-      AuG:{soft:true, m:'r*8', c:'G7'},
-      AuA:{soft:true, m:'C4*2 C4 C4 D4 | E4*4 D4 | C4*2 E4 D4 D4 | C4*8', c:'C C,G7 C,G7 C'},
-      AuB:{soft:true, m:'D4*2 D4 D4 D4 | A3*4 A3 | D4*2 C4 B3 A3 | G3*8', c:'G D7 G,D7 G'},
-      BrI:{bpb:3, soft:true, m:'r*4 E4*1 E4', c:'G7'},
-      BrA2:{bpb:3, soft:true, m:LULL + 'C4*6', c:'C C C G7 G7 G7 G7 C F C F C F C G7 C'}
-    },
-    form:'ChA AuG AuA AuA AuB AuA BrI BrA2',
-    tempi:[126,120,120,120,120,120,84,84], coda:{chord:'C', beats:[0]} },
   { id:'stars-and-stripes', cat:'マーチ・吹奏楽', title:'星条旗よ永遠なれ', composer:'スーザ', feel:'行進曲の王様',
     leads:['tp', 'fl', 'cl'], bpb:2, spb:4, tempo:120, gim:'snake',
     sec:{
@@ -831,16 +614,6 @@ const SONGS = [
       S12:{m:'G#4*2 D#5*2 G#5*2 r*2', c:'Ab'}
     },
     form:'S1 S3 S4 S6 S7 | S8 S10 S12', coda:{chord:'Ab', beats:[0]} },
-  { id:'wooden-soldiers', cat:'ロシア', title:'木の兵隊の行進', composer:'チャイコフスキー', feel:'かわいい行進',
-    leads:['pf', 'fl', 'gl', 'cl'], bpb:2, spb:4, tempo:126, gim:'sway',
-    sec:{
-      S1:{m:'D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 E5*2 r*2 F#5*2 r*2 F#5*2 r*2 G5*2 r*1 F#5*1 E5*2 r*1 D5*1 E5*2 r*6', c:'D G,Em7 D G,Em7 D,A D D,C#m7 A'},
-      S2:{m:'D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 E5*2 r*2 F#5*2 r*2 F#5*2 r*2 E5*2 r*1 D5*1 C#5*2 r*1 B4*1 A4*2 r*6', c:'D G,Em7 D G,Em7 D,A D Em7,A A'},
-      S3:{m:'A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 B4*2 r*2 C#5*2 r*2 C#5*2 r*2 D5*2 r*1 C#5*1 B4*2 r*1 A4*1 G#4*2 r*6', c:'A Dm A Dm A,E7 C#,F#m Bm7,Bm E7,A'},
-      S4:{m:'A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 B4*2 r*2 C#5*2 r*2 C#5*2 r*2 D5*2 r*1 C#5*1 B4*2 r*1 C#5*1 A4*2 r*6', c:'A Dm A Dm A,E7 C#,F#m Bm7,C#m7 A,Bm'},
-      S5:{m:'D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 E5*2 r*2 F#5*2 r*2 F#5*2 r*2 E5*2 r*1 D#5*1 E5*2 r*1 F#5*1 D5*2 r*6', c:'D G,Em7 D G,Em7 D,A D,Bm7 Em7,F#m7 D'}
-    },
-    form:'S1 S2 S3 S4 S1 S5 | S1 S5', coda:{chord:'D', beats:[0]} },
   { id:'neapolitan-dance', cat:'ロシア', title:'ナポリの踊り（白鳥の湖）', composer:'チャイコフスキー', feel:'トランペットの独奏',
     leads:['pf', 'tp', 'fl', 'cl'], bpb:2, spb:4, tempo:84, gim:'snake',
     sec:{
@@ -1145,49 +918,373 @@ const SONGS = [
       S2:{m:'C5*24 C4*24 C5*18 D5*6 C5*18 D5*6 C5*18 A#4*6 G#4*6 A#4*6 G4*12 C5*6 D5*6 D#5*6 D5*6 D#5*18 D5*6 C5*12 A#4*12 A#4*6 G#4*6 G4*12 C5*18 D5*6 C5*18 D5*6 C5*18 A#4*6 G#4*6 A#4*6 G4*12 C5*12 G#4*12 G#4*12 G4*12 F4*6 D#4*6 D4*12 C4*9 C4*3 r*6 D4*6 r*6 G4*6 G#4*12 G#4*6 F4*6 G4*6 G#4*6 A#4*18 G#4*6 D4*24 G4*6 G#4*6 A#4*12 D4*24 A#4*6 B4*6 C5*12 C5*6 G#4*6 A#4*6 C5*6 D5*18 C5*6 B4*6 C5*6 D5*6 D#5*6 F5*18 D#5*6 D5*12 D#5*6 F5*6 G5*24 G5*12 F5*6 G5*6 G#5*6 F5*6 G5*6 G#5*6 A#5*6 G#5*6 A#5*12 C6*24 D6*18 C6*6 A#5*6 A#5*6 G#5*6 A#5*6 C6*18 A#5*6 G#5*18 G5*6 F5*6 G5*6 G#5*6 A#5*6 G5*18 F#5*6 F#5*6 F5*6 F#5*6 G#5*6 F5*6 F5*18 G5*18 F5*6 F5*6 E5*6 D#5*12 D#5*6 D5*6 C#5*6 B4*6 C5*18 A#4*6 B4*18 C5*6 C5*24', c:'Cm,Fm7 Fm7 Cm,Dm7 Dm7 Cm,Fm C# Ab,Gm7 Cm Cm,Gm7 Cm7,G7 Cm,G7 Cm,Dm7 Fm,Cm7 Cm7,Gm7 Cm7,Abdim Ab,C7 Fm7,Ab Cm,G7 Cm,Fm Fm7,Bb7 Bb7,Fm Dm7,E7 Fm,C7 Ddim,G7 Cm7,Ab7 Fm,Cm7 Dm7 Cm7,Eb7 Fm,Fm7 G7,Fm7 G7,Cm Ebaug,Baug Fm7,Edim Bb7,Bbdim Cm7,Cm Bb7,Fm C7,Cm7 Cm,Cm7 Ddim,Bb7 Fm7,Bbm7 G7,Gm7 Fm7,Ddim C#7,Bb7 G7,Cm7 Cm7,Cm Cm,C# Cm,Fm B,Fm Cm'}
     },
     form:'S1 | S2', tempi:[[66, 84], 120], coda:{chord:'Cm', beats:[0]} },
-  { id:'medley-russia-1', cat:'ロシア', title:'ロシア民謡メドレー1（しっとり）', composer:'ロシア民謡', feel:'ヴォルガの舟歌 → 黒い瞳 → ステンカ・ラージン → 白樺',
-    leads:['cl', 'vn', 'fl', 'tp'], bpb:4, spb:2, tempo:66, soft:true, gim:'wide', medley:['volga-boatmen', 'dark-eyes', 'stenka-razin', 'birch-tree'],
+  { id:'ode-to-joy', cat:'ショート', title:'歓喜の歌', composer:'ベートーヴェン（交響曲第9番）', feel:'クラシック｜堂々と',
+    leads:['tp', 'fl', 'cl'], bpb:4, spb:2, tempo:[[0,120],[1,138]], lift:true, gim:'sway',
     sec:{
-      P0_0:{bpb:4, spb:2, m:'A#4*1 G4*1 C5*2 G4*4 A#4*1 G4*1 C5*2 G4*4 A#4*2 D#5*2 D5*1 D#5*1 D5*1 r*1 A#4*1 G4*1 C5*1 C5*1 G4*4 A#4*3 A#4*1 A#4*1 G#4*1 G4*1 F4*1 D#4*2 A#4*2 G4*4 A#4*3 A#4*1 A#4*1 G#4*1 G4*1 F4*1 D#4*2 A#4*2 G4*4 C5*2 C5*1 C5*1 G4*2 G4*2 D#5*2 D5*1 C5*1 A#4*2 G4*2 C5*2 D#5*2 D5*1 D#5*1 D5*1 r*1 A#4*1 G4*1 C5*1 C5*1 G4*4', c:'Cm7,Gm Cm7,Gm Eb,Dm7 Cm7,Gm Eb,Gm7 Eb,Gm Eb,Gm7 Eb,Gm Cm,Gm Cm,Gm Cm,Dm7 Cm7,Gm'},
-      L1:{bpb:3, spb:2, m:'r*6', c:'D7'},
-      P1_0:{bpb:3, spb:2, m:'C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 D5*2 G5*2 G5*3 F#5*1 G5*2 r*2 A5*2 A#5*2 A5*3 G5*1 G5*2 r*2 A#5*2 C6*2 A#5*3 A5*1 A5*2 r*2 A5*2 A#5*2 A5*3 G5*1 G5*2 G5*2 r*2 C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 A4*2 D5*2 C5*3 B4*1 A#4*4 C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 D5*2 G5*2 G5*3 F#5*1 G5*2 r*2 A5*2 A#5*2 A5*3 G5*1 G5*2 r*2 A#5*2 C6*2 A#5*3 A5*1 A5*2 r*2 A5*2 A#5*2 A5*3 G5*1 G5*2 G5*2 r*2 C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 A5*2 A#5*1 A#5*1 A5*3 G5*1 G5*4 r*2', c:'F#m,Eb D F#m,Eb D Gm Gm A Gm Gm A A Gm F#m,Gm Eb,D A,D Cm,Gm Bbm,Gm Eb,D F#m,Gm Eb,D D,Gm Gm A,Gm A,Gm Gm,Cm Gm,A A,Gm A,Gm Gm,F#m D,Eb D,A Gm,D Gm'},
-      L2:{bpb:3, spb:4, m:'r*12', c:'G7'},
+      A:{m:'F#4*2 F#4 G4 A4 | A4 G4 F#4 E4 | D4 D4 E4 F#4 | F#4*3 E4*1 E4*4', c:'D A D D,A'},
+      A2:{m:'F#4*2 F#4 G4 A4 | A4 G4 F#4 E4 | D4 D4 E4 F#4 | E4*3 D4*1 D4*4', c:'D A D A,D'},
+      B:{m:'E4*2 E4 F#4 D4 | E4 F#4*1 G4 F#4*2 D4 | E4 F#4*1 G4 F#4*2 E4 | D4 E4 A3 F#4', c:'A,D A,D A,D E7,A'}
+    },
+    form:'A A2 B A2 | B A2', coda:{chord:'D', beats:[0,2]} },
+  { id:'blue-danube', cat:'ショート', title:'美しく青きドナウ', composer:'ヨハン・シュトラウス2世', feel:'クラシック｜ワルツ',
+    leads:['fl', 'cl', 'tp'], bpb:3, spb:2, tempo:176, gim:'wide',
+    sec:{
+      AB:{m:'r*4 D4*2 D4*2 F#4*2 A4*2 D5*2 r*2 D6*2 D6*2 r*2 A5*2 A5*2 r*2 D4*2 D4*2 F#4*2 A4*2 D5*2 r*2 D6*2 D6*2 r*2 B5*2 B5*2 r*2 E4*2 E4*2 G4*2 B4*2 B4*6 B4*2 G#4*2 A4*2 F#5*6 F#5*2 D5*2 F#4*2 F#4*4 E4*2 B4*4 A4*2 D4*6', c:'D D D D D D D G Em Em Em A7 D D A7 A7 D'},
+      A:{m:'r*4 D4*2 | D4 F#4 A4 | A4 r A5 | A5 r F#5 | F#5 r D4 | D4 F#4 A4 | A4 r A5 | A5 r G5 | G5 r C#4 | C#4 E4 B4 | B4 r B5 | B5 r G5 | G5 r C#4 | C#4 E4 B4 | B4 r B5 | B5 r F#5 | F#5 r D4 | D4 F#4 A4 | D5 r D6 | D6 r A5 | A5 r D4 | D4 F#4 A4 | D5 r D6 | D6 r B5 | B5 r E4 | E4 G4 B4 | B4*6 | B4*2 G#4*2 A4*2 | F#5*6 | F#5*2 D5*2 F#4*2 | F#4*4 E4*2 | B4*4 A4*2 | D4*6',
+         c:'N D D D D D D A7 A7 A7 A7 A7 A7 A7 A7 A7 D D D D D D D G Em Em Em A7 D D A7 A7 D'}
+    },
+    form:'A | AB', coda:{chord:'D', beats:[0,3]} },
+  { id:'jingle-bells', cat:'ショート', title:'ジングルベル', composer:'ピアポント', feel:'クリスマス｜明るく速い',
+    leads:['tp', 'gl', 'cl'], bpb:4, spb:2, tempo:196, gim:'sway',
+    sec:{
+      V:{m:'D4*2 B4 A4 G4 | D4*6 D4*1 D4 | D4*2 B4 A4 G4 | E4*8 | E4*2 C5 B4 A4 | F#4*8 | D5*2 D5 C5 A4 | B4*8 | D4*2 B4 A4 G4 | D4*8 | D4*2 B4 A4 G4 | E4*6 E4*2 | E4 C5 B4 A4 | D5 D5 D5 D5 | E5 D5 C5 A4 | G4*4 D5*4', c:'G G G C Am D7 D7 G G G G C Am G D7 G'},
+      C1:{m:JB_C + 'B4*2 A4 A4 B4 | A4*4 D5*4', c:'G G G G C G A7 D7'},
+      C2:{m:JB_C + 'D5*2 D5 C5 A4 | G4*8', c:'G G G G C G D7 G'}
+    },
+    form:'V C1 C2 | C1 C2', coda:{chord:'G', beats:[0,1,2]} },
+  { id:'minuet-g', cat:'ショート', title:'メヌエット ト長調', composer:'ペツォールト（伝バッハ）', feel:'クラシック｜上品な3拍子',
+    leads:['pf', 'fl', 'cl', 'gl'], bpb:3, spb:2, tempo:126, gim:'sway',
+    sec:{
+      S1:{m:'D5*2 G4*1 A4*1 B4*1 C5*1 D5*2 G4*2 G4*2 E5*2 C5*1 D5*1 E5*1 F#5*1 G5*2 G4*2 G4*2 C5*2 D5*1 C5*1 B4*1 A4*1 B4*2 C5*1 B4*1 A4*1 G4*1 F#4*2 G4*1 A4*1 B4*1 G4*1 B4*1 r*5 D5*2 G4*1 A4*1 B4*1 C5*1 D5*2 G4*2 G4*2 E5*2 C5*1 D5*1 E5*1 F#5*1 G5*2 G4*2 G4*2 C5*2 D5*1 C5*1 B4*1 A4*1 B4*2 C5*1 B4*1 A4*1 G4*1 A4*2 B4*1 A4*1 G4*1 F#4*1 G4*6', c:'G G C G Am G Bm,G D,Am G,Am G C G Am,F#m G Am,D G'},
+      S2:{m:'B5*2 G5*1 A5*1 B5*1 G5*1 A5*2 D5*1 E5*1 F#5*1 D5*1 G5*2 E5*1 F#5*1 G5*1 D5*1 C#5*2 B4*1 C#5*1 A4*2 A4*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 G5*2 F#5*2 E5*2 F#5*2 A4*2 C#5*2 D5*6 D5*2 G4*1 F#4*1 G4*2 E5*2 G4*1 F#4*1 G4*2 D5*2 C5*2 B4*2 A4*1 G4*1 F#4*1 G4*1 A4*2 D4*1 E4*1 F#4*1 G4*1 A4*1 B4*1 C5*2 B4*2 A4*2 B4*1 D5*1 G4*2 F#4*2 G4*6', c:'G D,Bm Em A A,D G,C#m D,F#m D G C G D D C,F#m G,Bm G'}
+    },
+    form:'S1 | S2', coda:{chord:'G', beats:[0]} },
+  { id:'oh-susanna', cat:'ショート', title:'おおスザンナ', composer:'フォスター', feel:'アメリカ民謡｜陽気',
+    leads:['cl', 'fl', 'tp'], bpb:4, spb:2, tempo:172, lift:true, gim:'snake',
+    sec:{
+      I:{m:'r*6 C4*1 D4', c:'N'},
+      V1:{m:SUS_V + 'C4*6 C4*1 D4', c:'C C C G7 C C C,G7 C'},
+      V2:{m:SUS_V + 'C4*8', c:'C C C G7 C C C,G7 C'},
+      CP:{m:SUS_C + 'C4*6 C4*1 D4', c:'F F C G7 C C C,G7 C'},
+      C:{m:SUS_C + 'C4*8', c:'F F C G7 C C C,G7 C'}
+    },
+    form:'I V1 V2 CP | C', coda:{chord:'C', beats:[0,1,2]} },
+  { id:'auld-lang-syne', cat:'ショート', title:'蛍の光', composer:'スコットランド民謡', feel:'スコットランド民謡｜ゆったり',
+    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:104, gim:'wide',
+    sec:{
+      I:{m:'r*6 C4*2', c:'N'},
+      V:{m:'F4*3 F4*1 F4*2 A4 | G4*3 F4*1 G4*2 A4 | F4*3 F4*1 A4*2 C5 | D5*6 D5*2 | C5*3 A4*1 A4*2 F4 | G4*3 F4*1 G4*2 A4 | F4*3 D4*1 D4*2 C4 | F4*6 D5*2', c:'F C7 F Bb F C7 Dm,C7 F'},
+      CP:{m:AULD_C + 'F4*6 C4*2', c:'F C7 F Bb F C7 Dm,C7 F'},
+      C:{m:AULD_C + 'F4*8', c:'F C7 F Bb F C7 Dm,C7 F'}
+    },
+    form:'I V CP | C', coda:{chord:'F', beats:[0]} },
+  { id:'greensleeves', cat:'ショート', title:'グリーンスリーブス', composer:'イングランド民謡', feel:'イングランド民謡｜ゆれる6拍子',
+    leads:['fl', 'cl', 'gl'], bpb:2, spb:6, stab:4, tempo:60, soft:true, gim:'wide',
+    sec:{
+      I:{m:'r*10 A4*2', c:'N'},
+      A:{m:GRN_A + 'A4*12', c:'Am G Am E Am G Am,E Am'},
+      BP:{m:GRN_B + 'A4*10 A4*2', c:'C G Am E C G Am,E Am'},
+      B:{m:GRN_B + 'A4*12', c:'C G Am E C G Am,E Am'}
+    },
+    form:'I A BP | B', coda:{chord:'Am', beats:[0]} },
+  { id:'we-wish-you', cat:'ショート', title:'おめでとうクリスマス', composer:'イギリスのキャロル', feel:'クリスマス｜速い3拍子',
+    leads:['tp', 'gl', 'cl'], bpb:3, spb:2, tempo:168, gim:'sway',
+    sec:{
+      I:{m:'r*4 D4*2', c:'N'},
+      A:{m:WISH_A + 'G4*4 D4*2', c:'G C A7 D G Em C,D7 G'},
+      A2:{m:WISH_A + 'G4*6', c:'G C A7 D G Em C,D7 G'},
+      B:{m:'G4*2 G4 G4 | F#4*4 F#4*2 | G4 F#4 E4 | D4*4 A4*2 | B4 A4 G4 | D5 D4 D4*1 D4 | E4*2 A4 F#4 | G4*4 D4*2', c:'G D Em D G D C,D7 G'}
+    },
+    form:'I A B A | B A2', coda:{chord:'G', beats:[0]} },
+  { id:'jesu-joy', cat:'ショート', title:'主よ、人の望みの喜びよ', composer:'J.S.バッハ', feel:'クラシック｜流れる3連符',
+    leads:['vn', 'fl', 'cl', 'gl'], bpb:3, spb:6, tempo:66, soft:true, gim:'sway',
+    sec:{
+      A:{m:'r*2 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | C5 D5 E5 D5 C5 B4 A4 B4 G4 | F#4 G4 A4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | E5 D5 C5 B4 A4 G4 D4 G4 F#4 | G4*18',
+         c:'G G C,G D G G C,D G'},
+      E:{m:'E5 D5 C5 B4 A4 G4 D4 G4 F#4 | G4*18', c:'C,D G'}
+    },
+    form:'A E', coda:{chord:'G', beats:[0]} },
+  { id:'first-noel', cat:'ショート', title:'牧人ひつじを', composer:'イギリスのキャロル', feel:'クリスマス｜のびやかな3拍子',
+    leads:['tp', 'fl', 'gl'], bpb:3, spb:2, tempo:104, gim:'sway',
+    sec:{
+      I:{m:'r*4 F#4*1 E4', c:'N'},
+      L:{m:'D4*3 E4*1 F#4 G4 | A4*4 B4*1 C#5 | D5*2 C#5 B4 | A4*4 B4*1 C#5 | ' + NOEL_T + 'F#4*4 F#4*1 E4', c:'D D G D G A7 D D'},
+      R:{m:'D4*3 E4*1 F#4 G4 | A4*4 D5*1 C#5 | B4*4 B4*2 | A4*6 | ' + NOEL_T + 'F#4*6', c:'D D G D G A7 D D'}
+    },
+    form:'I L L R | R', coda:{chord:'D', beats:[0]} },
+  { id:'adeste-fideles', cat:'ショート', title:'神の御子は今宵しも', composer:'賛美歌', feel:'クリスマス｜堂々と',
+    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:116, gim:'sway',
+    sec:{
+      I:{m:'r*6 G4*2', c:'N'},
+      A:{m:'G4*4 D4*2 G4 | A4*4 D4 | B4*2 A4 B4 C5 | B4*4 A4*2 G4 | G4*4 F#4*2 E4 | F#4 G4 A4 B4 | F#4*4 E4*3 D4*1 | D4*8', c:'G D G G,D Em D,G D,A7 D'},
+      B:{m:'D5*4 C5*2 B4 | C5*4 B4 | A4*2 B4 G4 A4 | F#4*3 E4*1 D4*2 G4', c:'G C,G D D'},
+      R:{m:'G4*2 F#4 G4 A4 | G4*4 D4*2 B4 | B4 A4 B4 C5 | B4*4 A4*2 B4 | C5 B4 A4 G4 | F#4*4 G4*2 C5 | B4*4 A4*3 G4*1 | G4*8', c:'G G G G,D Am D,C G,D7 G'}
+    },
+    form:'I A B R | R', coda:{chord:'G', beats:[0]} },
+  { id:'angels-we-have-heard', cat:'ショート', title:'荒野の果てに（グローリア）', composer:'フランスのキャロル', feel:'クリスマス｜流れるグローリア',
+    leads:['tp', 'fl', 'gl'], bpb:4, spb:2, tempo:132, gim:'sway',
+    sec:{
+      V:{m:'A4*2 A4 A4 C5 | C5*3 Bb4*1 A4*4 | A4*2 G4 A4 C5 | A4*3 G4*1 F4*4', c:'F C7,F F C7,F'},
+      G1:{m:ANG_G, c:'F Bb F C7 F F,C7'},
+      G2:{m:ANG_G + ' | F4*8', c:'F Bb F C7 F F,C7 F'}
+    },
+    form:'V V G1 G2 | G1 G2', coda:{chord:'F', beats:[0]} },
+  { id:'hark-the-herald', cat:'ショート', title:'天には栄え', composer:'メンデルスゾーン', feel:'クリスマス｜力強い',
+    leads:['tp', 'cl', 'gl'], bpb:4, spb:2, tempo:116, gim:'sway',
+    sec:{
+      Bt:{m:'E5*3 E5*1 E5*2 D5*2 C5*2 B4*2 C5*4 A4*2 B4*1 C5*1 D5*3 G4*1 G4*2 A4*2 G4*4', c:'C Am D7,G D7,G'},
+      A:{m:'D4*2 G4 G4*3 F#4*1 | G4*2 B4 B4 A4 | D5 D5 D5*3 C5*1 | B4*2 A4 B4*4 | D4*2 G4 G4*3 F#4*1 | G4*2 B4 B4 A4 | D5 A4 A4*3 F#4*1 | F#4*2 E4 D4*4', c:'G G,D G,D D,G G G,D D A7,D'},
+      B:{m:'D5*2 D5 D5 G4 | C5 B4 B4 A4 | D5 D5 D5 G4 | C5 B4 B4 A4 | E5 E5 E5 D5 | C5 B4 C5*4 | A4*2 B4*1 C5 D5*3 G4*1 | G4*2 A4 B4*4 | E5*3 E5*1 E5*2 D5 | C5 B4 C5*4 | A4*2 B4*1 C5 D5*3 G4*1 | G4*2 A4 G4*4', c:'G C,D G C,D C Am D7,G D7,G C Am D7,G D7,G'}
+    },
+    form:'A | B Bt', coda:{chord:'G', beats:[0]} },
+  { id:'moldau', cat:'ショート', title:'モルダウ', composer:'スメタナ', feel:'クラシック｜流れる6拍子',
+    leads:['fl', 'cl', 'tp'], bpb:2, spb:6, stab:4, tempo:58, gim:'wide',
+    sec:{
+      I:{m:'r*10 B4*2', c:'N'},
+      A:{m:MOLD + 'E5*10 B4*2', c:'Em Em Am Em Am Em B7 Em'},
+      A2:{m:MOLD + 'E5*12', c:'Em Em Am Em Am Em B7 Em'},
+      T:{m:'A5*4 A5*2 A5*4 A5*2 | G5*4 A5*2 G5*4 G5*2 | F#5*6 F#5*4 F#5*2 | E5*12', c:'Am Em B7 Em'}
+    },
+    form:'I A2 T', coda:{chord:'Em', beats:[0]} },
+  { id:'amazing-grace', cat:'ショート', title:'アメイジング・グレイス', composer:'賛美歌（作曲者不詳）', feel:'賛美歌｜ゆったり3拍子・長押し多め',
+    leads:['fl', 'cl', 'vn', 'tp'], bpb:3, spb:2, tempo:88, soft:true, gim:'wide',
+    sec:{
+      I:{m:'r*4 D4*2', c:'N'},
+      A:{m:AMAZ + 'G4*4 D4*2', c:'G G C G G D D D G G C G G D7 G G'},
+      F:{m:'G4*4 B4*1 G4 | B4*4 A4*2 | G4*6 | G4*6', c:'G D7 G G'}
+    },
+    form:'I A | F', coda:{chord:'G', beats:[0]} },
+  { id:'my-bonnie', cat:'ショート', title:'マイ・ボニー', composer:'スコットランド民謡', feel:'スコットランド民謡｜ゆれる3拍子・長押し多め',
+    leads:['tp', 'cl', 'fl'], bpb:3, spb:2, tempo:152, gim:'wide',
+    sec:{
+      I:{m:'r*4 G4*2', c:'N'},
+      V:{m:'E5*3 D5*1 C5*2 | D5 C5 A4 | G4 E4*4 | r*4 G4*2 | E5*3 D5*1 C5*2 | C5 B4 C5 | D5*6 | r*4 G4*2 | E5*3 D5*1 C5*2 | D5 C5 A4 | G4 E4*4 | r*4 G4*2 | A4 D5 C5 | B4 A4 B4 | C5*6 | C5*6', c:'C F C C C C G7 G7 C F C C F G7 C C'},
+      C:{m:'G4*6 | C5*6 | A4*6 | D5*4 C5*2 | B4 B4 B4 | B4 A4 B4 | C5 D5 E5 | D5*6 | G4*6 | C5*6 | A4*6 | D5*4 C5*2 | B4 B4 B4 | B4 A4 B4 | C5*6 | C5*6', c:'C F F G7 G7 G7 C G7 C F F G7 G7 G7 C C'}
+    },
+    form:'I V C | C', coda:{chord:'C', beats:[0]} },
+  { id:'kojo-no-tsuki', cat:'ショート', title:'荒城の月', composer:'滝廉太郎', feel:'日本の歌｜しっとり短調',
+    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:92, soft:true, gim:'wide',
+    sec:{
+      A:{m:'E4*2 E4 A4 B4 | C5 B4 A4*4 | F4*2 F4 E4 D4 | E4*8', c:'Am Am Dm E'},
+      B:{m:KOJO2, c:'Am Am Dm,E Am'},
+      C:{m:'C5*2 C5 B4 A4 | F4 F4 E4*4 | D4*2 E4 F4*3 F4*1 | E4*8', c:'Am Dm Dm E'}
+    },
+    form:'A B C B | C B', coda:{chord:'Am', beats:[0]} },
+  { id:'wooden-soldiers', cat:'ショート', title:'木の兵隊の行進', composer:'チャイコフスキー', feel:'クラシック｜かわいい行進',
+    leads:['pf', 'fl', 'gl', 'cl'], bpb:2, spb:4, tempo:126, gim:'sway',
+    sec:{
+      S1:{m:'D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 E5*2 r*2 F#5*2 r*2 F#5*2 r*2 G5*2 r*1 F#5*1 E5*2 r*1 D5*1 E5*2 r*6', c:'D G,Em7 D G,Em7 D,A D D,C#m7 A'},
+      S2:{m:'D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 E5*2 r*2 F#5*2 r*2 F#5*2 r*2 E5*2 r*1 D5*1 C#5*2 r*1 B4*1 A4*2 r*6', c:'D G,Em7 D G,Em7 D,A D Em7,A A'},
+      S3:{m:'A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 B4*2 r*2 C#5*2 r*2 C#5*2 r*2 D5*2 r*1 C#5*1 B4*2 r*1 A4*1 G#4*2 r*6', c:'A Dm A Dm A,E7 C#,F#m Bm7,Bm E7,A'},
+      S4:{m:'A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 A4*2 r*2 A#4*3 A4*1 A#4*2 r*1 G#4*1 A4*2 r*2 B4*2 r*2 C#5*2 r*2 C#5*2 r*2 D5*2 r*1 C#5*1 B4*2 r*1 C#5*1 A4*2 r*6', c:'A Dm A Dm A,E7 C#,F#m Bm7,C#m7 A,Bm'},
+      S5:{m:'D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 D5*2 r*2 B4*3 A#4*1 B4*2 r*1 C#5*1 D5*2 r*2 E5*2 r*2 F#5*2 r*2 F#5*2 r*2 E5*2 r*1 D#5*1 E5*2 r*1 F#5*1 D5*2 r*6', c:'D G,Em7 D G,Em7 D,A D,Bm7 Em7,F#m7 D'}
+    },
+    form:'S1 S2 S3 S4 S1 S5 | S1 S5', coda:{chord:'D', beats:[0]} },
+  { id:'twinkle', cat:'ショート', title:'きらきら星', composer:'フランス民謡', feel:'こどもの歌｜やさしい',
+    leads:['gl', 'fl', 'cl'], bpb:4, spb:2, tempo:126, gim:'sway',
+    sec:{
+      TwA:{m:'C4*2 C4 G4 G4 | A4 A4 G4*4 | F4*2 F4 E4 E4 | D4 D4 C4*4', c:'C F,C F,C G7,C'},
+      TwB:{m:'G4*2 G4 F4 F4 | E4 E4 D4*4 | G4*2 G4 F4 F4 | E4 E4 D4*4', c:'C,F C,G7 C,F C,G7'}
+    },
+    form:'TwA TwB | TwA', coda:{chord:'C', beats:[0]} },
+  { id:'london-bridge', cat:'ショート', title:'ロンドン橋', composer:'イギリス民謡', feel:'こどもの歌｜かんたん',
+    leads:['cl', 'fl', 'gl'], bpb:4, spb:2, tempo:132, gim:'sway',
+    sec:{
+      LbA:{m:'G4*3 A4*1 G4*2 F4 | E4 F4 G4*4 | D4*2 E4 F4*4 | E4*2 F4 G4*4 | G4*3 A4*1 G4*2 F4 | E4 F4 G4*4 | D4*4 G4 | E4*2 C4*6', c:'C C G7 C C C G7 C'}
+    },
+    form:'LbA', coda:{chord:'C', beats:[0]} },
+  { id:'frere-jacques', cat:'ショート', title:'フレール・ジャック（グーチョキパー）', composer:'フランス民謡', feel:'こどもの歌｜かんたん',
+    leads:['gl', 'fl', 'cl'], bpb:4, spb:2, tempo:132, gim:'sway',
+    sec:{
+      FjA:{m:'C4*2 D4 E4 C4 | C4 D4 E4 C4 | E4 F4 G4*4 | E4*2 F4 G4*4 | G4*1 A4 G4 F4 E4*2 C4 | G4*1 A4 G4 F4 E4*2 C4 | C4 G3 C4*4 | C4*2 G3 C4*4', c:'C C C C C C C,G7 C,G7'}
+    },
+    form:'FjA', coda:{chord:'C', beats:[0]} },
+  { id:'kogitsune', cat:'ショート', title:'こぎつね', composer:'ドイツ民謡', feel:'こどもの歌｜かんたん',
+    leads:['cl', 'fl', 'gl'], bpb:4, spb:2, tempo:132, gim:'snake',
+    sec:{
+      KoA:{m:'C4*2 D4 E4 F4 | G4*4 G4 | A4*2 F4 C5 A4 | G4*8 | A4*2 F4 C5 A4 | G4*8 | G4*2 F4 F4 F4 | F4 E4 E4 E4 | E4 D4 E4 D4 | C4 E4 G4*4 | G4*2 F4 F4 F4 | F4 E4 E4 E4 | E4 D4 E4 D4 | C4*8', c:'C C F C F C G7 C G7 C G7 C G7 C'}
+    },
+    form:'KoA', coda:{chord:'C', beats:[0]} },
+  { id:'chouchou', cat:'ショート', title:'ちょうちょう', composer:'ドイツ民謡', feel:'こどもの歌｜かんたん',
+    leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:126, gim:'sway',
+    sec:{
+      ChA:{m:'G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 D4 E4 F4 | G4 G4 G4*4 | G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 E4 G4 G4 | E4*8 | D4*2 D4 D4 D4 | D4 E4 F4*4 | E4*2 E4 E4 E4 | E4 F4 G4*4 | G4*2 E4 E4*4 | F4*2 D4 D4*4 | C4*2 E4 G4 G4 | C4*8', c:'C G7 C C C G7 C C G7 G7 C C C G7 C C'}
+    },
+    form:'ChA', coda:{chord:'C', beats:[0]} },
+  { id:'au-clair-de-la-lune', cat:'ショート', title:'月の光に', composer:'フランス民謡', feel:'こどもの歌｜やさしい',
+    leads:['fl', 'cl', 'gl'], bpb:4, spb:2, soft:true, tempo:120, gim:'sway',
+    sec:{
+      AuA:{soft:true, m:'C4*2 C4 C4 D4 | E4*4 D4 | C4*2 E4 D4 D4 | C4*8', c:'C C,G7 C,G7 C'},
+      AuB:{soft:true, m:'D4*2 D4 D4 D4 | A3*4 A3 | D4*2 C4 B3 A3 | G3*8', c:'G D7 G,D7 G'}
+    },
+    form:'AuA AuA | AuB AuA', coda:{chord:'C', beats:[0]} },
+  { id:'brahms-lullaby', cat:'ショート', title:'ブラームスの子守歌', composer:'ブラームス', feel:'こどもの歌｜ゆったり3拍子',
+    leads:['fl', 'cl', 'gl', 'pf'], bpb:3, spb:2, soft:true, tempo:84, gim:'wide',
+    sec:{
+      BrI:{bpb:3, soft:true, m:'r*4 E4*1 E4', c:'G7'},
+      BrA2:{bpb:3, soft:true, m:LULL + 'C4*6', c:'C C C G7 G7 G7 G7 C F C F C F C G7 C'}
+    },
+    form:'BrI | BrA2', coda:{chord:'C', beats:[0]} },
+  { id:'deck-the-halls', cat:'ショート', title:'ひいらぎかざろう', composer:'ウェールズ民謡', feel:'クリスマス｜はずむ',
+    leads:['tp', 'fl', 'gl'], bpb:4, spb:2, tempo:152, gim:'snake',
+    sec:{
+      DkA:{m:'G4*3 F4*1 E4*2 D4 | C4 D4 E4 C4 | D4*1 E4 F4 D4 E4*3 D4*1 | C4*2 B3 C4*4', c:'C C G7,C G7,C'},
+      DkB:{m:'D4*3 E4*1 F4*2 D4 | E4*3 F4*1 G4*2 D4 | E4*1 F#4 G4*2 A4*1 B4 C5*2 | B4 A4 G4*4', c:'G7 C C,Am D7,G'},
+      DkL:{m:'G4*3 F4*1 E4*2 D4 | C4 D4 E4 C4 | A4*1 A4 A4 A4 G4*3 F4*1 | E4*2 D4 C4*4', c:'C C F,C G7,C'}
+    },
+    form:'DkA DkA | DkB DkL', coda:{chord:'C', beats:[0]} },
+  { id:'god-rest-ye', cat:'ショート', title:'ゴッド・レスト・イェ・メリー・ジェントルメン', composer:'イギリスのキャロル', feel:'クリスマス｜短調で力強い',
+    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:168, gim:'swell',
+    sec:{
+      GrI:{m:'r*6 E4*2', c:'B7'},
+      GrA2:{m:GODR + 'E4*8', c:'Em Em,D Em Em Em Em,D Em Em Am G,Em Em D G D Em D G Em,B7 Em'}
+    },
+    form:'GrI | GrA2', coda:{chord:'Em', beats:[0]} },
+  { id:'o-tannenbaum', cat:'ショート', title:'もみの木', composer:'ドイツ民謡', feel:'クリスマス｜あたたかい3拍子',
+    leads:['tp', 'cl', 'gl'], bpb:3, spb:4, tempo:100, gim:'sway',
+    sec:{
+      TnI:{bpb:3, spb:4, m:'r*10 C4*2', c:'C7'},
+      TnA1:{bpb:3, spb:4, m:TAN + 'G4*4 F4*4 r*2 C4*2', c:'F F C7 C7,F'},
+      TnA2:{bpb:3, spb:4, m:TAN + 'G4*4 F4*4 r*2 C5*2', c:'F F C7 C7,F'},
+      TnM:{bpb:3, spb:4, m:'C5*2 A4*2 D5*6 C5*2 | C5*2 Bb4*2 Bb4*6 Bb4*2 | Bb4*2 G4*2 C5*6 Bb4*2 | Bb4*2 A4*2 A4*4 r*2 C4*2', c:'Dm C7 C7 F'},
+      TnA3:{bpb:3, spb:4, m:TAN + 'G4*4 F4*8', c:'F F C7 C7,F'}
+    },
+    form:'TnI TnA1 TnA2 | TnM TnA3', coda:{chord:'F', beats:[0]} },
+  { id:'silent-night', cat:'ショート', title:'きよしこの夜', composer:'グルーバー', feel:'クリスマス｜しずかな6拍子',
+    leads:['fl', 'cl', 'gl', 'vn'], bpb:2, spb:6, stab:4, soft:true, tempo:50, gim:'wide',
+    sec:{
+      SnA:{bpb:2, spb:6, stab:4, soft:true, m:'G4*3 A4*1 G4*2 E4*6 | G4*3 A4*1 G4*2 E4*6 | D5*4 D5*2 B4*6 | C5*4 C5*2 G4*6 | A4*4 A4*2 C5*3 B4*1 A4*2 | G4*3 A4*1 G4*2 E4*6 | A4*4 A4*2 C5*3 B4*1 A4*2 | G4*3 A4*1 G4*2 E4*6 | D5*4 D5*2 F5*3 D5*1 B4*2 | C5*6 E5*6 | C5*3 G4*1 E4*2 G4*3 F4*1 D4*2 | C4*12', c:'C C G7 C F C F C G7 C C,G7 C'}
+    },
+    form:'SnA', coda:{chord:'C', beats:[0]} },
+  { id:'joy-to-the-world', cat:'ショート', title:'もろびとこぞりて', composer:'賛美歌（伝ヘンデル）', feel:'クリスマス｜はなやか',
+    leads:['tp', 'gl', 'fl'], bpb:2, spb:4, tempo:104, gim:'sway',
+    sec:{
+      JyA:{bpb:2, spb:4, m:'D5*4 C#5*3 B4*1 | A4*6 G4*2 | F#4*4 E4*4 | D4*6 A4*2 | B4*6 B4*2 | C#5*6 C#5*2 | D5*6 D5*2 | D5*2 C#5 B4 A4 | A4*3 G4*1 F#4*2 D5*2 | D5*2 C#5 B4 A4 | A4*3 G4*1 F#4*2 F#4*2 | F#4*2 F#4 F#4 F#4*1 G4 | A4*6 G4*1 F#4 | E4*2 E4 E4 E4*1 F#4 | G4*6 F#4*1 E4 | D4*2 D5*4 B4*2 | A4*3 G4*1 F#4*2 G4*2 | F#4*4 E4*4 | D4*8', c:'D D D,A7 D G A7 D D D D D D D A7 A7 D D D,A7 D'}
+    },
+    form:'JyA', coda:{chord:'D', beats:[0]} },
+  { id:'yankee-doodle', cat:'ショート', title:'ヤンキー・ドゥードゥル（アルプス一万尺）', composer:'アメリカ民謡', feel:'アメリカ民謡｜軽快な行進',
+    leads:['fl', 'cl', 'tp'], bpb:2, spb:2, tempo:126, gim:'snake',
+    sec:{
+      YdV:{m:'C5*1 C5 D5 E5 | C5 E5 D5 G4 | C5 C5 D5 E5 | C5*2 B4 | C5*1 C5 D5 E5 | F5 E5 D5 C5 | B4 G4 A4 B4 | C5*2 C5', c:'C C,G7 C G7 C F G7 C'},
+      YdC:{m:'A4*1 B4 A4 G4 | A4 B4 C5*2 | G4*1 A4 G4 F4 | E4*2 G4 | A4*1 B4 A4 G4 | A4 B4 C5 A4 | G4 C5 B4 D5 | C5*2 C5', c:'F F C C F F C,G7 C'}
+    },
+    form:'YdV | YdC', coda:{chord:'C', beats:[0]} },
+  { id:'saints', cat:'ショート', title:'聖者の行進', composer:'アメリカ民謡', feel:'アメリカ民謡｜明るいマーチ・長押し多め',
+    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:184, gim:'sway',
+    sec:{
+      SaA:{bpb:4, m:'r*2 C4 E4 F4 | G4*8 | r*2 C4 E4 F4 | G4*8 | r*2 C4 E4 F4 | G4*4 E4 | C4 E4 | D4*8 | r*2 E4 E4 D4 | C4*6 C4*2 | E4*4 G4 | G4*2 F4*6 | r*4 E4*2 F4 | G4*4 E4 | C4 D4 | C4*8', c:'C C C C C C C G7 C C C F F C C,G7 C'}
+    },
+    form:'SaA', coda:{chord:'C', beats:[0]} },
+  { id:'la-cucaracha', cat:'ショート', title:'ラ・クカラーチャ', composer:'メキシコ民謡', feel:'メキシコ民謡｜陽気',
+    leads:['tp', 'cl', 'fl'], bpb:4, spb:2, tempo:160, gim:'snake',
+    sec:{
+      CuI:{bpb:4, m:'r*5 C4*1 C4 C4', c:'C7'},
+      CuA:{bpb:4, m:CUCA + 'C5*1 Bb4 A4 G4 F4 C4 C4 C4', c:'F F C7 C7 C7 C7,F'},
+      CuA2:{bpb:4, m:CUCA + 'C5*1 Bb4 A4 G4 F4*4', c:'F F C7 C7 C7 C7,F'}
+    },
+    form:'CuI CuA | CuA2', coda:{chord:'F', beats:[0]} },
+  { id:'can-can', cat:'ショート', title:'天国と地獄（カンカン）', composer:'オッフェンバック', feel:'クラシック｜速いギャロップ',
+    leads:['tp', 'cl', 'fl'], bpb:2, spb:2, tempo:[[0, 144], [1, 168]], gim:'snake',
+    sec:{
+      CcA:{m:'D4*4 | E4*1 G4 F#4 E4 | A4*2 A4 | A4*1 B4 F#4 G4 | E4*2 E4 | E4*1 G4 F#4 E4 | D4 D5 C#5 B4 | A4 G4 F#4 E4', c:'D A7 D D A7 A7 D A7'},
+      CcA2:{m:'D4*4 | E4*1 G4 F#4 E4 | A4*2 A4 | A4*1 B4 F#4 G4 | E4*2 E4 | E4*1 G4 F#4 E4 | D4 A4 E4 F#4 | D4*2 D4', c:'D A7 D D A7 A7 D,A7 D'}
+    },
+    form:'CcA | CcA2', coda:{chord:'D', beats:[0]} },
+  { id:'drunken-sailor', cat:'ショート', title:'酔いどれ水夫', composer:'イギリスの船乗り歌', feel:'イギリス民謡｜だんだん速くなる',
+    leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:[[0, 150], [1, 184]], gim:'swell',
+    sec:{
+      DsV:{m:'A4*2 A4*1 A4 A4*2 A4*1 A4 | A4*2 D4 F4 A4 | G4*2 G4*1 G4 G4*2 G4*1 G4 | G4*2 C4 E4 G4 | A4*2 A4*1 A4 A4*2 A4*1 A4 | A4*2 B4 C5 D5 | C5 A4 G4 E4 | D4*4 D4', c:'Dm Dm C C Dm Dm C Dm'},
+      DsC:{m:'A4*3 A4*1 A4*3 A4*1 | A4*2 D4 F4 A4 | G4*3 G4*1 G4*3 G4*1 | G4*2 C4 E4 G4 | A4*3 A4*1 A4*3 A4*1 | A4*2 B4 C5 D5 | C5 A4 G4 E4 | D4*4 D4', c:'Dm Dm C C Dm Dm C Dm'}
+    },
+    form:'DsV | DsC', coda:{chord:'Dm', beats:[0]} },
+  { id:'clementine', cat:'ショート', title:'いとしのクレメンタイン（雪山讃歌）', composer:'アメリカ民謡', feel:'アメリカ民謡｜はずむ3拍子',
+    leads:['cl', 'fl', 'tp'], bpb:3, spb:4, tempo:132, gim:'sway',
+    sec:{
+      ClI:{bpb:3, spb:4, m:'r*8 F4*3 F4*1', c:'C7'},
+      ClA:{bpb:3, spb:4, m:CLEM + 'F4*8 F4*3 F4*1', c:'F F F C7 C7 F C7 F'},
+      ClA2:{bpb:3, spb:4, m:CLEM + 'F4*12', c:'F F F C7 C7 F C7 F'}
+    },
+    form:'ClI ClA | ClA2', coda:{chord:'F', beats:[0]} },
+  { id:'augustin', cat:'ショート', title:'かわいいオーガスティン', composer:'オーストリア民謡', feel:'オーストリア民謡｜陽気なワルツ',
+    leads:['cl', 'tp', 'fl'], bpb:3, spb:2, tempo:168, gim:'wide',
+    sec:{
+      AgA:{bpb:3, m:AUG, c:'C C G7 C C C G7 C'},
+      AgB:{bpb:3, m:'D4*2 G3 G3 | E4 C4 C4 | D4 G3 G3 | E4 C4 C4', c:'G7 C G7 C'}
+    },
+    form:'AgA | AgB AgA', coda:{chord:'C', beats:[0]} },
+  { id:'volga-boatmen', cat:'ショート', title:'ヴォルガの舟歌', composer:'ロシア民謡', feel:'ロシア民謡｜重い舟をひく歌',
+    leads:['cl', 'vn', 'tp'], bpb:4, spb:2, soft:true, tempo:66, gim:'wide',
+    sec:{
+      P0_0:{bpb:4, spb:2, m:'A#4*1 G4*1 C5*2 G4*4 A#4*1 G4*1 C5*2 G4*4 A#4*2 D#5*2 D5*1 D#5*1 D5*1 r*1 A#4*1 G4*1 C5*1 C5*1 G4*4 A#4*3 A#4*1 A#4*1 G#4*1 G4*1 F4*1 D#4*2 A#4*2 G4*4 A#4*3 A#4*1 A#4*1 G#4*1 G4*1 F4*1 D#4*2 A#4*2 G4*4 C5*2 C5*1 C5*1 G4*2 G4*2 D#5*2 D5*1 C5*1 A#4*2 G4*2 C5*2 D#5*2 D5*1 D#5*1 D5*1 r*1 A#4*1 G4*1 C5*1 C5*1 G4*4', c:'Cm7,Gm Cm7,Gm Eb,Dm7 Cm7,Gm Eb,Gm7 Eb,Gm Eb,Gm7 Eb,Gm Cm,Gm Cm,Gm Cm,Dm7 Cm7,Gm'}
+    },
+    form:'P0_0', coda:{chord:'Gm', beats:[0]} },
+  { id:'dark-eyes', cat:'ショート', title:'黒い瞳', composer:'ロシア民謡', feel:'ロシア民謡｜情熱的な3拍子',
+    leads:['vn', 'cl', 'fl'], bpb:3, spb:2, tempo:132, gim:'wide',
+    sec:{
+      P1_0:{bpb:3, spb:2, m:'C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 D5*2 G5*2 G5*3 F#5*1 G5*2 r*2 A5*2 A#5*2 A5*3 G5*1 G5*2 r*2 A#5*2 C6*2 A#5*3 A5*1 A5*2 r*2 A5*2 A#5*2 A5*3 G5*1 G5*2 G5*2 r*2 C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 A4*2 D5*2 C5*3 B4*1 A#4*4 C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 D5*2 G5*2 G5*3 F#5*1 G5*2 r*2 A5*2 A#5*2 A5*3 G5*1 G5*2 r*2 A#5*2 C6*2 A#5*3 A5*1 A5*2 r*2 A5*2 A#5*2 A5*3 G5*1 G5*2 G5*2 r*2 C#5*2 D5*2 D#5*3 D5*1 D5*2 r*2 A5*2 A#5*1 A#5*1 A5*3 G5*1 G5*4 r*2', c:'F#m,Eb D F#m,Eb D Gm Gm A Gm Gm A A Gm F#m,Gm Eb,D A,D Cm,Gm Bbm,Gm Eb,D F#m,Gm Eb,D D,Gm Gm A,Gm A,Gm Gm,Cm Gm,A A,Gm A,Gm Gm,F#m D,Eb D,A Gm,D Gm'}
+    },
+    form:'P1_0', coda:{chord:'Gm', beats:[0]} },
+  { id:'stenka-razin', cat:'ショート', title:'ステンカ・ラージン', composer:'ロシア民謡', feel:'ロシア民謡｜ゆったり3拍子',
+    leads:['cl', 'tp', 'vn'], bpb:3, spb:4, tempo:96, gim:'wide',
+    sec:{
       P2_0:{bpb:3, spb:4, m:'r*20 G4*3 G4*1 C5*6 B4*2 D5*3 C5*1 C5*4 B4*4 G4*3 G4*1 F5*6 D5*2 G5*3 D5*1', c:'G7,Bm7 C C,Em7 Dm7,G7 G7'},
-      P2_1:{bpb:3, spb:4, m:'E5*4 r*4 C5*3 C5*1 A5*6 G5*2 F5*2 A5*2 G5*4 C5*4 G4*2 G4*2 E5*6 D5*2 F5*2 B4*2 C5*8 r*4', c:'C,F F,Am7 C C,Em7 C'},
-      L3:{bpb:2, spb:2, m:'r*4', c:'E7'},
+      P2_1:{bpb:3, spb:4, m:'E5*4 r*4 C5*3 C5*1 A5*6 G5*2 F5*2 A5*2 G5*4 C5*4 G4*2 G4*2 E5*6 D5*2 F5*2 B4*2 C5*8 r*4', c:'C,F F,Am7 C C,Em7 C'}
+    },
+    form:'P2_0 | P2_1', coda:{chord:'C', beats:[0]} },
+  { id:'birch-tree', cat:'ショート', title:'白樺（野に立つ白樺）', composer:'ロシア民謡', feel:'ロシア民謡｜素朴な2拍子',
+    leads:['fl', 'cl', 'vn'], bpb:2, spb:2, tempo:100, gim:'sway',
+    sec:{
       P3_0:{bpb:2, spb:2, m:'E5*1 E5*1 E5*1 E5*1 D5*2 C5*1 C5*1 B4*2 A4*2 E5*1 E5*1 G5*1 E5*1 D5*1 D5*1 C5*1 C5*1 B4*2 A4*2 B4*3 C5*1 D5*2 C5*1 C5*1 B4*2 A4*2 B4*3 C5*1 D5*1 E5*1 C5*1 C5*1 B4*2 A4*2', c:'Em D,C Bm,Am Em D,C Bm,Am Bm D,C Bm,Am Bm Am,C Bm,Am'}
     },
-    form:'P0_0 L1 P1_0 L2 | P2_0 P2_1 L3 P3_0',
-    tempi:[66,  132,  132,  96,  96,  96,  100,  100], coda:{chord:'Am', beats:[0]} },
-  { id:'medley-russia-2', cat:'ロシア', title:'ロシア民謡メドレー2（にぎやか）', composer:'ロシア民謡', feel:'2つのギター → ブブリチキ → コロブチカ → カリンカ（だんだん速く）',
-    leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:120, gim:'swell', medley:['two-guitars', 'bublitchki', 'korobeiniki', 'kalinka'],
+    form:'P3_0', coda:{chord:'Am', beats:[0]} },
+  { id:'two-guitars', cat:'ショート', title:'2つのギター', composer:'ロシア民謡', feel:'ロシア民謡｜哀愁のある短調',
+    leads:['vn', 'cl', 'fl'], bpb:4, spb:2, tempo:120, gim:'sway',
     sec:{
-      P0_0:{bpb:4, spb:2, m:'r*1 A4*1 C5*1 E5*1 F#5*2 E5*2 r*1 G4*1 B4*1 E5*1 F#5*2 E5*2 r*2 E5*2 E5*1 D#5*1 C#5*1 D#5*1 E5*4 r*6 D5*2 D5*2 C5*2 r*2 C5*2 C5*2 B4*2 r*2 B4*2 B4*3 A4*1 A4*2 G4*2 r*6 G4*1 F#4*1 D5*1 C5*1 C5*1 B4*1 B4*4 r*5 B4*2 B4*1 B4*2 C#5*1 D#5*1 F#5*4 E5*4 r*1 D5*2 C5*1 C5*4 r*1 C5*2 B4*1 B4*4 B4*2 A4*1 A4*1 B4*2 A4*2 A4*3 G4*1 G4*4 F#5*3 F#5*1 F#5*2 F#5*2 F#5*3 E5*1 E5*4 E5*2 D#5*1 D#5*1 C#5*2 D#5*1 D#5*1 E5*3 E5*1 E5*2 r*2', c:'Am,Em Em Em,Ebm7 Em Bm,C Am,B Em G F#m,D7 B B F#m,Em Bm,C Am,B Am Am,G F#m B,Em Em,C#m Em'},
-      L1:{bpb:4, spb:2, m:'r*8', c:'E7'},
-      P1_0:{bpb:4, spb:2, m:'r*2 E5*2 G5*2 F5*2 E5*4 D5*2 C5*4 D5*2 C5*2 B4*2 A4*10 E4*2 A4*2 B4*2 C5*4 B4*2 A4*4 D5*2 C5*2 B4*2 C5*4 B4*2 A4*4 A4*2 C5*2 E5*2 A5*4 G#5*2 A5*4 C6*2 B5*2 A5*2 E5*10 E5*2 F5*2 F#5*2 G5*4 F5*2 E5*4 A5*2 G5*2 F5*2 E5*4 D5*2 C5*4 E5*2 G5*2 F5*2 E5*4 D5*2 C5*4 D5*2 C5*2 B4*2 A4*8', c:'Am,F Am Am Am Am Am Dm,Am Am Am Am Am Am,Em Am,F C,Am7 Am,C C,Am7 C,G7 Am Dm7,Am Am'},
-      L2:{bpb:4, spb:2, m:'r*8', c:'E7'},
-      P2_0:{bpb:4, spb:2, m:'E5*2 B4*1 C5 D5*2 C5*1 B4 | A4*2 A4*1 C5 E5*2 D5*1 C5 | B4*3 C5*1 D5*2 E5 | C5 A4 A4*4 | r*1 D5*2 F5*1 A5*2 G5*1 F5 | E5*3 C5*1 E5*2 D5*1 C5 | B4*2 B4*1 C5 D5*2 E5 | C5 A4 A4*4', c:'E Am E Am Dm Am E Am'},
-      L3:{bpb:2, spb:4, m:'r*8', c:'G7'},
+      P0_0:{bpb:4, spb:2, m:'r*1 A4*1 C5*1 E5*1 F#5*2 E5*2 r*1 G4*1 B4*1 E5*1 F#5*2 E5*2 r*2 E5*2 E5*1 D#5*1 C#5*1 D#5*1 E5*4 r*6 D5*2 D5*2 C5*2 r*2 C5*2 C5*2 B4*2 r*2 B4*2 B4*3 A4*1 A4*2 G4*2 r*6 G4*1 F#4*1 D5*1 C5*1 C5*1 B4*1 B4*4 r*5 B4*2 B4*1 B4*2 C#5*1 D#5*1 F#5*4 E5*4 r*1 D5*2 C5*1 C5*4 r*1 C5*2 B4*1 B4*4 B4*2 A4*1 A4*1 B4*2 A4*2 A4*3 G4*1 G4*4 F#5*3 F#5*1 F#5*2 F#5*2 F#5*3 E5*1 E5*4 E5*2 D#5*1 D#5*1 C#5*2 D#5*1 D#5*1 E5*3 E5*1 E5*2 r*2', c:'Am,Em Em Em,Ebm7 Em Bm,C Am,B Em G F#m,D7 B B F#m,Em Bm,C Am,B Am Am,G F#m B,Em Em,C#m Em'}
+    },
+    form:'P0_0', coda:{chord:'Em', beats:[0]} },
+  { id:'bublichki', cat:'ショート', title:'ブブリチキ', composer:'ロシア民謡', feel:'ロシア民謡｜にぎやかな短調',
+    leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:176, gim:'snake',
+    sec:{
+      S1:{m:'r*2 E5*2 G5*2 F5*2 E5*4 D5*2 C5*4 D5*2 C5*2 B4*2 A4*10 E4*2 A4*2 B4*2 C5*4 B4*2 A4*4 D5*2 C5*2 B4*2 C5*4 B4*2 A4*4 A4*2 C5*2 E5*2 A5*4 G#5*2 A5*4 C6*2 B5*2 A5*2 E5*10 E5*2 F5*2 F#5*2 G5*4 F5*2 E5*4 A5*2 G5*2 F5*2 E5*4 D5*2 C5*2', c:'Am,F Am Am Am Am Am Dm,Am Am Am Am Am Am,Em Am,F C,Am7 Am,C C,Am7'},
+      S2:{m:'r*2 E5*2 G5*2 F5*2 E5*4 D5*2 C5*4 D5*2 C5*2 B4*2 A4*10 G4*2 C5*2 D5*2 E5*4 D5*2 C5*4 G5*2 F#5*2 F5*2 E5*4 D5*2 C5*4 G4*2 C5*2 E5*2 G5*4 F#5*2 G5*4 C6*2 B5*2 A5*2 E5*10 E5*2 A5*2 B5*2 C6*4 B5*2 A5*4 E5*2 G5*2 F5*2 E5*4 D5*2 C5*4 E5*2 G5*2 F5*2 E5*4 D5*2 C5*4 D5*2 C5*2 B4*2 A4*8', c:'C,G7 Am Dm7,Am Am Am7,C C,Am7 C,G7 C,Am7 C,Am7 C,Am7 C,Am7 Am,Em Am Am Am,G7 Am Am,G7 Am Dm7,Em Am'}
+    },
+    form:'S1 | S2', coda:{chord:'Am', beats:[0]} },
+  { id:'korobeiniki', cat:'ショート', title:'コロブチカ', composer:'ロシア民謡', feel:'ロシア民謡｜はずむ短調',
+    leads:['cl', 'fl', 'tp'], bpb:4, spb:2, tempo:144, gim:'swell',
+    sec:{
+      P2_0:{bpb:4, spb:2, m:'E5*2 B4*1 C5 D5*2 C5*1 B4 | A4*2 A4*1 C5 E5*2 D5*1 C5 | B4*3 C5*1 D5*2 E5 | C5 A4 A4*4 | r*1 D5*2 F5*1 A5*2 G5*1 F5 | E5*3 C5*1 E5*2 D5*1 C5 | B4*2 B4*1 C5 D5*2 E5 | C5 A4 A4*4', c:'E Am E Am Dm Am E Am'}
+    },
+    form:'P2_0', coda:{chord:'Am', beats:[0]} },
+  { id:'kalinka', cat:'ショート', title:'カリンカ', composer:'ロシア民謡', feel:'ロシア民謡｜だんだん速くなる',
+    leads:['cl', 'tp', 'fl'], bpb:2, spb:4, tempo:110, gim:'swell',
+    sec:{
       P3_0:{bpb:2, spb:4, m:'C5*8 G5*8 E5*2 G5*2 F5*2 E5*1 D5*1 C5*4 G4*4 E5*2 G5*2 F5*2 E5*1 D5*1 C5*4 G5*4 A5*4 A5*2 B5*2 D6*2 C6*2 B5*2 A5*2 G5*4 G5*4 G5*8 E5*2 G5*2 D5*2 E5*2 C5*4 G4*4 E5*2 G5*2 D5*2 E5*2 C5*4 r*4 A5*4 A5*2 B5*2 D6*2 C6*2 B5*2 A5*2 G5*4 F5*4 E5*8', c:'Am7 G,Em C,G7 C Em,G7 Am,G7 Dm7,Em Dm7,Em7 C,Em C,Em C,Em7 C Em7 Am,G7 F,Em7 Dm7 Em,G7 E,E7'},
       P4_0:{bpb:2, spb:4, m:'r*4 E5*4 D5*4 B4*2 C5*2 D5*4 B4*2 C5*2 D5*4 C5*2 B4*2 A4*4 E5*2 E5*2 D5*3 C5*1 B4*2 C5*2 D5*4 B4*2 C5*2 D5*4 C5*2 B4*2 A4*4 E5*4 F5*4 D5*2 E5*2 F5*4 D5*2 E5*2 F5*4 F5*2 D5*2 C5*4 E5*2 E5*2 F5*3 E5*1 D5*2 E5*2 F5*4 D5*2 E5*2 F5*4 E5*2 D5*2 C5*8', c:'E7 E7 E7,Am Em7,E7 Am,E7 E7 E7,Am E7 Dm7,Am E7 Em7 E7 Dm7,Eaug E7 Em7,E7 E7 Am'}
     },
-    form:'P0_0 L1 P1_0 L2 | P2_0 L3 P3_0 P4_0',
-    tempi:[120,  176,  176,  144,  144,  110,  110,  [70,  176]], coda:{chord:'Am', beats:[0]} },
-  { id:'medley-asia', cat:'世界の歌', title:'アジアの歌メドレー', composer:'朝鮮半島・中国・日本の民謡', feel:'アリラン → 密陽アリラン → 鳳陽花鼓 → 茉莉花（モーリーファ） → さくらさくら',
-    leads:['fl', 'cl', 'gl', 'vn'], bpb:3, spb:6, tempo:88, soft:true, gim:'wide', medley:['arirang', 'miryang-arirang', 'fengyang-huagu', 'jasmine-flower', 'sakura'],
+    form:'P3_0 | P4_0', tempi:[110, [70, 176]], coda:{chord:'Am', beats:[0]} },
+  { id:'arirang', cat:'ショート', title:'アリラン', composer:'朝鮮半島の民謡', feel:'朝鮮半島の民謡｜ゆったり3拍子',
+    leads:['fl', 'cl', 'vn'], bpb:3, spb:6, soft:true, tempo:88, gim:'wide',
     sec:{
-      P0_0:{bpb:3, spb:6, m:'D4*9 E4*3 D4*3 E4*3 G4*9 A4*3 G4*3 A4*3 B4*6 A4*2 B4*2 A4*2 G4*3 E4*3 D4*9 E4*3 D4*3 E4*3 G4*9 A4*3 G4*3 A4*3 B4*3 A4*3 G4*3 E4*3 D4*3 E4*3 G4*9 A4*3 G4*6 G4*18 r*18 D5*12 D5*6 D5*6 B4*6 A4*6 B4*6 A4*2 B4*2 A4*2 G4*3 E4*3 D4*9 E4*3 D4*3 E4*3 G4*9 A4*3 G4*3 A4*3 B4*3 A4*3 G4*3 E4*3 D4*3 E4*3 G4*9 A4*3 G4*6', c:'G,Em G,D G,Em7 G,Em G,D G,Em G G N G G,A G,Em7 G,Em G,D G,Em G'},
-      L1:{bpb:3, spb:3, m:'r*9', c:'B7'},
-      P1_0:{bpb:3, spb:3, m:'E4*2 E5*1 D5*1 E5*1 D5*1 B4*3 E5*2 E5*1 D5*1 E5*1 D5*1 B4*3 E5*2 E5*1 D5*1 E5*1 D5*1 B4*1 A4*1 B4*1 E5*3 E5*1 F#5*1 E5*1 B4*3 B4*1 B4*2 A4*2 G4*1 E4*1 G4*2 B4*1 B4*2 A4*2 D5*1 B4*1 A4*2 G4*3 G4*1 A4*1 G4*1 E4*1 D4*2 E4*3 E4*2 G4*1 E4*3', c:'Em,Em7 Em,Em7 Em,Em7 Em Em Em,Bm7 Em,Em7 Em'},
-      L2:{bpb:4, spb:2, m:'r*8', c:'G7'},
-      P2_0:{bpb:4, spb:2, m:'G5*1 E5*1 D5*1 E5*1 G5*1 G5*3 E5*1 G5*1 A5*1 C6*1 G5*1 G5*3 G5*1 G5*1 G5*1 C6*1 A5*2 G5*1 E5*1 D5*1 G5*1 E5*1 D5*1 C5*4 C5*1 C5*1 C5*1 A4*1 G5*2 G5*1 r*3 D5*1 E5*1 G5*2 G5*2 G5*1 G5*1 G5*1 C6*1 A5*2 G5*1 r*2 G5*1 D6*2 C6*4 G5*2 G5*1 D5*1 C5*1 D5*1 E5*1 G5*1 D5*1 C5*1 C5*1 D5*1 C5*1 r*3', c:'Em7,G Am7,G C,Am7 Em7,C Am,C Em7,G C,Am7 Em7,C C,Dm7 G,C'},
-      L3:{bpb:4, spb:2, m:'r*8', c:'G7'},
-      P3_0:{bpb:4, spb:2, m:'E4*2 E4*1 G4 A4 C5 C5 A4 | G4*2 G4*1 A4 G4*4 | E4*2 E4*1 G4 A4 C5 C5 A4 | G4*2 G4*1 A4 G4*4 | G4*2 G4 G4 E4*1 G4 | A4*2 A4 G4*4 | E4*2 D4*1 E4 G4*2 E4*1 D4 | C4*2 C4*1 D4 C4*4 | E4*1 D4 C4 E4 D4*3 E4*1 | G4*2 A4*1 C5 G4*4 | D4*2 E4*1 G4 D4 E4 C4 A3 | G3*4 A3*2 C4 | D4*3 E4*1 C4 D4 C4 A3 | G3*8', c:'C C C C C Am C C G C G C Dm C'},
-      L4:{bpb:4, spb:2, m:'r*8', c:'E7'},
+      P0_0:{bpb:3, spb:6, m:'D4*9 E4*3 D4*3 E4*3 G4*9 A4*3 G4*3 A4*3 B4*6 A4*2 B4*2 A4*2 G4*3 E4*3 D4*9 E4*3 D4*3 E4*3 G4*9 A4*3 G4*3 A4*3 B4*3 A4*3 G4*3 E4*3 D4*3 E4*3 G4*9 A4*3 G4*6 G4*18 r*18 D5*12 D5*6 D5*6 B4*6 A4*6 B4*6 A4*2 B4*2 A4*2 G4*3 E4*3 D4*9 E4*3 D4*3 E4*3 G4*9 A4*3 G4*3 A4*3 B4*3 A4*3 G4*3 E4*3 D4*3 E4*3 G4*9 A4*3 G4*6', c:'G,Em G,D G,Em7 G,Em G,D G,Em G G N G G,A G,Em7 G,Em G,D G,Em G'}
+    },
+    form:'P0_0', coda:{chord:'G', beats:[0]} },
+  { id:'miryang-arirang', cat:'ショート', title:'密陽アリラン（ミリャン・アリラン）', composer:'朝鮮半島の民謡', feel:'朝鮮半島の民謡｜はずむ踊りの歌',
+    leads:['fl', 'cl', 'vn'], bpb:3, spb:3, tempo:72, gim:'sway',
+    sec:{
+      S1:{m:'E4*2 E5*1 D5*1 E5*1 D5*1 B4*3 E5*2 E5*1 D5*1 E5*1 D5*1 B4*3 E5*2 E5*1 D5*1 E5*1 D5*1 B4*1 A4*1 B4*1 E5*3 E5*1 F#5*1 E5*1 B4*3 B4*1 B4*2 A4*2 G4*1 E4*1 G4*2 B4*1 B4*2 A4*2 D5*1 B4*1 A4*2 G4*3 G4*1 A4*1 G4*1 E4*1 D4*2 E4*3 E4*2 G4*1 E4*3', c:'Em,Em7 Em,Em7 Em,Em7 Em Em Em,Bm7 Em,Em7 Em'},
+      S2:{m:'E4*2 G4*1 E4*2 G4*1 E4*3 E4*2 G4*1 E4*2 G4*1 E4*3 E5*1 E5*2 D5*1 E5*1 D5*1 B4*1 A4*1 B4*1 E5*3 E5*1 F#5*1 E5*1 B4*3 B4*1 B4*2 A4*2 G4*1 E4*1 G4*2 B4*1 B4*2 A4*2 D5*1 B4*2 A4*1 G4*3 G4*1 A4*1 G4*1 E4*1 D4*2 E4*3 E4*2 G4*1 E4*3', c:'Em Em Em,Em7 Em Em Em,Bm7 Em,Em7 Em'}
+    },
+    form:'S1 | S2', coda:{chord:'Em', beats:[0]} },
+  { id:'fengyang-flower-drum', cat:'ショート', title:'鳳陽花鼓', composer:'中国民謡', feel:'中国の民謡｜太鼓の歌',
+    leads:['fl', 'cl', 'gl'], bpb:4, spb:2, tempo:112, gim:'sway',
+    sec:{
+      S1:{m:'G5*1 E5*1 D5*1 E5*1 G5*1 G5*3 E5*1 G5*1 A5*1 C6*1 G5*1 G5*3 G5*1 G5*1 G5*1 C6*1 A5*2 G5*1 E5*1 D5*1 G5*1 E5*1 D5*1 C5*4 C5*1 C5*1 C5*1 A4*1 G5*2 G5*1 r*3 D5*1 E5*1 G5*2 G5*2 G5*1 G5*1 G5*1 C6*1 A5*2 G5*1 r*2 G5*1 D6*2 C6*4 G5*2 G5*1 D5*1 C5*1 D5*1 E5*1 G5*1 D5*1 C5*1 C5*1 D5*1 C5*1 r*3', c:'Em7,G Am7,G C,Am7 Em7,C Am,C Em7,G C,Am7 Em7,C C,Dm7 G,C'},
+      S2:{m:'G5*2 C5*1 C5*1 C5*1 A4*1 C5*2 G5*2 C5*1 C5*1 C5*1 A4*1 C5*2 G5*2 C5*1 r*1 G5*2 C5*1 r*1 G5*2 C5*1 G5*1 C5*1 C5*1 A4*1 G5*1 C5*1 C5*1 C5*1 A4*1 C5*4', c:'Am7,Dm7 Am7,Dm7 Am7 Am7,Dm7 Dm7,C'}
+    },
+    form:'S1 | S2', coda:{chord:'C', beats:[0]} },
+  { id:'jasmine-flower', cat:'ショート', title:'茉莉花（モーリーファ）', composer:'中国民謡', feel:'中国の民謡｜なめらか',
+    leads:['fl', 'cl', 'gl'], bpb:4, spb:2, soft:true, tempo:104, gim:'wide',
+    sec:{
+      P3_0:{bpb:4, spb:2, m:'E4*2 E4*1 G4 A4 C5 C5 A4 | G4*2 G4*1 A4 G4*4 | E4*2 E4*1 G4 A4 C5 C5 A4 | G4*2 G4*1 A4 G4*4 | G4*2 G4 G4 E4*1 G4 | A4*2 A4 G4*4 | E4*2 D4*1 E4 G4*2 E4*1 D4 | C4*2 C4*1 D4 C4*4 | E4*1 D4 C4 E4 D4*3 E4*1 | G4*2 A4*1 C5 G4*4 | D4*2 E4*1 G4 D4 E4 C4 A3 | G3*4 A3*2 C4 | D4*3 E4*1 C4 D4 C4 A3 | G3*8', c:'C C C C C Am C C G C G C Dm C'}
+    },
+    form:'P3_0', coda:{chord:'C', beats:[0]} },
+  { id:'sakura', cat:'ショート', title:'さくらさくら', composer:'日本古謡', feel:'日本の歌｜しっとり',
+    leads:['fl', 'cl', 'gl'], bpb:4, spb:2, soft:true, tempo:100, gim:'wide',
+    sec:{
       P4_0:{bpb:4, spb:2, m:'A4*2 A4 B4*4 | A4*2 A4 B4*4 | A4*2 B4 C5 B4 | A4 B4*1 A4 F4*4 | E4*2 C4 E4 F4 | E4 E4*1 C4 B3*4 | A4*2 B4 C5 B4 | A4 B4*1 A4 F4*4 | E4*2 C4 E4 F4 | E4 E4*1 C4 B3*4 | A4*2 A4 B4*4 | A4*2 A4 B4*4 | E4*2 F4 B4*1 A4 F4*2 | E4*8', c:'Am Am Am Dm Am E Am Dm Am E Am Am Dm Am'}
     },
-    form:'P0_0 L1 P1_0 L2 | P2_0 L3 P3_0 L4 P4_0',
-    tempi:[88,  76,  76,  112,  112,  104,  104,  100,  100], coda:{chord:'Am', beats:[0]} }
+    form:'P4_0', coda:{chord:'Am', beats:[0]} }
 ];
 
 const PC = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
