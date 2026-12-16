@@ -78,7 +78,7 @@
 `main` に push すると、Cloudflare の Worker `brass-rhythm` が自動で作り直されます（設定は `wrangler.toml`）。
 公開のたびに `index.html` の `VERSION` を上げます。画面右上の「更新」ボタン（再読み込み）で端末の古いファイルを捨てて開き直せます。
 
-## 収録曲（127曲）
+## 収録曲（136曲）
 
 1曲は1分半前後です（ワンコーラス、またはワンコーラス＋最後の盛り上がり（大サビ）を1回）。同じ曲を2コーラス続けることはせず、フレーズの区切り（主音で終わる所）で終えます。行進曲は「前奏＋第1マーチ＋第2マーチ＋（中間部）＋最後の盛り上がり」、長いクラシックは主題とその戻り・提示部の終わりなどの区切りまでを収録しています。よく知られた部分と自然な終わりを残すため、一部の曲は2分〜2分半あります（月の光、月光ソナタ、カノン、ピアノソナタ K.545、ハレルヤ など）。
 
@@ -167,7 +167,7 @@
 - ノクターン第20番 嬰ハ短調（遺作）：序奏と主題の再現・結び
 - 別れの曲（練習曲 作品10-3 ホ長調）：冒頭の旋律（第1〜21小節）
 
-### 映画で有名な曲（9曲）
+### 映画で有名な曲（18曲）
 
 映画やドラマで使われて広く知られたクラシック曲です（映画のために書かれた曲ではありません）。
 
@@ -180,6 +180,15 @@
 - 愛のロマンス（「禁じられた遊び」）（作者不詳）：短調の部分と長調の部分
 - ツァラトゥストラはかく語りき（冒頭）（R.シュトラウス）：「日の出」の冒頭
 - ラプソディー・イン・ブルー（愛のテーマ）（ガーシュウィン）
+- 「椿姫」より 乾杯の歌（ヴェルディ）：映画「プリティ・ウーマン」。アルフレードの歌と合唱、最後の二重唱の結び（約1分25秒）
+- 「フィガロの結婚」より 手紙の二重唱「そよ風に寄せて」（モーツァルト）：映画「ショーシャンクの空に」。歌いかわす前半と結び（約1分40秒）
+- 魔法使いの弟子（デュカス）：映画「ファンタジア」。有名な主題と、それが大きくなって終わりまで（吹奏楽の編曲から、約1分40秒）
+- 「ラ・ジョコンダ」より 時の踊り（ポンキエッリ）：映画「ファンタジア」。有名な主題、短調の中間部、主題の結び（約1分30秒）
+- クラリネット協奏曲 K.622 第2楽章（モーツァルト）：映画「愛と哀しみの果て」。冒頭の主題と続き、楽章の結び（約1分40秒）
+- ハンガリー狂詩曲第2番（リスト）：アニメ「トムとジェリー」（「ピアノ・コンサート」）など。後半のフリスカ（速い踊り）と最後の盛り上がり（約1分50秒）
+- 「ウィリアム・テル」序曲より スイス軍の行進（ロッシーニ）：映画「時計じかけのオレンジ」。トランペットの合図、駆けだす主題、最後の盛り上がり（約1分35秒）
+- 「カヴァレリア・ルスティカーナ」間奏曲（マスカーニ）：映画「ゴッドファーザー PART III」「レイジング・ブル」。冒頭の旋律と、高まっていく後半（約2分）
+- 「ジャンニ・スキッキ」より 私のお父さん（プッチーニ）：映画「眺めのいい部屋」。アリアの全体（約1分20秒）
 
 ### マーチ・吹奏楽（11曲）
 
@@ -294,7 +303,7 @@
 
 ### PDMX（MuseScoreの楽譜データセット）から作った曲
 
-次の39曲は、[PDMX: A Large-Scale Public Domain MusicXML Dataset](https://arxiv.org/abs/2409.10831)（Long et al., 2024、Hugging Face のミラー `openmusic/pdmx` から取得）に含まれる MuseScore の楽譜データから、原曲の旋律を取り出して作りました（和音はこのゲーム用に付けた近似、伴奏は自動）。どの楽譜も投稿者によって CC0（パブリック・ドメイン提供）またはパブリック・ドメイン・マークとされたものです。
+次の48曲は、[PDMX: A Large-Scale Public Domain MusicXML Dataset](https://arxiv.org/abs/2409.10831)（Long et al., 2024、Hugging Face のミラー `openmusic/pdmx` から取得）に含まれる MuseScore の楽譜データから、原曲の旋律を取り出して作りました（和音はこのゲーム用に付けた近似、伴奏は自動）。どの楽譜も投稿者によって CC0（パブリック・ドメイン提供）またはパブリック・ドメイン・マークとされたものです。
 
 | 曲 | MuseScore の楽譜（投稿者） | ライセンス |
 |---|---|---|
@@ -337,6 +346,15 @@
 | 主よ、人の望みの喜びよ | Jesu, Joy of Man's Desiring for String Quartet (Revisited)（im.mr.pickles、musescore.com/user/34246/scores/55615） | CC0 1.0 |
 | 天国と地獄（カンカン） | Can Can（musicamonica、musescore.com/user/43922/scores/159692） | CC0 1.0 |
 | 歓喜の歌（交響曲第9番 第4楽章） | Beethoven - Symphony No. 9 - Movement IV（OpenScore Transcriptions、musescore.com/user/16916841/scores/4836125） | CC0 1.0 |
+| 「椿姫」より 乾杯の歌 | Brindisi from La Traviata（sharmakarany71、musescore.com/user/31234646/scores/5444110） | CC0 1.0 |
+| 手紙の二重唱「そよ風に寄せて」 | W.A. Mozart - Che soave zeffiretto（ambarabacicicoco、musescore.com/user/13294766/scores/5484201） | CC0 1.0 |
+| 魔法使いの弟子 | The Sorcerer's Apprentice（CashMoney Isnt My Name、musescore.com/user/28343130/scores/5647561） | CC0 1.0 |
+| 「ラ・ジョコンダ」より 時の踊り | La Gioconda - Danza delle ore（MikeStokesberry、musescore.com/user/15377981/scores/5903108） | CC0 1.0 |
+| クラリネット協奏曲 K.622 第2楽章 | Clarinet Concerto in A major, K.622 - II. Adagio（NekMib_、musescore.com/user/16850931/scores/5486316） | CC0 1.0 |
+| ハンガリー狂詩曲第2番 | Hungarian Rhapsody No.2（s25130、musescore.com/user/35366144/scores/6401484） | CC0 1.0 |
+| スイス軍の行進（「ウィリアム・テル」序曲） | William Tell Overture（Broomestick Music、musescore.com/user/26847338/scores/5885051） | CC0 1.0 |
+| 「カヴァレリア・ルスティカーナ」間奏曲 | Intermezzo from Cavalleria Rusticana, transcription for Violin and Piano by Sam Franko（violinworker、musescore.com/user/30892962/scores/5500933） | CC0 1.0 |
+| 私のお父さん（「ジャンニ・スキッキ」） | Puccini - O MIO BABBINO CARO（Rayne Sherman、musescore.com/user/9724662/scores/4920396、旋律のみの楽譜なので和音はこのゲームで付けたもの） | Public Domain Mark |
 
 ### IMSLP の MIDI から作った曲
 
