@@ -31,7 +31,7 @@
   --linen-1:#e9dfc8; --linen-2:#d8ccb0; --linen-3:#c4b593;
   --scrim-top:rgba(7,11,36,.12); --scrim-mid:rgba(7,11,36,.42); --scrim-low:rgba(7,11,36,.7); --scrim-res:rgba(7,11,36,.56); --scrim-res-low:rgba(7,11,36,.74);
   --scene-shade:4,6,22; --tint-warm:255,168,84; --tint-cool:70,110,210;   /* 演奏中の背景の暗さと雰囲気の色（canvas で rgba にして使う） */
-  --color-glass:rgba(20,26,69,.84); --text-shadow:0 1px 3px rgba(0,0,0,.85);
+  --color-glass:rgba(20,26,69,.62); --color-glass-2:rgba(7,11,36,.58); --color-glass-3:rgba(20,26,69,.66); --text-shadow:0 1px 3px rgba(0,0,0,.85);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -222,7 +222,12 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 .scenery .scimg{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat}
 .scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--scrim-top) 0,var(--scrim-mid) 45%,var(--scrim-low) 100%)}
 #menu h2,#menu .hint,#menu .listhead,#result .eyebrow,#result .best,#result .resline,#tapestry .hint,#tapestry .tprow h2,#tapestry .tpsum,.tphead h1{text-shadow:var(--text-shadow)}
-#menu .filter{background:var(--color-glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#menu .filter{background:var(--color-glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#menu .filter .chips button:not([aria-checked="true"]):not([aria-pressed="true"]){background:var(--color-glass-2)}
+#menu .choice:not([aria-checked="true"]),#menu .chips button:not([aria-checked="true"]):not([aria-pressed="true"]){background:var(--color-glass-3)}
+#menu .choices.songs{background:rgba(7,11,36,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* 演奏中は文字の選択・長押しメニュー（iPhone のコピーなど）を出さない */
+#game,#game *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .scenery[data-mode="title"] .scimg{background-image:url('bg/title-portrait.webp')}
 @media (orientation:landscape){ .scenery[data-mode="title"] .scimg{background-image:url('bg/title-landscape.webp')} }
 .scenery[data-mode="result"]::after{background:linear-gradient(to bottom,var(--scrim-res) 0,var(--scrim-res-low) 85%)}
@@ -468,7 +473,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-16-5';   // 公開のたびに上げる
+const VERSION = '2026-12-16-6';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -3118,7 +3123,12 @@ function drawRow(R, im){
 }
 let tpRowsData = [], tpSel = '';
 function renderTapestry(){
-  const box = $('tpRows'); box.textContent = ''; tpRowsData = [];
+  const box = $('tpRows'), y = window.scrollY; tpW = window.innerWidth;
+  box.style.minHeight = box.offsetHeight + 'px';   // 描き直しの間にページが縮んでスクロールが先頭へ戻らないように
+  try { renderTapestry0(box); } finally { box.style.minHeight = ''; window.scrollTo(0, y); }
+}
+function renderTapestry0(box){
+  box.textContent = ''; tpRowsData = [];
   const cw = box.clientWidth || 360, d = Math.min(2, window.devicePixelRatio || 1);
   const tall = window.innerHeight >= 600, T0 = cw >= 900 && tall ? 64 : cw >= 560 && tall ? 56 : 48, k = Math.max(1, Math.round(T0 * d / NT)), TT = NT * k, T = TT / d;   // T：マスの大きさ（CSS px、44px以上）
   const E = Math.round(14 * d), V = Math.round(6 * d), maxCols = Math.max(4, Math.floor((cw - 2 * E / d) / T));
@@ -3198,7 +3208,10 @@ $('tpPick').addEventListener('click', () => {
 });
 document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('tapestry').hidden){ e.preventDefault(); $('tpClose').click(); } });
 let tpRz = 0;
-window.addEventListener('resize', () => { if($('tapestry').hidden) return; clearTimeout(tpRz); tpRz = setTimeout(renderTapestry, 200); });
+document.addEventListener('selectstart', e => { if(!$('game').hidden) e.preventDefault(); });
+document.addEventListener('contextmenu', e => { if(!$('game').hidden) e.preventDefault(); });
+let tpW = 0;   // iPhone はスクロールでアドレスバーが縮むたびに resize が来るので、幅が変わったときだけ描き直す
+window.addEventListener('resize', () => { if($('tapestry').hidden || window.innerWidth === tpW) return; clearTimeout(tpRz); tpRz = setTimeout(renderTapestry, 200); });
 
 /* 背景の設定 */
 function prefetchScene(){   // 選んだ曲の絵だけを、メニューが落ち着いてから先に読んでおく
