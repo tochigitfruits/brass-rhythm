@@ -234,6 +234,11 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 #result .eyebrow,#result .best{color:var(--color-text)}
 .scenery[data-mode="plain"] .scimg{display:none}
 body{background:transparent}
+.howto{margin-top:var(--space-4);background:rgba(7,11,36,.6);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:0 var(--space-4)}
+.howto summary{min-height:var(--tap-min);display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:16px}
+.howto[open]{padding-bottom:var(--space-3)}
+.howto summary{list-style:none;gap:var(--space-2)}.howto summary::-webkit-details-marker{display:none}
+.howto summary::before{content:'▸';color:var(--color-primary);transition:transform var(--dur-fast)}.howto[open] summary::before{transform:rotate(90deg)}
 .sel{width:100%;min-height:var(--tap-min);padding:0 var(--space-3);font:inherit;font-size:16px;color:var(--color-text);background:var(--color-bg);border:2px solid var(--color-border);border-radius:var(--radius-md)}
 .sel:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px}
 
@@ -332,7 +337,12 @@ body{background:transparent}
 
   <button id="startBtn" class="primary" type="button">スタート</button>
   <button id="demoBtn" class="secondary" type="button">おてほんを1回聞く（自動演奏）</button>
-  <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしい・極みで★3（曲ごとに一番多いものを数えます）。曲はレベル1（やさしい）〜5（むずかしい）に分かれていて、どのレベルからでも遊べます。<br>操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。<br>極み：道が5つになり、左から ○ ◇ △ ☆ □。2つ並んで来る記号（和音）は2本の指で同時に押します（キーボードは D / F / スペース / J / K）。にぎやかな曲ほど和音が多く、ゆっくりの曲はほとんどありません。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
+  <details class="howto">
+    <summary>遊び方</summary>
+    <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしい・極みで★3（曲ごとに一番多いものを数えます）。曲はレベル1（やさしい）〜5（むずかしい）に分かれていて、どのレベルからでも遊べます。</p>
+    <p class="hint">操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。</p>
+    <p class="hint">極み：道が5つになり、左から ○ ◇ △ ☆ □。2つ並んで来る記号（和音）は2本の指で同時に押します（キーボードは D / F / スペース / J / K）。にぎやかな曲ほど和音が多く、ゆっくりの曲はほとんどありません。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
+  </details>
 
 
 </main>
@@ -473,7 +483,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-16-7';   // 公開のたびに上げる
+const VERSION = '2026-12-16-7b';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
