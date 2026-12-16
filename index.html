@@ -285,6 +285,39 @@ body{background:transparent}
 .tpcap{flex:1 1 220px;margin:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
 .tppick{width:auto;margin:0;padding:0 var(--space-4)}
 
+/* ---------- 自由演奏 ---------- */
+.fpbar{position:absolute;left:0;right:0;top:0;z-index:var(--z-hud);display:flex;align-items:center;gap:var(--space-2);
+  padding:calc(var(--space-2) + env(safe-area-inset-top)) calc(var(--space-2) + env(safe-area-inset-right)) var(--space-1) calc(var(--space-2) + env(safe-area-inset-left))}
+.fpicon{flex:none;width:var(--tap-min);height:var(--tap-min);display:grid;place-items:center;padding:0;background:var(--panel);border:2px solid var(--color-border);border-radius:50%;color:var(--color-text)}
+.fpicon svg{width:22px;height:22px}
+.fpicon:disabled{opacity:.4;cursor:default}
+.fpseg{display:flex;gap:var(--space-1);min-width:0;flex:1 1 auto}
+.fpseg button,.fpbtn{min-height:var(--tap-min);padding:0 var(--space-3);background:var(--panel);border:2px solid var(--color-border);border-radius:22px;font-size:16px;white-space:nowrap;color:var(--color-text)}
+.fpseg button[aria-checked="true"],.fpbtn[aria-pressed="true"]{background:var(--color-primary);color:var(--color-primary-contrast);border-color:var(--color-primary);font-weight:700}
+.fpbtn{flex:none;display:inline-flex;align-items:center;gap:6px}
+.fpbtn svg{width:20px;height:20px}
+.fpicon:focus-visible,.fpseg button:focus-visible,.fpbtn:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px}
+@media (max-width:960px){ .fpseg button,.fpbtn{padding:0 10px;font-size:15px} .fpbtn svg{display:none} }
+.fpoct{position:absolute;z-index:var(--z-hud);display:flex;align-items:center;gap:var(--space-2)}
+.fprange{min-width:96px;text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--color-text);text-shadow:var(--text-shadow)}
+.fpchart{position:absolute;inset:0;z-index:var(--z-modal);display:grid;place-items:center;padding:var(--space-2) calc(var(--space-3) + env(safe-area-inset-right)) var(--space-2) calc(var(--space-3) + env(safe-area-inset-left));background:rgba(7,11,36,.86)}
+.fpcbox{width:100%;max-width:980px;max-height:100%;overflow:auto;background:var(--color-surface);border:2px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4) var(--space-4)}
+.fpchead{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);position:sticky;top:calc(-1 * var(--space-3));background:var(--color-surface);padding:var(--space-1) 0;z-index:1}
+.fpchead h2{margin:0;font-size:18px;color:var(--color-text)}
+.fpcbox .hint{margin:var(--space-1) 0 var(--space-3);color:var(--color-muted)}
+.fpcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-2)}
+.fcard{display:flex;flex-direction:column;gap:2px;padding:var(--space-2) var(--space-3);background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-sm)}
+.fcard strong{font-size:16px;color:var(--color-text)}
+.fcard span{font-size:13px;line-height:1.45;color:var(--color-text)}
+.fcard small{font-size:13px;color:var(--color-muted)}
+.fing .on{fill:var(--color-primary);stroke:var(--color-primary)}
+.fing .off{fill:none;stroke:var(--color-muted);stroke-width:1.5}
+#bkMode{margin-top:var(--space-2)}
+#bkDlg{padding:var(--space-4) var(--space-6)}
+#bkDlg .dsub{margin:var(--space-3) 0 var(--space-1)}
+#bkDlg #bkGo{margin-top:var(--space-4)}
+@media (min-width:600px){ #bkSongBox{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-template-columns:3fr 2fr;gap:0 var(--space-4)} }
+
 /* ---------- 実演奏 ---------- */
 .safeprobe{position:absolute;top:0;left:env(safe-area-inset-left);right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
 .realset{margin-top:var(--space-1)}
@@ -338,7 +371,11 @@ body{background:transparent}
   </div>
   <div id="realBox" class="duobox" hidden>
     <div id="realList" class="choices cols2" role="radiogroup" aria-labelledby="hPart"></div>
-    <p class="hint">スマホを横向きにして遊びます。ピアノ：上から落ちてくる音が下の鍵盤に着く瞬間に、その鍵盤を押します（長い音は押し続ける。キーボードは A W S E D F T G Y H U J K …）。トランペット：右手でピストン（1・2・3）を押さえたまま、左手で息の高さ（下が低い・上が高い）を押した瞬間に音が出ます（キーボードはピストン J / K / L、息の高さ 低い順に A / S / D / F / G）。指づかいは B♭トランペットの記譜音です。記録は★・メダル・タペストリーとは別です。</p>
+    <p class="hint">スマホを横向きにして遊びます。ピアノ：上から落ちてくる音が下の鍵盤に着く瞬間に、その鍵盤を押します（長い音は押し続ける。キーボードは A W S E D F T G Y H U J K …）。トランペット：右手でピストン（1・2・3）を押さえたまま、左手で息の高さ（下が低い・上が高い）を押した瞬間に音が出ます（キーボードはピストン J / K / L、息の高さ 低い順に A / S / D / F / G）。指づかいは B♭トランペットの記譜音です。フルート・クラリネット：右から流れてくる音を、下の7つの穴とオクターブキーの指づかいで吹きます（穴にさわっている間は自動で吹きます。スマホを机に置いて両手の指で押すと吹きやすい。キーボードは オクターブ A、穴 S D F ／ J K L ;、吹く スペース）。記録は★・メダル・タペストリーとは別です。</p>
+  </div>
+  <div id="freeBox" class="duobox" hidden>
+    <div id="freeList" class="choices cols2" role="radiogroup" aria-labelledby="hPart"></div>
+    <p class="hint">落ちてくる音も点数もなく、実演奏と同じ鍵盤・ピストン・穴で好きな音を出せます（横向き）。いま鳴っている音の名前と指づかいが大きく出て、「指づかい表」で全部の音の指づかいを見られます。楽器は演奏中の画面でも切りかえられます。「伴奏」で上で選んだ曲のメロディ以外を流し、メロディの音を見ながら合わせて吹けます（メトロノームもあります）。みんなで：1台が伴奏を流し、ほかの人は自分の楽器で合わせて演奏（通信は使いません。ほかの端末は「伴奏なし」のまま）。</p>
   </div>
 
   <h2 id="hLevel">むずかしさ</h2>
@@ -352,7 +389,9 @@ body{background:transparent}
     <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしい・極みで★3（曲ごとに一番多いものを数えます）。曲はレベル1（やさしい）〜5（むずかしい）に分かれていて、どのレベルからでも遊べます。</p>
     <p class="hint">操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。</p>
     <p class="hint">極み：道が5つになり、左から ○ ◇ △ ☆ □。2つ並んで来る記号（和音）は2本の指で同時に押します（キーボードは D / F / スペース / J / K）。にぎやかな曲ほど和音が多く、ゆっくりの曲はほとんどありません。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
-    <p class="hint">実演奏：メロディを本物の楽器の弾き方で演奏します（横向き専用、かんたん・ふつう）。ピアノは落ちてくる音を下の鍵盤で弾き、鍵盤の範囲はメロディに合わせて自動で動きます。トランペットは右手で3つのピストン、左手で5段の息の高さ（倍音）を使い、本物の B♭トランペットと同じ指づかいで吹きます（つぎの音の指づかいのヒントは設定で消せます）。正しい鍵盤・指づかいで、ちょうどの時に押すと音が出ます。記録は曲・楽器・むずかしさごとの自己ベストだけで、★・メダル・タペストリーは変わりません。</p>
+    <p class="hint">実演奏：メロディを本物の楽器の弾き方で演奏します（横向き専用、かんたん・ふつう）。ピアノは落ちてくる音を下の鍵盤で弾き、鍵盤の範囲はメロディに合わせて自動で動きます。トランペットは右手で3つのピストン、左手で5段の息の高さ（倍音）を使い、本物の B♭トランペットと同じ指づかいで吹きます。かんたんは、流れてくる音ごとにピストンの指づかいが大きく出て、ピストンが少しおくれても（0.24秒まで）入ります。ふつうのヒントは設定で消せます。正しい鍵盤・指づかいで、ちょうどの時に押すと音が出ます。記録は曲・楽器・むずかしさごとの自己ベストだけで、★・メダル・タペストリーは変わりません。</p>
+    <p class="hint">フルート・クラリネット（実演奏・自由演奏）：かんたんにしたリコーダー式の指づかいです。下に左から オクターブキー、L1 L2 L3（左手）、R1 R2 R3 R4（右手）、いちばん下が「吹く」。上から続けてふさぐ穴の数が 7＝ド、6＝レ、5＝ミ、4＝ファ、3＝ソ、2＝ラ、1＝シ、0（全部あけて「吹く」を押す）＝上のド。♯は「1つ少なくふさいで、1つとばした下の穴をふさぐ」（ファ♯＝L1 L2 L3＋R2）、ド♯だけは「L1 だけあける」。オクターブキーで1オクターブ上がります。穴にさわっている間は自動で吹き、吹いたまま指を変えると音がなめらかにつながります（設定で「吹く」を押している間だけにもできます）。9つのボタンは2本の親指では足りないので、スマホを机に置いて両手の指で押してください。クラリネットは B♭管なので、書いた音より長2度低く鳴ります（本物は12度上がるところを、ここではフルートと同じ2オクターブにしています）。</p>
+    <p class="hint">自由演奏：点数なしで、好きな音を出して指づかいを覚えます。ピアノは ◀ ▶ で鍵盤を1オクターブずつ動かし、何本でも同時に押せます。トランペットは息の高さを押している間だけ鳴り、吹いたままピストンや段を変える（指をすべらせる）と高さがなめらかに変わります。「指づかい表」は × か Esc で閉じます。「伴奏」で曲を選ぶと、メロディ以外のパートが流れ、上の帯にメロディのいまの音・つぎの音（と指づかい）が出ます。メトロノーム（40〜200）も使えます。みんなで：1台が伴奏を流し、ほかの人は自分の楽器で合わせて演奏（同じ部屋で、通信なしで合奏できます）。</p>
   </details>
 
 
@@ -383,12 +422,30 @@ body{background:transparent}
 
 <div id="game" class="screen" hidden>
   <canvas id="cv" aria-label="リズムゲームの画面。左が丸、中央が三角、右が四角です"></canvas>
-  <div class="hud">
+  <div class="hud" id="hud">
     <div class="score"><span class="lbl">スコア</span><output id="scoreVal">0</output><div id="others" class="others"></div></div>
     <div class="mid"><div class="part" id="partLbl"></div><div class="prog"><div id="progBar"></div></div></div>
     <button id="pauseBtn" type="button" aria-label="一時停止">
       <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4" height="14" rx="1"/><rect x="12" y="3" width="4" height="14" rx="1"/></svg>
     </button>
+  </div>
+  <div id="fpBar" class="fpbar" hidden>
+    <button id="fpBack" class="fpicon" type="button" aria-label="メニューへもどる"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div id="fpInst" class="fpseg" role="radiogroup" aria-label="楽器"></div>
+    <button id="fpChartBtn" class="fpbtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9h17M9 4v16"/></svg>指づかい表</button>
+    <button id="fpBkBtn" class="fpbtn" type="button" aria-haspopup="dialog" aria-pressed="false">伴奏なし</button>
+  </div>
+  <div id="fpOct" class="fpoct" role="group" aria-label="鍵盤の範囲" hidden>
+    <button id="fpOctL" class="fpicon" type="button" aria-label="鍵盤を1オクターブ下へ"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M15.5 5v14L5 12z"/></svg></button>
+    <span id="fpRange" class="fprange" aria-live="polite"></span>
+    <button id="fpOctR" class="fpicon" type="button" aria-label="鍵盤を1オクターブ上へ"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8.5 5v14L19 12z"/></svg></button>
+  </div>
+  <div id="fpChart" class="fpchart" role="dialog" aria-modal="true" aria-labelledby="fpChartTitle" hidden>
+    <div class="fpcbox">
+      <div class="fpchead"><h2 id="fpChartTitle">指づかい表</h2><button id="fpChartClose" class="fpicon" type="button" aria-label="指づかい表をとじる"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <p id="fpChartNote" class="hint"></p>
+      <div id="fpChartGrid" class="fpcgrid"></div>
+    </div>
   </div>
   <div id="duoLbls" class="duolbls" hidden><span><b id="duoL"></b></span><span><b id="duoR"></b></span></div>
   <div id="safeProbe" class="safeprobe" aria-hidden="true"></div>
@@ -468,7 +525,8 @@ body{background:transparent}
   <h3 class="dsub">実演奏</h3>
   <div class="ens realset">
     <label class="check"><input type="checkbox" id="realNames"> 鍵盤に音名（ドレミ）を出す</label>
-    <label class="check"><input type="checkbox" id="realHint"> トランペットのつぎの音の指づかい（ピストン・息の高さ）を出す</label>
+    <label class="check"><input type="checkbox" id="realHint"> ふつうで、つぎの音の指づかい（ピストン・息の高さ・穴）を出す（かんたんはいつも出します）</label>
+    <label class="check"><input type="checkbox" id="wwAuto"> フルート・クラリネット：穴やオクターブキーにさわっている間は自動で吹く（切ると、いちばん下の「吹く」を押している間だけ鳴ります）</label>
   </div>
   <p class="hint">いまの版：<span id="verLbl"></span>（右上の更新ボタンで最新版を読み込み直せます。記録は消えません）</p>
   <button class="secondary dclose" type="button">とじる</button>
@@ -490,6 +548,24 @@ body{background:transparent}
   <button class="secondary dclose" type="button">とじる</button>
 </dialog>
 
+<dialog id="bkDlg" class="sheet" aria-labelledby="bkTitle">
+  <h2 id="bkTitle">伴奏・メトロノーム</h2>
+  <div id="bkMode" class="chips" role="radiogroup" aria-label="鳴らすもの"></div>
+  <div id="bkSongBox">
+    <h3 class="dsub"><label for="bkSong">曲</label></h3>
+    <select id="bkSong" class="sel"></select>
+    <h3 class="dsub"><label for="bkSpeed">速さ</label></h3>
+    <div class="speed"><input id="bkSpeed" type="range" min="50" max="150" step="5" value="100"><output id="bkSpeedVal" for="bkSpeed">100%</output></div>
+  </div>
+  <div id="bkMetBox" hidden>
+    <h3 class="dsub"><label for="bkBpm">テンポ（1分間の拍の数）</label></h3>
+    <div class="speed"><input id="bkBpm" type="range" min="40" max="200" step="1" value="96"><output id="bkBpmVal" for="bkBpm">96</output></div>
+  </div>
+  <button id="bkGo" class="primary" type="button">伴奏スタート</button>
+  <p class="hint">みんなで：1台が伴奏を流し、ほかの人は自分の楽器で合わせて演奏。通信は使いません。ほかの端末は「伴奏なし（自分の楽器だけ鳴らす）」のままにすると、伴奏が重なりません。</p>
+  <button class="secondary dclose" type="button">とじる</button>
+</dialog>
+
 <script>
 (() => {
 'use strict';
@@ -500,7 +576,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-16-11';   // 公開のたびに上げる
+const VERSION = '2026-12-16-12';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -2254,6 +2330,57 @@ function snare(at, v){
 function cymbal(at, v){ noise(at, .9, 'highpass', 5200, .5, .26 * v); }
 function hat(at, v){ noise(at, .05, 'highpass', 7500, .5, .3 * v); }
 const VOICE = {cl:reed, tp:brass, fl:flute, gl:bell, pf:piano, vn:violin};
+let voiceN = 0;
+// 自由演奏：押している（吹いている）間のびる音。set(m) で高さをなめらかに変え（レガート：吹き直さない）、stop() で止める。
+// 音色は VOICE の brass・flute・reed と同じ作り（フルートには息の音を少し足す）
+function liveVoice(inst, m){
+  const t = ac.currentTime + .003, v = .85, id = ++voiceN;
+  if(inst === 'pf'){
+    const gn = piano('lead', m, t, 30, v);
+    return {m, id, set(){}, stop(){ const n = ac.currentTime; gn.gain.cancelScheduledValues(n); gn.gain.setTargetAtTime(0, n, .09); }};
+  }
+  const out = ac.createGain(), fq = hz(m), os = [], extra = [], lfo = ac.createOscillator(), dep = ac.createGain();
+  out.connect(gains.lead);
+  lfo.frequency.value = inst === 'fl' ? 5 : 5.4;
+  dep.gain.setValueAtTime(0, t); dep.gain.linearRampToValueAtTime(inst === 'fl' ? 14 : inst === 'tp' ? 8 : 5, t + .5);   // ビブラート（セント）は少しおくれてかかる
+  lfo.connect(dep);
+  const osc = (type, mul, amp, to) => { const o = ac.createOscillator(), og = ac.createGain(); o.type = type; o.frequency.value = fq * mul; og.gain.value = amp; dep.connect(o.detune); o.connect(og); og.connect(to); os.push([o, mul]); };
+  let peak, atk, nf = null;
+  if(inst === 'tp'){
+    const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 2.4;
+    f.frequency.setValueAtTime(350, t); f.frequency.linearRampToValueAtTime(1300 + 2800 * v, t + .05); f.frequency.setTargetAtTime(1000 + 1500 * v, t + .05, .16);
+    f.connect(out); osc('sawtooth', 1, 1, f); osc('sawtooth', 1.004, 1, f); peak = .085 * v; atk = .04;
+  }else if(inst === 'fl'){
+    osc('sine', 1, 1, out); osc('triangle', 2, .18, out); peak = .24 * v; atk = .06;
+    const s = ac.createBufferSource(), ng = ac.createGain(); nf = ac.createBiquadFilter();   // 息の音
+    s.buffer = noiseBuf; s.loop = true; nf.type = 'bandpass'; nf.frequency.value = Math.min(9000, fq * 3); nf.Q.value = .9; ng.gain.value = .07;
+    s.connect(nf); nf.connect(ng); ng.connect(out); s.start(t); extra.push(s);
+  }else{
+    const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900 + 1900 * v; f.Q.value = .7;
+    f.connect(out); osc('square', 1, 1, f); peak = .13 * v; atk = .025;
+  }
+  out.gain.setValueAtTime(0, t); out.gain.linearRampToValueAtTime(peak, t + atk);
+  lfo.start(t); for(const [o] of os) o.start(t);
+  return {m, id, t0:t,
+    set(m2){
+      if(m2 === this.m) return; this.m = m2;
+      const n = ac.currentTime, f2 = hz(m2), quick = n - this.t0 < .05;   // 指がそろう前（吹き始め）はすぐに、吹いている途中はなめらかに
+      for(const [o, mul] of os){ o.frequency.cancelScheduledValues(n); if(quick) o.frequency.setValueAtTime(f2 * mul, n); else o.frequency.setTargetAtTime(f2 * mul, n, inst === 'tp' ? .018 : .012); }
+      if(nf) nf.frequency.setTargetAtTime(Math.min(9000, f2 * 3), n, .02);
+    },
+    stop(){
+      const n = ac.currentTime, gp = out.gain;
+      if(gp.cancelAndHoldAtTime) gp.cancelAndHoldAtTime(n); else { gp.cancelScheduledValues(n); gp.setValueAtTime(gp.value, n); }
+      gp.setTargetAtTime(0, n, .035);
+      const e = n + .4; for(const [o] of os) o.stop(e); lfo.stop(e); for(const s of extra) s.stop(e);
+    }};
+}
+function click(at, acc){   // メトロノーム（1拍目は高く）
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.value = acc ? 1760 : 1175;
+  g.gain.setValueAtTime(acc ? .32 : .2, at); g.gain.exponentialRampToValueAtTime(.001, at + .05);
+  o.connect(g); g.connect(gains.pc); o.start(at); o.stop(at + .06);
+}
 ORDER = SONGS.map(x => [x, density(x)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
 SONGS.forEach(x => { x.lv = Math.min(5, Math.floor(ORDER.indexOf(x) * 5 / SONGS.length) + 1); x.secs = songSeconds(x); x.short = x.secs < SHORT_SEC; });   // 曲レベル1〜5
 
@@ -2438,7 +2565,8 @@ function resize(){
   const duo = !!(S && S.duo), w = duo ? W / 2 : W;
   geo = makeGeo(w, H, duo, dpr, S ? S.nl : 3);   // duo の左右は同じ大きさなので1つを共有する
   if(S) S.P.forEach((P, i) => { P.geo = geo; P.x0 = i * w; });
-  if(S && S.real) layoutReal();
+  if(S && (S.real || S.free)) layoutReal();
+  if(S && S.free) freeDom();
 }
 sprites = [0, 1, 2, 3, 4].map(makeSprite);   // 記号の形ごと（○△□◇☆）
 const DIVIDER = tok('--color-border');
@@ -2449,8 +2577,9 @@ const DIVIDER = tok('--color-border');
    S.P：演奏するパートごとの舞台（ふつうは1つ、1人で合奏は左右2つ）。記号・判定・コンボ・押している指はここに持つ
    ===================================================================== */
 const sel = {song:Math.max(0, SONGS.findIndex(x => x.id === store.get('br.songId', ''))), cat:'すべて', lv:+store.get('br.lv', 1) || 0, part:store.get('br.part', ''), level:store.get('br.level', 0), off:store.get('br.off', 0), speed:store.get('br.speed', 100),
-  mode:(m => m === 'duo' || m === 'real' ? m : 'solo')(store.get('br.mode', 'solo')), duoL:store.get('br.duoL', ''), duoR:store.get('br.duoR', ''),
-  realInst:store.get('br.realInst', 'pf') === 'tp' ? 'tp' : 'pf', realLevel:store.get('br.realLevel', 0) === 1 ? 1 : 0, realNames:store.get('br.realNames', true) !== false, realHint:store.get('br.realHint', true) !== false};
+  mode:(m => m === 'duo' || m === 'real' || m === 'free' ? m : 'solo')(store.get('br.mode', 'solo')), duoL:store.get('br.duoL', ''), duoR:store.get('br.duoR', ''),
+  realInst:(i => ['pf', 'tp', 'fl', 'cl'].includes(i) ? i : 'pf')(store.get('br.realInst', 'pf')), freeInst:(i => ['pf', 'tp', 'fl', 'cl'].includes(i) ? i : 'pf')(store.get('br.freeInst', 'pf')),
+  wwAuto:store.get('br.wwAuto', true) !== false, bpm:Math.max(40, Math.min(200, +store.get('br.bpm', 96) || 96)), realLevel:store.get('br.realLevel', 0) === 1 ? 1 : 0, realNames:store.get('br.realNames', true) !== false, realHint:store.get('br.realHint', true) !== false};
 let S = null;   // 進行中のゲーム状態
 const pnow = () => performance.timeOrigin + performance.now();
 const net = {on:false, code:'', pid:'', host:false, room:null, players:[], offset:0, rtt:1e9, timer:null, lastStart:0, busy:false, fail:0, shown:'', pending:null};
@@ -2470,6 +2599,7 @@ function visTime(){
 }
 function startGame(opt){
   const o = opt && (opt.net || opt.demo) ? opt : {};
+  freeUi(false);
   if(o.net){ if(!ac) initAudio(); }           // 合奏中は音の出口を作り直さない（タップなしで始まるため）
   else { if(ac){ try{ ac.close(); }catch(e){} } initAudio(); }
   ac.resume();
@@ -2516,7 +2646,7 @@ function startGame(opt){
 }
 // 1人で合奏は横向き専用：縦向きのあいだは「横向きにしてください」を出し、演奏中なら一時停止する
 function checkRot(){
-  const need = !!(S && (S.duo || S.real) && !S.done && !$('game').hidden && portrait()), was = !$('rotDlg').hidden;
+  const need = !!(S && (S.duo || S.real || S.free) && !S.done && !$('game').hidden && portrait()), was = !$('rotDlg').hidden;
   $('rotDlg').hidden = !need;
   if(need && !S.paused) pause();
   if(need && !was) $('rotBack').focus();
@@ -2525,7 +2655,7 @@ function checkRot(){
 }
 let fsByUs = false;
 function tryLandscape(){   // 対応していれば横向きに固定する（iOS Safari などは非対応なので失敗は気にしない）
-  if(sel.mode !== 'duo' && sel.mode !== 'real') return;
+  if(sel.mode !== 'duo' && sel.mode !== 'real' && sel.mode !== 'free') return;
   try{
     const so = screen.orientation; if(!so || !so.lock) return;
     const lock = () => so.lock('landscape').catch(() => {});
@@ -2541,6 +2671,7 @@ function leaveLandscape(){
 }
 function pump(){
   if(!S || S.paused || S.done) return;
+  if(S.free){ pumpFree(); return; }
   const ev = S.built.ev, lim = ac.currentTime - S.start + .28;
   while(S.evIdx < ev.length && ev[S.evIdx].t < lim){
     const e = ev[S.evIdx++];
@@ -2604,6 +2735,7 @@ function release(P, lane){
 function frame(){
   raf = requestAnimationFrame(frame);
   if(!S || !geo) return;
+  if(S.free){ if(!S.paused) pumpFree(); drawFree(); return; }
   const now = visTime();
   if(!S.paused && !S.done && S.real){ pump(); tickReal(now); if(now > S.built.endT){ finish(); return; } }
   else if(!S.paused && !S.done){
@@ -2822,7 +2954,9 @@ function drawStage(P, now, beat, pulse, prog){
      左手の息の高さ（倍音）5段 × 右手のピストン3つの組み合わせが合ったときだけ音が出る
    ・記録は br3.real.<曲>.<楽器>.<むずかしさ> だけ（★・メダル・タペストリー・ほかの自己ベストは変えない）
    ===================================================================== */
-const REAL_INST = [{id:'pf', name:'ピアノ（鍵盤）', desc:'落ちてくる音を、その鍵盤で弾く'}, {id:'tp', name:'トランペット', desc:'右手でピストン、左手で息の高さ'}];
+const REAL_INST = [{id:'pf', name:'ピアノ（鍵盤）', desc:'落ちてくる音を、その鍵盤で弾く'}, {id:'tp', name:'トランペット', desc:'右手でピストン、左手で息の高さ'},
+  {id:'fl', name:'フルート', desc:'7つの穴とオクターブキー（リコーダー式）'}, {id:'cl', name:'クラリネット', desc:'B♭管・フルートと同じ指づかい'}];
+const FREE_INST = [{id:'pf', name:'ピアノ'}, {id:'tp', name:'トランペット'}, {id:'fl', name:'フルート'}, {id:'cl', name:'クラリネット'}];
 const REAL_LEVELS = [{id:0, name:'かんたん', desc:'拍の頭の音だけ（ほかは自動）'}, {id:1, name:'ふつう', desc:'メロディの全部の音'}];
 const DOREMI = ['ド', 'ド♯', 'レ', 'レ♯', 'ミ', 'ファ', 'ファ♯', 'ソ', 'ソ♯', 'ラ', 'ラ♯', 'シ'];
 const LETTER = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
@@ -2850,6 +2984,39 @@ function tpWrite(notes){   // 曲全体のオクターブを決め、それよ�
     for(const n of ns){ let w = n.p + 2 + 12 * use; while(w > TP_HI) w -= 12; while(w < TP_LO) w += 12; n.w = w; }
   }
 }
+const tpDown = v => (v & 1 ? 2 : 0) + (v & 2 ? 1 : 0) + (v & 4 ? 3 : 0);   // ピストンで下がる半音の数（3番だけは1＋2と同じ3つ）
+const tpNote = (z, v) => TP_OPEN[z] - tpDown(v);   // 息の高さ＋ピストン → 記譜音
+// フルート・クラリネット：かんたんにした「リコーダー式」の指づかい（記譜音）。
+// 穴は上から L1 L2 L3（左手）R1 R2 R3 R4（右手）＝ビット 1・2・4・8・16・32・64。オクターブキー（左手の親指）で1オクターブ上（+12）。
+// 上から続けてふさいだ数：7=ド 6=レ 5=ミ 4=ファ 3=ソ 2=ラ 1=シ 0（穴を全部あけて吹く）=上のド。
+// ♯は「その音より1つ少なくふさぎ、1つとばした下の穴をふさぐ」（ファ♯＝L1 L2 L3＋R2、R1 はあける）。ド♯だけは下に穴がないので「L1 だけあけて、ほかは全部ふさぐ」
+const WW_MASK = [127, 126, 63, 95, 31, 15, 23, 7, 11, 3, 5, 1];   // ド〜シ（半音ごと）の指づかい
+const WW_NAT = [12, 11, 9, 7, 5, 4, 2, 0];                        // 上から続けてふさいだ数 0〜7 → ドからの半音
+const WW_HOLE = ['L1', 'L2', 'L3', 'R1', 'R2', 'R3', 'R4'];
+const WW_LO = 60, WW_HI = 84;                                     // 記譜音 C4〜C6
+const isWw = inst => inst === 'fl' || inst === 'cl';
+const wwTr = inst => inst === 'cl' ? 2 : 0;                       // 記譜音 − 実音（クラリネットは B♭管：書いた音より長2度低く鳴る）
+function wwDecode(mask, oct){   // ふさいだ穴＋オクターブキー → 記譜音（表にない押さえ方は「上から続けてふさいだ数」と、その1つ下の穴で決める）
+  let s = mask === 0 ? 12 : WW_MASK.indexOf(mask);
+  if(s < 0){ let n = 0; while(n < 7 && mask & (1 << n)) n++; s = n < 6 && mask & (1 << (n + 1)) ? WW_NAT[n] - 1 : WW_NAT[n]; }
+  return WW_LO + s + (oct ? 12 : 0);
+}
+function wwFinger(w){   // 記譜音 → {h:ふさぐ穴, o:オクターブキー}（上のド C5 は「穴を全部あけて吹く」）
+  const r = Math.max(0, Math.min(24, w - WW_LO));
+  return r === 24 ? {h:0, o:1} : r === 12 ? {h:0, o:0} : r > 12 ? {h:WW_MASK[r - 12], o:1} : {h:WW_MASK[r], o:0};
+}
+function wwWrite(notes, tr){   // 曲全体（と区間ごと）のオクターブを決めて C4〜C6 に入れる（tpWrite と同じ考え方）
+  const score = (ns, o) => { let s = 0, sum = 0; for(const n of ns){ const w = n.p + tr + 12 * o; s += w >= WW_LO && w <= WW_HI ? 1 : 0; sum += w; } return s - Math.abs(sum / ns.length - 71) * .001; };
+  const bestOf = ns => { let b = 0, bs = -1e9; for(let o = -3; o <= 3; o++){ const s = score(ns, o); if(s > bs){ bs = s; b = o; } } return b; };
+  const all = bestOf(notes), by = {};
+  for(const n of notes) (by[n.sec] = by[n.sec] || []).push(n);
+  for(const k in by){
+    const ns = by[k], o = bestOf(ns), use = score(ns, o) > score(ns, all) + ns.length * .1 ? o : all;
+    for(const n of ns){ let w = n.p + tr + 12 * use; while(w > WW_HI) w -= 12; while(w < WW_LO) w += 12; n.w = w; }
+  }
+}
+const wwText = f => (f.o ? 'オクターブ＋' : '') + (f.h ? WW_HOLE.filter((x, i) => f.h & (1 << i)).join(' ') : f.o ? '穴は全部あける' : '穴は全部あけて「吹く」を押す');
+const pName = w => DOREMI[w % 12] + ' ' + LETTER[w % 12] + (Math.floor(w / 12) - 1);   // 「ソ G4」
 const PF_TRAVEL = 1.6, TP_TRAVEL = 1.9, PF_LOOK = PF_TRAVEL + 1.0, PF_SHIFT = .45;   // 鍵盤は、新しい範囲の音が上に見え始める前（約2.6秒前）に動かす   // 落ちてくる秒数・鍵盤を動かし始める先読み・動く秒数
 function pfPlan(notes, nW){   // 鍵盤の見える範囲（左はしの白鍵の番号）を、時刻ごとに決める
   const need = n => { const a = wIdx(n.p); return [a, a + BLACK[n.p % 12]]; };
@@ -2888,24 +3055,26 @@ function pfLo(now){   // いまの鍵盤の左はし（動いている途中は�
 }
 const pfEntry = now => { const pl = S.R.plan; let i = 0; while(i + 1 < pl.length && pl[i + 1].t <= now) i++; return pl[i]; };
 function startReal(o, song, built, speed, start, lead){
-  const inst = sel.realInst, level = sel.realLevel, tp = inst === 'tp';
+  const inst = sel.realInst, level = sel.realLevel, tp = inst === 'tp', ww = isWw(inst);
   const src = built.ch.lead.filter(n => n.sec !== 'coda' && !n.x && !n.k && !n.pair && n.p !== undefined);
   for(const n of src) n.sel = true;   // メロディはタップ（またはかんたんで自動）でだけ鳴らす
-  if(tp) tpWrite(src);
+  if(tp) tpWrite(src); else if(ww) wwWrite(src, wwTr(inst));
   const notes = [], auto = [];
   for(const n of src){
-    const d = built.tOf(n.step + (n.len || 1)) - n.t, p = tp ? n.w - 2 : n.p;
+    const d = built.tOf(n.step + (n.len || 1)) - n.t, p = tp ? n.w - 2 : ww ? n.w - wwTr(inst) : n.p;   // p：鳴る高さ（実音）、w：記譜音
     const r = {t:n.t, end:n.end, d, p, st:0, ht:0};
     if(tp) Object.assign(r, {w:n.w}, tpFinger(n.w));
+    if(ww) Object.assign(r, {w:n.w}, wwFinger(n.w));
     (keepNote(n, level) ? notes : auto).push(r);
   }
   S = {
     net:false, auto:!!o.demo, duo:false, real:true, inst, song, built, scene:sceneOf(song), evIdx:0, start, spb:song.spb, bpb:song.bpb, lead, speed, level, nl:3,
-    wave:null, prog:0, score:0, winP:WINDOWS[level][0], winG:WINDOWS[level][1], paused:false, done:false, shownScore:-1, rai:0,
+    wave:null, prog:0, score:0, winP:WINDOWS[level][0], winG:WINDOWS[level][1], winV:level === 0 ? .24 : .09, paused:false, done:false, shownScore:-1, rai:0,
     R:{plan:null, nW:0}, L:null,
     P:[{id:'real:' + inst, pk:'lead', side:0, name:REAL_INST.find(x => x.id === inst).name, geo:null, x0:0, notes, auto,
       head:0, score:0, combo:0, maxCombo:0, np:0, ng:0, nm:0, ne:0, flash:[0, 0, 0], down:[0, 0, 0], holding:[null, null, null], fx:[], texts:[], comboPop:0,
-      rh:new Map(), zdown:new Map(), kd:{}, kf:{}, kw:{}, vc:[0, 0, 0], kv:0, av:0, zf:[-9, -9, -9, -9, -9], zw:[-9, -9, -9, -9, -9], pend:null}],
+      rh:new Map(), zdown:new Map(), kd:{}, kf:{}, kw:{}, vc:[0, 0, 0], kv:0, av:0, zf:[-9, -9, -9, -9, -9], zw:[-9, -9, -9, -9, -9], pend:null,
+      hc:[0, 0, 0, 0, 0, 0, 0], oc:0, bc:0, kh:0, ko:0, kb:0, aw:null, wb:false, wcur:null, lc:null, wq:null, wh:null, whBad:0, wf:-9, wbad:-9}],
     motes:[]
   };
   const P = S.P[0];
@@ -2913,7 +3082,9 @@ function startReal(o, song, built, speed, start, lead){
   $('pauseBtn').hidden = false; $('others').textContent = ''; $('duoLbls').hidden = true;
   $('partLbl').textContent = (S.auto ? 'おてほん｜' : '') + song.title + '｜実演奏・' + P.name + '｜' + REAL_LEVELS[level].name + (speed !== 100 ? '｜速さ' + speed + '%' : '');
   $('rotMsg').textContent = '実演奏は、スマホを横向きにして両手で持って遊びます。横向きにすると始められます。';
-  cv.setAttribute('aria-label', tp ? '実演奏（トランペット）の画面。左はしが息の高さ（下が低い）、右がピストン1・2・3です' : '実演奏（ピアノ）の画面。下に鍵盤があり、上から落ちてくる音をその鍵盤で弾きます');
+  cv.setAttribute('aria-label', tp ? '実演奏（トランペット）の画面。左はしが息の高さ（下が低い）、右がピストン1・2・3です'
+    : ww ? '実演奏（' + P.name + '）の画面。下に左からオクターブキー、穴 L1 L2 L3、R1 R2 R3 R4、いちばん下が「吹く」です。右から流れてくる音を、その指づかいで吹きます'
+    : '実演奏（ピアノ）の画面。下に鍵盤があり、上から落ちてくる音をその鍵盤で弾きます');
   resize();
   if(S.scene && !(geo && geo.scene)){ const st = S; loadImg(S.scene, () => { if(S === st && geo) paintBg(geo); }); }
   if(portrait()) pause('ready');
@@ -2928,7 +3099,17 @@ function layoutReal(){
   if(S.inst === 'pf'){
     L.nW = Math.max(10, Math.min(17, Math.floor((L.R - L.L) / 50))); L.kw = (L.R - L.L) / L.nW;
     L.kbH = Math.round(Math.max(110, Math.min(170, H * .37))); L.kbTop = H - sb - L.kbH; L.bkH = Math.round(L.kbH * .6);
-    if(S.R.nW !== L.nW){ S.R.nW = L.nW; S.R.plan = pfPlan(S.P[0].notes, L.nW); }
+    if(S.R.nW !== L.nW){ S.R.nW = L.nW; if(!S.free) S.R.plan = pfPlan(S.P[0].notes, L.nW); }
+  }else if(isWw(S.inst)){   // 下の帯が「吹く」、その上に左からオクターブキー・L1 L2 L3・（すきま）・R1 R2 R3 R4
+    const w = L.R - L.L;
+    L.sh = Math.round(Math.max(44, Math.min(60, H * .14))); L.stripY = L.bot - L.sh;
+    L.hp = Math.min(96, w / 9.2);
+    L.hd = Math.round(Math.max(48, Math.min(78, L.hp * .84, (L.stripY - L.top) * .42)));
+    L.hy = Math.round(L.stripY - 12 - L.hd / 2);
+    const x0 = L.L + w / 2 - L.hp * 3.8;
+    L.hx = [0, 1, 2, 3, 4.6, 5.6, 6.6, 7.6].map(k => Math.round(x0 + k * L.hp));   // 0 がオクターブキー、1〜7 が L1〜R4
+    L.rwBot = L.hy - L.hd / 2 - 14;   // 流れてくる道（実演奏）・音名の表示（自由演奏）の下はし
+    L.pw = Math.round(Math.max(150, Math.min(190, w * .22))); L.hitX = L.L + L.pw + 26;
   }else{
     const w = L.R - L.L;
     L.zw = Math.round(Math.max(100, Math.min(140, w * .15))); L.zh = (L.bot - L.top) / 5;
@@ -2950,8 +3131,11 @@ function rSay(P, x, y, now, s, c){ P.texts = P.texts.filter(t => Math.abs(t.x - 
 function rPos(n){   // 判定の文字を出す位置
   const L = S.L;
   if(S.inst === 'pf'){ const lo = pfLo(n.t), x = L.L + (wIdx(n.p) - lo + (BLACK[n.p % 12] ? 1 : .5)) * L.kw; return [x, L.kbTop - 22]; }
+  if(isWw(S.inst)) return [L.hitX + 46, wwChipY(n.w) - 34];
   return [L.hitX + 46, L.top + (4 - n.z + .5) * L.zh - L.zh * .42];
 }
+const WW_CHIP_H = 48;
+const wwChipY = w => { const L = S.L, h = WW_CHIP_H; return L.rwBot - h / 2 - 4 - Math.max(0, Math.min(1, (w - WW_LO) / 24)) * (L.rwBot - L.top - h - 8); };   // 高い音ほど上を流れる
 function rJudge(P, n, kind, now){
   n.ht = now; const [x, y] = rPos(n);
   if(kind === 'miss'){ n.st = 2; P.combo = 0; P.nm++; rSay(P, x, y, now, 'MISS', '--color-miss'); return; }
@@ -2996,21 +3180,63 @@ function tpValve(P){   // ピストンが変わったとき：待っている音
   const q = P.pend; if(!q) return;
   if(q.n.st === 0 && q.n.v === valvesOf(P)){ P.pend = null; rJudge(P, q.n, rKind(q.n, q.t), q.t); if(q.n.end && P.zdown.has(q.id)) P.rh.set(q.id, q.n); else if(q.n.end) rEndHold(P, q.n, q.t, false); }
 }
+// ---- フルート・クラリネット：吹いている高さ（穴＋オクターブキー）が、ちょうどの時にその音になっていれば入る ----
+// 「自動で吹く」（設定、はじめは入）：穴・オクターブキー・「吹く」のどれかにさわっている間は吹いている。切ると「吹く」を押している間だけ。
+// 吹き始め・吹いたまま指を変えた（レガート）時刻で判定する。指がそろうまで（ふつう 0.09 秒・かんたん 0.24 秒）は待つ。少し早く（0.35 秒まで）その音にしておいてもよい。
+// 指を置く途中で一瞬だけ通る音で入らないように、その音のまま 0.02 秒続いたら（音になった時刻で）判定する
+const wwMask = P => { let m = P.kh; for(let i = 0; i < 7; i++) if(P.hc[i]) m |= 1 << i; return P.aw ? P.aw.h : m; };
+const wwOct = P => P.aw ? !!P.aw.o : !!(P.oc || P.ko);
+const wwTouched = P => P.hc.some(c => c) || !!(P.kh || P.oc || P.ko || P.bc || P.kb);
+const wwBlowing = P => P.aw ? true : (sel.wwAuto ? wwTouched(P) : !!(P.bc || P.kb));
+function wwInput(P, now){
+  const blow = wwBlowing(P), cur = blow ? wwDecode(wwMask(P), wwOct(P)) : null, was = P.wb, prev = P.wcur;
+  P.wb = blow; P.wcur = cur;
+  if(!blow){ P.wq = null; return; }
+  if(was && cur === prev) return;
+  P.lc = {t:now, w:cur, used:false}; P.wf = now;
+  const q = P.pend, n = q && q.n.st === 0 && q.n.w === cur ? q.n : rCand(P, now);
+  if(n && n.w === cur){ P.wq = {n, t:now}; return; }
+  P.wq = null;
+  if(n && !q){ const [x, y] = rPos(n); P.pend = {n, t:now, x, y}; }
+}
+function wwHit(P, n, at, kind){
+  if(P.pend && P.pend.n === n) P.pend = null;
+  rJudge(P, n, kind || rKind(n, at), at); if(P.lc) P.lc.used = true;
+  if(n.end){ P.wh = n; P.whBad = 0; }
+}
+function wwTick(P, now){
+  const wq = P.wq;
+  if(wq){ if(wq.n.st !== 0 || P.wcur !== wq.n.w) P.wq = null; else if(now - wq.t >= .02){ P.wq = null; wwHit(P, wq.n, wq.t); } }
+  if(P.pend && !P.wq && now - P.pend.t > S.winV){ const q = P.pend; P.pend = null; P.wbad = q.t; rWrong(P, q.t, q.x, q.y, 'ちがう音'); }
+  if(P.wb && P.lc && !P.lc.used && !P.wq){   // 少し早め（判定の幅より前、0.35秒まで）にその音にして、吹いたまま待っていた
+    const n = rCand(P, now);
+    if(n && now >= n.t && P.wcur === n.w && P.lc.w === n.w && P.lc.t < n.t - S.winG && P.lc.t >= n.t - .35) wwHit(P, n, now, 'good');
+  }
+  const n = P.wh;
+  if(n){
+    if(n.st !== 4) P.wh = null;
+    else if(now >= n.end - .02){ P.wh = null; rEndHold(P, n, now, true); }
+    else if(P.wcur !== n.w){ if(!P.whBad) P.whBad = now; else if(now - P.whBad > .06){ P.wh = null; rEndHold(P, n, now, now >= n.end - .18); } }
+    else P.whBad = 0;
+  }
+}
 function tickReal(now){
-  const P = S.P[0], autoOn = AUTO || S.auto;
-  if(P.pend && now - P.pend.t > .09){ const q = P.pend; P.pend = null; P.zw[q.n.z] = q.t; rWrong(P, q.t, q.x, q.y, 'ピストン'); }
+  const P = S.P[0], autoOn = AUTO || S.auto, ww = isWw(S.inst);
+  if(ww) wwTick(P, now);
+  else if(P.pend && now - P.pend.t > S.winV){ const q = P.pend; P.pend = null; P.zw[q.n.z] = q.t; rWrong(P, q.t, q.x, q.y, 'ピストン'); }
   if(autoOn){
     const nx = P.notes.slice(P.head, P.head + 6).find(n => n.st === 0);
     if(S.inst === 'tp' && nx && nx.t - now < .12) P.av = nx.v;   // 吹く少し前にピストンを押さえる
+    if(ww && nx && nx.t - now < .12) P.aw = {h:nx.h, o:nx.o};
   }
   for(let i = P.head; i < P.notes.length; i++){
     const n = P.notes[i];
     if(autoOn && n.st === 0 && n.t <= now){
-      if(S.inst === 'tp'){ P.av = n.v; P.zf[n.z] = now; } else P.kf[n.p] = now;
+      if(S.inst === 'tp'){ P.av = n.v; P.zf[n.z] = now; } else if(ww){ P.aw = {h:n.h, o:n.o}; P.wf = now; P.wb = true; P.wcur = n.w; } else P.kf[n.p] = now;
       rJudge(P, n, 'perfect', now); if(n.end) P.rh.set('auto' + i, n); continue;
     }
     if(n.t > now - S.winG) break;
-    if(n.st === 0) rJudge(P, n, 'miss', now);
+    if(n.st === 0 && !(P.wq && P.wq.n === n)) rJudge(P, n, 'miss', now);
   }
   for(const [id, n] of P.rh) if(now >= n.end - .02){ P.rh.delete(id); if(n.st === 4) rEndHold(P, n, now, true); }
   while(P.head < P.notes.length && P.notes[P.head].st !== 0 && P.notes[P.head].st !== 4 && Math.max(P.notes[P.head].t, P.notes[P.head].end) < now - .5) P.head++;
@@ -3018,13 +3244,15 @@ function tickReal(now){
 function pauseReal(){
   const P = S.P[0];
   for(const n of P.rh.values()) if(n.st === 4) n.st = 1;
+  if(P.wh && P.wh.st === 4) P.wh.st = 1;
   P.rh.clear(); P.zdown.clear(); P.kd = {}; P.vc = [0, 0, 0]; P.kv = 0; P.pend = null;
+  P.hc = [0, 0, 0, 0, 0, 0, 0]; P.oc = P.bc = P.kh = P.ko = P.kb = 0; P.wb = false; P.wcur = null; P.lc = null; P.wq = null; P.wh = null;
   for(const [id, v] of pointers) if(v.real) pointers.delete(id);   // 一時停止の画面で指を離しても押したままにならないように
 }
 // ---- 入力 ----
 function pfHit(x, y){
   const L = S.L; if(y < L.kbTop || x < L.L || x > L.R) return null;
-  const lo = pfLo(visTime()), f = (x - L.L) / L.kw + lo, w = Math.floor(f);
+  const lo = S.free ? freeLo() : pfLo(visTime()), f = (x - L.L) / L.kw + lo, w = Math.floor(f);
   if(y < L.kbTop + L.bkH){   // 黒鍵（白鍵の境目の左右 0.3 本ぶん）
     const fr = f - w;
     if(fr < .3 && BLACK[(pOfW(w) - 1 + 12) % 12]) return pOfW(w) - 1;
@@ -3038,6 +3266,19 @@ function tpHit(x, y){
   if(x >= L.vx - 6 && y >= L.vy - 6){ const i = Math.floor((x - L.vx + L.vg / 2) / (L.vw + L.vg)); if(i >= 0 && i < 3) return {k:'v', i}; }
   return null;
 }
+function wwHitTest(x, y){   // {k:'h', i:0〜6} 穴、{k:'o'} オクターブキー、{k:'b'} 吹く
+  const L = S.L;
+  if(x < L.L - 8 || x > L.R + 8) return null;
+  if(y >= L.stripY - 6) return {k:'b'};
+  if(y < L.hy - L.hd / 2 - 14) return null;
+  let best = -1, bd = 1e9;
+  L.hx.forEach((cx, i) => { const d = Math.abs(x - cx); if(d < bd){ bd = d; best = i; } });
+  if(bd > L.hp * .62) return null;
+  return best === 0 ? {k:'o'} : {k:'h', i:best - 1};
+}
+function wwPress(P, h, d){   // d = +1 押した / −1 離した
+  if(h.k === 'h') P.hc[h.i] = Math.max(0, P.hc[h.i] + d); else if(h.k === 'o') P.oc = Math.max(0, P.oc + d); else P.bc = Math.max(0, P.bc + d);
+}
 function realDown(e){
   if(S.paused || S.done || S.auto) return;
   if(cv.clientWidth !== W || cv.clientHeight !== H) resize();   // iPhone は回転直後に古い大きさのまま resize が来ることがある
@@ -3045,6 +3286,9 @@ function realDown(e){
   if(S.inst === 'pf'){
     const p = pfHit(x, y); if(p === null) return;
     pointers.set(e.pointerId, {real:'pf', p}); pfDown(P, p, e.pointerId, now);
+  }else if(isWw(S.inst)){
+    const h = wwHitTest(x, y); if(!h) return;
+    pointers.set(e.pointerId, {real:'w', h}); wwPress(P, h, 1); wwInput(P, now);
   }else{
     const h = tpHit(x, y); if(!h) return;
     pointers.set(e.pointerId, {real:h.k, i:h.i});
@@ -3055,6 +3299,7 @@ function realDown(e){
 function realUp(v, id){
   if(!S || !S.real) return;
   const P = S.P[0];
+  if(v.real === 'w'){ wwPress(P, v.h, -1); if(!S.paused && !S.done) wwInput(P, visTime()); return; }
   if(v.real === 'v'){ P.vc[v.i] = Math.max(0, P.vc[v.i] - 1); tpValve(P); return; }
   if(v.real === 'pf') P.kd[v.p] = Math.max(0, (P.kd[v.p] || 0) - 1);
   P.zdown.delete(id);
@@ -3063,13 +3308,22 @@ function realUp(v, id){
 }
 const PF_KEYS = {a:0, w:1, s:2, e:3, d:4, f:5, t:6, g:7, y:8, h:9, u:10, j:11, k:12, o:13, l:14, p:15, ';':16, "'":17, ':':17};   // DAW と同じ並び（A＝ド）
 const TP_VKEYS = {j:0, k:1, l:2}, TP_ZKEYS = {a:0, s:1, d:2, f:3, g:4};
+const WW_KEYS = {s:0, d:1, f:2, j:3, k:4, l:5, ';':6, '+':6};   // フルート・クラリネット：A＝オクターブキー、S D F＝L1 L2 L3、J K L ;＝R1〜R4、スペース＝吹く
+function wwKey(P, c, down){   // キーボードの穴・オクターブキー・吹く（kh/ko/kb）。押せたら true
+  const bit = c in WW_KEYS ? 1 << WW_KEYS[c] : 0;
+  if(bit){ P.kh = down ? P.kh | bit : P.kh & ~bit; return true; }
+  if(c === 'a'){ P.ko = down ? 1 : 0; return true; }
+  if(c === ' '){ P.kb = down ? 1 : 0; return true; }
+  return false;
+}
 const pfBase = now => pfEntry(now).kb;   // A キーのド（鍵盤の範囲ごとに pfPlan で決める）
 function realKey(e, down){
   const c = e.key.length === 1 ? e.key.toLowerCase() : '', P = S.P[0];
-  const isPf = S.inst === 'pf', hit = isPf ? c in PF_KEYS : (c in TP_VKEYS || c in TP_ZKEYS);
+  const isPf = S.inst === 'pf', ww = isWw(S.inst), hit = isPf ? c in PF_KEYS : ww ? (c in WW_KEYS || c === 'a' || c === ' ') : (c in TP_VKEYS || c in TP_ZKEYS);
   if(!hit) return;
   e.preventDefault();
   if(e.repeat || S.paused || S.done || S.auto) return;
+  if(ww){ wwKey(P, c, down); wwInput(P, visTime()); return; }
   const id = 'key:' + c, now = visTime();
   if(down){
     if(pointers.has(id)) return;
@@ -3093,16 +3347,16 @@ function drawReal(now, pulse){
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   g.drawImage(geo.bg, 0, 0, W, H);
   g.fillStyle = RC['real-scrim']; g.fillRect(0, 0, W, H);
-  if(S.inst === 'pf') drawPiano(now, P, L, pulse); else drawTrumpet(now, P, L, pulse);
+  if(S.inst === 'pf') drawPiano(now, P, L, pulse); else if(isWw(S.inst)) drawWood(now, P, L); else drawTrumpet(now, P, L, pulse);
   g.textAlign = 'center'; g.textBaseline = 'middle';
   prune(P.texts, now, .6);
   g.font = '700 17px ' + FONT;
   for(const t of P.texts){ const k = (now - t.t) / .6; g.globalAlpha = 1 - k * k; g.fillStyle = t.c; g.fillText(t.s, t.x, t.y - k * 14); }
-  const cx = S.inst === 'pf' ? (L.L + L.R) / 2 : (L.hitX + L.runEnd) / 2;
+  const ww = isWw(S.inst), cx = S.inst === 'pf' ? (L.L + L.R) / 2 : ww ? (L.hitX + L.R) / 2 : (L.hitX + L.runEnd) / 2;
   if(now < 0){
     const c = Math.min(S.built.count, Math.ceil(-now / (S.lead / S.built.count)));
     g.globalAlpha = .95; g.fillStyle = RC['color-text']; g.font = '800 64px ' + FONT;
-    g.fillText(String(c), cx, S.inst === 'pf' ? (L.top + L.kbTop) / 2 : (L.top + L.bot) / 2);
+    g.fillText(String(c), cx, S.inst === 'pf' ? (L.top + L.kbTop) / 2 : ww ? (L.top + L.rwBot) / 2 : (L.top + L.bot) / 2);
   }
   g.globalAlpha = 1;
 }
@@ -3175,7 +3429,7 @@ function drawValveDots(cx, cy, v, r, gap, onCol, offCol){
     if(v & (1 << i)){ g.fillStyle = onCol; g.fill(); } else { g.lineWidth = 2; g.strokeStyle = offCol; g.stroke(); } }
 }
 function drawTrumpet(now, P, L){
-  const zh = L.zh, rowY = z => L.top + (4 - z + .5) * zh, pps = (L.runEnd - L.hitX) / TP_TRAVEL, hint = sel.realHint;
+  const easy = S.level === 0, zh = L.zh, rowY = z => L.top + (4 - z + .5) * zh, pps = (L.runEnd - L.hitX) / TP_TRAVEL, hint = sel.realHint || easy;   // かんたんはいつもヒントを出し、指づかいを大きく
   const nx = P.notes.slice(P.head, P.head + 8).find(n => n.st === 0), soon = nx && nx.t - now < 1.5 ? nx : null;
   const vNow = valvesOf(P);
   // 息の高さの段（右の道も同じ高さで区切る）
@@ -3198,7 +3452,7 @@ function drawTrumpet(now, P, L){
   g.fillStyle = RC['color-primary']; g.fillRect(L.hitX - 2, L.top, 3, L.bot - L.top);
   // 流れてくる音（右から左へ。長さ＝音の長さ）
   g.save(); g.beginPath(); g.rect(L.hitX - 60, L.top, L.runEnd - L.hitX + 60, L.bot - L.top); g.clip();
-  const chipW = 54, chipH = Math.min(44, zh * .7);
+  const chipW = easy ? 72 : 54, chipH = easy ? Math.min(58, zh * .9) : Math.min(44, zh * .7);
   for(let i = Math.min(P.notes.length, P.head + 80) - 1; i >= P.head; i--){
     const n = P.notes[i]; if(n.t - now > TP_TRAVEL + .1) continue;
     if(n.st === 1 && now - n.ht > .12) continue;
@@ -3209,9 +3463,9 @@ function drawTrumpet(now, P, L){
     rr(xh, y - chipH * .22, Math.max(6, xe - xh), chipH * .44, 6); g.fillStyle = col; g.globalAlpha *= .55; g.fill(); g.globalAlpha /= .55;
     if(n.st === 4) continue;
     rr(xh - 4, y - chipH / 2, chipW, chipH, 9); g.fillStyle = col; g.fill(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.75)'; g.stroke();
-    g.fillStyle = RC['key-text']; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 15px ' + FONT;
-    g.fillText(DOREMI[n.w % 12], xh - 4 + chipW / 2, y - (hint ? 8 : 0));
-    if(hint) drawValveDots(xh - 4 + chipW / 2, y + 11, n.v, 4.5, 13, RC['key-text'], RC['key-text']);
+    g.fillStyle = RC['key-text']; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 ' + (easy ? 16 : 15) + 'px ' + FONT;
+    g.fillText(DOREMI[n.w % 12], xh - 4 + chipW / 2, y - (hint ? (easy ? 12 : 8) : 0));
+    if(hint) drawValveDots(xh - 4 + chipW / 2, y + (easy ? 13 : 11), n.v, easy ? 6.5 : 4.5, easy ? 19 : 13, RC['key-text'], RC['key-text']);
   }
   g.restore(); g.globalAlpha = 1;
   // つぎの音（ヒント）
@@ -3240,9 +3494,89 @@ function drawTrumpet(now, P, L){
     g.font = '600 12px ' + FONT; g.fillStyle = on ? RC['key-text'] : RC['color-muted']; g.fillText(L.fine ? 'JKL'[i] + ' キー' : i + 1 + '番', x + L.vw / 2, y + h / 2 + 22);
   }
 }
+function fitText(s, x, y, maxW, px, weight){   // 幅に収まるまで文字を小さくする（13px まで）
+  let f = px; g.font = weight + ' ' + f + 'px ' + FONT;
+  while(f > 13 && g.measureText(s).width > maxW){ f--; g.font = weight + ' ' + f + 'px ' + FONT; }
+  g.fillText(s, x, y);
+}
+const WW_DX = [0, 1, 2, 3, 4.6, 5.6, 6.6, 7.6];   // 指づかいの図の並び（オクターブキー・L1〜L3・すきま・R1〜R4）
+function drawWwDots(cx, cy, h, o, r, gap, onCol, offCol){   // 小さな指づかいの図：■＝オクターブキー、●＝ふさぐ穴、○＝あける穴
+  WW_DX.forEach((k, i) => {
+    const x = cx + (k - 3.8) * gap;
+    if(i === 0){ rr(x - r, cy - r, r * 2, r * 2, 2); if(o){ g.fillStyle = onCol; g.fill(); } else { g.lineWidth = 1.5; g.strokeStyle = offCol; g.stroke(); } return; }
+    g.beginPath(); g.arc(x, cy, r, 0, 7);
+    if(h & (1 << (i - 1))){ g.fillStyle = onCol; g.fill(); } else { g.lineWidth = 1.5; g.strokeStyle = offCol; g.stroke(); }
+  });
+}
+// 穴・オクターブキー・吹くの帯（実演奏と自由演奏で同じ位置・同じ大きさ）。hint：{h, o} 押さえる指づかい（点線の輪）
+function drawWwKeys(L, now, mask, oct, blowing, stripDown, hint, bad, flash){
+  const d = L.hd, y = L.hy, wrong = now - bad < .2;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  L.hx.forEach((x, i) => {
+    const on = i === 0 ? oct : !!(mask & (1 << (i - 1))), hi = hint && (i === 0 ? hint.o : hint.h & (1 << (i - 1)));
+    if(i === 0) rr(x - d / 2, y - d / 2, d, d, 14); else { g.beginPath(); g.arc(x, y, d / 2, 0, 7); }
+    g.fillStyle = on ? (wrong ? RC['key-wrong'] : RC['key-press']) : RC['color-surface-2']; g.fill();
+    g.lineWidth = 2; g.strokeStyle = RC['color-border']; g.stroke();
+    if(hi){ g.save(); g.setLineDash([7, 5]); g.lineWidth = 3; g.strokeStyle = RC['hint-ring'];
+      if(i === 0) rr(x - d / 2 - 5, y - d / 2 - 5, d + 10, d + 10, 17); else { g.beginPath(); g.arc(x, y, d / 2 + 5, 0, 7); } g.stroke(); g.restore(); }
+    g.fillStyle = on ? RC['key-text'] : RC['color-text'];
+    if(i === 0){ fitText('オクターブ', x, y - 7, d - 8, 14, '700'); g.font = '600 12px ' + FONT; g.fillStyle = on ? RC['key-text'] : RC['color-muted']; g.fillText('左の親指', x, y + 13); }
+    else { g.font = '800 18px ' + FONT; g.fillText(WW_HOLE[i - 1], x, y - (L.fine ? 6 : 0)); }
+    if(L.fine){ g.font = '600 12px ' + FONT; g.fillStyle = on ? RC['key-text'] : RC['color-muted']; g.fillText('ASDFJKL;'[i] + ' キー', x, i ? y + 16 : y + 27); }
+  });
+  // 吹く（帯）
+  const sy = L.stripY, sh = L.sh, needBlow = hint && !hint.h && !hint.o;
+  rr(L.L, sy, L.R - L.L, sh, 14);
+  g.fillStyle = stripDown ? RC['key-press'] : RC['color-surface-2']; g.fill();
+  g.lineWidth = blowing ? 4 : 2; g.strokeStyle = blowing ? RC['color-primary'] : RC['color-border']; rr(L.L, sy, L.R - L.L, sh, 14); g.stroke();   // 吹いている間はふちが光る
+  if(needBlow){ g.save(); g.setLineDash([8, 6]); g.lineWidth = 3; g.strokeStyle = RC['hint-ring']; rr(L.L + 3, sy + 3, L.R - L.L - 6, sh - 6, 12); g.stroke(); g.restore(); }
+  g.fillStyle = stripDown ? RC['key-text'] : RC['color-text'];
+  fitText(sel.wwAuto ? '吹く　― 穴を全部あける音（上のド）はここを押す。穴にさわっている間は自動で吹きます' + (L.fine ? '（スペース）' : '')
+    : '吹く　― ここを押している間だけ音が出ます' + (L.fine ? '（スペース）' : ''), (L.L + L.R) / 2, sy + sh / 2, L.R - L.L - 24, 16, '700');
+}
+const WW_TRAVEL = 1.9;
+function drawWood(now, P, L){
+  const easy = S.level === 0, hint = sel.realHint || easy, pps = (L.R - L.hitX) / WW_TRAVEL, ch = WW_CHIP_H, cw = 64;
+  const nx = P.notes.slice(P.head, P.head + 8).find(n => n.st === 0), soon = nx && nx.t - now < 1.5 ? nx : null;
+  g.globalAlpha = .07; g.fillStyle = LANE_COL[1]; g.fillRect(L.hitX, L.top, L.R - L.hitX, L.rwBot - L.top); g.globalAlpha = 1;
+  const yc5 = wwChipY(72); g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(L.hitX, yc5, L.R - L.hitX, 1);   // 上のド（C5）の高さの目安線
+  rCombo(P, now, (L.hitX + L.R) / 2, (L.top + L.rwBot) / 2);
+  g.fillStyle = RC['color-primary']; g.fillRect(L.hitX - 2, L.top, 3, L.rwBot - L.top);
+  g.save(); g.beginPath(); g.rect(L.hitX - 60, L.top, L.R - L.hitX + 60, L.rwBot - L.top); g.clip();
+  for(let i = Math.min(P.notes.length, P.head + 80) - 1; i >= P.head; i--){
+    const n = P.notes[i]; if(n.t - now > WW_TRAVEL + .1) continue;
+    if(n.st === 1 && now - n.ht > .12) continue;
+    const len = Math.max(.08, n.end ? n.end - n.t : n.d * .92), xh = n.st === 4 || n.st === 1 ? L.hitX : L.hitX + (n.t - now) * pps, xe = n.st === 1 ? L.hitX + len * pps : L.hitX + (n.t + len - now) * pps;
+    if(xe < L.hitX - 60) continue;
+    const y = wwChipY(n.w), col = n.o ? LANE_COL[2] : n.h ? LANE_COL[1] : LANE_COL[3];
+    g.globalAlpha = n.st === 2 || n.st === 5 ? .3 : n.st === 1 ? Math.max(0, Math.min(1, 1 - (now - n.ht) / .12)) : 1;
+    rr(xh, y - ch * .2, Math.max(6, xe - xh), ch * .4, 6); g.fillStyle = col; g.globalAlpha *= .55; g.fill(); g.globalAlpha /= .55;
+    if(n.st === 4) continue;
+    rr(xh - 4, y - ch / 2, cw, ch, 9); g.fillStyle = col; g.fill(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.75)'; g.stroke();
+    g.fillStyle = RC['key-text']; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 15px ' + FONT;
+    g.fillText(DOREMI[n.w % 12], xh - 4 + cw / 2, y - (hint ? 9 : 0));
+    if(hint) drawWwDots(xh - 4 + cw / 2, y + 12, n.h, n.o, 3, 7, RC['key-text'], RC['key-text']);
+  }
+  g.restore(); g.globalAlpha = 1;
+  // つぎの音（ヒント）
+  const px = L.L, py = L.top, pw = L.pw, ph = L.rwBot - L.top;
+  rr(px, py, pw, ph, 12); g.fillStyle = RC.panel; g.fill(); g.lineWidth = 2; g.strokeStyle = RC['color-border']; g.stroke();
+  g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.font = '600 13px ' + FONT; g.fillStyle = RC['color-muted']; g.fillText('つぎの音', px + 12, py + 16);
+  if(soon){
+    g.font = '800 24px ' + FONT; g.fillStyle = RC['color-text']; g.fillText(pName(soon.w), px + 12, py + 44);
+    if(S.inst === 'cl'){ g.font = '600 12px ' + FONT; g.fillStyle = RC['color-muted']; g.fillText('実音 ' + pName(soon.w - 2), px + 12, py + 66); }
+    if(hint){ const gap = Math.min(18, (pw - 28) / 8.6); drawWwDots(px + pw / 2, py + ph - 26, soon.h, soon.o, Math.min(7, gap * .42), gap, RC['color-primary'], RC['color-muted']); }
+  }
+  const hf = hint && soon && soon.t - now < 1.0 ? {h:soon.h, o:soon.o} : null;
+  drawWwKeys(L, now, wwMask(P), wwOct(P), wwBlowing(P), !!(P.bc || P.kb), hf, P.wbad);
+}
 function realPos(kind, i){   // 動作確認用：鍵盤・息の高さ・ピストンのまん中の位置（画面の座標）
   const L = S.L;
-  if(kind === 'key'){ const lo = pfLo(visTime()); return BLACK[i % 12] ? {x:L.L + (wIdx(i) + 1 - lo) * L.kw, y:L.kbTop + L.bkH * .5} : {x:L.L + (wIdx(i) - lo + .5) * L.kw, y:L.kbTop + L.kbH * .82}; }
+  if(kind === 'hole') return {x:L.hx[i + 1], y:L.hy};
+  if(kind === 'oct') return {x:L.hx[0], y:L.hy};
+  if(kind === 'blow') return {x:(L.L + L.R) / 2, y:L.stripY + L.sh / 2};
+  if(kind === 'key'){ const lo = S.free ? freeLo() : pfLo(visTime()); return BLACK[i % 12] ? {x:L.L + (wIdx(i) + 1 - lo) * L.kw, y:L.kbTop + L.bkH * .5} : {x:L.L + (wIdx(i) - lo + .5) * L.kw, y:L.kbTop + L.kbH * .82}; }
   if(kind === 'zone') return {x:L.L + L.zw / 2, y:L.top + (4 - i + .5) * L.zh};
   return {x:L.vx + i * (L.vw + L.vg) + L.vw / 2, y:L.vy + (L.bot - L.vy) / 2};
 }
@@ -3267,6 +3601,377 @@ function finishReal(){
   setScenery(S.scene ? 'result' : 'plain', S.scene);
   $('game').hidden = true; $('result').hidden = false; window.scrollTo(0, 0); $('againBtn').focus();
 }
+/* =====================================================================
+   自由演奏：落ちてくる音も点数もなく、実演奏と同じ鍵盤・ピストン・穴で好きに音を出す（横向き）。
+   S.F：押している指と鳴っている音。ピアノは指ごとに1音（和音・押している間のびる）、
+   トランペット・フルート・クラリネットは1つの音を吹き続け、指（ピストン・息の高さ・穴）を変えると吹いたまま高さが変わる（レガート）。
+   伴奏（S.bk）：選んだ曲のメロディ以外を鳴らし、メロディのいま・つぎの音を上の帯に出す。メトロノーム（S.met）もえらべる。通信は使わない
+   ===================================================================== */
+function freeState(lo){ return {lo, loFrom:lo, loT:-9, pf:new Map(), last:null, hc:[0, 0, 0, 0, 0, 0, 0], oc:0, bc:0, kh:0, ko:0, kb:0, aw:null, zs:[], vc:[0, 0, 0], kv:0, voice:null, cur:null, fw:null}; }
+const FREE_LO_MIN = wIdx(24), FREE_LO_MAX = wIdx(108);   // 鍵盤は C1〜C8 の中で動かす
+function freeLo(){ const F = S.F, k = (performance.now() / 1000 - F.loT) / (reduceMotion ? .001 : PF_SHIFT); if(k >= 1) return F.lo; const q = k * k * (3 - 2 * k); return F.loFrom + (F.lo - F.loFrom) * q; }
+function freeShift(d){   // 鍵盤を1オクターブ（白鍵7本）動かす
+  if(!S || !S.free || !S.L || S.inst !== 'pf') return;
+  const F = S.F, nl = Math.max(FREE_LO_MIN, Math.min(FREE_LO_MAX - S.L.nW + 1, F.lo + 7 * d));
+  if(nl === F.lo) return;
+  F.loFrom = freeLo(); F.lo = nl; F.loT = performance.now() / 1000; freeDom();
+}
+const freeBase = () => pOfW(Math.ceil(S.F.lo / 7) * 7);   // パソコンの A キー＝見えている一番左のド
+const freeValves = () => { const F = S.F; return (F.vc[0] ? 1 : 0) | (F.vc[1] ? 2 : 0) | (F.vc[2] ? 4 : 0) | F.kv; };
+function pfOn(id, p){ const F = S.F, o = F.pf.get(id); if(o) o.v.stop(); F.pf.set(id, {p, v:liveVoice('pf', p)}); F.last = p; }
+function pfOff(id){ const F = S.F, o = F.pf.get(id); if(o){ o.v.stop(); F.pf.delete(id); } }
+function freeWind(){   // 吹いているか・いまの指づかいの音を決め、音を出す・高さを変える・止める
+  const F = S.F, inst = S.inst; if(inst === 'pf') return;
+  let blow, w;
+  if(inst === 'tp'){ blow = F.zs.length > 0; w = blow ? tpNote(F.zs[F.zs.length - 1].z, freeValves()) : null; }
+  else { blow = wwBlowing(F); w = blow || wwTouched(F) ? wwDecode(wwMask(F), wwOct(F)) : null; }
+  F.cur = blow ? w : null; F.fw = w;
+  if(blow){ const m = w - (inst === 'fl' ? 0 : 2); if(!F.voice) F.voice = liveVoice(inst, m); else F.voice.set(m); }
+  else if(F.voice){ F.voice.stop(); F.voice = null; }
+}
+function freeAllOff(){   // 指をすべて離したことにする（一時停止・楽器の切りかえ）
+  if(!S || !S.F) return;
+  const F = S.F; for(const o of F.pf.values()) o.v.stop();
+  if(F.voice) F.voice.stop();
+  S.F = Object.assign(freeState(F.lo), {loFrom:F.lo, last:F.last});
+  for(const [id, v] of pointers) if(v.free) pointers.delete(id);
+}
+function freeXY(e){
+  if(cv.clientWidth !== W || cv.clientHeight !== H) resize();
+  const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / (r.width || W), (e.clientY - r.top) * H / (r.height || H)];
+}
+function freeHit(x, y){
+  if(S.inst === 'pf'){ const p = pfHit(x, y); return p === null ? null : {k:'key', p}; }
+  return S.inst === 'tp' ? tpHit(x, y) : wwHitTest(x, y);
+}
+function freeApply(id, h, d){   // d = +1 押した / −1 離した
+  const F = S.F;
+  if(h.k === 'key'){ if(d > 0) pfOn(id, h.p); else pfOff(id); return; }
+  if(h.k === 'z'){ if(d > 0) F.zs.push({id, z:h.i}); else F.zs = F.zs.filter(q => q.id !== id); }
+  else if(h.k === 'v') F.vc[h.i] = Math.max(0, F.vc[h.i] + d);
+  else wwPress(F, h, d);
+  freeWind();
+}
+function freeDown(e){
+  if(S.paused || !S.L) return;
+  const [x, y] = freeXY(e), h = freeHit(x, y); if(!h) return;
+  pointers.set(e.pointerId, {free:true, h}); freeApply(e.pointerId, h, 1);
+  try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+}
+function freeMove(e){   // 指をすべらせる：鍵盤はとなりの音へ（グリッサンド）、息の高さは吹いたまま段を変える（レガート）
+  const v = pointers.get(e.pointerId); if(!v || !v.free || S.paused) return;
+  const [x, y] = freeXY(e), h = freeHit(x, y), id = e.pointerId;
+  if(!h || (h.k === v.h.k && h.i === v.h.i && h.p === v.h.p)) return;
+  if(v.h.k === 'key'){ if(h.k === 'key'){ pfOn(id, h.p); v.h = h; } return; }
+  if(v.h.k === 'z'){ if(h.k === 'z'){ const q = S.F.zs.find(q => q.id === id); if(q) q.z = h.i; v.h = h; freeWind(); } return; }
+  if(h.k === 'key' || h.k === 'z') return;
+  const old = v.h; v.h = h;   // 穴・ピストン：先に新しい方を押してから離す（一瞬「何もさわっていない」にならないように）
+  freeApply(id, h, 1); freeApply(id, old, -1);
+}
+function freeUp(v, id){ if(S && S.free && S.F) freeApply(id, v.h, -1); }
+function freeKey(e, down){
+  const c = e.key.length === 1 ? e.key.toLowerCase() : '', inst = S.inst, F = S.F, id = 'key:' + c;
+  let hit = false;
+  if(inst === 'pf'){
+    if(down && (c === 'z' || c === 'x')){ e.preventDefault(); if(!e.repeat && !S.paused) freeShift(c === 'z' ? -1 : 1); return; }
+    hit = c in PF_KEYS;
+  }else if(inst === 'tp') hit = c in TP_VKEYS || c in TP_ZKEYS;
+  else hit = c in WW_KEYS || c === 'a' || c === ' ';
+  if(!hit) return;
+  e.preventDefault();
+  if(e.repeat || (S.paused && down)) return;
+  if(inst === 'pf'){
+    if(down){ if(pointers.has(id)) return; const p = freeBase() + PF_KEYS[c]; pointers.set(id, {free:true, h:{k:'key', p}}); pfOn(id, p); }
+    else { pointers.delete(id); pfOff(id); }
+    return;
+  }
+  if(inst === 'tp'){
+    if(c in TP_VKEYS){ F.kv = down ? F.kv | 1 << TP_VKEYS[c] : F.kv & ~(1 << TP_VKEYS[c]); }
+    else if(down){ if(!F.zs.some(q => q.id === id)) F.zs.push({id, z:TP_ZKEYS[c]}); }
+    else F.zs = F.zs.filter(q => q.id !== id);
+  }else wwKey(F, c, down);
+  freeWind();
+}
+// ---- 伴奏・メトロノーム ----
+function freeGuide(){   // 伴奏のメロディを、いまの楽器の記譜音と指づかいにする（トランペット・クラリネットは長2度上に書く）
+  const B = S.bk; if(!B) return;
+  const ns = B.src.map(n => Object.assign({}, n)), inst = S.inst;
+  if(inst === 'tp'){ tpWrite(ns); for(const n of ns) n.f = tpFinger(n.w); }
+  else if(isWw(inst)){ wwWrite(ns, wwTr(inst)); for(const n of ns) n.f = wwFinger(n.w); }
+  else for(const n of ns) n.w = n.p;
+  B.gn = ns; B.gi = 0;
+}
+function stopBacking(){ S.bk = null; S.met = null; S.bkEnd = 0; freeDom(); }
+function startBacking(){
+  stopBacking();
+  const song = SONGS[sel.bkSong] || SONGS[sel.song], built = buildSong(song, song.leads[0], sel.speed / 100);
+  const src = built.ch.lead.filter(n => n.sec !== 'coda' && !n.x && !n.k && !n.pair && n.p !== undefined);
+  for(const n of built.ch.lead) if(n.sec !== 'coda') n.sel = true;   // メロディは鳴らさない（自分の楽器で吹く）。しめくくりの和音だけは鳴らす
+  for(const k in gains) gains[k].gain.value = k === 'lead' ? 1.2 : .72;
+  const lead = built.count * built.step0 * built.spb0;
+  S.bk = {song, built, start:ac.currentTime + .25 + lead, evIdx:0, gi:0, src:src.map(n => ({t:n.t, end:n.end, d:built.tOf(n.step + (n.len || 1)) - n.t, p:n.p, sec:n.sec}))};
+  freeGuide(); freeDom();
+}
+function startMetro(){ stopBacking(); S.met = {bpm:sel.bpm, next:ac.currentTime + .12, i:0, times:[]}; freeDom(); }
+const freeT = at => at - (ac.outputLatency || ac.baseLatency || 0);   // 画面に出す時刻（音が耳に届く時刻にそろえる）
+function pumpFree(){
+  const B = S.bk;
+  if(B){
+    const ev = B.built.ev, lim = ac.currentTime - B.start + .28;
+    while(B.evIdx < ev.length && ev[B.evIdx].t < lim){
+      const e = ev[B.evIdx++];
+      if(e.n && (e.n.sel || e.n.x || e.n.k)) continue;
+      e.fn(Math.max(ac.currentTime + .005, B.start + e.t));
+    }
+    if(freeT(ac.currentTime) - B.start > B.built.endT){ S.bk = null; S.bkEnd = performance.now(); freeDom(); }
+  }
+  const M = S.met;
+  if(M) while(M.next < ac.currentTime + .2){ click(Math.max(M.next, ac.currentTime + .003), M.i % 4 === 0); M.times.push([M.next, M.i]); if(M.times.length > 8) M.times.shift(); M.i++; M.next += 60 / M.bpm; }
+}
+function freeGuideNow(){   // {gt, cur, next, hint}：いまのメロディの音・つぎの音・指に出すヒント（つぎの音が0.35秒以内ならつぎ）
+  const B = S.bk; if(!B || !B.gn) return null;
+  const gt = freeT(ac.currentTime) - B.start, gn = B.gn;
+  if(B.gi >= gn.length || (B.gi > 0 && gn[B.gi - 1].t > gt)) B.gi = 0;
+  while(B.gi < gn.length && gn[B.gi].t <= gt) B.gi++;
+  const cur = B.gi > 0 ? gn[B.gi - 1] : null, next = gn[B.gi] || null;
+  const hint = next && next.t - gt < .35 ? next : cur && gt < cur.t + Math.max(cur.d, .25) ? cur : null;
+  return {gt, cur, next, hint};
+}
+// ---- 表示 ----
+function freeDisp(){   // いま鳴っている音（画面の大きな表示と動作確認用）
+  const F = S.F, inst = S.inst;
+  if(inst === 'pf'){
+    const ps = [...new Set([...F.pf.values()].map(o => o.p))].sort((a, b) => a - b), on = ps.length > 0;
+    return {w:on ? (ps.includes(F.last) ? F.last : ps[ps.length - 1]) : F.last, on, chord:ps.length > 1 ? ps : null};
+  }
+  return {w:F.fw, on:F.cur !== null, snd:F.cur === null ? null : F.cur - (inst === 'fl' ? 0 : 2)};
+}
+function wrapLines(s, maxW){   // 1行に入らないときは文字の切れ目で折り返す（日本語向け）
+  const out = []; let line = '';
+  for(const ch of s){ if(g.measureText(line + ch).width > maxW && line && !'、。）」！？ー'.includes(ch)){ out.push(line); line = ch; } else line += ch; }   // 句読点は行のはじめに置かない
+  if(line) out.push(line); return out;
+}
+function drawFreeKeys(L, lo, isDown, hintP){   // 自由演奏の鍵盤（実演奏と同じ大きさ・位置）
+  const kw = L.kw, kt = L.kbTop, kbB = kt + L.kbH, xw = w => L.L + (w - lo) * kw, w0 = Math.floor(lo) - 1, w1 = Math.ceil(lo + L.nW) + 1;
+  g.save(); g.beginPath(); g.rect(L.L, 0, L.R - L.L, H); g.clip();
+  for(let w = w0; w <= w1; w++){
+    const p = pOfW(w), x = xw(w);
+    rr(x + 1, kt + 1, kw - 2, L.kbH - 2, [0, 0, 7, 7]); g.fillStyle = isDown(p) ? RC['key-press'] : RC['key-white']; g.fill();
+    g.lineWidth = 1; g.strokeStyle = RC['key-white-2']; g.stroke();
+    if(p === hintP){ g.fillStyle = LANE_COL[1]; g.fillRect(x + 3, kt + 3, kw - 6, 8); }
+    if(sel.realNames){
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = RC['key-text']; g.font = '700 16px ' + FONT;
+      g.fillText(DOREMI[p % 12], x + kw / 2, kbB - (p % 12 === 0 ? 24 : 12));
+      if(p % 12 === 0){ g.font = '600 12px ' + FONT; g.fillStyle = RC['key-sub']; g.fillText('C' + (Math.floor(p / 12) - 1), x + kw / 2, kbB - 9); }
+    }
+  }
+  for(let w = w0; w <= w1; w++){
+    const p = pOfW(w) + 1; if(!BLACK[p % 12]) continue;
+    const x = xw(w + 1) - kw * .3, bw = kw * .6;
+    rr(x, kt, bw, L.bkH, [0, 0, 5, 5]); g.fillStyle = isDown(p) ? RC['key-press'] : RC['key-black']; g.fill();
+    if(p === hintP){ g.fillStyle = LANE_COL[2]; g.fillRect(x + 3, kt + 3, bw - 6, 8); }
+  }
+  if(L.fine){
+    const base = freeBase(); g.font = '600 13px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for(const k in PF_KEYS){ if(k === ':') continue; const p = base + PF_KEYS[k], bl = BLACK[p % 12], w = wIdx(p);
+      const x = bl ? xw(w + 1) : xw(w) + kw / 2; if(x < L.L || x > L.R) continue;
+      g.fillStyle = bl ? RC['key-white'] : RC['key-sub']; g.fillText(k.toUpperCase(), x, bl ? kt + L.bkH - 14 : kt + L.bkH + 14); }
+  }
+  g.restore();
+}
+function drawFreeTp(L, F, hint){   // 自由演奏のトランペット：左に息の高さ5段、右にピストン（実演奏と同じ位置）
+  const zh = L.zh, vNow = freeValves(), zOn = F.zs.length ? F.zs[F.zs.length - 1].z : -1;
+  for(let z = 0; z < 5; z++){
+    const y = L.top + (4 - z) * zh, on = z === zOn, held = F.zs.some(q => q.z === z);
+    rr(L.L, y + 2, L.zw, zh - 4, 10); g.fillStyle = on ? LANE_COL[z] : RC.panel; g.fill();
+    g.lineWidth = 2; g.strokeStyle = LANE_COL[z]; g.stroke();
+    if(held && !on){ g.globalAlpha = .35; g.fillStyle = LANE_COL[z]; g.fill(); g.globalAlpha = 1; }
+    if(hint && hint.z === z){ g.save(); g.setLineDash([6, 5]); g.lineWidth = 3; g.strokeStyle = RC['hint-ring']; rr(L.L - 3, y - 1, L.zw + 6, zh + 2, 12); g.stroke(); g.restore(); }
+    if(!on){ g.fillStyle = LANE_COL[z]; g.fillRect(L.L + 6, y + 10, 5, zh - 20); }
+    g.fillStyle = on ? RC['key-text'] : RC['color-text']; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '700 16px ' + FONT; g.fillText(TP_ZONE[z], L.L + L.zw / 2 + 4, y + zh / 2 - (z === 0 || z === 4 ? 7 : 0));
+    if(z === 0 || z === 4){ g.font = '600 12px ' + FONT; g.fillStyle = on ? RC['key-text'] : RC['color-muted']; g.fillText(z ? '高い' : '低い', L.L + L.zw / 2 + 4, y + zh / 2 + 12); }
+    if(L.fine){ g.font = '600 12px ' + FONT; g.textAlign = 'right'; g.fillStyle = on ? RC['key-text'] : RC['color-muted']; g.fillText('ASDFG'[z], L.L + L.zw - 8, y + 14); }
+  }
+  // いまの指づかい（ピストンの上）
+  const px = L.vx, py = L.top, pw = L.bw, ph = L.vy - 12 - L.top;
+  rr(px, py, pw, ph, 12); g.fillStyle = RC.panel; g.fill(); g.lineWidth = 2; g.strokeStyle = RC['color-border']; g.stroke();
+  g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = '600 13px ' + FONT; g.fillStyle = RC['color-muted']; g.fillText('いまの指づかい', px + 12, py + 16);
+  drawValveDots(px + 46, py + ph - 24, vNow, 9, 26, RC['color-primary'], RC['color-muted']);
+  g.font = '600 13px ' + FONT; g.fillStyle = RC['color-text']; g.fillText('ピストン ' + valveText(vNow), px + 90, py + ph - 24);
+  g.fillText(zOn >= 0 ? '息 ' + TP_ZONE[zOn] + 'の段' : '息：押していない', px + 12, py + 40);
+  for(let i = 0; i < 3; i++){
+    const x = L.vx + i * (L.vw + L.vg), y = L.vy, h = L.bot - L.vy, on = !!(vNow & (1 << i));
+    rr(x, y, L.vw, h, 16); g.fillStyle = on ? RC['key-press'] : RC['color-surface-2']; g.fill();
+    g.lineWidth = 2; g.strokeStyle = RC['color-border']; g.stroke();
+    if(hint && (hint.v & (1 << i))){ g.save(); g.setLineDash([7, 5]); g.lineWidth = 3; g.strokeStyle = RC['hint-ring']; rr(x - 4, y - 4, L.vw + 8, h + 8, 19); g.stroke(); g.restore(); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = on ? RC['key-text'] : RC['color-text'];
+    g.font = '800 30px ' + FONT; g.fillText(String(i + 1), x + L.vw / 2, y + h / 2 - 6);
+    g.font = '600 12px ' + FONT; g.fillStyle = on ? RC['key-text'] : RC['color-muted']; g.fillText(L.fine ? 'JKL'[i] + ' キー' : i + 1 + '番', x + L.vw / 2, y + h / 2 + 22);
+  }
+}
+function drawGuideFing(inst, f, x, y){   // 帯の中の小さな指づかい
+  if(!f) return;
+  if(inst === 'tp'){ drawValveDots(x + 14, y, f.v, 4, 11, RC['color-primary'], RC['color-muted']); g.font = '600 12px ' + FONT; g.fillStyle = RC['color-muted']; g.textAlign = 'left'; g.fillText('息 ' + TP_ZONE[f.z], x + 34, y); }
+  else drawWwDots(x + 30, y, f.h, f.o, 3, 7.5, RC['color-primary'], RC['color-muted']);
+}
+function drawFree(){
+  if(cv.clientWidth !== W || cv.clientHeight !== H) resize();
+  const L = S.L, F = S.F, inst = S.inst; if(!L) return;
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.drawImage(geo.bg, 0, 0, W, H); g.fillStyle = RC['real-scrim']; g.fillRect(0, 0, W, H);
+  const R = inst === 'pf' ? {x0:L.L, x1:L.R, y0:L.top, y1:L.kbTop - 58} : inst === 'tp' ? {x0:L.L + L.zw + 18, x1:L.vx - 18, y0:L.top, y1:L.bot} : {x0:L.L, x1:L.R, y0:L.top, y1:L.rwBot};
+  const gd = freeGuideNow(), ended = S.bkEnd && performance.now() - S.bkEnd < 4000;
+  // 上の帯：伴奏のメロディ（いま・つぎ）またはメトロノーム
+  if(S.bk || S.met || ended){
+    const bw = R.x1 - R.x0, by = R.y0, bh = 48;
+    rr(R.x0, by, bw, bh, 10); g.fillStyle = RC.panel; g.fill(); g.lineWidth = 2; g.strokeStyle = RC['color-border']; g.stroke();
+    g.textBaseline = 'middle'; g.textAlign = 'left';
+    if(S.met){
+      const M = S.met, t = freeT(ac.currentTime); let b = -1; for(const [tt, i] of M.times) if(tt <= t) b = i;
+      g.font = '700 18px ' + FONT; g.fillStyle = RC['color-text']; g.fillText('メトロノーム　♩＝' + M.bpm, R.x0 + 14, by + bh / 2);
+      for(let i = 0; i < 4; i++){ g.beginPath(); g.arc(R.x1 - 24 - (3 - i) * 22, by + bh / 2, 7, 0, 7); if(b >= 0 && b % 4 === i){ g.fillStyle = i ? RC['color-good'] : RC['color-primary']; g.fill(); } else { g.lineWidth = 2; g.strokeStyle = RC['color-muted']; g.stroke(); } }
+    }else if(S.bk && gd){
+      const half = bw / 2, cells = [['いま', gd.gt < 0 ? null : gd.cur], ['つぎ', gd.next]];
+      if(gd.gt < 0){ g.font = '700 16px ' + FONT; g.fillStyle = RC['color-text']; fitText('伴奏：' + S.bk.song.title + '（カウントのあと始まります）', R.x0 + 14, by + bh / 2, bw - 28, 16, '700'); }
+      else cells.forEach(([lb, n], k) => {
+        const x = R.x0 + k * half + 12, withF = inst !== 'pf';
+        g.textAlign = 'left'; g.font = '600 13px ' + FONT; g.fillStyle = RC['color-muted']; g.fillText(lb, x, by + (withF ? 15 : bh / 2));
+        g.fillStyle = k ? RC['color-muted'] : RC['color-text'];
+        fitText(n ? pName(n.w) : '—', x + 34, by + (withF ? 15 : bh / 2), half - 52, 18, '800');
+        if(withF && n) drawGuideFing(inst, n.f, x + 30, by + 35);
+      });
+    }else{ g.font = '700 16px ' + FONT; g.fillStyle = RC['color-text']; g.fillText('伴奏が終わりました', R.x0 + 14, by + bh / 2); }
+    R.y0 += bh + 6;
+  }
+  // いまの音（大きく）
+  const d = freeDisp(), cx = (R.x0 + R.x1) / 2, rw = R.x1 - R.x0;
+  let cy = (R.y0 + R.y1) / 2 - 10;
+  g.textBaseline = 'middle';
+  if(d.w === null || d.w === undefined){
+    g.textAlign = 'center'; g.font = '600 16px ' + FONT; g.fillStyle = RC['color-text'];
+    const msg = inst === 'pf' ? '鍵盤を押すと音が出ます（押している間のびます。何本でも同時に押せます）'
+      : inst === 'tp' ? 'ピストンを押さえて、左の息の高さを押している間だけ鳴ります。吹いたままピストンや段を変えると、なめらかに高さが変わります'
+      : sel.wwAuto ? '穴にさわると吹きはじめます。吹いたまま指を変えると、なめらかに高さが変わります' : '穴を押さえて、いちばん下の「吹く」を押している間だけ鳴ります';
+    const lines = wrapLines(msg, rw - 24).concat(S.bk || S.met ? [] : wrapLines('みんなで：1台が伴奏を流し、ほかの人は自分の楽器で合わせて演奏', rw - 24));
+    const lh = 24, y0 = (R.y0 + R.y1) / 2 - (lines.length - 1) * lh / 2;
+    lines.forEach((s, i) => { g.fillStyle = i < lines.length - (S.bk || S.met ? 0 : 1) ? RC['color-text'] : RC['color-muted']; g.fillText(s, cx, y0 + i * lh); });
+  }else{
+    const w = d.w, big = Math.round(Math.max(40, Math.min(64, (R.y1 - R.y0) * .5))), a = DOREMI[w % 12], b = LETTER[w % 12] + (Math.floor(w / 12) - 1);
+    g.font = '800 ' + big + 'px ' + FONT; const wa = g.measureText(a).width; g.font = '700 ' + Math.round(big * .56) + 'px ' + FONT; const wb = g.measureText(b).width;
+    const sub = d.chord ? d.chord.map(p => DOREMI[p % 12]).join('・') + '（和音）'
+      : inst === 'tp' || inst === 'cl' ? (d.on ? '実音 ' + pName(w - 2) : '') : '';
+    const fingW = isWw(inst) ? 7.6 * 15 + 20 : 0, tot = wa + 12 + wb + (fingW ? 24 + fingW : 0);
+    if(!sub) cy += 8;
+    let x = cx - tot / 2;
+    g.globalAlpha = d.on ? 1 : .5; g.textAlign = 'left';
+    g.font = '800 ' + big + 'px ' + FONT; g.fillStyle = RC['color-text']; g.fillText(a, x, cy);
+    g.font = '700 ' + Math.round(big * .56) + 'px ' + FONT; g.fillStyle = RC['color-primary']; g.fillText(b, x + wa + 12, cy + big * .1);
+    if(fingW){ const f = {h:wwMask(F), o:wwOct(F)}; drawWwDots(x + wa + 12 + wb + 24 + fingW / 2, cy, f.h, f.o, 6.5, 15, RC['color-primary'], RC['color-muted']); }
+    g.globalAlpha = 1; g.textAlign = 'center';
+    if(sub){ g.font = '600 16px ' + FONT; g.fillStyle = RC['color-muted']; g.fillText(sub, cx, cy + big * .5 + 16); }
+    if(!d.on && isWw(inst)){ g.font = '600 16px ' + FONT; g.fillStyle = RC['color-muted']; g.fillText('「吹く」を押すと鳴ります', cx, cy + big * .5 + 16); }
+  }
+  // 楽器
+  const hint = gd && gd.hint ? gd.hint : null, now = performance.now() / 1000;
+  if(inst === 'pf'){ const held = new Set([...F.pf.values()].map(o => o.p)); drawFreeKeys(L, freeLo(), p => held.has(p), hint ? hint.w : -1); }
+  else if(inst === 'tp') drawFreeTp(L, F, hint ? hint.f : null);
+  else drawWwKeys(L, now, wwMask(F), wwOct(F), wwBlowing(F), !!(F.bc || F.kb), hint ? hint.f : null, -9);
+}
+function freeDom(){   // 自由演奏の上の帯・鍵盤の◀▶（DOM）を、いまの楽器と伴奏に合わせる
+  if(!S || !S.free) return;
+  const pf = S.inst === 'pf', L = S.L;
+  [...$('fpInst').children].forEach(b => b.setAttribute('aria-checked', b.dataset.id === S.inst ? 'true' : 'false'));
+  $('fpOct').hidden = !pf;
+  if(pf && L){
+    const o = $('fpOct'); o.style.left = Math.round(L.L) + 'px'; o.style.top = Math.round(L.kbTop - 52) + 'px';
+    const lo = S.F.lo, a = pOfW(lo), b = pOfW(lo + L.nW - 1), nm = p => LETTER[p % 12] + (Math.floor(p / 12) - 1);
+    $('fpRange').textContent = nm(a) + '〜' + nm(b);
+    $('fpOctL').disabled = lo <= FREE_LO_MIN; $('fpOctR').disabled = lo >= FREE_LO_MAX - L.nW + 1;
+  }
+  const bb = $('fpBkBtn');
+  bb.textContent = S.bk ? '伴奏中' : S.met ? '♩＝' + S.met.bpm : '伴奏なし';
+  bb.setAttribute('aria-label', '伴奏・メトロノーム（いまは' + (S.bk ? '伴奏「' + S.bk.song.title + '」を再生中' : S.met ? 'メトロノーム ' + S.met.bpm : '伴奏なし') + '）');
+  bb.setAttribute('aria-pressed', S.bk || S.met ? 'true' : 'false');
+  const nm = FREE_INST.find(x => x.id === S.inst).name;
+  cv.setAttribute('aria-label', '自由演奏（' + nm + '）の画面。' + (pf ? '下の鍵盤を押すと音が出ます' : S.inst === 'tp' ? '左はしが息の高さ（下が低い）、右がピストン1・2・3です' : '下に左からオクターブキー、穴 L1 L2 L3、R1 R2 R3 R4、いちばん下が「吹く」です'));
+}
+function setFreeInst(id){
+  freeAllOff(); S.inst = id; sel.freeInst = id; store.set('br.freeInst', id);
+  S.R.nW = 0; resize(); freeGuide(); freeDom();
+  if(!$('fpChart').hidden) renderChart();
+}
+function freeUi(on){
+  $('hud').hidden = on; $('fpBar').hidden = !on;
+  if(!on){ $('fpOct').hidden = true; $('fpChart').hidden = true; if($('bkDlg').open) $('bkDlg').close(); }
+}
+function startFree(){
+  if(ac){ try{ ac.close(); }catch(e){} } initAudio(); ac.resume();
+  for(const k in gains) gains[k].gain.value = k === 'lead' ? 1.2 : .72;
+  const song = SONGS[sel.song];
+  S = {free:true, inst:sel.freeInst, song, built:null, scene:null, start:ac.currentTime, paused:false, done:false, auto:false, nl:3, speed:100, R:{plan:null, nW:0}, L:null, P:[{}],
+    F:freeState(wIdx(60)), bk:null, met:null, bkEnd:0, motes:[]};
+  sel.bkSong = sel.song;   // 伴奏の曲は、はじめはメニューで選んだ曲
+  $('menu').hidden = true; $('result').hidden = true; $('room').hidden = true; $('game').hidden = false; $('pauseDlg').hidden = true; $('duoLbls').hidden = true;
+  freeUi(true);
+  $('rotMsg').textContent = '自由演奏は、スマホを横向きにして遊びます。横向きにすると始められます。';
+  resize(); freeDom();
+  if(portrait()) pause('ready');
+  checkRot();
+  clearInterval(timer); timer = setInterval(pump, 30);
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+}
+// ---- 指づかい表 ----
+const svgNS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, at){ const e = document.createElementNS(svgNS, tag); for(const k in at) e.setAttribute(k, at[k]); return e; }
+function wwSvg(f){   // 穴の図（SVG）：■オクターブキー ●ふさぐ ○あける
+  const s = svgEl('svg', {viewBox:'0 0 132 24', width:132, height:24, 'aria-hidden':'true', class:'fing'});
+  WW_DX.forEach((k, i) => {
+    const x = 10 + k * 14.5, on = i === 0 ? f.o : f.h & (1 << (i - 1));
+    s.append(i === 0 ? svgEl('rect', {x:x - 7, y:5, width:14, height:14, rx:3, class:on ? 'on' : 'off'}) : svgEl('circle', {cx:x, cy:12, r:6.5, class:on ? 'on' : 'off'}));
+  });
+  return s;
+}
+function tpSvg(f){   // ピストンの図＋息の段
+  const s = svgEl('svg', {viewBox:'0 0 96 24', width:96, height:24, 'aria-hidden':'true', class:'fing'});
+  for(let i = 0; i < 3; i++) s.append(svgEl('circle', {cx:12 + i * 20, cy:12, r:7, class:f.v & (1 << i) ? 'on' : 'off'}));
+  for(let z = 0; z < 5; z++) s.append(svgEl('rect', {x:78, y:19 - z * 4.2, width:14, height:3.2, rx:1, class:z === f.z ? 'on' : 'off'}));
+  return s;
+}
+function renderChart(){
+  const inst = S ? S.inst : sel.freeInst, box = $('fpChartGrid'), note = $('fpChartNote'); box.textContent = '';
+  const card = (title, sub, pic, desc) => {
+    const c = document.createElement('div'); c.className = 'fcard';
+    const h = document.createElement('strong'); h.textContent = title; c.append(h);
+    if(pic) c.append(pic);
+    const p = document.createElement('span'); p.textContent = desc; c.append(p);
+    if(sub){ const q = document.createElement('small'); q.textContent = sub; c.append(q); }
+    box.append(c);
+  };
+  if(inst === 'pf'){
+    $('fpChartTitle').textContent = '鍵盤と音の名前（ピアノ）';
+    note.textContent = '白い鍵盤は ド レ ミ ファ ソ ラ シ のくり返し。黒い鍵盤は2本・3本のまとまりで、左となりの白鍵の音の♯（半音上）です。2本の黒鍵のすぐ左がド（C）。◀ ▶ で1オクターブずつ動かせます（キーボードは Z / X）。';
+    for(let p = 60; p < 72; p++) card(pName(p), '', null, BLACK[p % 12] ? '黒鍵' : '白鍵');
+    return;
+  }
+  if(inst === 'tp'){
+    $('fpChartTitle').textContent = '指づかい表（B♭トランペット・記譜音）';
+    note.textContent = '○＝あける、●＝押さえるピストン（左から1・2・3番）。右の5本の線は息の高さ（下が低い）。息の高さの段を押すと鳴り、実際に鳴るのは書いた音より長2度低い音（実音）です。';
+    for(let w = TP_LO; w <= TP_HI; w++){ const f = tpFinger(w); card(pName(w), '実音 ' + pName(w - 2), tpSvg(f), 'ピストン ' + valveText(f.v) + '・息 ' + TP_ZONE[f.z] + 'の段'); }
+    return;
+  }
+  const cl = inst === 'cl';
+  $('fpChartTitle').textContent = '指づかい表（' + (cl ? 'クラリネット' : 'フルート') + '・かんたんなリコーダー式・記譜音）';
+  note.textContent = '左から ■オクターブキー、L1 L2 L3（左手）、R1 R2 R3 R4（右手）。●＝ふさぐ、○＝あける。上から続けてふさぐ数で ド〜シ（7つでド、0でひとつ上のド）、♯は1つ少なくふさいで1つとばした下の穴をふさぎます（ド♯だけは L1 だけあける）。オクターブキーで1オクターブ上。'
+    + (cl ? 'クラリネットは B♭管で、書いた音より長2度低く鳴ります（本物のクラリネットはオクターブではなく12度上がりますが、ここではフルートと同じにしています）。' : 'フルートは書いた音のとおりに鳴ります（本物は C4〜D7 ですが、ここでは C4〜C6 の2オクターブです）。');
+  for(let w = WW_LO; w <= WW_HI; w++){
+    const f = wwFinger(w), sub = cl ? '実音 ' + pName(w - 2) : '';
+    card(pName(w), sub, wwSvg(f), wwText(f));
+    if(w === 72) card(pName(w) + '（べつの指）', sub, wwSvg({h:127, o:1}), 'オクターブ＋全部ふさぐ');
+  }
+}
+function openChart(){ renderChart(); $('fpChart').hidden = false; $('fpChartClose').focus(); }
+function closeChart(){ $('fpChart').hidden = true; $('fpChartBtn').focus(); }
 function stopAll(){
   clearInterval(timer); cancelAnimationFrame(raf);
   if(ac){ try{ ac.close(); }catch(e){} ac = null; }
@@ -3346,10 +4051,17 @@ function finish(){
 }
 function pause(why){
   if(!S || S.paused || S.done || S.net) return;   // 合奏中は止められない
+  const ready = why === 'ready';
+  $('retryBtn').hidden = !!S.free;
+  if(S.free){   // 自由演奏：鳴っている音を止め、伴奏も一時停止（つづけると続きから）
+    S.paused = true; freeAllOff(); ac.suspend();
+    $('pauseTitle').textContent = ready ? '準備ができました' : '一時停止中'; $('resumeBtn').textContent = ready ? 'はじめる' : 'つづける';
+    $('pauseDlg').hidden = false; if($('rotDlg').hidden) $('resumeBtn').focus();
+    return;
+  }
   S.paused = true; ac.suspend();
   for(const P of S.P) for(let l = 0; l < S.nl; l++){ if(P.holding[l]){ P.holding[l].st = 1; P.holding[l] = null; } P.down[l] = 0; }
-  if(S.real) pauseReal();
-  const ready = why === 'ready';   // 縦向きで始めたとき：横向きになったら「スタート」
+  if(S.real) pauseReal();   // 縦向きで始めたとき（ready）：横向きになったら「スタート」
   $('pauseTitle').textContent = ready ? '準備ができました' : '一時停止中';
   $('resumeBtn').textContent = ready ? 'スタート' : 'つづける';
   $('pauseDlg').hidden = false;
@@ -3357,14 +4069,14 @@ function pause(why){
 }
 function resume(){
   if(!S || !S.paused) return;
-  if((S.duo || S.real) && portrait()){ checkRot(); return; }   // 縦向きのあいだは再開しない
+  if((S.duo || S.real || S.free) && portrait()){ checkRot(); return; }   // 縦向きのあいだは再開しない
   $('pauseDlg').hidden = true;
-  ac.resume().then(() => { S.paused = false; $('pauseBtn').focus(); });
+  ac.resume().then(() => { S.paused = false; (S.free ? $('fpBack') : $('pauseBtn')).focus(); });
 }
 function toMenu(){
   if(S && S.tail) clearTimeout(S.tail);
   if(net.on){ clearInterval(net.timer); net.on = false; }
-  stopAll(); S = null;
+  stopAll(); S = null; freeUi(false);
   $('rotDlg').hidden = true; leaveLandscape();
   $('game').hidden = true; $('result').hidden = true; $('room').hidden = true; $('tapestry').hidden = true; $('menu').hidden = false; window.scrollTo(0, 0);
   setScenery('title'); showCats(); showSongs();
@@ -3377,14 +4089,16 @@ function toMenu(){
 const pointers = new Map();
 cv.addEventListener('pointerdown', e => {
   e.preventDefault(); if(!geo || !S) return;
+  if(S.free){ freeDown(e); return; }
   if(S.real){ realDown(e); return; }
   const x = e.clientX - cv.getBoundingClientRect().left, P = S.duo ? S.P[x < W / 2 ? 0 : 1] : S.P[0], G = P.geo;
   const rel = (x - P.x0 - (G.cx - G.fw / 2)) / G.fw;
   const lane = Math.max(0, Math.min(G.nl - 1, Math.floor(rel * G.nl)));   // 道の数で等分（外側は端の道）
   pointers.set(e.pointerId, [P, lane]); press(P, lane);
 });
-const up = e => { const v = pointers.get(e.pointerId); if(v){ pointers.delete(e.pointerId); if(v.real) realUp(v, e.pointerId); else release(v[0], v[1]); } };
+const up = e => { const v = pointers.get(e.pointerId); if(v){ pointers.delete(e.pointerId); if(v.free) freeUp(v, e.pointerId); else if(v.real) realUp(v, e.pointerId); else release(v[0], v[1]); } };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
+cv.addEventListener('pointermove', e => { if(S && S.free && pointers.has(e.pointerId)) freeMove(e); });
 const KEYS = {a:0, s:1, d:2, A:0, S:1, D:2, ArrowLeft:0, ArrowDown:1, ArrowRight:2, j:0, k:1, l:2};
 const DUO_KEYS = {s:[0, 0], d:[0, 1], f:[0, 2], j:[1, 0], k:[1, 1], l:[1, 2]};   // 1人で合奏：左 S/D/F、右 J/K/L
 const KEYS5 = {d:0, f:1, ' ':2, j:3, k:4};   // 極み：D F スペース J K（○ ◇ △ ☆ □）
@@ -3397,7 +4111,11 @@ function keyOf(e){
   return e.key in KEYS ? [S.P[0], KEYS[e.key]] : null;
 }
 document.addEventListener('keydown', e => {
-  if($('game').hidden) return;
+  if($('game').hidden || $('bkDlg').open) return;
+  if(!$('fpChart').hidden){   // 指づかい表：Esc・× で閉じる（中は × だけを移動）
+    if(e.key === 'Escape'){ e.preventDefault(); closeChart(); } else if(e.key === 'Tab'){ e.preventDefault(); $('fpChartClose').focus(); }
+    return;
+  }
   if(!$('rotDlg').hidden){ if(e.key === 'Tab'){ e.preventDefault(); $('rotBack').focus(); } return; }
   if(e.key === 'Escape'){ e.preventDefault(); if(S && S.paused) resume(); else pause(); return; }
   if(S && S.paused){
@@ -3407,12 +4125,13 @@ document.addEventListener('keydown', e => {
     }
     return;
   }
+  if(S && S.free){ if(e.target && e.target.closest && e.target.closest('#fpBar, #fpOct') && (e.key === 'Enter' || e.key === 'Tab')) return; freeKey(e, true); return; }
   if(S && S.real){ realKey(e, true); return; }
   const k = keyOf(e);
   if(k) e.preventDefault();   // 押しっぱなしのくり返しも止める（スペースでボタンが押されないように）
   if(k && !e.repeat) press(k[0], k[1]);
 });
-document.addEventListener('keyup', e => { if($('game').hidden) return; if(S && S.real){ realKey(e, false); return; } const k = keyOf(e); if(k){ e.preventDefault(); release(k[0], k[1]); } });   // スペースでボタンが押されないように
+document.addEventListener('keyup', e => { if($('game').hidden || $('bkDlg').open) return; if(S && S.free){ freeKey(e, false); return; } if(S && S.real){ realKey(e, false); return; } const k = keyOf(e); if(k){ e.preventDefault(); release(k[0], k[1]); } });   // スペースでボタンが押されないように
 window.addEventListener('resize', () => { if(!$('game').hidden){ resize(); checkRot(); } });
 matchMedia('(orientation: portrait)').addEventListener('change', () => { if(!$('game').hidden) checkRot(); });
 document.addEventListener('visibilitychange', () => { if(document.hidden) pause(); else if(ac && net.on) ac.resume(); });
@@ -3423,7 +4142,7 @@ $('retryBtn').addEventListener('click', () => { const demo = S && S.auto; if(!de
 $('quitBtn').addEventListener('click', toMenu);
 $('againBtn').addEventListener('click', () => { if(S && S.tail) clearTimeout(S.tail); tryLandscape(); startGame(); });
 $('backBtn').addEventListener('click', toMenu);
-$('startBtn').addEventListener('click', () => { tryLandscape(); startGame(); });
+$('startBtn').addEventListener('click', () => { tryLandscape(); if(sel.mode === 'free') startFree(); else startGame(); });
 $('demoBtn').addEventListener('click', () => { if(sel.mode === 'real') tryLandscape(); startGame({demo:true}); });
 
 function radio(box, items, current, onPick, label, opt){
@@ -3459,7 +4178,7 @@ function fixDuo(song){
 }
 function showMode(){
   const box = $('modeList'); box.textContent = '';
-  [['solo', 'ふつう（1パート）'], ['duo', '1人で合奏（2パート）'], ['real', '実演奏（ピアノ・トランペット）']].forEach(([m, label]) => {
+  [['solo', 'ふつう（1パート）'], ['duo', '1人で合奏（2パート）'], ['real', '実演奏（本物の指づかい）'], ['free', '自由演奏（点数なし）']].forEach(([m, label]) => {
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', sel.mode === m ? 'true' : 'false'); b.textContent = label;
     b.addEventListener('click', () => { sel.mode = m; store.set('br.mode', m); showMode(); showParts(); showLevels(); });
@@ -3467,10 +4186,12 @@ function showMode(){
   });
 }
 function showParts(){
-  const song = SONGS[sel.song], ps = partsOf(song), duo = sel.mode === 'duo', real = sel.mode === 'real';
+  const song = SONGS[sel.song], ps = partsOf(song), duo = sel.mode === 'duo', real = sel.mode === 'real', free = sel.mode === 'free';
   if(!ps.some(p => p.id === sel.part)) sel.part = ps[0].id;
-  $('partList').hidden = duo || real; $('duoBox').hidden = !duo; $('realBox').hidden = !real;
-  $('hPart').textContent = real ? '遊び方・楽器' : 'パート';
+  $('partList').hidden = duo || real || free; $('duoBox').hidden = !duo; $('realBox').hidden = !real; $('freeBox').hidden = !free;
+  $('hPart').textContent = real || free ? '遊び方・楽器' : 'パート';
+  $('startBtn').textContent = free ? '自由演奏をはじめる' : 'スタート'; $('demoBtn').hidden = free;
+  if(free){ radio($('freeList'), FREE_INST, FREE_INST.findIndex(x => x.id === sel.freeInst), it => { sel.freeInst = it.id; store.set('br.freeInst', it.id); }, x => [x.name, {pf:'鍵盤（和音もOK）', tp:'ピストン＋息の高さ', fl:'7つの穴＋オクターブキー', cl:'B♭管・フルートと同じ指'}[x.id]]); return; }
   if(real){ radio($('realList'), REAL_INST, REAL_INST.findIndex(x => x.id === sel.realInst), it => { sel.realInst = it.id; store.set('br.realInst', it.id); }, x => [x.name, x.desc]); return; }
   if(!duo){ radio($('partList'), ps, ps.findIndex(p => p.id === sel.part), it => { sel.part = it.id; store.set('br.part', it.id); }, p => [p.name, p.desc]); return; }
   fixDuo(song);
@@ -3541,12 +4262,61 @@ $('shortOnly').addEventListener('click', () => { sel.short = !sel.short; store.s
 showMode(); showCats(); showSongs();
 function showLevels(){   // 実演奏は かんたん・ふつう だけ（ほかの遊び方のむずかしさとは別に覚える）
   const real = sel.mode === 'real', box = $('levelList');
+  $('hLevel').hidden = box.hidden = sel.mode === 'free';
   box.classList.toggle('cols4', !real); box.classList.toggle('cols2', real);
   if(real) radio(box, REAL_LEVELS, sel.realLevel, it => { sel.realLevel = it.id; store.set('br.realLevel', it.id); }, l => [l.name, l.desc]);
   else radio(box, LEVELS, sel.level, it => { sel.level = it.id; store.set('br.level', it.id); }, l => [l.name, l.desc]);
 }
 showLevels();
-[['realNames', 'br.realNames'], ['realHint', 'br.realHint']].forEach(([id, k]) => {
+// ---- 自由演奏の画面のボタン・伴奏のシート ----
+FREE_INST.forEach(it => {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.id = it.id; b.textContent = it.name;
+  b.addEventListener('click', () => { if(S && S.free && S.inst !== it.id) setFreeInst(it.id); });
+  b.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if(!d) return; e.preventDefault(); e.stopPropagation();
+    const bs = [...$('fpInst').children], n = bs[(bs.indexOf(b) + d + bs.length) % bs.length]; n.focus(); n.click();
+  });
+  $('fpInst').append(b);
+});
+$('fpBack').addEventListener('click', toMenu);
+$('fpOctL').addEventListener('click', () => freeShift(-1));
+$('fpOctR').addEventListener('click', () => freeShift(1));
+$('fpChartBtn').addEventListener('click', openChart);
+$('fpChartClose').addEventListener('click', closeChart);
+$('fpChart').addEventListener('click', e => { if(e.target === $('fpChart')) closeChart(); });
+sel.bkSong = sel.song; sel.bkMode = 'song';
+function showBk(){
+  const box = $('bkMode'), playing = S && S.free && (S.bk || S.met); box.textContent = '';
+  [['none', '伴奏なし（自分の楽器だけ鳴らす）'], ['song', '曲の伴奏（メロディ以外）'], ['met', 'メトロノーム']].forEach(([m, label]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', sel.bkMode === m ? 'true' : 'false'); b.textContent = label;
+    b.addEventListener('click', () => { sel.bkMode = m; if(m === 'none' && S && S.free) stopBacking(); showBk(); box.querySelector('[aria-checked="true"]').focus(); });
+    box.append(b);
+  });
+  $('bkSongBox').hidden = sel.bkMode !== 'song'; $('bkMetBox').hidden = sel.bkMode !== 'met';
+  $('bkSpeed').value = sel.speed; $('bkSpeedVal').textContent = sel.speed + '%'; $('bkBpm').value = sel.bpm; $('bkBpmVal').textContent = sel.bpm;
+  const go = $('bkGo'); go.hidden = sel.bkMode === 'none';
+  go.textContent = playing ? '止める' : sel.bkMode === 'met' ? 'メトロノームをはじめる' : '伴奏スタート';
+}
+$('fpBkBtn').addEventListener('click', () => {
+  const ss = $('bkSong'); ss.textContent = '';
+  ORDER.forEach(x => { const op = document.createElement('option'); op.value = SONGS.indexOf(x); op.textContent = x.title + '（' + x.composer + '）'; ss.append(op); });
+  ss.value = sel.bkSong; if(S && S.free && (S.bk || S.met)) sel.bkMode = S.bk ? 'song' : 'met';
+  showBk(); $('bkDlg').showModal();
+});
+$('bkSong').addEventListener('change', e => { sel.bkSong = +e.target.value; });
+$('bkSpeed').addEventListener('input', e => { sel.speed = +e.target.value; store.set('br.speed', sel.speed); $('bkSpeedVal').textContent = sel.speed + '%'; showSpeed(); });
+$('bkBpm').addEventListener('input', e => { sel.bpm = +e.target.value; store.set('br.bpm', sel.bpm); $('bkBpmVal').textContent = sel.bpm; if(S && S.met){ S.met.bpm = sel.bpm; freeDom(); } });
+$('bkGo').addEventListener('click', () => {
+  if(!S || !S.free) return;
+  if(S.bk || S.met){ stopBacking(); showBk(); return; }
+  ac.resume();
+  if(sel.bkMode === 'song') startBacking(); else startMetro();
+  $('bkDlg').close();
+});
+$('bkDlg').querySelector('.dclose').addEventListener('click', () => $('bkDlg').close());
+$('bkDlg').addEventListener('click', e => { if(e.target === $('bkDlg')) $('bkDlg').close(); });
+$('bkDlg').addEventListener('close', () => { if(S && S.free) $('fpBkBtn').focus(); });
+[['realNames', 'br.realNames'], ['realHint', 'br.realHint'], ['wwAuto', 'br.wwAuto']].forEach(([id, k]) => {
   const c = $(id); c.checked = sel[id];
   c.addEventListener('change', () => { sel[id] = c.checked; store.set(k, c.checked); });
 });
@@ -3921,7 +4691,9 @@ function prefetchScene(){   // 選んだ曲の絵だけを、メニューが落�
   s.addEventListener('change', () => { store.set('br.bg', s.value); prefetchScene(); });
 })();
 prefetchScene();
-window.__br = {SONGS, buildSong, keepNote, density, state:() => S, now:() => S && ac ? visTime() : null, tpFinger, realPos};
+window.__br = {SONGS, buildSong, keepNote, density, state:() => S, now:() => S && ac ? visTime() : null, tpFinger, realPos, wwDecode, wwFinger, tpNote,
+  free:() => S && S.free ? {inst:S.inst, disp:freeDisp(), name:(d => d.w === null || d.w === undefined ? '' : pName(d.w))(freeDisp()), voice:S.F.voice ? {m:S.F.voice.m, id:S.F.voice.id} : null,
+    pf:[...S.F.pf.values()].map(o => ({p:o.p, id:o.v.id})), bk:!!S.bk, met:!!S.met, lo:S.F.lo, guide:(q => q && {cur:q.cur && pName(q.cur.w), next:q.next && pName(q.next.w), gt:q.gt})(freeGuideNow())} : null};
 })();
 </script>
 </body>
