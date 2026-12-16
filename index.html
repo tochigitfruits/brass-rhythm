@@ -31,6 +31,8 @@
   --linen-1:#e9dfc8; --linen-2:#d8ccb0; --linen-3:#c4b593;
   --scrim-top:rgba(7,11,36,.12); --scrim-mid:rgba(7,11,36,.26); --scrim-low:rgba(7,11,36,.7); --scrim-res:rgba(7,11,36,.56); --scrim-res-low:rgba(7,11,36,.74);
   --scene-shade:4,6,22; --tint-warm:255,168,84; --tint-cool:70,110,210;   /* 演奏中の背景の暗さと雰囲気の色（canvas で rgba にして使う） */
+  --real-scrim:rgba(7,11,36,.66); --key-white:#f6f2e6; --key-white-2:#d9d3c2; --key-black:#17152e; --key-text:#1b1430; --key-sub:#5a5470; --key-press:#ffd166; --key-wrong:#ff9aa8;   /* 実演奏の鍵盤 */
+  --hint-ring:#7fe3ff; --panel:rgba(20,26,69,.88);
   --color-glass:rgba(20,26,69,.3); --color-glass-2:rgba(7,11,36,.5); --color-glass-3:rgba(20,26,69,.5); --text-shadow:0 1px 3px rgba(0,0,0,.85);
 }
 *{box-sizing:border-box}
@@ -283,6 +285,10 @@ body{background:transparent}
 .tpcap{flex:1 1 220px;margin:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
 .tppick{width:auto;margin:0;padding:0 var(--space-4)}
 
+/* ---------- 実演奏 ---------- */
+.safeprobe{position:absolute;top:0;left:env(safe-area-inset-left);right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
+.realset{margin-top:var(--space-1)}
+
 @media (prefers-reduced-motion: reduce){
   *{animation:none!important;transition:none!important}
   .tpt .glow{opacity:.8}
@@ -330,6 +336,10 @@ body{background:transparent}
     <div id="duoRList" class="choices cols2" role="radiogroup" aria-labelledby="hDuoR"></div>
     <p class="hint">スマホを横向きにして両手で持ち、左の親指で左手のパート、右の親指で右手のパートを演奏します（キーボードは左 S / D / F、右 J / K / L。極みは左 A / S / D / F / G、右 H / J / K / L / ;）。左右には別のパートを選びます（反対側と同じパートを選ぶと左右が入れかわります）。メロディの楽器ちがいは同じ譜面なので、メロディはどちらか片方だけです。</p>
   </div>
+  <div id="realBox" class="duobox" hidden>
+    <div id="realList" class="choices cols2" role="radiogroup" aria-labelledby="hPart"></div>
+    <p class="hint">スマホを横向きにして遊びます。ピアノ：上から落ちてくる音が下の鍵盤に着く瞬間に、その鍵盤を押します（長い音は押し続ける。キーボードは A W S E D F T G Y H U J K …）。トランペット：右手でピストン（1・2・3）を押さえたまま、左手で息の高さ（下が低い・上が高い）を押した瞬間に音が出ます（キーボードはピストン J / K / L、息の高さ 低い順に A / S / D / F / G）。指づかいは B♭トランペットの記譜音です。記録は★・メダル・タペストリーとは別です。</p>
+  </div>
 
   <h2 id="hLevel">むずかしさ</h2>
   <div id="levelList" class="choices cols4" role="radiogroup" aria-labelledby="hLevel"></div>
@@ -342,6 +352,7 @@ body{background:transparent}
     <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしい・極みで★3（曲ごとに一番多いものを数えます）。曲はレベル1（やさしい）〜5（むずかしい）に分かれていて、どのレベルからでも遊べます。</p>
     <p class="hint">操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。</p>
     <p class="hint">極み：道が5つになり、左から ○ ◇ △ ☆ □。2つ並んで来る記号（和音）は2本の指で同時に押します（キーボードは D / F / スペース / J / K）。にぎやかな曲ほど和音が多く、ゆっくりの曲はほとんどありません。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
+    <p class="hint">実演奏：メロディを本物の楽器の弾き方で演奏します（横向き専用、かんたん・ふつう）。ピアノは落ちてくる音を下の鍵盤で弾き、鍵盤の範囲はメロディに合わせて自動で動きます。トランペットは右手で3つのピストン、左手で5段の息の高さ（倍音）を使い、本物の B♭トランペットと同じ指づかいで吹きます（つぎの音の指づかいのヒントは設定で消せます）。正しい鍵盤・指づかいで、ちょうどの時に押すと音が出ます。記録は曲・楽器・むずかしさごとの自己ベストだけで、★・メダル・タペストリーは変わりません。</p>
   </details>
 
 
@@ -380,11 +391,12 @@ body{background:transparent}
     </button>
   </div>
   <div id="duoLbls" class="duolbls" hidden><span><b id="duoL"></b></span><span><b id="duoR"></b></span></div>
+  <div id="safeProbe" class="safeprobe" aria-hidden="true"></div>
   <div id="rotDlg" class="rot" role="dialog" aria-modal="true" aria-labelledby="rotTitle" hidden>
     <div class="box">
       <svg class="roticon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="6" width="24" height="44" rx="4"/><path d="M29 44h6"/><path d="M10 40a24 24 0 0 0 14 18"/><path d="M18 58h6v-6"/></svg>
       <h2 id="rotTitle">横向きにしてください</h2>
-      <p>1人で合奏は、スマホを横向きにして両手で持って遊びます。横向きにすると始められます。</p>
+      <p id="rotMsg">1人で合奏は、スマホを横向きにして両手で持って遊びます。横向きにすると始められます。</p>
       <button id="rotBack" class="secondary" type="button">戻る</button>
     </div>
   </div>
@@ -453,6 +465,11 @@ body{background:transparent}
   <h3 class="dsub"><label for="bgSel">背景</label></h3>
   <select id="bgSel" class="sel" aria-describedby="bgHint"></select>
   <p id="bgHint" class="hint">演奏中の背景です。「自動」は曲のジャンルや雰囲気に合わせて選びます。</p>
+  <h3 class="dsub">実演奏</h3>
+  <div class="ens realset">
+    <label class="check"><input type="checkbox" id="realNames"> 鍵盤に音名（ドレミ）を出す</label>
+    <label class="check"><input type="checkbox" id="realHint"> トランペットのつぎの音の指づかい（ピストン・息の高さ）を出す</label>
+  </div>
   <p class="hint">いまの版：<span id="verLbl"></span>（右上の更新ボタンで最新版を読み込み直せます。記録は消えません）</p>
   <button class="secondary dclose" type="button">とじる</button>
 </dialog>
@@ -483,7 +500,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-16-9';   // 公開のたびに上げる
+const VERSION = '2026-12-16-10';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -1836,7 +1853,7 @@ function geomOf(song, sc){
     pv:(sc.soft !== undefined ? sc.soft : song.soft) ? .45 : 1,   // pv：打楽器の強さ（soft の曲・区間は弱く）
     hc:spb === 6 ? 4 : half};   // hc：裏拍の位置（6/8・12/8 などでは3つ目の8分音符）
 }
-function buildSong(song, leadId, speed){
+function buildSong(song, leadId, speed, opt){
   const rate = speed > 0 ? speed : 1;
   const tokens = song.form.split(/\s+/).filter(Boolean), secs = {}, segs = [];
   let total = 0, beats = 0;
@@ -1886,7 +1903,7 @@ function buildSong(song, leadId, speed){
   const add = (s, fn, n) => { ev.push({t:tOf(s), fn, n}); if(n) n.snd.push(fn); };
   const dyn = s => .55 + .45 * Math.min(1, s / total);
   if(!VOICE[leadId] || !song.leads.includes(leadId)) leadId = song.leads[0];
-  const L1 = VOICE[leadId], L2 = VOICE[song.leads.find(x => x !== leadId) || leadId];
+  const L1 = VOICE[(opt && opt.voice) || leadId], L2 = VOICE[song.leads.find(x => x !== leadId) || leadId];
   const count = g0.bpb === 3 ? 3 : 4;
   for(let b = -count; b < 0; b++) add(b * g0.spb, at => hat(at, .5));
 
@@ -1899,7 +1916,7 @@ function buildSong(song, leadId, speed){
     for(const n of sc.notes){
       const s = pos + n.st, d = dur(s, n.len) * .9, m = n.p + (R2 && song.lift ? 12 : 0);
       const long = isHold(n.len / spb, dur(s, n.len));   // のばす音は長押し
-      const nl = mk('lead', s, K, {p:m, e:R2 ? n.st % spb !== 0 : n.st % hE !== 0, hold:long ? n.len * .9 : 0});
+      const nl = mk('lead', s, K, {p:m, len:n.len, e:R2 ? n.st % spb !== 0 : n.st % hE !== 0, hold:long ? n.len * .9 : 0});
       add(s, at => L1('lead', m, at, d, v), nl);
       if(R2){ const m2 = m + 12 > 91 ? m - 12 : m + 12; add(s, at => L2('lead', m2, at, d, v * .4), nl); }
       if(n.len >= spb && !long && n.st % bar === 0){            // 「むずかしい」だけ：小節の頭は同時押し
@@ -2421,6 +2438,7 @@ function resize(){
   const duo = !!(S && S.duo), w = duo ? W / 2 : W;
   geo = makeGeo(w, H, duo, dpr, S ? S.nl : 3);   // duo の左右は同じ大きさなので1つを共有する
   if(S) S.P.forEach((P, i) => { P.geo = geo; P.x0 = i * w; });
+  if(S && S.real) layoutReal();
 }
 sprites = [0, 1, 2, 3, 4].map(makeSprite);   // 記号の形ごと（○△□◇☆）
 const DIVIDER = tok('--color-border');
@@ -2431,7 +2449,8 @@ const DIVIDER = tok('--color-border');
    S.P：演奏するパートごとの舞台（ふつうは1つ、1人で合奏は左右2つ）。記号・判定・コンボ・押している指はここに持つ
    ===================================================================== */
 const sel = {song:Math.max(0, SONGS.findIndex(x => x.id === store.get('br.songId', ''))), cat:'すべて', lv:+store.get('br.lv', 1) || 0, part:store.get('br.part', ''), level:store.get('br.level', 0), off:store.get('br.off', 0), speed:store.get('br.speed', 100),
-  mode:store.get('br.mode', 'solo') === 'duo' ? 'duo' : 'solo', duoL:store.get('br.duoL', ''), duoR:store.get('br.duoR', '')};
+  mode:(m => m === 'duo' || m === 'real' ? m : 'solo')(store.get('br.mode', 'solo')), duoL:store.get('br.duoL', ''), duoR:store.get('br.duoR', ''),
+  realInst:store.get('br.realInst', 'pf') === 'tp' ? 'tp' : 'pf', realLevel:store.get('br.realLevel', 0) === 1 ? 1 : 0, realNames:store.get('br.realNames', true) !== false, realHint:store.get('br.realHint', true) !== false};
 let S = null;   // 進行中のゲーム状態
 const pnow = () => performance.timeOrigin + performance.now();
 const net = {on:false, code:'', pid:'', host:false, room:null, players:[], offset:0, rtt:1e9, timer:null, lastStart:0, busy:false, fail:0, shown:'', pending:null};
@@ -2455,15 +2474,17 @@ function startGame(opt){
   else { if(ac){ try{ ac.close(); }catch(e){} } initAudio(); }
   ac.resume();
   const song = SONGS[sel.song], duo = !o.net && !o.demo && sel.mode === 'duo';   // おてほん・オンライン合奏はいつも1パート
+  const real = !o.net && sel.mode === 'real';   // 実演奏（おてほんも実演奏の画面で自動演奏）
   if(sel.mode === 'duo') fixDuo(song);
-  const ids = duo ? [sel.duoL, sel.duoR] : [o.demo && sel.mode === 'duo' ? sel.duoL : sel.part];
+  const ids = real ? ['L:' + (song.leads.includes(sel.realInst) ? sel.realInst : song.leads[0])] : duo ? [sel.duoL, sel.duoR] : [o.demo && sel.mode === 'duo' ? sel.duoL : sel.part];
   const pks = ids.map(pkOf), leadId = ids.find(id => id.startsWith('L:'));
   const speed = o.net ? 100 : sel.speed;   // 合奏中はいつも100%（全員の時刻をそろえるため）
-  const built = buildSong(song, leadId ? leadId.slice(2) : song.leads[0], speed / 100);
+  const built = buildSong(song, leadId ? leadId.slice(2) : song.leads[0], speed / 100, real ? {voice:sel.realInst} : undefined);
   for(const k in gains) gains[k].gain.value = o.mute && o.mute.has(k) ? 0 : pks.includes(k) ? 1.2 : .72;
   const lead = built.count * built.step0 * built.spb0;
   let start = ac.currentTime + .25 + lead;
   if(o.net) start = ac.currentTime + (o.startAt - net.offset - pnow()) / 1000 - (ac.outputLatency || ac.baseLatency || 0);   // 全端末で同じ時刻に音が出るようにそろえる
+  if(real){ startReal(o, song, built, speed, start, lead); return; }
   const ps = partsOf(song);
   S = {
     net:!!o.net, auto:!!o.demo, duo, song, built, scene:sceneOf(song), evIdx:0, start, spb:song.spb, bpb:song.bpb, lead, speed, level:sel.level, nl:sel.level === KIWAMI ? 5 : 3,
@@ -2482,6 +2503,7 @@ function startGame(opt){
   $('pauseBtn').hidden = S.net; $('others').textContent = '';
   $('partLbl').textContent = (S.auto ? 'おてほん｜' : '') + song.title + '｜' + (duo ? '1人で合奏' : S.P[0].name) + (speed !== 100 ? '｜速さ' + speed + '%' : '');
   $('duoLbls').hidden = !duo;
+  $('rotMsg').textContent = '1人で合奏は、スマホを横向きにして両手で持って遊びます。横向きにすると始められます。';
   if(duo){ $('duoL').textContent = '左　' + S.P[0].name; $('duoR').textContent = '右　' + S.P[1].name; }
   const order = S.nl === 5 ? '丸・ひし形・三角・星・四角' : '丸・三角・四角';
   cv.setAttribute('aria-label', duo ? 'リズムゲームの画面。左半分が' + S.P[0].name + '、右半分が' + S.P[1].name + 'で、それぞれ左から' + order + 'です' : 'リズムゲームの画面。左から' + order + 'です');
@@ -2494,7 +2516,7 @@ function startGame(opt){
 }
 // 1人で合奏は横向き専用：縦向きのあいだは「横向きにしてください」を出し、演奏中なら一時停止する
 function checkRot(){
-  const need = !!(S && S.duo && !S.done && !$('game').hidden && portrait()), was = !$('rotDlg').hidden;
+  const need = !!(S && (S.duo || S.real) && !S.done && !$('game').hidden && portrait()), was = !$('rotDlg').hidden;
   $('rotDlg').hidden = !need;
   if(need && !S.paused) pause();
   if(need && !was) $('rotBack').focus();
@@ -2503,7 +2525,7 @@ function checkRot(){
 }
 let fsByUs = false;
 function tryLandscape(){   // 対応していれば横向きに固定する（iOS Safari などは非対応なので失敗は気にしない）
-  if(sel.mode !== 'duo') return;
+  if(sel.mode !== 'duo' && sel.mode !== 'real') return;
   try{
     const so = screen.orientation; if(!so || !so.lock) return;
     const lock = () => so.lock('landscape').catch(() => {});
@@ -2525,6 +2547,7 @@ function pump(){
     if(e.n && (e.n.sel || e.n.x || e.n.k)) continue;   // 自分のパートの記号はタップで鳴らす
     e.fn(Math.max(ac.currentTime + .005, S.start + e.t));
   }
+  if(S.real) pumpReal(lim);
 }
 function say(P, lane, now, s, c){
   const x = P.geo.tx[lane], o = P.texts.find(t => t.s === s && now - t.t < .05);
@@ -2582,7 +2605,8 @@ function frame(){
   raf = requestAnimationFrame(frame);
   if(!S || !geo) return;
   const now = visTime();
-  if(!S.paused && !S.done){
+  if(!S.paused && !S.done && S.real){ pump(); tickReal(now); if(now > S.built.endT){ finish(); return; } }
+  else if(!S.paused && !S.done){
     pump();
     for(const P of S.P){
       for(let i = P.head; i < P.notes.length; i++){
@@ -2623,6 +2647,7 @@ function prune(a, now, life){   // 古くなった光・文字を取り除く（
 function draw(now){
   const beat = S.built.beatOf(stepAt(now)), ph = beat - Math.floor(beat), pulse = reduceMotion ? 0 : Math.pow(1 - ph, 3);
   const prog = S.prog = Math.max(0, Math.min(1, now / S.built.endT));
+  if(S.real){ drawReal(now, pulse); return; }
   if(!S.duo){ drawStage(S.P[0], now, beat, pulse, prog); return; }
   for(const P of S.P){   // 左右の舞台：同じ描き方を、それぞれの位置にずらして切り抜いて描く
     g.save(); g.translate(P.x0, 0); g.beginPath(); g.rect(0, 0, P.geo.W, P.geo.H); g.clip();
@@ -2788,6 +2813,455 @@ function drawStage(P, now, beat, pulse, prog){
   }
   g.globalAlpha = 1;
 }
+/* =====================================================================
+   実演奏（ピアノの鍵盤・B♭トランペットの指づかいで、メロディを本物の楽器のように弾く。横向き専用）
+   ・弾く音＝その曲のメロディ（lead の譜面から、むずかしいの同時押し・極みの和音・しめくくりを除いたもの）。
+     かんたんは今までのかんたんと同じ音だけを弾き、ほかの音は自動で鳴る
+   ・ピアノは実際の高さのまま。鍵盤は白鍵10〜17本ぶん見え、メロディが外に出る前（少し先読み）に、なめらかに横へ動く
+   ・トランペットは記譜音（実音＋長2度）。区間ごとにオクターブを決めて F#3〜G5（なるべく G3〜G5）に入れる。
+     左手の息の高さ（倍音）5段 × 右手のピストン3つの組み合わせが合ったときだけ音が出る
+   ・記録は br3.real.<曲>.<楽器>.<むずかしさ> だけ（★・メダル・タペストリー・ほかの自己ベストは変えない）
+   ===================================================================== */
+const REAL_INST = [{id:'pf', name:'ピアノ（鍵盤）', desc:'落ちてくる音を、その鍵盤で弾く'}, {id:'tp', name:'トランペット', desc:'右手でピストン、左手で息の高さ'}];
+const REAL_LEVELS = [{id:0, name:'かんたん', desc:'拍の頭の音だけ（ほかは自動）'}, {id:1, name:'ふつう', desc:'メロディの全部の音'}];
+const DOREMI = ['ド', 'ド♯', 'レ', 'レ♯', 'ミ', 'ファ', 'ファ♯', 'ソ', 'ソ♯', 'ラ', 'ラ♯', 'シ'];
+const LETTER = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+const BLACK = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0];
+const WOF = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6], W2P = [0, 2, 4, 5, 7, 9, 11];   // 半音 ⇔ 白鍵の番号（黒鍵はすぐ下の白鍵の番号）
+const wIdx = p => Math.floor(p / 12) * 7 + WOF[p % 12];
+const pOfW = w => Math.floor(w / 7) * 12 + W2P[((w % 7) + 7) % 7];
+const noteName = p => DOREMI[p % 12] + '（' + LETTER[p % 12] + (Math.floor(p / 12) - 1) + '）';
+// B♭トランペット（記譜音）の指づかい。息の高さ 0〜4 ＝ 第2〜第6倍音（開放で C4・G4・C5・E5・G5）。
+// ピストンは 1番=1・2番=2・3番=4 のビット。開放から下げる半音の数 → 押すピストン：0=開放 1=2 2=1 3=1+2 4=2+3 5=1+3 6=1+2+3
+const TP_OPEN = [60, 67, 72, 76, 79], TP_LO = 54, TP_HI = 79, TP_DOWN = [0, 2, 1, 3, 6, 5, 7];
+const TP_ZONE = ['ド C4', 'ソ G4', 'ド C5', 'ミ E5', 'ソ G5'];
+function tpFinger(w){   // 記譜音 → {z:息の高さ, v:ピストン}
+  for(let z = 0; z < TP_OPEN.length; z++) if(w <= TP_OPEN[z]) return {z, v:TP_DOWN[Math.min(6, TP_OPEN[z] - w)]};
+  return {z:4, v:0};
+}
+const valveText = v => v ? [1, 2, 3].filter((x, i) => v & (1 << i)).join('・') : '開放';
+function tpWrite(notes){   // 曲全体のオクターブを決め、それより1割以上多く音域に入る区間だけ別のオクターブにする。はみ出た音はオクターブで折り返す
+  const score = (ns, o) => { let s = 0, sum = 0; for(const n of ns){ const w = n.p + 2 + 12 * o; s += w >= 55 && w <= 79 ? 1 : w >= TP_LO && w <= TP_HI ? .6 : 0; sum += w; } return s - Math.abs(sum / ns.length - 67) * .001; };
+  const bestOf = ns => { let b = 0, bs = -1e9; for(let o = -3; o <= 3; o++){ const s = score(ns, o); if(s > bs){ bs = s; b = o; } } return b; };
+  const all = bestOf(notes), by = {};
+  for(const n of notes) (by[n.sec] = by[n.sec] || []).push(n);
+  for(const k in by){
+    const ns = by[k], o = bestOf(ns), use = score(ns, o) > score(ns, all) + ns.length * .1 ? o : all;
+    for(const n of ns){ let w = n.p + 2 + 12 * use; while(w > TP_HI) w -= 12; while(w < TP_LO) w += 12; n.w = w; }
+  }
+}
+const PF_TRAVEL = 1.6, TP_TRAVEL = 1.9, PF_LOOK = 1.0, PF_SHIFT = .32;   // 落ちてくる秒数・鍵盤を動かし始める先読み・動く秒数
+function pfPlan(notes, nW){   // 鍵盤の見える範囲（左はしの白鍵の番号）を、時刻ごとに決める
+  const need = n => { const a = wIdx(n.p); return [a, a + BLACK[n.p % 12]]; };
+  const fit = (lo, i) => { let s = 0; for(let j = i; j < notes.length && notes[j].t < notes[i].t + 4; j++){ const [a, b] = need(notes[j]); if(a >= lo && b <= lo + nW - 1) s += 1 / (1 + (j - i) * .05); } return s; };
+  const choose = (i, cur) => { const [a, b] = need(notes[i]); let best = a, bs = -1e9; for(let lo = b - nW + 1; lo <= a; lo++){ const s = fit(lo, i) - Math.abs(lo - cur) * .002; if(s > bs){ bs = s; best = lo; } } return best; };
+  if(!notes.length) return [{t:-1e9, lo:wIdx(60) - (nW >> 1), from:wIdx(60) - (nW >> 1)}];
+  let lo = choose(0, wIdx(notes[0].p) - (nW >> 1));
+  const plan = [{t:-1e9, lo, from:lo}];
+  for(let i = 1; i < notes.length; i++){
+    const [a, b] = need(notes[i]);
+    if(a >= lo && b <= lo + nW - 1) continue;
+    const nl = choose(i, lo), pv = notes[i - 1], pe = Math.max(pv.t, pv.end || 0);
+    let t = Math.min(notes[i].t - .3, Math.max(notes[i].t - PF_LOOK, pe + .02));
+    t = Math.max(t, plan[plan.length - 1].t + .01);
+    plan.push({t, lo:nl, from:lo}); lo = nl;
+  }
+  // パソコンのキーボード（A〜' の18音）：その範囲で弾く音が一番多く入るドを A にする（見えている鍵盤の中から選ぶ）
+  plan.forEach((e, k) => {
+    const t1 = k + 1 < plan.length ? plan[k + 1].t : Infinity, ps = notes.filter(n => n.t >= e.t && n.t < t1).map(n => n.p);
+    const c0 = pOfW(Math.ceil(e.lo / 7) * 7 - 7), c1 = pOfW(e.lo + nW - 1);
+    let best = pOfW(Math.floor((e.lo + 3) / 7) * 7), bs = -1;
+    for(let c = c0; c <= c1; c += 12){ if(c + 17 < pOfW(e.lo)) continue; const s = ps.filter(p => p >= c && p <= c + 17).length; if(s > bs){ bs = s; best = c; } }
+    e.kb = best;
+  });
+  return plan;
+}
+function pfLo(now){   // いまの鍵盤の左はし（動いている途中は小数）
+  const pl = S.R.plan; let lo = 0, hi = pl.length - 1;
+  while(lo < hi){ const m = (lo + hi + 1) >> 1; if(pl[m].t <= now) lo = m; else hi = m - 1; }
+  const e = pl[lo], k = (now - e.t) / (reduceMotion ? .001 : PF_SHIFT);
+  if(k >= 1) return e.lo;
+  const q = k * k * (3 - 2 * k); return e.from + (e.lo - e.from) * q;
+}
+const pfEntry = now => { const pl = S.R.plan; let i = 0; while(i + 1 < pl.length && pl[i + 1].t <= now) i++; return pl[i]; };
+function startReal(o, song, built, speed, start, lead){
+  const inst = sel.realInst, level = sel.realLevel, tp = inst === 'tp';
+  const src = built.ch.lead.filter(n => n.sec !== 'coda' && !n.x && !n.k && !n.pair && n.p !== undefined);
+  for(const n of src) n.sel = true;   // メロディはタップ（またはかんたんで自動）でだけ鳴らす
+  if(tp) tpWrite(src);
+  const notes = [], auto = [];
+  for(const n of src){
+    const d = built.tOf(n.step + (n.len || 1)) - n.t, p = tp ? n.w - 2 : n.p;
+    const r = {t:n.t, end:n.end, d, p, st:0, ht:0};
+    if(tp) Object.assign(r, {w:n.w}, tpFinger(n.w));
+    (keepNote(n, level) ? notes : auto).push(r);
+  }
+  S = {
+    net:false, auto:!!o.demo, duo:false, real:true, inst, song, built, scene:sceneOf(song), evIdx:0, start, spb:song.spb, bpb:song.bpb, lead, speed, level, nl:3,
+    wave:null, prog:0, score:0, winP:WINDOWS[level][0], winG:WINDOWS[level][1], paused:false, done:false, shownScore:-1, rai:0,
+    R:{plan:null, nW:0}, L:null,
+    P:[{id:'real:' + inst, pk:'lead', side:0, name:REAL_INST.find(x => x.id === inst).name, geo:null, x0:0, notes, auto,
+      head:0, score:0, combo:0, maxCombo:0, np:0, ng:0, nm:0, ne:0, flash:[0, 0, 0], down:[0, 0, 0], holding:[null, null, null], fx:[], texts:[], comboPop:0,
+      rh:new Map(), zdown:new Map(), kd:{}, kf:{}, kw:{}, vc:[0, 0, 0], kv:0, av:0, zf:[-9, -9, -9, -9, -9], zw:[-9, -9, -9, -9, -9], pend:null}],
+    motes:[]
+  };
+  const P = S.P[0];
+  $('menu').hidden = true; $('result').hidden = true; $('room').hidden = true; $('game').hidden = false; $('pauseDlg').hidden = true;
+  $('pauseBtn').hidden = false; $('others').textContent = ''; $('duoLbls').hidden = true;
+  $('partLbl').textContent = (S.auto ? 'おてほん｜' : '') + song.title + '｜実演奏・' + P.name + '｜' + REAL_LEVELS[level].name + (speed !== 100 ? '｜速さ' + speed + '%' : '');
+  $('rotMsg').textContent = '実演奏は、スマホを横向きにして両手で持って遊びます。横向きにすると始められます。';
+  cv.setAttribute('aria-label', tp ? '実演奏（トランペット）の画面。左はしが息の高さ（下が低い）、右がピストン1・2・3です' : '実演奏（ピアノ）の画面。下に鍵盤があり、上から落ちてくる音をその鍵盤で弾きます');
+  resize();
+  if(S.scene && !(geo && geo.scene)){ const st = S; loadImg(S.scene, () => { if(S === st && geo) paintBg(geo); }); }
+  if(portrait()) pause('ready');
+  checkRot();
+  clearInterval(timer); timer = setInterval(pump, 30);
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+}
+function layoutReal(){
+  const pr = $('safeProbe').getBoundingClientRect(), cr = cv.getBoundingClientRect();
+  const sl = Math.max(0, pr.left - cr.left), sr = Math.max(0, cr.right - pr.right), sb = Math.max(0, cr.bottom - pr.bottom);
+  const L = {L:sl + 8, R:W - sr - 8, top:64, bot:H - sb - 6, fine:matchMedia('(pointer: fine)').matches};
+  if(S.inst === 'pf'){
+    L.nW = Math.max(10, Math.min(17, Math.floor((L.R - L.L) / 50))); L.kw = (L.R - L.L) / L.nW;
+    L.kbH = Math.round(Math.max(110, Math.min(170, H * .37))); L.kbTop = H - sb - L.kbH; L.bkH = Math.round(L.kbH * .6);
+    if(S.R.nW !== L.nW){ S.R.nW = L.nW; S.R.plan = pfPlan(S.P[0].notes, L.nW); }
+  }else{
+    const w = L.R - L.L;
+    L.zw = Math.round(Math.max(100, Math.min(140, w * .15))); L.zh = (L.bot - L.top) / 5;
+    L.hitX = L.L + L.zw + 22;
+    L.vw = Math.round(Math.max(64, Math.min(92, w * .1))); L.vg = 10; L.bw = L.vw * 3 + L.vg * 2; L.vx = L.R - L.bw;
+    L.vy = Math.round(L.top + (L.bot - L.top) * .4); L.runEnd = L.vx - 18;
+  }
+  S.L = L;
+}
+// ---- 音 ----
+function realVoice(p, at, d, v){ return VOICE[S.inst]('lead', p, at, Math.max(.1, d), v); }
+function pumpReal(lim){   // かんたんで弾かない音は自動で鳴らす（同じ楽器・同じ高さ）
+  const A = S.P[0].auto;
+  while(S.rai < A.length && A[S.rai].t < lim){ const a = A[S.rai++]; realVoice(a.p, Math.max(ac.currentTime + .005, S.start + a.t), a.d * .9, .5); }
+}
+function missSnd(){ noise(ac.currentTime + .002, .07, 'bandpass', S.inst === 'pf' ? 420 : 1200, .8, .06); }   // まちがい：やわらかい「ぷすっ」
+// ---- 判定 ----
+function rSay(P, x, y, now, s, c){ P.texts = P.texts.filter(t => Math.abs(t.x - x) > 60 || Math.abs(t.y - y) > 30); P.texts.push({x, y, t:now, s, c:tok(c)}); }
+function rPos(n){   // 判定の文字を出す位置
+  const L = S.L;
+  if(S.inst === 'pf'){ const lo = pfLo(n.t), x = L.L + (wIdx(n.p) - lo + (BLACK[n.p % 12] ? 1 : .5)) * L.kw; return [x, L.kbTop - 22]; }
+  return [L.hitX + 46, L.top + (4 - n.z + .5) * L.zh - L.zh * .42];
+}
+function rJudge(P, n, kind, now){
+  n.ht = now; const [x, y] = rPos(n);
+  if(kind === 'miss'){ n.st = 2; P.combo = 0; P.nm++; rSay(P, x, y, now, 'MISS', '--color-miss'); return; }
+  P.combo++; P.maxCombo = Math.max(P.maxCombo, P.combo); P.comboPop = now;
+  const pt = kind === 'perfect' ? 100 + Math.min(P.combo, 100) : 50 + Math.min(P.combo, 100) / 2;
+  if(kind === 'perfect') P.np++; else P.ng++;
+  P.score += pt; S.score += pt;
+  n.live = realVoice(n.p, ac.currentTime + .002, n.end ? n.end - n.t + .05 : n.d * .9, .85);   // 正しく弾けたときだけ、その高さで鳴る
+  rSay(P, x, y, now, kind === 'perfect' ? 'PERFECT' : 'GOOD', kind === 'perfect' ? '--color-perfect' : '--color-good');
+  n.st = n.end ? 4 : 1;
+}
+function rEndHold(P, n, now, done){
+  const [x, y] = rPos(n);
+  if(done){ n.st = 1; P.score += 60; S.score += 60; rSay(P, x, y, now, 'HOLD', '--color-perfect'); return; }
+  n.st = 5; n.ht = now; P.combo = 0; rSay(P, x, y, now, 'はなした', '--color-miss');
+  const gn = n.live; if(gn){ gn.gain.cancelScheduledValues(ac.currentTime); gn.gain.setTargetAtTime(0, ac.currentTime, .03); }
+}
+function rWrong(P, now, x, y, msg){ missSnd(); if(now > 0){ P.ne++; P.combo = 0; } if(msg) rSay(P, x, y, now, msg, '--color-miss'); }
+function rCand(P, now){   // いま弾くべき音（判定の幅の中でまだ弾いていない、一番早い音）
+  for(let i = P.head; i < P.notes.length; i++){ const n = P.notes[i]; if(n.t - now > S.winG) break; if(n.st === 0 && Math.abs(n.t - now) <= S.winG) return n; }
+  return null;
+}
+const rKind = (n, at) => Math.abs(n.t - at) <= S.winP ? 'perfect' : 'good';
+function pfDown(P, p, id, now){
+  P.kd[p] = (P.kd[p] || 0) + 1; P.kf[p] = now;
+  let hit = null;
+  for(let i = P.head; i < P.notes.length; i++){ const n = P.notes[i]; if(n.t - now > S.winG) break; if(n.st === 0 && n.p === p && Math.abs(n.t - now) <= S.winG){ hit = n; break; } }
+  if(hit){ rJudge(P, hit, rKind(hit, now), now); if(hit.end) P.rh.set(id, hit); return; }
+  P.kw[p] = now;
+  const c = rCand(P, now), L = S.L, x = L.L + (wIdx(p) - pfLo(now) + .5) * L.kw;
+  rWrong(P, now, x, L.kbTop - 22, c ? 'ちがう音' : '');
+}
+const valvesOf = P => (P.vc[0] ? 1 : 0) | (P.vc[1] ? 2 : 0) | (P.vc[2] ? 4 : 0) | P.kv | P.av;
+function tpAttack(P, z, id, now){
+  P.zf[z] = now; P.zdown.set(id, z);
+  const n = rCand(P, now), L = S.L, x = L.hitX + 46, y = L.top + (4 - z + .5) * L.zh - L.zh * .42;
+  if(n && n.z === z && n.v === valvesOf(P)){ rJudge(P, n, rKind(n, now), now); if(n.end) P.rh.set(id, n); return; }
+  if(n && n.z === z){ P.pend = {n, id, t:now, x, y}; return; }   // ピストンが少しおくれても（90ミリ秒まで）待つ
+  P.zw[z] = now; rWrong(P, now, x, y, n ? '息の高さ' : '');
+}
+function tpValve(P){   // ピストンが変わったとき：待っている音の指づかいが合えば、吹いた時刻で判定する
+  const q = P.pend; if(!q) return;
+  if(q.n.st === 0 && q.n.v === valvesOf(P)){ P.pend = null; rJudge(P, q.n, rKind(q.n, q.t), q.t); if(q.n.end && P.zdown.has(q.id)) P.rh.set(q.id, q.n); else if(q.n.end) rEndHold(P, q.n, q.t, false); }
+}
+function tickReal(now){
+  const P = S.P[0], autoOn = AUTO || S.auto;
+  if(P.pend && now - P.pend.t > .09){ const q = P.pend; P.pend = null; P.zw[q.n.z] = q.t; rWrong(P, q.t, q.x, q.y, 'ピストン'); }
+  if(autoOn){
+    const nx = P.notes.slice(P.head, P.head + 6).find(n => n.st === 0);
+    if(S.inst === 'tp' && nx && nx.t - now < .12) P.av = nx.v;   // 吹く少し前にピストンを押さえる
+  }
+  for(let i = P.head; i < P.notes.length; i++){
+    const n = P.notes[i];
+    if(autoOn && n.st === 0 && n.t <= now){
+      if(S.inst === 'tp'){ P.av = n.v; P.zf[n.z] = now; } else P.kf[n.p] = now;
+      rJudge(P, n, 'perfect', now); if(n.end) P.rh.set('auto' + i, n); continue;
+    }
+    if(n.t > now - S.winG) break;
+    if(n.st === 0) rJudge(P, n, 'miss', now);
+  }
+  for(const [id, n] of P.rh) if(now >= n.end - .02){ P.rh.delete(id); if(n.st === 4) rEndHold(P, n, now, true); }
+  while(P.head < P.notes.length && P.notes[P.head].st !== 0 && P.notes[P.head].st !== 4 && Math.max(P.notes[P.head].t, P.notes[P.head].end) < now - .5) P.head++;
+}
+function pauseReal(){
+  const P = S.P[0];
+  for(const n of P.rh.values()) if(n.st === 4) n.st = 1;
+  P.rh.clear(); P.zdown.clear(); P.kd = {}; P.vc = [0, 0, 0]; P.kv = 0; P.pend = null;
+  for(const [id, v] of pointers) if(v.real) pointers.delete(id);   // 一時停止の画面で指を離しても押したままにならないように
+}
+// ---- 入力 ----
+function pfHit(x, y){
+  const L = S.L; if(y < L.kbTop || x < L.L || x > L.R) return null;
+  const lo = pfLo(visTime()), f = (x - L.L) / L.kw + lo, w = Math.floor(f);
+  if(y < L.kbTop + L.bkH){   // 黒鍵（白鍵の境目の左右 0.3 本ぶん）
+    const fr = f - w;
+    if(fr < .3 && BLACK[(pOfW(w) - 1 + 12) % 12]) return pOfW(w) - 1;
+    if(fr > .7 && BLACK[(pOfW(w) + 1) % 12]) return pOfW(w) + 1;
+  }
+  return pOfW(w);
+}
+function tpHit(x, y){
+  const L = S.L;
+  if(x >= L.L - 8 && x <= L.L + L.zw + 12 && y >= L.top - 4) return {k:'z', i:Math.max(0, Math.min(4, 4 - Math.floor((y - L.top) / L.zh)))};
+  if(x >= L.vx - 6 && y >= L.vy - 6){ const i = Math.floor((x - L.vx + L.vg / 2) / (L.vw + L.vg)); if(i >= 0 && i < 3) return {k:'v', i}; }
+  return null;
+}
+function realDown(e){
+  if(S.paused || S.done || S.auto) return;
+  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, P = S.P[0], now = visTime();
+  if(S.inst === 'pf'){
+    const p = pfHit(x, y); if(p === null) return;
+    pointers.set(e.pointerId, {real:'pf', p}); pfDown(P, p, e.pointerId, now);
+  }else{
+    const h = tpHit(x, y); if(!h) return;
+    pointers.set(e.pointerId, {real:h.k, i:h.i});
+    if(h.k === 'v'){ P.vc[h.i]++; tpValve(P); } else tpAttack(P, h.i, e.pointerId, now);
+  }
+  try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+}
+function realUp(v, id){
+  if(!S || !S.real) return;
+  const P = S.P[0];
+  if(v.real === 'v'){ P.vc[v.i] = Math.max(0, P.vc[v.i] - 1); tpValve(P); return; }
+  if(v.real === 'pf') P.kd[v.p] = Math.max(0, (P.kd[v.p] || 0) - 1);
+  P.zdown.delete(id);
+  const n = P.rh.get(id);
+  if(n){ P.rh.delete(id); if(!S.paused && !S.done && n.st === 4){ const now = visTime(); rEndHold(P, n, now, now >= n.end - .18); } }
+}
+const PF_KEYS = {a:0, w:1, s:2, e:3, d:4, f:5, t:6, g:7, y:8, h:9, u:10, j:11, k:12, o:13, l:14, p:15, ';':16, "'":17, ':':17};   // DAW と同じ並び（A＝ド）
+const TP_VKEYS = {j:0, k:1, l:2}, TP_ZKEYS = {a:0, s:1, d:2, f:3, g:4};
+const pfBase = now => pfEntry(now).kb;   // A キーのド（鍵盤の範囲ごとに pfPlan で決める）
+function realKey(e, down){
+  const c = e.key.length === 1 ? e.key.toLowerCase() : '', P = S.P[0];
+  const isPf = S.inst === 'pf', hit = isPf ? c in PF_KEYS : (c in TP_VKEYS || c in TP_ZKEYS);
+  if(!hit) return;
+  e.preventDefault();
+  if(e.repeat || S.paused || S.done || S.auto) return;
+  const id = 'key:' + c, now = visTime();
+  if(down){
+    if(pointers.has(id)) return;
+    if(isPf){ const p = pfBase(now) + PF_KEYS[c]; pointers.set(id, {real:'pf', p}); pfDown(P, p, id, now); }
+    else if(c in TP_VKEYS){ pointers.set(id, {real:'k'}); P.kv |= 1 << TP_VKEYS[c]; tpValve(P); }
+    else { pointers.set(id, {real:'z'}); tpAttack(P, TP_ZKEYS[c], id, now); }
+  }else{
+    const v = pointers.get(id); if(!v) return; pointers.delete(id);
+    if(v.real === 'k'){ P.kv &= ~(1 << TP_VKEYS[c]); tpValve(P); return; }
+    realUp(v, id);
+  }
+}
+// ---- 描画 ----
+const RC = {};
+const FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif';
+['--real-scrim', '--key-white', '--key-white-2', '--key-black', '--key-text', '--key-sub', '--key-press', '--key-wrong', '--hint-ring', '--panel', '--color-text', '--color-muted', '--color-border', '--color-primary', '--color-primary-contrast', '--color-miss', '--color-surface', '--color-surface-2'].forEach(k => RC[k.slice(2)] = tok(k));
+function rr(x, y, w, h, r){ g.beginPath(); if(g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
+function drawReal(now, pulse){
+  const P = S.P[0], L = S.L;
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.drawImage(geo.bg, 0, 0, W, H);
+  g.fillStyle = RC['real-scrim']; g.fillRect(0, 0, W, H);
+  if(S.inst === 'pf') drawPiano(now, P, L, pulse); else drawTrumpet(now, P, L, pulse);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  prune(P.texts, now, .6);
+  g.font = '700 17px ' + FONT;
+  for(const t of P.texts){ const k = (now - t.t) / .6; g.globalAlpha = 1 - k * k; g.fillStyle = t.c; g.fillText(t.s, t.x, t.y - k * 14); }
+  const cx = S.inst === 'pf' ? (L.L + L.R) / 2 : (L.hitX + L.runEnd) / 2;
+  if(now < 0){
+    const c = Math.min(S.built.count, Math.ceil(-now / (S.lead / S.built.count)));
+    g.globalAlpha = .95; g.fillStyle = RC['color-text']; g.font = '800 64px ' + FONT;
+    g.fillText(String(c), cx, S.inst === 'pf' ? (L.top + L.kbTop) / 2 : (L.top + L.bot) / 2);
+  }
+  g.globalAlpha = 1;
+}
+function rCombo(P, now, x, y){   // コンボ（流れてくる音のうしろに、うすく大きく）
+  if(P.combo < 3) return;
+  const pop = Math.max(0, 1 - (now - P.comboPop) / .15);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = .5; g.fillStyle = RC['color-text'];
+  g.font = '800 ' + Math.round(40 * (1 + .08 * pop)) + 'px ' + FONT; g.fillText(String(P.combo), x, y);
+  g.font = '700 14px ' + FONT; g.fillText('COMBO', x, y + 30); g.globalAlpha = 1;
+}
+function drawPiano(now, P, L){
+  const lo = pfLo(now), kw = L.kw, kt = L.kbTop, top = L.top, pps = (kt - top) / PF_TRAVEL;
+  const xw = w => L.L + (w - lo) * kw;
+  const colX = p => BLACK[p % 12] ? [xw(wIdx(p) + 1) - kw * .27, kw * .54] : [xw(wIdx(p)) + 3, kw - 6];
+  const w0 = Math.floor(lo) - 1, w1 = Math.ceil(lo + L.nW) + 1;
+  g.save(); g.beginPath(); g.rect(L.L, 0, L.R - L.L, H); g.clip();
+  for(let w = w0; w <= w1; w++){ g.fillStyle = w % 7 === 0 ? 'rgba(255,255,255,.2)' : 'rgba(255,255,255,.07)'; g.fillRect(xw(w) - .5, top, 1, kt - top); }
+  // つぎの音の列をうっすら照らす
+  const nx = P.notes.slice(P.head, P.head + 8).find(n => n.st === 0);
+  if(nx && nx.t - now < 1.2){ const [x, w] = colX(nx.p); g.globalAlpha = .14; g.fillStyle = LANE_COL[BLACK[nx.p % 12] ? 2 : 1]; g.fillRect(x, top, w, kt - top); g.globalAlpha = 1; }
+  rCombo(P, now, (L.L + L.R) / 2, top + (kt - top) * .42);
+  // 落ちてくる音（長さ＝音の長さ）
+  g.save(); g.beginPath(); g.rect(L.L, top, L.R - L.L, kt - top); g.clip();
+  for(let i = P.head; i < P.notes.length; i++){
+    const n = P.notes[i]; if(n.t - now > PF_TRAVEL + .05) break;
+    if(n.st === 1 && now - n.ht > .12) continue;
+    const len = Math.max(.09, n.end ? n.end - n.t : n.d * .92), yb = n.st === 4 || n.st === 1 ? kt : kt - (n.t - now) * pps, yt = n.st === 1 ? kt - len * pps : kt - (n.t + len - now) * pps;
+    if(yt >= kt) continue;
+    const [x, w] = colX(n.p), col = LANE_COL[BLACK[n.p % 12] ? 2 : 1];
+    g.globalAlpha = n.st === 2 || n.st === 5 ? .3 : n.st === 1 ? Math.max(0, Math.min(1, 1 - (now - n.ht) / .12)) : 1;
+    rr(x, yt, w, Math.max(8, yb - yt), 6); g.fillStyle = col; g.fill();
+    g.lineWidth = 1.5; g.strokeStyle = n.st === 4 ? '#ffffff' : 'rgba(255,255,255,.6)'; g.stroke();
+  }
+  g.restore(); g.globalAlpha = 1;
+  g.fillStyle = RC['color-primary']; g.fillRect(L.L, kt - 2, L.R - L.L, 3);   // 弾く線
+  // 鍵盤
+  const held = new Set(); for(const n of P.rh.values()) if(n.st === 4) held.add(n.p);
+  const isDown = p => (P.kd[p] || 0) > 0 || held.has(p) || now - (P.kf[p] || -9) < .12, isWrong = p => now - (P.kw[p] || -9) < .2;
+  const nxp = nx && nx.t - now < 1.2 ? nx.p : -1;
+  const kbB = kt + L.kbH;
+  for(let w = w0; w <= w1; w++){
+    const p = pOfW(w), x = xw(w);
+    rr(x + 1, kt + 1, kw - 2, L.kbH - 2, [0, 0, 7, 7]);
+    g.fillStyle = isWrong(p) ? RC['key-wrong'] : isDown(p) ? RC['key-press'] : RC['key-white']; g.fill();
+    g.lineWidth = 1; g.strokeStyle = RC['key-white-2']; g.stroke();
+    if(p === nxp){ g.fillStyle = LANE_COL[1]; g.fillRect(x + 3, kt + 3, kw - 6, 8); }
+    if(sel.realNames){
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = RC['key-text']; g.font = '700 16px ' + FONT;
+      g.fillText(DOREMI[p % 12], x + kw / 2, kbB - (p % 12 === 0 ? 24 : 12));
+      if(p % 12 === 0){ g.font = '600 12px ' + FONT; g.fillStyle = RC['key-sub']; g.fillText('C' + (Math.floor(p / 12) - 1), x + kw / 2, kbB - 9); }
+    }
+  }
+  for(let w = w0; w <= w1; w++){
+    const p = pOfW(w) + 1; if(!BLACK[p % 12]) continue;
+    const x = xw(w + 1) - kw * .3, bw = kw * .6;
+    rr(x, kt, bw, L.bkH, [0, 0, 5, 5]);
+    g.fillStyle = isWrong(p) ? RC['key-wrong'] : isDown(p) ? RC['key-press'] : RC['key-black']; g.fill();
+    if(p === nxp){ g.fillStyle = LANE_COL[2]; g.fillRect(x + 3, kt + 3, bw - 6, 8); }
+  }
+  if(L.fine){   // パソコン：キーボードの文字
+    const base = pfBase(now); g.font = '600 13px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for(const k in PF_KEYS){ if(k === ':') continue; const p = base + PF_KEYS[k], bl = BLACK[p % 12], w = wIdx(p);
+      const x = bl ? xw(w + 1) : xw(w) + kw / 2; if(x < L.L || x > L.R) continue;
+      g.fillStyle = bl ? RC['key-white'] : RC['key-sub']; g.fillText(k.toUpperCase(), x, bl ? kt + L.bkH - 14 : kt + L.bkH + 14); }
+  }
+  g.restore();
+}
+function drawValveDots(cx, cy, v, r, gap, onCol, offCol){
+  for(let i = 0; i < 3; i++){ const x = cx + (i - 1) * gap; g.beginPath(); g.arc(x, cy, r, 0, 7);
+    if(v & (1 << i)){ g.fillStyle = onCol; g.fill(); } else { g.lineWidth = 2; g.strokeStyle = offCol; g.stroke(); } }
+}
+function drawTrumpet(now, P, L){
+  const zh = L.zh, rowY = z => L.top + (4 - z + .5) * zh, pps = (L.runEnd - L.hitX) / TP_TRAVEL, hint = sel.realHint;
+  const nx = P.notes.slice(P.head, P.head + 8).find(n => n.st === 0), soon = nx && nx.t - now < 1.5 ? nx : null;
+  const vNow = valvesOf(P);
+  // 息の高さの段（右の道も同じ高さで区切る）
+  for(let z = 0; z < 5; z++){
+    const y = L.top + (4 - z) * zh;
+    g.globalAlpha = .07; g.fillStyle = LANE_COL[z]; g.fillRect(L.hitX, y + 2, L.runEnd - L.hitX, zh - 4); g.globalAlpha = 1;
+    const on = [...P.zdown.values()].includes(z) || now - P.zf[z] < .14 || [...P.rh.values()].some(n => n.st === 4 && n.z === z), bad = now - P.zw[z] < .2;
+    rr(L.L, y + 2, L.zw, zh - 4, 10);
+    g.fillStyle = bad ? RC['key-wrong'] : on ? LANE_COL[z] : RC.panel; g.fill();
+    g.lineWidth = 2; g.strokeStyle = LANE_COL[z]; g.stroke();
+    if(hint && soon && soon.z === z){ g.save(); g.setLineDash([6, 5]); g.lineWidth = 3; g.strokeStyle = RC['hint-ring']; rr(L.L - 3, y - 1, L.zw + 6, zh + 2, 12); g.stroke(); g.restore(); }
+    if(!on && !bad){ g.fillStyle = LANE_COL[z]; g.fillRect(L.L + 6, y + 10, 5, zh - 20); }
+    g.fillStyle = on || bad ? RC['key-text'] : RC['color-text']; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '700 16px ' + FONT; g.fillText(TP_ZONE[z], L.L + L.zw / 2 + 4, y + zh / 2 - (z === 0 || z === 4 ? 7 : 0));
+    if(z === 0 || z === 4){ g.font = '600 12px ' + FONT; g.fillStyle = on || bad ? RC['key-text'] : RC['color-muted']; g.fillText(z ? '高い' : '低い', L.L + L.zw / 2 + 4, y + zh / 2 + 12); }
+    if(L.fine){ g.font = '600 12px ' + FONT; g.textAlign = 'right'; g.fillStyle = on || bad ? RC['key-text'] : RC['color-muted']; g.fillText('ASDFG'[z], L.L + L.zw - 8, y + 14); }
+  }
+  rCombo(P, now, (L.hitX + L.runEnd) / 2, L.top + zh * .55);
+  // 吹く線
+  g.fillStyle = RC['color-primary']; g.fillRect(L.hitX - 2, L.top, 3, L.bot - L.top);
+  // 流れてくる音（右から左へ。長さ＝音の長さ）
+  g.save(); g.beginPath(); g.rect(L.hitX - 60, L.top, L.runEnd - L.hitX + 60, L.bot - L.top); g.clip();
+  const chipW = 54, chipH = Math.min(44, zh * .7);
+  for(let i = Math.min(P.notes.length, P.head + 80) - 1; i >= P.head; i--){
+    const n = P.notes[i]; if(n.t - now > TP_TRAVEL + .1) continue;
+    if(n.st === 1 && now - n.ht > .12) continue;
+    const len = Math.max(.08, n.end ? n.end - n.t : n.d * .92), xh = n.st === 4 || n.st === 1 ? L.hitX : L.hitX + (n.t - now) * pps, xe = n.st === 1 ? L.hitX + len * pps : L.hitX + (n.t + len - now) * pps;
+    if(xe < L.hitX - 60) continue;
+    const y = rowY(n.z), col = LANE_COL[n.z];
+    g.globalAlpha = n.st === 2 || n.st === 5 ? .3 : n.st === 1 ? Math.max(0, Math.min(1, 1 - (now - n.ht) / .12)) : 1;
+    rr(xh, y - chipH * .22, Math.max(6, xe - xh), chipH * .44, 6); g.fillStyle = col; g.globalAlpha *= .55; g.fill(); g.globalAlpha /= .55;
+    if(n.st === 4) continue;
+    rr(xh - 4, y - chipH / 2, chipW, chipH, 9); g.fillStyle = col; g.fill(); g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.75)'; g.stroke();
+    g.fillStyle = RC['key-text']; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 15px ' + FONT;
+    g.fillText(DOREMI[n.w % 12], xh - 4 + chipW / 2, y - (hint ? 8 : 0));
+    if(hint) drawValveDots(xh - 4 + chipW / 2, y + 11, n.v, 4.5, 13, RC['key-text'], RC['key-text']);
+  }
+  g.restore(); g.globalAlpha = 1;
+  // つぎの音（ヒント）
+  const px = L.vx, py = L.top, pw = L.bw, ph = L.vy - 12 - L.top;
+  rr(px, py, pw, ph, 12); g.fillStyle = RC.panel; g.fill(); g.lineWidth = 2; g.strokeStyle = RC['color-border']; g.stroke();
+  g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.font = '600 13px ' + FONT; g.fillStyle = RC['color-muted']; g.fillText('つぎの音', px + 12, py + 16);
+  if(soon){
+    g.font = '800 22px ' + FONT; g.fillStyle = RC['color-text']; g.fillText(noteName(soon.w), px + 12, py + 42);
+    if(hint){
+      drawValveDots(px + 46, py + ph - 24, soon.v, 9, 26, RC['color-primary'], RC['color-muted']);
+      g.font = '600 13px ' + FONT; g.fillStyle = RC['color-text']; g.fillText(valveText(soon.v), px + 90, py + ph - 24);
+      const bx = px + pw - 34, bh = (ph - 24) / 5;   // 息の高さ（5段）の小さな図
+      for(let z = 0; z < 5; z++){ rr(bx, py + 12 + (4 - z) * bh, 22, bh - 3, 3); g.fillStyle = z === soon.z ? LANE_COL[z] : 'rgba(255,255,255,.14)'; g.fill(); }
+      g.font = '600 12px ' + FONT; g.textAlign = 'right'; g.fillStyle = RC['color-muted']; g.fillText('息', bx - 6, py + 12 + (4 - soon.z + .5) * bh);
+    }
+  }
+  // ピストン 1・2・3
+  for(let i = 0; i < 3; i++){
+    const x = L.vx + i * (L.vw + L.vg), y = L.vy, h = L.bot - L.vy, on = !!(vNow & (1 << i));
+    rr(x, y, L.vw, h, 16); g.fillStyle = on ? RC['key-press'] : RC['color-surface-2']; g.fill();
+    g.lineWidth = 2; g.strokeStyle = RC['color-border']; g.stroke();
+    if(hint && soon && (soon.v & (1 << i))){ g.save(); g.setLineDash([7, 5]); g.lineWidth = 3; g.strokeStyle = RC['hint-ring']; rr(x - 4, y - 4, L.vw + 8, h + 8, 19); g.stroke(); g.restore(); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = on ? RC['key-text'] : RC['color-text'];
+    g.font = '800 30px ' + FONT; g.fillText(String(i + 1), x + L.vw / 2, y + h / 2 - 6);
+    g.font = '600 12px ' + FONT; g.fillStyle = on ? RC['key-text'] : RC['color-muted']; g.fillText(L.fine ? 'JKL'[i] + ' キー' : i + 1 + '番', x + L.vw / 2, y + h / 2 + 22);
+  }
+}
+function realPos(kind, i){   // 動作確認用：鍵盤・息の高さ・ピストンのまん中の位置（画面の座標）
+  const L = S.L;
+  if(kind === 'key'){ const lo = pfLo(visTime()); return BLACK[i % 12] ? {x:L.L + (wIdx(i) + 1 - lo) * L.kw, y:L.kbTop + L.bkH * .5} : {x:L.L + (wIdx(i) - lo + .5) * L.kw, y:L.kbTop + L.kbH * .82}; }
+  if(kind === 'zone') return {x:L.L + L.zw / 2, y:L.top + (4 - i + .5) * L.zh};
+  return {x:L.vx + i * (L.vw + L.vg) + L.vw / 2, y:L.vy + (L.bot - L.vy) / 2};
+}
+function finishReal(){
+  const P = S.P[0], practice = S.speed < 100, acc = accOf(P.np, P.ng, P.notes.length, P.ne), rank = rankOf(acc), score = Math.round(P.score);
+  const key = 'br3.real.' + S.song.id + '.' + S.inst + '.' + S.level, prev = store.get(key, 0), best = practice ? prev : Math.max(prev, score);
+  if(!practice) store.set(key, best);
+  const rm = $('resMedal'); rm.textContent = '';
+  rm.append(medalEl(rank, ''), (MEDAL[rank] ? MEDAL[rank][0] + 'メダルの成績' : 'メダルなしの成績') + '（実演奏は★・メダルとは別の記録です）');
+  $('resStars').textContent = '実演奏の記録は、★・メダル・タペストリーには入りません';
+  $('resNew').textContent = practice ? 'れんしゅう（速さ' + S.speed + '%）のため記録されません' : '';
+  $('resTp').hidden = true;
+  S.accPct = Math.round(acc * 100);
+  S.tail = setTimeout(stopAll, 1200);
+  cancelAnimationFrame(raf); clearInterval(timer);
+  $('resHead').textContent = S.song.title + '｜実演奏・' + P.name + '｜' + REAL_LEVELS[S.level].name + (S.speed !== 100 ? '｜速さ' + S.speed + '%' : '');
+  $('resRank').textContent = rank;
+  $('resScore').textContent = score.toLocaleString('ja-JP') + ' 点';
+  $('resBest').textContent = (!practice && score > prev && prev > 0 ? '自己ベスト更新　' : '') + 'この楽器の自己ベスト ' + best.toLocaleString('ja-JP') + ' 点　正確さ ' + Math.round(acc * 100) + '%';
+  $('resP').textContent = P.np; $('resG').textContent = P.ng; $('resM').textContent = P.nm + (P.ne ? '（まちがい・空振り ' + P.ne + '）' : ''); $('resC').textContent = P.maxCombo;
+  $('resStats').hidden = false; $('resDuo').hidden = true; $('resEns').hidden = true; $('roomBack').hidden = true; $('againBtn').hidden = false;
+  setScenery(S.scene ? 'result' : 'plain', S.scene);
+  $('game').hidden = true; $('result').hidden = false; window.scrollTo(0, 0); $('againBtn').focus();
+}
 function stopAll(){
   clearInterval(timer); cancelAnimationFrame(raf);
   if(ac){ try{ ac.close(); }catch(e){} ac = null; }
@@ -2800,6 +3274,7 @@ const accOf = (np, ng, total, ne) => (np + ng * .5) / ((total || 1) + ne * .5);
 function finish(){
   S.done = true; $('rotDlg').hidden = true;
   if(S.auto){ toMenu(); return; }   // おてほんは記録せずメニューへもどる
+  if(S.real){ finishReal(); return; }
   const practice = S.speed < 100;   // 100%より遅いときは練習：結果は見せるが記録しない
   const res = S.P.map(P => {
     const acc = accOf(P.np, P.ng, P.notes.length, P.ne), score = Math.round(P.score), key = 'br3.best.' + S.song.id + '.' + P.id + '.' + sel.level;
@@ -2868,6 +3343,7 @@ function pause(why){
   if(!S || S.paused || S.done || S.net) return;   // 合奏中は止められない
   S.paused = true; ac.suspend();
   for(const P of S.P) for(let l = 0; l < S.nl; l++){ if(P.holding[l]){ P.holding[l].st = 1; P.holding[l] = null; } P.down[l] = 0; }
+  if(S.real) pauseReal();
   const ready = why === 'ready';   // 縦向きで始めたとき：横向きになったら「スタート」
   $('pauseTitle').textContent = ready ? '準備ができました' : '一時停止中';
   $('resumeBtn').textContent = ready ? 'スタート' : 'つづける';
@@ -2876,7 +3352,7 @@ function pause(why){
 }
 function resume(){
   if(!S || !S.paused) return;
-  if(S.duo && portrait()){ checkRot(); return; }   // 縦向きのあいだは再開しない
+  if((S.duo || S.real) && portrait()){ checkRot(); return; }   // 縦向きのあいだは再開しない
   $('pauseDlg').hidden = true;
   ac.resume().then(() => { S.paused = false; $('pauseBtn').focus(); });
 }
@@ -2896,12 +3372,13 @@ function toMenu(){
 const pointers = new Map();
 cv.addEventListener('pointerdown', e => {
   e.preventDefault(); if(!geo || !S) return;
+  if(S.real){ realDown(e); return; }
   const x = e.clientX - cv.getBoundingClientRect().left, P = S.duo ? S.P[x < W / 2 ? 0 : 1] : S.P[0], G = P.geo;
   const rel = (x - P.x0 - (G.cx - G.fw / 2)) / G.fw;
   const lane = Math.max(0, Math.min(G.nl - 1, Math.floor(rel * G.nl)));   // 道の数で等分（外側は端の道）
   pointers.set(e.pointerId, [P, lane]); press(P, lane);
 });
-const up = e => { const v = pointers.get(e.pointerId); if(v){ pointers.delete(e.pointerId); release(v[0], v[1]); } };
+const up = e => { const v = pointers.get(e.pointerId); if(v){ pointers.delete(e.pointerId); if(v.real) realUp(v, e.pointerId); else release(v[0], v[1]); } };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
 const KEYS = {a:0, s:1, d:2, A:0, S:1, D:2, ArrowLeft:0, ArrowDown:1, ArrowRight:2, j:0, k:1, l:2};
 const DUO_KEYS = {s:[0, 0], d:[0, 1], f:[0, 2], j:[1, 0], k:[1, 1], l:[1, 2]};   // 1人で合奏：左 S/D/F、右 J/K/L
@@ -2925,23 +3402,24 @@ document.addEventListener('keydown', e => {
     }
     return;
   }
+  if(S && S.real){ realKey(e, true); return; }
   const k = keyOf(e);
   if(k) e.preventDefault();   // 押しっぱなしのくり返しも止める（スペースでボタンが押されないように）
   if(k && !e.repeat) press(k[0], k[1]);
 });
-document.addEventListener('keyup', e => { if($('game').hidden) return; const k = keyOf(e); if(k){ e.preventDefault(); release(k[0], k[1]); } });   // スペースでボタンが押されないように
+document.addEventListener('keyup', e => { if($('game').hidden) return; if(S && S.real){ realKey(e, false); return; } const k = keyOf(e); if(k){ e.preventDefault(); release(k[0], k[1]); } });   // スペースでボタンが押されないように
 window.addEventListener('resize', () => { if(!$('game').hidden){ resize(); checkRot(); } });
 matchMedia('(orientation: portrait)').addEventListener('change', () => { if(!$('game').hidden) checkRot(); });
 document.addEventListener('visibilitychange', () => { if(document.hidden) pause(); else if(ac && net.on) ac.resume(); });
 $('pauseBtn').addEventListener('click', () => pause());
 $('resumeBtn').addEventListener('click', resume);
 $('rotBack').addEventListener('click', toMenu);
-$('retryBtn').addEventListener('click', () => { const demo = S && S.auto; if(!demo) tryLandscape(); startGame(demo ? {demo:true} : undefined); });
+$('retryBtn').addEventListener('click', () => { const demo = S && S.auto; if(!demo || sel.mode === 'real') tryLandscape(); startGame(demo ? {demo:true} : undefined); });
 $('quitBtn').addEventListener('click', toMenu);
 $('againBtn').addEventListener('click', () => { if(S && S.tail) clearTimeout(S.tail); tryLandscape(); startGame(); });
 $('backBtn').addEventListener('click', toMenu);
 $('startBtn').addEventListener('click', () => { tryLandscape(); startGame(); });
-$('demoBtn').addEventListener('click', () => startGame({demo:true}));
+$('demoBtn').addEventListener('click', () => { if(sel.mode === 'real') tryLandscape(); startGame({demo:true}); });
 
 function radio(box, items, current, onPick, label, opt){
   box.textContent = '';
@@ -2976,17 +3454,19 @@ function fixDuo(song){
 }
 function showMode(){
   const box = $('modeList'); box.textContent = '';
-  [['solo', 'ふつう（1パート）'], ['duo', '1人で合奏（2パート）']].forEach(([m, label]) => {
+  [['solo', 'ふつう（1パート）'], ['duo', '1人で合奏（2パート）'], ['real', '実演奏（ピアノ・トランペット）']].forEach(([m, label]) => {
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', sel.mode === m ? 'true' : 'false'); b.textContent = label;
-    b.addEventListener('click', () => { sel.mode = m; store.set('br.mode', m); showMode(); showParts(); });
+    b.addEventListener('click', () => { sel.mode = m; store.set('br.mode', m); showMode(); showParts(); showLevels(); });
     box.append(b);
   });
 }
 function showParts(){
-  const song = SONGS[sel.song], ps = partsOf(song), duo = sel.mode === 'duo';
+  const song = SONGS[sel.song], ps = partsOf(song), duo = sel.mode === 'duo', real = sel.mode === 'real';
   if(!ps.some(p => p.id === sel.part)) sel.part = ps[0].id;
-  $('partList').hidden = duo; $('duoBox').hidden = !duo;
+  $('partList').hidden = duo || real; $('duoBox').hidden = !duo; $('realBox').hidden = !real;
+  $('hPart').textContent = real ? '遊び方・楽器' : 'パート';
+  if(real){ radio($('realList'), REAL_INST, REAL_INST.findIndex(x => x.id === sel.realInst), it => { sel.realInst = it.id; store.set('br.realInst', it.id); }, x => [x.name, x.desc]); return; }
   if(!duo){ radio($('partList'), ps, ps.findIndex(p => p.id === sel.part), it => { sel.part = it.id; store.set('br.part', it.id); }, p => [p.name, p.desc]); return; }
   fixDuo(song);
   const pick = side => it => {   // 反対側と同じ譜面を選んだら左右を入れかえる
@@ -3054,7 +3534,17 @@ sel.short = !!store.get('br.short', false);
 fixCat();
 $('shortOnly').addEventListener('click', () => { sel.short = !sel.short; store.set('br.short', sel.short); fixCat(); showCats(); showSongs(); });
 showMode(); showCats(); showSongs();
-radio($('levelList'), LEVELS, sel.level, it => { sel.level = it.id; store.set('br.level', it.id); }, l => [l.name, l.desc]);
+function showLevels(){   // 実演奏は かんたん・ふつう だけ（ほかの遊び方のむずかしさとは別に覚える）
+  const real = sel.mode === 'real', box = $('levelList');
+  box.classList.toggle('cols4', !real); box.classList.toggle('cols2', real);
+  if(real) radio(box, REAL_LEVELS, sel.realLevel, it => { sel.realLevel = it.id; store.set('br.realLevel', it.id); }, l => [l.name, l.desc]);
+  else radio(box, LEVELS, sel.level, it => { sel.level = it.id; store.set('br.level', it.id); }, l => [l.name, l.desc]);
+}
+showLevels();
+[['realNames', 'br.realNames'], ['realHint', 'br.realHint']].forEach(([id, k]) => {
+  const c = $(id); c.checked = sel[id];
+  c.addEventListener('change', () => { sel[id] = c.checked; store.set(k, c.checked); });
+});
 function showOff(){ $('offVal').textContent = (sel.off > 0 ? '+' : '') + sel.off + ' ms'; }
 function bump(d){ sel.off = Math.max(-300, Math.min(400, sel.off + d)); store.set('br.off', sel.off); showOff(); }
 $('offMinus').addEventListener('click', () => bump(-10));
@@ -3426,7 +3916,7 @@ function prefetchScene(){   // 選んだ曲の絵だけを、メニューが落�
   s.addEventListener('change', () => { store.set('br.bg', s.value); prefetchScene(); });
 })();
 prefetchScene();
-window.__br = {SONGS, buildSong, keepNote, density, state:() => S, now:() => S && ac ? visTime() : null};
+window.__br = {SONGS, buildSong, keepNote, density, state:() => S, now:() => S && ac ? visTime() : null, tpFinger, realPos};
 })();
 </script>
 </body>
