@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070b24">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ブラスリズム">
+<meta name="apple-mobile-web-app-title" content="タペストラ">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ブラスリズム｜名曲集</title>
+<title>Tap!estra（タペストラ）｜タップでオーケストラ演奏</title>
 <style>
 :root{
   --color-bg:#070b24; --color-surface:#141a45; --color-surface-2:#1e2661;
@@ -27,9 +26,16 @@
   --radius-sm:8px; --radius-md:14px; --font-base:16px; --line:1.7;
   --tap-min:48px; --z-hud:20; --z-modal:50;
   --dur-fast:120ms; --dur-base:200ms;
+  --color-gold:#f5c451; --color-ivory:#f6ecd2; --tool-bg:rgba(10,14,40,.78); --tool-border:rgba(245,196,81,.55);
+  --thread-1:#ff6b8b; --thread-2:#ffd25e; --thread-3:#58c8ff; --thread-glow:#bdf0ff;
+  --linen-1:#e9dfc8; --linen-2:#d8ccb0; --linen-3:#c4b593;
+  --scrim-top:rgba(7,11,36,.12); --scrim-mid:rgba(7,11,36,.42); --scrim-low:rgba(7,11,36,.7); --scrim-res:rgba(7,11,36,.56); --scrim-res-low:rgba(7,11,36,.74);
+  --scene-shade:4,6,22; --tint-warm:255,168,84; --tint-cool:70,110,210;   /* 演奏中の背景の暗さと雰囲気の色（canvas で rgba にして使う） */
+  --color-glass:rgba(20,26,69,.84); --text-shadow:0 1px 3px rgba(0,0,0,.85);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
+html{background:var(--color-bg)}
 body{
   background:var(--color-bg); color:var(--color-text);
   font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif;
@@ -170,13 +176,18 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 .stats dd{margin:0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* ---------- ヘッダーの道具ボタン・設定と合奏のシート ---------- */
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-2)}
-.brand{min-width:0}
-.tools{display:flex;flex:none;gap:var(--space-1)}
-.tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:48px;min-height:52px;padding:var(--space-1);
-  background:var(--color-surface);border:2px solid var(--color-border);border-radius:var(--radius-md);color:var(--color-text)}
-.tool svg{width:22px;height:22px}
-.tool .tlabel{font-size:12px;line-height:1.2;color:var(--color-muted)}
+.top{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-2)}
+.tools{display:flex;justify-content:flex-end;gap:var(--space-1)}
+.tool{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:52px;min-height:54px;padding:var(--space-1) 6px;
+  background:var(--tool-bg);border:1.5px solid var(--tool-border);border-radius:var(--radius-md);color:var(--color-gold);
+  transition:background var(--dur-fast),border-color var(--dur-fast),transform var(--dur-fast)}
+.tool:active{transform:scale(.96)}
+.tool:hover{border-color:var(--color-gold)}
+.tool svg{width:24px;height:24px}
+.tool .tlabel{font-size:12px;line-height:1.2;color:var(--color-ivory);white-space:nowrap}
+.tdot{position:absolute;top:5px;right:6px;width:9px;height:9px;border-radius:50%;background:var(--thread-1);box-shadow:0 0 0 2px var(--color-bg)}
+.logo{margin:var(--space-1) auto var(--space-2);width:100%;max-width:440px;line-height:0}
+.logo img{display:block;width:100%;height:auto;aspect-ratio:880/260;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
 .tool[aria-busy="true"]{opacity:.6}
 .sheet{width:min(560px,calc(100% - 2 * var(--space-4)));max-height:calc(100% - 2 * var(--space-4));overflow:auto;padding:var(--space-6);
   background:var(--color-surface);color:var(--color-text);border:2px solid var(--color-border);border-radius:var(--radius-md)}
@@ -206,22 +217,83 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 .dcard p{margin:0;font-size:16px;font-variant-numeric:tabular-nums}
 .dcard .sub{font-size:14px;color:var(--color-muted)}
 
-@media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+/* ---------- 背景の絵（メニュー・結果・タペストリーの後ろ） ---------- */
+.scenery{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--color-bg)}
+.scenery .scimg{position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat}
+.scenery::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,var(--scrim-top) 0,var(--scrim-mid) 45%,var(--scrim-low) 100%)}
+#menu h2,#menu .hint,#menu .listhead,#result .eyebrow,#result .best,#result .resline,#tapestry .hint,#tapestry .tprow h2,#tapestry .tpsum,.tphead h1{text-shadow:var(--text-shadow)}
+#menu .filter{background:var(--color-glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.scenery[data-mode="title"] .scimg{background-image:url('bg/title-portrait.webp')}
+@media (orientation:landscape){ .scenery[data-mode="title"] .scimg{background-image:url('bg/title-landscape.webp')} }
+.scenery[data-mode="result"]::after{background:linear-gradient(to bottom,var(--scrim-res) 0,var(--scrim-res-low) 85%)}
+#result .eyebrow,#result .best{color:var(--color-text)}
+.scenery[data-mode="plain"] .scimg{display:none}
+body{background:transparent}
+.sel{width:100%;min-height:var(--tap-min);padding:0 var(--space-3);font:inherit;font-size:16px;color:var(--color-text);background:var(--color-bg);border:2px solid var(--color-border);border-radius:var(--radius-md)}
+.sel:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px}
+
+/* ---------- 結果：タペストリーのお知らせ ---------- */
+.tpnotice{display:flex;align-items:center;gap:var(--space-3);width:100%;min-height:var(--tap-min);margin:var(--space-3) 0;padding:var(--space-3) var(--space-4);text-align:left;
+  background:var(--tool-bg);color:var(--color-gold);border:2px solid var(--color-gold);border-radius:var(--radius-md)}
+.tpnotice svg{width:32px;height:32px;flex:none}
+.tpnotice strong{display:block;color:var(--color-ivory);font-size:16px}
+.tpnotice small{display:block;color:var(--color-muted);font-size:14px}
+
+/* ---------- タペストリー ---------- */
+.tpscreen{max-width:1100px}
+.tphead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4)}
+.tphead h1{margin:0;font-size:28px;color:var(--color-ivory)}
+.tpclose{width:auto;margin:0;padding:0 var(--space-4)}
+.tpsum{margin:var(--space-2) 0 0;font-size:20px;font-weight:700;color:var(--color-gold);font-variant-numeric:tabular-nums}
+.tprows{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);margin-top:var(--space-4)}
+.tprow{min-width:0}
+.tprow h2{display:flex;justify-content:space-between;gap:var(--space-2);margin:0 0 var(--space-1);font-size:16px;color:var(--color-ivory)}
+.tprow h2 span{color:var(--color-muted);font-weight:500;font-variant-numeric:tabular-nums}
+.tprow h2 .done{color:var(--color-gold);font-weight:700}
+.tpscroll{overflow-x:auto;overflow-y:hidden;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.tpscroll:focus-visible{outline:3px solid var(--color-primary);outline-offset:2px}
+.tpmore{margin:0;font-size:14px;color:var(--color-muted);text-align:right;text-shadow:var(--text-shadow)}
+.tpfab{position:relative;flex:none;margin:0 auto;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.tpfab canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:4px}
+.tpt{position:absolute;padding:0;margin:0;background:transparent;border:0;border-radius:2px}
+.tpt:focus-visible{outline:3px solid var(--color-primary);outline-offset:-3px;z-index:2}
+.tpt[aria-pressed="true"]{outline:2px solid var(--color-ivory);outline-offset:-2px;z-index:1}
+.tpt .glow{position:absolute;inset:2px;border-radius:2px;box-shadow:inset 0 0 6px 1px var(--thread-glow),0 0 8px 1px var(--thread-glow);opacity:.75;animation:tpGlow 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes tpGlow{0%,100%{opacity:.45}50%{opacity:1}}
+.tpt .shine{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tpt .shine::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,240,190,0),rgba(255,240,190,.55),rgba(255,240,190,0));animation:tpShine 4.5s ease-in-out infinite}
+@keyframes tpShine{0%,60%{transform:translateX(0)}100%{transform:translateX(400%)}}
+.tpt .weave{position:absolute;inset:0;pointer-events:none;background:var(--linen-1) var(--linen-img) repeat;animation:tpWeave 1.6s .35s cubic-bezier(.5,0,.3,1) both}
+.tpt .wthread{position:absolute;inset:0;pointer-events:none;animation:tpThread 1.6s .35s cubic-bezier(.5,0,.3,1) both}
+.tpt .wthread::after{content:"";position:absolute;top:0;bottom:0;left:-1px;width:3px;background:var(--thread-2);box-shadow:0 0 6px 2px var(--thread-2)}
+@keyframes tpThread{0%{transform:translateX(0);opacity:1}95%{opacity:1}100%{transform:translateX(100%);opacity:0}}
+@keyframes tpWeave{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+.tpcapbox{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);margin-top:var(--space-4);padding:var(--space-2) var(--space-4) calc(var(--space-2) + env(safe-area-inset-bottom));
+  background:var(--color-surface);border:2px solid var(--color-border);border-radius:var(--radius-md)}
+.tpcap{flex:1 1 220px;margin:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.tppick{width:auto;margin:0;padding:0 var(--space-4)}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+  .tpt .glow{opacity:.8}
+  .tpt .shine{display:none}
+  .tpt .weave.fade{animation:tpFade 1s .3s linear both!important}
+}
+@keyframes tpFade{from{opacity:1}to{opacity:0}}
 </style>
 </head>
 <body>
+<div id="scenery" class="scenery" data-mode="title" aria-hidden="true"><div class="scimg" id="scImg"></div></div>
 
 <main id="menu" class="screen">
   <header class="top">
-    <div class="brand">
-      <p class="eyebrow">吹奏楽パートで遊ぶリズムゲーム</p>
-      <h1>ブラスリズム<span>名曲集</span></h1>
-    </div>
     <div class="tools">
-      <button id="ensOpen" class="tool" type="button" aria-label="みんなで合奏" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M14.5 14.2A6 6 0 0 1 22 20"/></svg><span class="tlabel">合奏</span></button>
-      <button id="setOpen" class="tool" type="button" aria-label="設定（速さ・タイミング）" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="tlabel">設定</span></button>
-      <button id="reloadBtn" class="tool" type="button" aria-label="再読み込み"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="tlabel">更新</span></button>
+      <button id="tpOpen" class="tool" type="button" aria-label="タペストリー（クリアした曲の織物）"><span class="tdot" id="tpDot" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18"/><path d="M5 4v13.5l2.3 1.8 2.4-1.8 2.3 1.8 2.3-1.8 2.4 1.8 2.3-1.8V4"/><path d="M9 7.5v7M12 7.5v7M15 7.5v7"/><path d="M7.5 9.5h9M7.5 12.5h9" stroke-dasharray="1.5 1.5"/></svg><span class="tlabel">タペストリー</span></button>
+      <button id="ensOpen" class="tool" type="button" aria-label="みんなで合奏" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6l10-2.5v11.5"/><path d="M9 9.5l10-2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M2.5 9a5 5 0 0 1 2-3.5"/></svg><span class="tlabel">合奏</span></button>
+      <button id="setOpen" class="tool" type="button" aria-label="設定（速さ・タイミング・背景）" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/><circle cx="12" cy="12" r="6.6"/></svg><span class="tlabel">設定</span></button>
+      <button id="reloadBtn" class="tool" type="button" aria-label="再読み込み"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.5 3.5v4.8h-4.8"/></svg><span class="tlabel">更新</span></button>
     </div>
+    <h1 class="logo"><img src="logo.svg" width="880" height="260" alt="Tap!estra（タペストラ）タップでオーケストラ演奏" decoding="async"></h1>
   </header>
 
   <h2 id="hSong">曲をえらぶ</h2>
@@ -319,6 +391,7 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
   <p class="resline" id="resMedal"></p>
   <p class="resline" id="resStars"></p>
   <p class="resline" id="resNew" role="status"></p>
+  <button id="resTp" class="tpnotice" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18"/><path d="M5 4v13.5l2.3 1.8 2.4-1.8 2.3 1.8 2.3-1.8 2.4 1.8 2.3-1.8V4"/><path d="M9 7.5v7M12 7.5v7M15 7.5v7"/></svg><span><strong id="resTpMsg">タペストリーに織り込まれました</strong><small id="resTpSub">タップして見る</small></span></button>
   <div id="resDuo" class="duores" hidden></div>
   <dl id="resStats" class="stats">
     <div><dt>PERFECT</dt><dd id="resP">0</dd></div>
@@ -335,8 +408,19 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
   <button id="backBtn" class="secondary" type="button">メニューへもどる</button>
 </main>
 
+<main id="tapestry" class="screen tpscreen" hidden aria-labelledby="tpTitle">
+  <div class="tphead">
+    <h1 id="tpTitle">タペストリー</h1>
+    <button id="tpClose" class="secondary tpclose" type="button">メニューへもどる</button>
+  </div>
+  <p id="tpSum" class="tpsum" aria-live="polite"></p>
+  <p class="hint">曲をクリア（正確さ70%以上）すると、その曲のマスに絵が織り込まれます。銀（A）で色糸のふち、金（S）で金糸のふち、極みでクリアすると光る糸になります。ジャンルの曲をすべて織ると、両はしにリボンが付きます。マスをタップすると曲名が出ます。</p>
+  <div id="tpRows" class="tprows"></div>
+  <div class="tpcapbox"><p id="tpCap" class="tpcap" role="status">マスをタップすると曲名が出ます。</p><button id="tpPick" class="secondary tppick" type="button" hidden>この曲をえらぶ</button></div>
+</main>
+
 <dialog id="setDlg" class="sheet" aria-labelledby="setTitle">
-  <h2 id="setTitle">設定（速さ・タイミング）</h2>
+  <h2 id="setTitle">設定（速さ・タイミング・背景）</h2>
   <h3 class="dsub"><label for="speedRange">速さ</label></h3>
   <div class="speed">
     <input id="speedRange" type="range" min="50" max="150" step="5" value="100" aria-describedby="speedHint">
@@ -351,6 +435,9 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
     <button id="offPlus" type="button" aria-label="記号を10ミリ秒遅くする">＋</button>
   </div>
   <p class="hint">音より記号が早く着くと感じたら＋、遅く着くと感じたら−。Bluetoothイヤホンでは＋150〜250 msが目安です。</p>
+  <h3 class="dsub"><label for="bgSel">背景</label></h3>
+  <select id="bgSel" class="sel" aria-describedby="bgHint"></select>
+  <p id="bgHint" class="hint">演奏中の背景です。「自動」は曲のジャンルや雰囲気に合わせて選びます。</p>
   <p class="hint">いまの版：<span id="verLbl"></span>（右上の更新ボタンで最新版を読み込み直せます。記録は消えません）</p>
   <button class="secondary dclose" type="button">とじる</button>
 </dialog>
@@ -381,8 +468,9 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-16-4';   // 公開のたびに上げる
+const VERSION = '2026-12-16-5';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
+const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
@@ -448,7 +536,7 @@ const PRE_BARS = ['C4 E4 G4 C5 E5', 'C4 D4 A4 D5 F5', 'B3 D4 G4 D5 F5', 'C4 E4 G
 const preBars = (a, b) => PRE_BARS.slice(a, b).map(s => { const n = s.split(' '); const h = [n[0] + '*1', n[1], n[2], n[3], n[4], n[2], n[3], n[4]].join(' '); return h + ' ' + h; }).join(' | ');
 
 const SONGS = [
-  { id:'mountain-king', cat:'クラシック', title:'山の魔王の宮殿にて', composer:'グリーグ', feel:'だんだん速くなる',
+  { id:'mountain-king', cat:'クラシック', bg:'adventure', title:'山の魔王の宮殿にて', composer:'グリーグ', feel:'だんだん速くなる',
     leads:['cl', 'tp', 'fl'], bpb:4, spb:2, tempo:[[0,104],[.4,120],[.7,150],[1,192]], gim:'swell',
     sec:{
       S1:{m:'F#6*7 r*1 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 r*1 F4*1 C#4*1 F4*1 r*1 E4*1 C4*1 E4*1 r*1 B3*1 C#4*1 D4*1 E4*1 F#4*1 D4*1 F#4*1 B4*1 A4*1 F#4*1 D4*1 F#4*1 A4*4 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 r*1 F5*1 C#5*1 F5*1 r*1 E5*1 C5*1 E5*1 r*1 B4*1 C#5*1 D5*1 E5*1 F#5*1 D5*1 F#5*1 B5*1 A5*1 F#5*1 D5*1 F#5*1 A5*4 F#4*1 G#4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*1 r*1 D5*1 A#4*1 D5*1 r*1 C#5*1 A#4*1 C#5*1 r*1 F#4*1 G#4*1 A#4*1 B4*1 C#5*1 A#4*1 C#5*1 r*1 D5*1 A#4*1 D5*1 r*1 C#5*4 F#5*1 G#5*1 A#5*1 B5*1 C#6*1 A#5*1 C#6*1 r*1 D6*1 A#5*1 D6*1 r*1 C#6*1 A#5*1 C#6*1 r*1 F#5*1 G#5*1 A#5*1 B5*1 C#6*1 A#5*1 C#6*1 r*1 D6*1 A#5*1 D6*1 r*1 C#6*4', c:'F#m Bm C#7,Bm Bm D Bm C#7,Bm Bm D F# Bb,F# F# Bb,F#m F# Bb,F# F# Bb,F#m'},
@@ -823,7 +911,7 @@ const SONGS = [
       S6:{m:'C#5*2 G#4*2 C#5*2 E5*2 C#5*2 G#4*2 r*2 E4*2 G#4*2 C#5*2 G#4*2 E4*2 r*2 C#4*2 E4*2 G#4*2 E4*2 C#4*2 r*24 C#5*12 C#5*24', c:'C#m C#m C#m C#m'}
     },
     form:'S1 S3 | S4 S6', coda:{chord:'C#m', beats:[0]} },
-  { id:'ave-maria-schubert', cat:'映画で有名な曲', title:'アヴェ・マリア', composer:'シューベルト', feel:'とてもゆっくり歌う',
+  { id:'ave-maria-schubert', cat:'映画で有名な曲', bg:'church', title:'アヴェ・マリア', composer:'シューベルト', feel:'とてもゆっくり歌う',
     leads:['fl', 'cl', 'tp'], bpb:4, spb:2, tempo:58, soft:true, pad:true, gim:'wide',
     sec:{
       S1:{m:'A#4*6 A4*1 A#4*1 D5*7 C5*1 A#4*4 r*4 C5*4 D5*1 A4*1 G4*1 A4*1 A#4*4 r*2 D5*2 D5*3 C5*1 A#4*1 G4*1 D5*1 E5*1', c:'Bb,Gm Bb,Dm7 Gm Cm7,F7 Bb Bbaug,Gm'},
@@ -885,7 +973,7 @@ const SONGS = [
       S2:{m:'G#4*3 G#4*3 G#4*3 G#4*3 F#4*3 E4*3 E4*3 D#4*3 D#4*3 D#4*3 D4*3 D#4*3 C#5*3 C#5*3 C#5*3 C#5*3 D#5*3 C#5*3 C#5*3 B4*3 B4*3 B4*3 C#5*3 D#5*3 E5*3 E5*3 E5*3 E5*3 D#5*3 D5*3 C#5*3 C#5*3 C#5*3 C#5*3 B4*3 A4*3 G#4*3 G#4*3 G#4*3 G#4*3 A4*3 F#4*3 E4*3 E4*3 E4*3 E4*6 r*3', c:'E E B7/A B7/A B B E E E E,E7 A A B7 B7 E E'}
     },
     form:'S1 | S2', coda:{chord:'E', beats:[0]} },
-  { id:'erlking', cat:'クラシック', title:'魔王', composer:'シューベルト', feel:'馬が駆ける3連符',
+  { id:'erlking', cat:'クラシック', bg:'adventure', title:'魔王', composer:'シューベルト', feel:'馬が駆ける3連符',
     leads:['cl', 'tp', 'fl', 'pf'], bpb:4, spb:6, tempo:152, gim:'swell',
     sec:{
       S1:{m:'r*24 G4*2 A4*2 A#4*2 C5*2 D5*2 D#5*2 D5*2 r*4 A#4*2 r*4 G4*2 r*22 G4*2 A4*2 A#4*2 C5*2 D5*2 D#5*2 D5*2 r*4 A#4*2 r*4 G4*2 r*22 C5*18 C#5*6 D5*24 G4*6 r*18 G4*2 A4*2 A#4*2 C5*2 D5*2 D#5*2 D5*2 r*4 A#4*2 r*4 G4*6 r*18 G4*2 A4*2 A#4*2 C5*2 D5*2 D#5*2 D5*2 r*4 A#4*2 r*4 G4*6 r*18 C5*24 C#5*24', c:'Gm Gm Gm Gm Gm Am7 Gm,D Gm Gm Gm Gm Gm Am7 Gdim'},
@@ -904,7 +992,7 @@ const SONGS = [
       S5:{m:'E5*12 C#5*6 A5*6 F#5*6 E5*6 D#5*2 r*1 F#5*1 F#5*2 F#5*4 r*5 F#5*1 F#5*2 F#5*4 r*5 E5*1 E5*2 E5*4 r*5 E5*1 E5*2 E5*4 r*5 E5*1 E5*2 F#5*4 r*5 E5*1 E5*2 D5*4 r*2 C#5*2 r*1 F#5*1 F#5*2 F#5*2 r*1 E5*1 E5*2 E5*2 r*1 D5*1 D5*2 D5*2 r*1 C#5*1 C#5*2 C#5*2 r*1 F#5*1 F#5*2 F#5*2 r*1 E5*1 E5*2 E5*2 r*1 E5*1 E5*2 E5*2 r*1 E5*1 E5*2 E5*3 E5*1 E5*2 E5*2 r*1 E5*1 E5*2 E5*2 r*1 E5*1 E5*2 E5*2 r*1 E5*1 E5*2 E5*2 r*1 E5*1 E5*2 E5*2 r*1 E5*1 E5*2 E5*2 r*1 E5*1 E5*2 E5*2 r*1 E5*1 E5*2 E5*2 r*1 A5*1 A5*2 A5*2 r*1 A5*1 A5*2 A5*2 r*1 A5*1 A5*2 A5*2 r*1 A5*1 A5*2 A5*4 r*8', c:'A A F#m7 B7 B7 E7 E7 A,D A,Bdim D,F#m7 E7,F#m7 D,F#m7 C#m7,A A E,C#m7 A E,C#m7 A A A'}
     },
     form:'S1 S2 S3 | S4 S5', coda:{chord:'A', beats:[0]} },
-  { id:'tannhauser-pilgrims', cat:'クラシック', title:'「タンホイザー」より 巡礼の合唱', composer:'ワーグナー', feel:'おごそかなコラール',
+  { id:'tannhauser-pilgrims', cat:'クラシック', bg:'church', title:'「タンホイザー」より 巡礼の合唱', composer:'ワーグナー', feel:'おごそかなコラール',
     leads:['tp', 'cl', 'fl'], bpb:3, spb:12, tempo:60, soft:true, pad:true, gim:'wide',
     sec:{
       S1:{m:'r*24 B4*12 E5*24 B4*12 G#4*24 G#4*4 A4*4 B4*4 B4*12 C#5*12 B4*12 B4*12 A4*12 C#5*12 F#5*24 E5*12 D#5*24 B4*4 C#5*4 D#5*4 E5*12 C#5*12 B4*9 G#4*3 G#4*12 F#4*12 B4*9 C#5*3 C#5*12 B4*12 C#5*12 C#5*24 B4*9 C#5*3 C#5*12 B4*12 C#5*12 C#5*24 C#5*12 B4*24 B4*4 C#5*4 D#5*4 E5*12 D#5*12 C#5*12', c:'N E C#m E/G#,A,E/G# F#m F#,F#,F#7 B7/A E/G#,C#m/E,E G#m/B,B,B7/A F#m/A,B7/A,C#m/G# F#m B7/F#,B7/F#,C#m/E Eb7 E,B7/F#,B/D# C#m,Ab7/Eb,C#m/E'},
@@ -1081,7 +1169,7 @@ const SONGS = [
       B:{m:'G4*2 G4 G4 | F#4*4 F#4*2 | G4 F#4 E4 | D4*4 A4*2 | B4 A4 G4 | D5 D4 D4*1 D4 | E4*2 A4 F#4 | G4*4 D4*2', c:'G D Em D G D C,D7 G'}
     },
     form:'I A B A | B A2', coda:{chord:'G', beats:[0]} },
-  { id:'jesu-joy', cat:'クラシック', title:'主よ、人の望みの喜びよ', composer:'J.S.バッハ', feel:'流れる3連符',
+  { id:'jesu-joy', cat:'クラシック', bg:'church', title:'主よ、人の望みの喜びよ', composer:'J.S.バッハ', feel:'流れる3連符',
     leads:['vn', 'fl', 'cl', 'gl'], bpb:3, spb:6, tempo:66, soft:true, gim:'sway',
     sec:{
       A:{m:'r*2 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | C5 D5 E5 D5 C5 B4 A4 B4 G4 | F#4 G4 A4 D4 F#4 A4 C5 B4 A4 | B4 G4 A4 B4 D5 C5 C5 E5 D5 | D5 G5 F#5 G5 D5 B4 G4 A4 B4 | E5 D5 C5 B4 A4 G4 D4 G4 F#4 | G4*18',
@@ -1131,7 +1219,7 @@ const SONGS = [
       T:{m:'A5*4 A5*2 A5*4 A5*2 | G5*4 A5*2 G5*4 G5*2 | F#5*6 F#5*4 F#5*2 | E5*12', c:'Am Em B7 Em'}
     },
     form:'I A2 T', coda:{chord:'Em', beats:[0]} },
-  { id:'amazing-grace', cat:'世界の歌', title:'アメイジング・グレイス', composer:'賛美歌（作曲者不詳）', feel:'ゆったり3拍子・長押し多め',
+  { id:'amazing-grace', cat:'世界の歌', bg:'church', title:'アメイジング・グレイス', composer:'賛美歌（作曲者不詳）', feel:'ゆったり3拍子・長押し多め',
     leads:['fl', 'cl', 'vn', 'tp'], bpb:3, spb:2, tempo:88, soft:true, gim:'wide',
     sec:{
       I:{m:'r*4 D4*2', c:'N'},
@@ -1380,7 +1468,7 @@ const SONGS = [
       P4_0:{bpb:4, spb:2, m:'A4*2 A4 B4*4 | A4*2 A4 B4*4 | A4*2 B4 C5 B4 | A4 B4*1 A4 F4*4 | E4*2 C4 E4 F4 | E4 E4*1 C4 B3*4 | A4*2 B4 C5 B4 | A4 B4*1 A4 F4*4 | E4*2 C4 E4 F4 | E4 E4*1 C4 B3*4 | A4*2 A4 B4*4 | A4*2 A4 B4*4 | E4*2 F4 B4*1 A4 F4*2 | E4*8', c:'Am Am Am Dm Am E Am Dm Am E Am Am Dm Am'}
     },
     form:'P4_0', coda:{chord:'Am', beats:[0]} },
-  { id:'hallelujah', cat:'クラシック', title:'ハレルヤ（「メサイア」より）', composer:'ヘンデル', feel:'合唱の喜びの叫び',
+  { id:'hallelujah', cat:'クラシック', bg:'church', title:'ハレルヤ（「メサイア」より）', composer:'ヘンデル', feel:'合唱の喜びの叫び',
     leads:['tp', 'vn', 'cl', 'fl'], bpb:4, spb:4, tempo:98, gim:'swell',
     sec:{
       S1:{m:'D4*3 D4*2 r*1 A4*2 B4*2 A4*2 r*4 D5*3 D5*2 r*1 F#4*2 G4*2 F#4*2 r*2 A4*2 G4*2 F#4*2 E4*4 D4*2 A3*2 B3*2 C#4*2 D5*6 A4*2 B4*2 A4*2 r*4 D5*6 A4*2 B4*2 A4*2 r*2 D5*1 D5*1 D5*2 D5*2 r*2 D5*1 D5*1 D5*2 D5*2 r*2 D5*2 C#5*2 D5*4 C#5*2 D5*4 r*4 E5*6 A4*2 F#5*2 E5*2 r*4 E5*6 A4*2 F#5*2 E5*2 r*2 E5*1 E5*1 F#5*2 E5*2 r*2 E5*1 E5*1 F#5*2 E5*2 r*2 E5*2 F#5*2 E5*2 D5*4 C#5*4 r*4 A4*8 B4*4 C#5*4 D5*2 D4*2 D5*6 D5*2 C#5*4 B4*8 A4*4 r*2 E5*1 E5*1 D5*2 C#5*2 r*2 E5*1 E5*1 D5*2 C#5*2 r*2 E5*1 E5*1 F#5*2 E5*2 r*2 E5*1 E5*1 F#5*2 E5*2 r*4 D4*8 E4*4 F#4*4 G4*2 G3*2 G4*6 G4*2 F#4*4 E4*8 D4*4 r*2 D5*1 D5*1 D5*2 D5*2 r*2 D5*1 D5*1 D5*2 D5*2 r*2 D5*1 D5*1 D5*2 D5*2 r*2 D5*1 D5*1 D5*2 D5*2 r*4 D5*8 E5*4 F#5*4 G5*2 G4*2 G5*6 G5*2 F#5*4 E5*8 D5*4 r*2 D5*1 D5*1', c:'D D A,D D D D A,D A,D A A Bm,A A,E D Bm,A7 A7,A D D G,D F#m7,D D D D,D/A Em/B,A A7,D'},
@@ -1993,6 +2081,82 @@ function makeSprite(lane){
 }
 // 舞台1つぶんの大きさと奥行きの刻み。duo（1人で合奏）のときは横半分の舞台を2つ並べるので、横長・低めの画面に合わせて詰める
 // nl：道の数（3、極みは5）。道の全体の幅は3つでも5つでも同じで、5つのときは1本ずつ細く・記号を小さくする
+/* =====================================================================
+   背景の絵（bg/<名前>.webp）
+   BG：今ある絵の一覧。新しい場面（moon・river・ballroom・opera・storm・cosmos・morning・spring・autumn・palace・prairie など）は
+   bg/ に webp を置いて、ここに1行足すだけで使える（曲の bg:'<名前>' や CAT_BG から参照できる）。
+   曲の bg が BG にない名前なら、ジャンルの絵（CAT_BG）を使う
+   ===================================================================== */
+const BG = {
+  hall:{name:'コンサートホール', hz:.52}, march:{name:'公園の野外ステージ', hz:.5}, salon:{name:'サロンのピアノ', hz:.55},
+  cinema:{name:'映画館', hz:.5}, russia:{name:'ロシアの雪の町', hz:.55}, world:{name:'世界のお祭り広場', hz:.55},
+  asia:{name:'桜の参道', hz:.5}, christmas:{name:'クリスマスの町', hz:.6}, kids:{name:'虹の丘', hz:.45},
+  church:{name:'大聖堂', hz:.5}, adventure:{name:'冒険', hz:.45}
+};
+const CAT_BG = {'クラシック':'hall', 'ロシア':'russia', 'ショパン':'salon', '映画で有名な曲':'cinema', 'マーチ・吹奏楽':'march',
+  '世界の歌':'world', 'アジア・日本':'asia', 'クリスマス':'christmas', 'こどもの歌':'kids'};
+const bgUrl = k => 'bg/' + k + '.webp';
+const catBg = cat => BG[CAT_BG[cat]] ? CAT_BG[cat] : 'hall';
+function sceneOf(song){   // 設定（br.bg）：'auto'＝曲に合わせる、'none'＝従来の夜空、それ以外は BG の名前
+  const pref = store.get('br.bg', 'auto');
+  if(pref === 'none') return null;
+  if(BG[pref]) return pref;
+  return song.bg && BG[song.bg] ? song.bg : catBg(song.cat);
+}
+// 曲の雰囲気（-1：短調・ゆっくり → 青く暗く、+1：長調・速い → 暖かく明るく）
+function moodOf(song){
+  if(song._mood !== undefined) return song._mood;
+  const first = song.sec[song.form.split(/\s+/).find(t => t && t !== '|').split('@')[0]];
+  const c0 = first && first.c ? first.c.split(/[\s,/]+/).find(Boolean) : '';
+  const minor = /^[A-G][#b]?m(?!aj)/.test((song.coda && song.coda.chord) || '') || /^[A-G][#b]?m(?!aj)/.test(c0 || '') || /短調/.test(song.feel);
+  let d = 3; try{ d = density(song); }catch(e){}
+  const slow = /ゆっくり|ゆったり|しずか|静か|おだやか|とてもゆっくり/.test(song.feel);
+  const m = (minor ? -.55 : .35) + Math.max(-.45, Math.min(.45, (d - 3) / 4)) - (slow ? .2 : 0);
+  return (song._mood = Math.max(-1, Math.min(1, m)));
+}
+const imgCache = new Map();
+function loadImg(k, onload){   // 必要な絵だけを読む（読み終わるまでは夜空・麻の地で描く）
+  let im = imgCache.get(k);
+  if(!im){ im = new Image(); im.decoding = 'async'; im.src = bgUrl(k); imgCache.set(k, im); }
+  if(onload){ if(im.complete && im.naturalWidth) onload(im); else im.addEventListener('load', () => onload(im), {once:true}); }
+  return im;
+}
+const imgReady = im => !!(im && im.complete && im.naturalWidth);
+// 絵を (w,h) に cover で描く。hz：絵の地平線の高さ（0〜1）、vy：合わせたい画面上の高さ（なければ中央）
+function coverDraw(c, im, x, y, w, h, hz, vy){
+  const iw = im.naturalWidth, ih = im.naturalHeight;
+  let sc = Math.max(w / iw, h / ih);
+  if(vy !== undefined){   // 地平線を道の消失点に寄せる（拡大は1.35倍まで）
+    const need = Math.max(vy / hz, (h - vy) / (1 - hz)) / ih;
+    sc = Math.min(Math.max(sc, need), sc * 1.35);
+  }
+  const dw = iw * sc, dh = ih * sc;
+  let top = vy !== undefined ? vy - hz * dh : (h - dh) / 2;
+  top = Math.min(0, Math.max(h - dh, top));
+  c.drawImage(im, x + (w - dw) / 2, y + top, dw, dh);
+}
+// 演奏中の背景：曲ごとに1回だけ、暗く・少しぼかした絵を作る（毎フレームは drawImage 1回だけ）
+function paintScene(b, im, w, h, vy, song, key){
+  const dpr = b.canvas.width / w, sw = Math.max(8, Math.round(w * dpr / 3)), sh = Math.max(8, Math.round(h * dpr / 3));
+  const sm = document.createElement('canvas'); sm.width = sw; sm.height = sh;   // 1/3に縮めてから広げると、軽くぼける
+  const s = sm.getContext('2d'); s.imageSmoothingQuality = 'high';
+  coverDraw(s, im, 0, 0, sw, sh, BG[key].hz, vy * sh / h);
+  b.imageSmoothingEnabled = true; b.imageSmoothingQuality = 'high';
+  b.drawImage(sm, 0, 0, w, h);
+  const m = moodOf(song), SH = tok('--scene-shade');
+  b.fillStyle = 'rgba(' + SH + ',' + (.63 - .05 * m).toFixed(3) + ')'; b.fillRect(0, 0, w, h);   // 明るさ およそ35〜45%
+  b.fillStyle = m >= 0 ? 'rgba(' + tok('--tint-warm') + ',' + (.1 * m).toFixed(3) + ')' : 'rgba(' + tok('--tint-cool') + ',' + (-.13 * m).toFixed(3) + ')';
+  b.fillRect(0, 0, w, h);
+  const fl = b.createLinearGradient(0, vy, 0, h);   // 道のあたり（床）はさらに暗く
+  fl.addColorStop(0, 'rgba(' + SH + ',0)'); fl.addColorStop(.35, 'rgba(' + SH + ',.35)'); fl.addColorStop(1, 'rgba(' + SH + ',.6)');
+  b.fillStyle = fl; b.fillRect(0, vy, w, h - vy);
+}
+function setScenery(mode, key){   // メニュー（題名の絵）・結果（曲の絵を明るめに）・なし
+  const sc = $('scenery'), im = $('scImg');
+  sc.dataset.mode = mode;
+  im.style.backgroundImage = mode === 'result' && key ? 'url("' + bgUrl(key) + '")' : '';
+}
+
 function makeGeo(w, h, duo, dpr, nl){
   nl = nl || 3;
   const fw = Math.min(w, 640), cx = w / 2;
@@ -2011,9 +2175,22 @@ function makeGeo(w, h, duo, dpr, nl){
   G.floorGr = g.createLinearGradient(0, vy, 0, h);
   G.floorGr.addColorStop(0, tok('--sky-4')); G.floorGr.addColorStop(.12, tok('--sky-3')); G.floorGr.addColorStop(.5, tok('--sky-2')); G.floorGr.addColorStop(1, tok('--sky-1'));
   G.laneGr = lanes.map(i => { const gr = g.createLinearGradient(0, vy, 0, ty); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, LANE_COL[G.sh[i]]); return gr; });
-  // 動かない部分（夜空・山）は一度だけ描く
-  const bgc = document.createElement('canvas'); bgc.width = Math.round(w * dpr); bgc.height = Math.round(h * dpr);
+  // 床：絵があるときは半透明（絵が透けて見える）。暗さは paintScene の床のかげと合わせる
+  G.floorGrS = g.createLinearGradient(0, vy, 0, h);
+  G.floorGrS.addColorStop(0, 'rgba(20,16,48,.5)'); G.floorGrS.addColorStop(.4, 'rgba(10,10,34,.72)'); G.floorGrS.addColorStop(1, 'rgba(6,7,26,.86)');
+  G.dpr = dpr; G.duoN = duo;
+  paintBg(G);
+  return G;
+}
+// 動かない部分（背景の絵、または夜空・山）は一度だけ描く。絵があとから読めたら描き直す
+function paintBg(G){
+  const {W:w, H:h, vy, dpr} = G, duo = G.duoN;
+  const bgc = G.bg || document.createElement('canvas'); bgc.width = Math.round(w * dpr); bgc.height = Math.round(h * dpr);
   const b = bgc.getContext('2d'); b.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const key = S && S.scene, im = key ? loadImg(key) : null;
+  G.scene = imgReady(im);
+  G.bg = bgc;
+  if(G.scene){ paintScene(b, im, w, h, vy, S.song, key); return; }
   const sky = b.createLinearGradient(0, 0, 0, vy);
   sky.addColorStop(0, tok('--sky-1')); sky.addColorStop(.5, tok('--sky-2')); sky.addColorStop(.85, tok('--sky-3')); sky.addColorStop(1, tok('--sky-4'));
   b.fillStyle = sky; b.fillRect(0, 0, w, vy + 2);
@@ -2031,8 +2208,6 @@ function makeGeo(w, h, duo, dpr, nl){
   ridge(h * .15, tok('--mount-far'), 9);
   ridge(h * .08, tok('--mount-near'), 7);
   b.fillStyle = tok('--floor'); b.fillRect(0, vy, w, h - vy);
-  G.bg = bgc;
-  return G;
 }
 function resize(){
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -2088,7 +2263,7 @@ function startGame(opt){
   if(o.net) start = ac.currentTime + (o.startAt - net.offset - pnow()) / 1000 - (ac.outputLatency || ac.baseLatency || 0);   // 全端末で同じ時刻に音が出るようにそろえる
   const ps = partsOf(song);
   S = {
-    net:!!o.net, auto:!!o.demo, duo, song, built, evIdx:0, start, spb:song.spb, bpb:song.bpb, lead, speed, level:sel.level, nl:sel.level === KIWAMI ? 5 : 3,
+    net:!!o.net, auto:!!o.demo, duo, song, built, scene:sceneOf(song), evIdx:0, start, spb:song.spb, bpb:song.bpb, lead, speed, level:sel.level, nl:sel.level === KIWAMI ? 5 : 3,
     wave:reduceMotion ? null : GIMMICK[song.gim || 'none'], prog:0, score:0,
     winP:WINDOWS[sel.level][0], winG:WINDOWS[sel.level][1],
     paused:false, done:false, shownScore:-1,
@@ -2108,6 +2283,7 @@ function startGame(opt){
   const order = S.nl === 5 ? '丸・ひし形・三角・星・四角' : '丸・三角・四角';
   cv.setAttribute('aria-label', duo ? 'リズムゲームの画面。左半分が' + S.P[0].name + '、右半分が' + S.P[1].name + 'で、それぞれ左から' + order + 'です' : 'リズムゲームの画面。左から' + order + 'です');
   resize();
+  if(S.scene && !(geo && geo.scene)){ const st = S; loadImg(S.scene, () => { if(S === st && geo){ paintBg(geo); if(S.P[1]) S.P[1].geo = geo; } }); }   // 読み終わるまでは夜空
   if(duo && portrait()) pause('ready');   // 縦のままなら横向きになるまで待つ（時計を止めておく）
   checkRot();
   clearInterval(timer); timer = setInterval(pump, 30);
@@ -2273,7 +2449,7 @@ function drawStage(P, now, beat, pulse, prog){
     for(let i = n - 1; i >= 0; i--) g.lineTo(cx + (x1 * gap + off[i] * wg) * ss[i], Y(ss[i]));
     g.closePath();
   };
-  g.fillStyle = G.floorGr; strip(-hw, hw); g.fill();
+  g.fillStyle = G.scene ? G.floorGrS : G.floorGr; strip(-hw, hw); g.fill();
   for(let i = 0; i < nl; i++){
     const f = Math.max(0, 1 - (now - P.flash[i]) / .25), hold = P.holding[i] ? .2 : 0;
     g.globalAlpha = .2 + .3 * f + hold; g.fillStyle = G.laneGr[i]; strip(i - hw, i + 1 - hw); g.fill();
@@ -2437,8 +2613,8 @@ function finish(){
     if(!practice) store.set(key, best);
   }
   let news = [];
-  const p = prog[S.song.id] || {best:0, stars:0, lv:{}};
-  if(!AUTO && !practice){
+  const p = prog[S.song.id] || {best:0, stars:0, lv:{}}, tBefore = tileOf(S.song.id);
+  if((!AUTO || AUTO_REC) && !practice){
     const before = openCount(), ri = RANKS.indexOf(rank), cur = p.lv[sel.level];
     p.best = Math.max(p.best, ...res.map(r => r.score));
     if(cur === undefined || ri > RANKS.indexOf(cur)) p.lv[sel.level] = rank;
@@ -2451,6 +2627,12 @@ function finish(){
   else rm.append(medalEl(rank, ''), MEDAL[rank] ? MEDAL[rank][0] + 'メダル獲得' : 'メダルなし（正確さ70%以上で銅、85%で銀、95%で金）');
   $('resStars').textContent = 'この曲 ' + starText(p.stars) + '　合計★' + totalStars();
   $('resNew').textContent = practice ? 'れんしゅう（速さ' + S.speed + '%）のため記録されません' : news.length ? '新しい曲：' + news.map(x => x.title).join('、') : '';
+  const tAfter = tileOf(S.song.id), woven = !S.net && tileUp(tBefore, tAfter);   // 新しく織れた・織り方が上がった
+  $('resTp').hidden = !woven;
+  if(woven){
+    tpFresh = S.song.id; store.set('br.tpNew', tpFresh); $('tpDot').hidden = false;
+    $('resTpSub').textContent = (tBefore ? '織り方が上がりました（' + tileText(tAfter).slice(3) + '）。' : '') + 'タップして見る';
+  }
   S.accPct = Math.round(acc * 100);
   if(!S.net) S.tail = setTimeout(stopAll, 1200);
   cancelAnimationFrame(raf); clearInterval(timer);
@@ -2475,6 +2657,7 @@ function finish(){
     });
   }
   $('resEns').hidden = !S.net; $('roomBack').hidden = !S.net; $('againBtn').hidden = S.net;
+  setScenery(S.scene ? 'result' : 'plain', S.scene);
   $('game').hidden = true; $('result').hidden = false; window.scrollTo(0, 0); (S.net ? $('roomBack') : $('againBtn')).focus();
   if(S.net){ renderEns(); netTick(); }
 }
@@ -2499,8 +2682,8 @@ function toMenu(){
   if(net.on){ clearInterval(net.timer); net.on = false; }
   stopAll(); S = null;
   $('rotDlg').hidden = true; leaveLandscape();
-  $('game').hidden = true; $('result').hidden = true; $('room').hidden = true; $('menu').hidden = false; window.scrollTo(0, 0);
-  showCats(); showSongs();
+  $('game').hidden = true; $('result').hidden = true; $('room').hidden = true; $('tapestry').hidden = true; $('menu').hidden = false; window.scrollTo(0, 0);
+  setScenery('title'); showCats(); showSongs();
 }
 
 /* =====================================================================
@@ -2618,7 +2801,7 @@ function showSongs(){
   const inCat = ORDER.filter(x => (sel.cat === 'すべて' || x.cat === sel.cat) && (!sel.lv || x.lv === sel.lv) && (!sel.short || x.short));
   const open = inCat.filter(isOpen), list = open;   // まだ開いていない曲は見せない（何が増えるかはお楽しみ）
   if(!isOpen(SONGS[sel.song]) || (open.length && !open.includes(SONGS[sel.song]))) sel.song = SONGS.indexOf(open[0] || ORDER[0]);
-  radio($('songList'), list, list.indexOf(SONGS[sel.song]), it => { sel.song = SONGS.indexOf(it); store.set('br.songId', it.id); showParts(); },
+  radio($('songList'), list, list.indexOf(SONGS[sel.song]), it => { sel.song = SONGS.indexOf(it); store.set('br.songId', it.id); prefetchScene(); showParts(); },
     x => isOpen(x) ? [x.title, x.composer + '／' + x.feel] : [x.title, '合計★' + ((ORDER.indexOf(x) - 9) * 2) + 'で開く（あと★' + ((ORDER.indexOf(x) - 9) * 2 - totalStars()) + '）'],
     {locked:x => !isOpen(x), badge:x => { if(!x.short) return null; const s = document.createElement('span'); s.className = 'badge'; s.textContent = 'ショート'; return s; }, extra:x => {
       if(!isOpen(x)) return null;
@@ -2799,7 +2982,7 @@ $('roomSongSel').addEventListener('change', hostSet);
 $('roomLevelSel').addEventListener('change', hostSet);
 $('roomNear').addEventListener('change', hostSet);
 $('roomLeave').addEventListener('click', toMenu);
-$('roomBack').addEventListener('click', () => { $('result').hidden = true; $('room').hidden = false; window.scrollTo(0, 0); net.shown = ''; netTick(); });
+$('roomBack').addEventListener('click', () => { setScenery('title'); $('result').hidden = true; $('room').hidden = false; window.scrollTo(0, 0); net.shown = ''; netTick(); });
 $('roomStart').addEventListener('click', async () => {
   const song = SONGS.find(x => x.id === net.room.song) || SONGS[0];
   const bpm = typeof song.tempo === 'number' ? song.tempo : song.tempo[0][1], lead = (song.bpb === 3 ? 3 : 4) * 60 / bpm;
@@ -2825,6 +3008,213 @@ function sheet(dlg, opener){   // 設定・合奏のシート（Escで閉じ、�
   dlg.addEventListener('close', () => { if(!$('menu').hidden) opener.focus(); });
 }
 sheet($('setDlg'), $('setOpen')); sheet($('ensDlg'), $('ensOpen'));
+/* =====================================================================
+   タペストリー：ジャンルごとに1段、曲ごとに1マス。段の絵はジャンルの背景（CAT_BG）を横長に切り出したもの。
+   クリアした曲（どのむずかしさでもランクB以上）のマスに、その場所の絵が織物として織り込まれる。
+   一番よいランク（br.prog の lv：むずかしさごとのランク）で織り方が変わる：B 糸だけ／A 色糸のふち／S 金糸のふち・つや／極みでクリア 光る糸
+   描くのは開いたとき（と画面の大きさが変わったとき）だけ。1段に canvas 1枚
+   ===================================================================== */
+const NT = 16;   // 1マスの糸の本数（縦横）
+const TH = () => [tok('--thread-1'), tok('--thread-2'), tok('--thread-3')];
+function tileOf(id){   // {r:'B'|'A'|'S', k:極みでクリアしたか} または null（まだ織っていない）
+  const p = prog[id]; if(!p || !p.lv) return null;
+  let bi = -1; for(const l in p.lv) bi = Math.max(bi, RANKS.indexOf(p.lv[l]));
+  if(bi < 1) return null;
+  return {r:RANKS[bi], k:RANKS.indexOf(p.lv[KIWAMI]) >= 1};
+}
+const tileUp = (a, b) => !!b && (!a || RANKS.indexOf(b.r) > RANKS.indexOf(a.r) || (b.k && !a.k));
+const tileText = t => !t ? 'まだ織っていません（クリアすると織り込まれます）' : '織った：' + (t.r === 'S' ? '金糸（S）' : t.r === 'A' ? '色糸（A）' : '糸（B）') + (t.k ? '・極みの光る糸' : '');
+let tpFresh = store.get('br.tpNew', '');
+const linenCache = {};
+function linen(px){   // 生成りの麻の地（小さな柄をくり返す）
+  if(linenCache[px]) return linenCache[px];
+  const c = document.createElement('canvas'); c.width = c.height = px;
+  const x = c.getContext('2d'), rnd = seeded(7 + px);
+  x.fillStyle = tok('--linen-1'); x.fillRect(0, 0, px, px);
+  const cols = [tok('--linen-2'), tok('--linen-3'), '#ffffff'];
+  for(let i = 0; i < px * 1.2; i++){
+    const v = rnd() < .5, p = Math.floor(rnd() * px), a = rnd() * px, l = px * (.2 + rnd() * .6);
+    x.globalAlpha = .18 + rnd() * .3; x.fillStyle = cols[Math.floor(rnd() * 3)];
+    if(v) x.fillRect(p, a, 1, l); else x.fillRect(a, p, l, 1);
+    if(v) x.fillRect(p, a - px, 1, l); else x.fillRect(a - px, p, l, 1);   // 柄のつなぎ目が見えないように折り返す
+  }
+  return (linenCache[px] = c);
+}
+const weaveCache = {};
+function weave(k){   // 経糸・緯糸が交互に上下になる 2×2 の糸の柄（k：糸1本の幅）
+  if(weaveCache[k]) return weaveCache[k];
+  const c = document.createElement('canvas'); c.width = c.height = 2 * k;
+  const x = c.getContext('2d');
+  for(let i = 0; i < 2; i++) for(let j = 0; j < 2; j++){
+    const warp = (i + j) % 2 === 0, gr = warp ? x.createLinearGradient(i * k, 0, i * k + k, 0) : x.createLinearGradient(0, j * k, 0, j * k + k);
+    gr.addColorStop(0, 'rgba(0,0,0,.3)'); gr.addColorStop(.35, 'rgba(255,255,255,.04)'); gr.addColorStop(.5, 'rgba(255,255,255,.2)');
+    gr.addColorStop(.65, 'rgba(255,255,255,.04)'); gr.addColorStop(1, 'rgba(0,0,0,.3)');
+    x.fillStyle = gr; x.fillRect(i * k, j * k, k, k);
+  }
+  return (weaveCache[k] = c);
+}
+function threadImg(im, cols, rows, hz){   // 1マス NT 本の糸の粗い絵（少し色数を減らす）
+  const w = cols * NT, h = rows * NT, c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  coverDraw(x, im, 0, 0, w, h, hz, h * .5);
+  try{   // file:// で開いたときは読み出せないので、減色せずにそのまま使う
+    const d = x.getImageData(0, 0, w, h), a = d.data, q = 20;
+    for(let i = 0; i < a.length; i += 4) for(let j = 0; j < 3; j++) a[i + j] = Math.min(255, Math.round(a[i + j] * 1.18 / q) * q);
+    x.putImageData(d, 0, 0);
+  }catch(e){}
+  return c;
+}
+function drawRow(R, im){
+  const {cv:c, cols, rows, k, E, V, list, tiles, done} = R, x = c.getContext('2d'), TT = NT * k, w = c.width, h = c.height;
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.setLineDash([]);
+  x.fillStyle = x.createPattern(linen(Math.round(32 * R.d)), 'repeat'); x.fillRect(0, 0, w, h);
+  const ti = im ? threadImg(im, cols, rows, BG[R.bg].hz) : null, th = TH();
+  x.imageSmoothingEnabled = false;
+  list.forEach((song, i) => {
+    const t = tiles[i], col = i % cols, row = Math.floor(i / cols), X = E + col * TT, Y = V + row * TT;
+    if(!t){   // まだ：生成りの地に、うすい織り目だけ
+      x.save(); x.translate(X, Y); x.globalAlpha = .2; x.fillStyle = x.createPattern(weave(k), 'repeat'); x.fillRect(0, 0, TT, TT); x.restore();
+      return;
+    }
+    if(ti) x.drawImage(ti, col * NT, row * NT, NT, NT, X, Y, TT, TT);
+    else { x.fillStyle = tok('--linen-3'); x.fillRect(X, Y, TT, TT); }
+    x.save(); x.translate(X, Y); x.fillStyle = x.createPattern(weave(k), 'repeat'); x.fillRect(0, 0, TT, TT); x.restore();
+    const lw = Math.max(2, R.d * 2.5), o = lw / 2 + R.d, kk = R.d * 5;
+    if(t.r === 'A'){   // 色糸のふち：3色の糸を交互に
+      x.lineWidth = lw;
+      th.forEach((col3, j) => { x.strokeStyle = col3; x.setLineDash([kk, 2 * kk]); x.lineDashOffset = -j * kk; x.strokeRect(X + o, Y + o, TT - 2 * o, TT - 2 * o); });
+      x.setLineDash([]);
+    } else if(t.r === 'S'){   // 金糸のふち
+      const gg = x.createLinearGradient(X, Y, X + TT, Y + TT);
+      gg.addColorStop(0, '#fff0b8'); gg.addColorStop(.45, tok('--color-gold')); gg.addColorStop(1, '#b07a18');
+      x.lineWidth = lw * 1.3; x.strokeStyle = gg; x.strokeRect(X + o, Y + o, TT - 2 * o, TT - 2 * o);
+      x.lineWidth = Math.max(1, R.d * .75); x.strokeStyle = 'rgba(255,246,214,.85)'; x.strokeRect(X + o + lw, Y + o + lw, TT - 2 * (o + lw), TT - 2 * (o + lw));
+    }
+    if(t.k){ x.lineWidth = Math.max(1.5, R.d); x.strokeStyle = tok('--thread-glow'); x.strokeRect(X + R.d * 2.5, Y + R.d * 2.5, TT - R.d * 5, TT - R.d * 5); }
+  });
+  // マスのつなぎ目
+  x.globalAlpha = .3; x.fillStyle = '#3a2f1c';
+  for(let i = 0; i < list.length; i++){ const col = i % cols, row = Math.floor(i / cols); x.fillRect(E + col * TT, V + row * TT, R.d, TT); x.fillRect(E + col * TT, V + row * TT, TT, R.d); }
+  x.globalAlpha = 1;
+  // 上下のへり
+  x.fillStyle = tok('--linen-3'); x.fillRect(0, 0, w, Math.max(2, V * .5)); x.fillRect(0, h - Math.max(2, V * .5), w, Math.max(2, V * .5));
+  // 両はし：全部織れた段は3色のリボン模様、まだの段は糸のふさ
+  for(const side of [0, 1]){
+    const x0 = side ? w - E : 0;
+    if(done){
+      const bw = E / 3;
+      th.forEach((col3, j) => { x.fillStyle = col3; x.fillRect(x0 + j * bw, 0, bw + .5, h); });
+      x.fillStyle = 'rgba(255,255,255,.55)';   // 織り模様（ひし形）を重ねる
+      for(let y = 0, n = 0; y < h; y += E, n++){
+        x.beginPath(); x.moveTo(x0 + E / 2, y); x.lineTo(x0 + E, y + E / 2); x.lineTo(x0 + E / 2, y + E); x.lineTo(x0, y + E / 2); x.closePath();
+        x.globalAlpha = n % 2 ? .25 : .5; x.fill();
+      }
+      x.globalAlpha = 1; x.fillStyle = 'rgba(40,24,8,.35)'; x.fillRect(side ? x0 : x0 + E - R.d, 0, R.d, h);
+    } else {
+      x.fillStyle = tok('--linen-2');
+      for(let y = 0; y < h; y += Math.max(3, R.d * 3)) x.fillRect(side ? x0 + E * .25 : x0, y, E * .75, Math.max(1, R.d));
+    }
+  }
+}
+let tpRowsData = [], tpSel = '';
+function renderTapestry(){
+  const box = $('tpRows'); box.textContent = ''; tpRowsData = [];
+  const cw = box.clientWidth || 360, d = Math.min(2, window.devicePixelRatio || 1);
+  const tall = window.innerHeight >= 600, T0 = cw >= 900 && tall ? 64 : cw >= 560 && tall ? 56 : 48, k = Math.max(1, Math.round(T0 * d / NT)), TT = NT * k, T = TT / d;   // T：マスの大きさ（CSS px、44px以上）
+  const E = Math.round(14 * d), V = Math.round(6 * d), maxCols = Math.max(4, Math.floor((cw - 2 * E / d) / T));
+  let woven = 0;
+  const ord = c => { const i = CAT_ORDER.indexOf(c); return i < 0 ? 99 : i; };
+  const cats = [...new Set(SONGS.map(x => x.cat))].sort((a, b) => ord(a) - ord(b));
+  for(const cat of cats){
+    const list = ORDER.filter(x => x.cat === cat), n = list.length, rows = Math.min(3, Math.ceil(n / maxCols)), cols = Math.ceil(n / rows);   // 3段まで。入りきらない段は横にスクロール
+    const tiles = list.map(x => tileOf(x.id)), got = tiles.filter(Boolean).length, done = got === n; woven += got;
+    const sec = document.createElement('section'); sec.className = 'tprow';
+    const h2 = document.createElement('h2'), nm = document.createElement('b'), ct = document.createElement('span');
+    nm.textContent = cat; ct.textContent = got + '／' + n + (done ? '　完成' : ''); if(done) ct.className = 'done';
+    h2.append(nm, ct);
+    const fab = document.createElement('div'); fab.className = 'tpfab';
+    const W2 = cols * TT + 2 * E, H2 = rows * TT + 2 * V;
+    fab.style.width = W2 / d + 'px'; fab.style.height = H2 / d + 'px';
+    const c = document.createElement('canvas'); c.width = W2; c.height = H2; c.setAttribute('aria-hidden', 'true');
+    fab.append(c);
+    list.forEach((song, i) => {
+      const t = tiles[i], b = document.createElement('button'), col = i % cols, row = Math.floor(i / cols);
+      b.type = 'button'; b.className = 'tpt'; b.dataset.id = song.id;
+      Object.assign(b.style, {left:(E + col * TT) / d + 'px', top:(V + row * TT) / d + 'px', width:T + 'px', height:T + 'px'});
+      b.setAttribute('aria-label', song.title + '：' + tileText(t)); b.setAttribute('aria-pressed', song.id === tpSel ? 'true' : 'false');
+      if(t && t.r === 'S'){ const e = document.createElement('span'); e.className = 'shine'; b.append(e); }
+      if(t && t.k){ const e = document.createElement('span'); e.className = 'glow'; b.append(e); }
+      if(t && song.id === tpFresh){   // 織り込むところを見せる（動きを減らす設定ではフェードだけ）
+        const e = document.createElement('span'); e.className = 'weave' + (reduceMotion ? ' fade' : ''); b.append(e);
+        if(!reduceMotion){ const th = document.createElement('span'); th.className = 'wthread'; b.append(th); th.addEventListener('animationend', () => th.remove(), {once:true}); }
+      }
+      b.addEventListener('click', () => pickTile(song, t, b));
+      fab.append(b);
+    });
+    const sc = document.createElement('div'); sc.className = 'tpscroll'; sc.append(fab);
+    if(W2 / d > cw + 1){ sc.tabIndex = 0; sc.setAttribute('aria-label', cat + 'の段（横にスクロールできます）'); const hn = document.createElement('p'); hn.className = 'tpmore'; hn.textContent = '横にスクロールすると続きがあります'; sec.append(h2, sc, hn); }
+    else sec.append(h2, sc);
+    box.append(sec);
+    const R = {cv:c, cols, rows, k, E, V, d, list, tiles, done, bg:catBg(cat)};
+    tpRowsData.push(R);
+    drawRow(R, null);   // まず麻の地で描き、絵が読めたら描き直す（大きさは変わらない）
+    if(got) loadImg(R.bg, im => { if(R.cv.isConnected) drawRow(R, im); });
+  }
+  $('tpSum').textContent = '織った曲 ' + woven + '／' + SONGS.length;
+  const fresh = box.querySelector('.weave');
+  if(fresh){
+    fresh.parentElement.scrollIntoView({block:'center', inline:'center', behavior:reduceMotion ? 'auto' : 'smooth'});
+    fresh.addEventListener('animationend', () => fresh.remove(), {once:true});
+    tpFresh = ''; store.set('br.tpNew', ''); $('tpDot').hidden = true;
+  }
+}
+function pickTile(song, t, b){
+  tpSel = song.id;
+  $('tpRows').querySelectorAll('.tpt[aria-pressed="true"]').forEach(e => e.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true');
+  $('tpCap').textContent = song.title + '（' + song.cat + '）｜' + tileText(t);
+  $('tpPick').hidden = false;
+}
+function openTapestry(){
+  $('menu').hidden = true; $('result').hidden = true; $('tapestry').hidden = false;
+  setScenery('title'); window.scrollTo(0, 0);
+  $('tpCap').textContent = 'マスをタップすると曲名が出ます。'; $('tpPick').hidden = true; tpSel = '';
+  renderTapestry();
+  if(!$('tpRows').querySelector('.weave')) $('tpTitle').focus();
+}
+$('tpTitle').tabIndex = -1;
+document.documentElement.style.setProperty('--linen-img', 'url(' + linen(32).toDataURL() + ')');
+$('tpDot').hidden = !tpFresh;
+$('tpOpen').addEventListener('click', openTapestry);
+$('resTp').addEventListener('click', openTapestry);
+$('tpClose').addEventListener('click', () => { toMenu(); $('tpOpen').focus(); });
+$('tpPick').addEventListener('click', () => {
+  const song = SONGS.find(x => x.id === tpSel); if(!song) return;
+  sel.song = SONGS.indexOf(song); store.set('br.songId', song.id);
+  sel.lv = 0; store.set('br.lv', 0); sel.short = false; store.set('br.short', false); sel.cat = song.cat;
+  toMenu(); prefetchScene();
+  const b = $('songList').querySelector('[aria-checked="true"]');
+  if(b){ b.scrollIntoView({block:'center'}); b.focus(); }
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('tapestry').hidden){ e.preventDefault(); $('tpClose').click(); } });
+let tpRz = 0;
+window.addEventListener('resize', () => { if($('tapestry').hidden) return; clearTimeout(tpRz); tpRz = setTimeout(renderTapestry, 200); });
+
+/* 背景の設定 */
+function prefetchScene(){   // 選んだ曲の絵だけを、メニューが落ち着いてから先に読んでおく
+  const k = sceneOf(SONGS[sel.song]); if(!k) return;
+  (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => loadImg(k));
+}
+(() => {
+  const s = $('bgSel'), cur = store.get('br.bg', 'auto');
+  const add = (v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; s.append(o); };
+  add('auto', '自動（曲に合わせる）');
+  for(const k in BG) add(k, BG[k].name);
+  add('none', 'なし（従来の夜空）');
+  s.value = cur === 'none' || BG[cur] ? cur : 'auto';
+  s.addEventListener('change', () => { store.set('br.bg', s.value); prefetchScene(); });
+})();
+prefetchScene();
 window.__br = {SONGS, buildSong, keepNote, density, state:() => S, now:() => S && ac ? visTime() : null};
 })();
 </script>

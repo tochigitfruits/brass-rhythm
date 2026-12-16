@@ -1,6 +1,6 @@
 {
-  "name": "ブラスリズム｜名曲集",
-  "short_name": "ブラスリズム",
+  "name": "Tap!estra（タペストラ）｜タップでオーケストラ演奏",
+  "short_name": "タペストラ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
