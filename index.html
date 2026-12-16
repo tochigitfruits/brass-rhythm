@@ -483,7 +483,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-16-8';   // 公開のたびに上げる
+const VERSION = '2026-12-16-9';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -1621,7 +1621,129 @@ const SONGS = [
       S1:{m:'G#4*2 G#4*2 G#4*2 C5*4 G4*2 F4*6 D#4*6 G#4*2 A#4*2 C5*2 G#4*4 G#5*2 D#5*6 D#5*4 C5*2 D#5*4 A#4*2 C#5*4 C5*2 G#4*6 G#4*6 G#4*2 A#4*2 C5*2 G#4*4 G4*2 A#4*6 A#4*4 D#4*2 G#4*6 C5*2 G#4*2 G4*2 F4*6 D#4*6 G#4*2 A#4*2 C5*2 G#4*4 G#5*2 D#4*6 D#4*4 F5*2 G#5*4 F5*2 D#5*4 C#5*2 D#5*6 C5*6', c:'Ab,Eb/G Fm,Eb7 Ab Ab Eb7,Ab Ab Ab,Eb7 Bbm,Eb7 Ab Fm,Eb7 Ab Ab,Fm Db,Bbm Eb7,Ab'},
       S2:{m:'G#4*2 A#4*2 C5*2 G#4*4 F4*2 G#4*6 G#4*4 F5*2 G#5*4 F5*2 D#5*4 C#5*2 G#5*4 D#5*2 C#5*4 C5*2 F5*16 C#5*2 C5*4 A#4*2 G#4*6 C5*4 G4*2 F4*6 D#4*6 G#4*2 A#4*2 C5*2 G#4*4 G#5*2 D#5*12 G#4*2 A#4*2 C5*2 G#4*4 F4*2 G#4*12 G#4*6 r*6', c:'Ab,Fm Ab,Fm Db,Bbm Ab/Eb,Eb7 Db Eb7 Ab,Eb7 Fm,Eb7 Ab Ab/Eb Ab,Db Ab Ab'}
     },
-    form:'S1 | S2', coda:{chord:'Ab', beats:[0]} }
+    form:'S1 | S2', coda:{chord:'Ab', beats:[0]} },
+  { id:'hungarian-dance-5', cat:'クラシック', title:'ハンガリー舞曲第5番', composer:'ブラームス', feel:'速くなったり遅くなったりするジプシーの踊り',
+    leads:['vn', 'cl', 'fl', 'tp'], bpb:2, spb:12, tempo:120, gim:'snake',
+    sec:{
+      S1:{m:'D5*18 G5*6 A#5*18 G5*6 F#5*18 G5*3 A5*3 G5*24 D#5*18 F5*3 G5*3 D5*24 C5*3 A#4*3 A#4*3 A4*3 A4*9 D5*3 G4*24 A#4*9 D5*3 A#4*3 D5*3 G5*3 A#5*3 D6*18 A#5*6 A5*18 A#5*3 C6*3 A#5*24 D#5*3 F5*3 G5*3 D#5*3 D5*3 D#5*3 F5*3 D5*3 C5*3 D5*3 D#5*3 C5*3 A#4*3 C5*3 D5*3 A#4*3 C5*3 A#4*3 A#4*3 A4*3 A4*9 D5*3 G4*12 G5*6 r*6', c:'Gm Gm D7 Gm Cm Gm Gm,D7 Gm Gm Gm D7 Gm Cm Gm Gm,D7 Gm'},
+      S2:{m:'D6*12 D6*12 D#6*18 D6*6 r*6 C6*12 B5*3 C6*3 D6*3 C6*3 B5*3 D6*3 C6*6 r*6 C6*12 C6*12 D6*18 C6*6 r*6 A#5*12 A5*3 A#5*3 C6*3 A#5*3 A5*3 C6*3 A#5*6 r*6 A5*12 A5*12 C6*6 A#5*12 A5*6 A5*6 G5*12 F#5*3 G5*3 A5*3 G5*3 F#5*3 A5*3 G5*12 D6*7 r*14 D5*3 E5*6 r*6 F#5*6 r*6 G5*6 G5*12 F#5*3 G5*3 A5*3 G5*3 r*1 F#5*2 G5*2 A5*2 G5*4 r*7 D6*12 D6*12 D#6*18 D6*6 r*8 C6*11 B5*2 C6*3 D6*3 C6*2 B5*3 D6*3 C6*5 r*8 C6*12 C6*12 D6*18 C6*6 r*8 A#5*11 A5*2 A#5*3 C6*3 A#5*2 A5*3 C6*3 A#5*5 r*8 A5*12 A5*12 C6*6 A#5*12 A5*6 A5*6 G5*12 F#5*3 G5*3 A5*3 G5*3 F#5*3 A5*3 G5*12 D6*5 r*16 D5*3 E5*5 r*7 F#5*5 r*7 G5*6 G5*12 F#5*3 G5*3 A5*2 G5*2 r*1 F#5*2 G5*2 r*1 A5*2 G5*5 r*7', c:'G7 G7 Cm Cm F7 F7 Bb Bb D7 Cm,D7 D7,Gm D7,Gm D D Gm D7 G7 G7 Cm Cm F7 F7 Bb Bb D7 Cm,D7 D7,Gm D7,Gm D D G D7'},
+      S3:{m:'G5*6 D5*6 D5*6 D5*6 D5*6 C5*6 B4*6 C5*6 D5*12 D5*12 G5*6 D5*6 D5*6 D5*6 D5*6 C5*6 B4*6 A4*6 G4*12 G4*12 G5*6 D5*6 D5*6 D5*6 D5*6 C5*6 B4*6 C5*6 D5*12 D5*12 G5*6 D5*6 D5*6 D5*6 D5*6 C5*6 B4*6 A4*6 G4*12 G4*12', c:'G D7 G G D7 G G D7 G G D7 G'},
+      S4:{m:'r*28 B4*4 C5*4 B4*4 A4*4 r*4', c:'G G'},
+      S5:{m:'B5*6 B5*6 C6*6 C6*6 D6*6 G6*6 D6*12', c:'G,C G'},
+      S6:{m:'r*28 B4*4 A4*4 B4*4 A4*4 r*4', c:'G G'},
+      S7:{m:'D6*6 C6*6 B5*6 A5*6 G5*5 G6*5 r*14', c:'D7 G'},
+      S8:{m:'r*26 B4*4 C5*4 B4*4 A4*4 r*6', c:'G G'},
+      S9:{m:'r*26 D#5*2 r*3 A4*2 r*3 D5*6 r*6', c:'Cm D7'},
+      S10:{m:'G5*5 r*7 F#5*5 r*7 G5*2 r*22', c:'Gm,D7 Gm'}
+    },
+    form:'S1 | S2 S3 S4 S5 S6 S7 S8 S5 S9 S7 S10', tempi:[112, 112, 138, 72, 138, 72, 138, 72, 138, 72, 138, 96], coda:{chord:'Gm', beats:[0]} },
+  { id:'lacrimosa', cat:'クラシック', bg:'church', title:'ラクリモサ（「レクイエム」より）', composer:'モーツァルト', feel:'涙の日を歌う短調の合唱',
+    leads:['vn', 'cl', 'fl', 'tp'], bpb:4, spb:3, tempo:54, soft:true, pad:true, gim:'wide',
+    sec:{
+      S1:{m:'F4*2 r*1 A4*2 r*1 G4*2 r*1 C#5*2 r*1 D5*2 r*1 E4*2 r*1 D4*2 r*1 G4*2 r*1 A4*3 A4*1 F5*1 D5*1 D5*3 C#5*1 r*2 A4*3 A4*1 F5*1 D5*1 D5*3 C#5*1 r*2 D4*1 r*2 E4*1 r*2 F4*1 r*2 G4*1 r*2 A4*1 r*2 B4*1 r*2 C5*1 r*2 D5*1 r*2 D#5*3 E5*3 F5*3 F#5*3 G5*3 G#5*3 A5*3 A4*1 r*2 A4*3 A4*1 F5*1 D5*1 D5*3 C#5*1 r*2 C#5*3 C#5*1 D5*1 E5*1 E5*3 D5*2 r*1 D#5*3 D#5*1 G5*1 D#5*1 D#5*3 D5*1 r*2 D5*3 D5*1 F5*1 E5*1 E5*3 D5*1 r*2 D6*3 D6*1 G6*1 F6*1 F6*3 E6*2 r*1 E5*3 E5*2 A4*1 A4*3 A4*3', c:'Dm,A7 Gm,Dm Dm,A7 Dm,A7 Dm Am C7,Dm Gm,Dm Dm,A7 A7,Dm Eb,Bb7 Bb,Bb7 E7,C7 A'},
+      S2:{m:'A4*3 A4*1 F5*1 D5*1 D5*3 C#5*1 r*2 A4*3 A4*1 F5*1 D5*1 D5*3 C#5*1 r*6 D6*3 C6*3 A#5*3 A5*3 G5*3 F5*3 E5*3 D5*3 C#5*3 D5*3 E5*3 F5*3 E5*3 E5*3 D5*3 F#5*3 A5*3 D6*3 D6*12 D5*12 r*2', c:'Dm,A7 Dm,A7 D7,Gm Cm,Dm Gm,A7 Dm,A D7,Gm Gm,A D'}
+    },
+    form:'S1 | S2', coda:{chord:'D', beats:[0]} },
+  { id:'queen-of-the-night', cat:'クラシック', title:'「魔笛」より 夜の女王のアリア', composer:'モーツァルト', feel:'高音で跳ねる速いコロラトゥーラ',
+    leads:['fl', 'cl', 'vn', 'tp'], bpb:4, spb:4, tempo:144, gim:'snake',
+    sec:{
+      S1:{m:'r*10 E4*2 E4*2 E4*2 A4*6 E4*2 C5*2 C5*2 B4*2 B4*2 A4*4 E4*4 r*8 D5*8 r*4 B4*2 G#4*2 E5*4 A4*4 r*8 A#4*8 C#5*6 C#5*2 D5*4 E5*4 F5*12 D5*4 A#4*4 A4*4 G#4*4 r*12 C4*8 E4*4 G4*4 C5*8 r*6 G4*2 E5*2 D5*2 C5*2 B4*2 A4*2 G4*2 F4*2 E4*2 F4*4 D5*4 r*6 D5*2 F5*2 E5*2 D5*2 C5*2 B4*2 A4*2 G4*2 F4*2 E4*4 C5*4 r*12 F4*4 A4*4 C5*4 F5*8 E5*8 D#5*6 C5*2 D#5*6 C5*2 B4*8 r*4 G4*4 C5*8 D5*8 E5*8 r*4 G4*2 G4*2 C5*6 C5*2 D5*6 D5*2 E5*8 r*4 E5*1 D5*1 E5*1 F5*1 G5*2 G5*2 G5*2 G5*2 G5*2 G5*2 G5*2 G5*2 C5*8 r*4 C5*1 B4*1 C5*1 D5*1 E5*2 E5*2 E5*2 E5*2 E5*2 E5*2 E5*2 E5*2 A4*8 r*4 A4*1 G4*1 A4*1 B4*1 C5*2 C5*2 C5*2 G4*2 D5*2 D5*2 D5*2 G4*2 E5*2 C5*2 E5*2 G5*2 C6*2 G5*2 A5*2 F5*2 G5*2 C5*2 E5*2 G5*2 C6*2 G5*2 A5*2 F5*2 G5*4 r*4 C5*6 C5*2 D5*8 F5*8 G4*12 A4*2 B4*2 C5*8 r*4 E5*1 D5*1 E5*1 F5*1', c:'Am Am Am E7 Am,C Bb,C#dim Dm E7 E C C C Dm G7 C F,Am F,C F#dim G7 C,G7 C C,G C C C F Am,Dm C,G C C,F C G7 G7 C'},
+      S2:{m:'C5*1 D5*1 r*1 C5*1 E5*1 F5*1 r*1 E5*1 C5*1 D5*1 r*1 C5*1 A4*1 B4*1 r*1 A4*1 G#4*1 A4*1 r*1 G#4*1 E4*1 F#4*1 r*1 E4*1 G#4*1 A4*1 r*1 G#4*1 B4*1 C5*1 r*1 B4*1 C5*1 D5*1 r*1 C5*1 E5*1 F5*1 r*1 E5*1 C5*1 D5*1 r*1 C5*1 A4*1 B4*1 r*1 A4*1 G#4*1 A4*1 r*1 G#4*1 E4*1 F#4*1 r*1 E4*1 G#4*1 A4*1 r*1 G#4*1 B4*1 C5*1 r*1 B4*1 C5*4 r*14 A4*2 C5*2 E5*2 A5*2 E5*2 F5*2 D5*2 E5*4 r*14 A4*2 C5*2 E5*2 A5*2 E5*2 F5*2 D5*2 E5*2 A4*2 C5*2 E5*2 A5*2 E5*2 A5*2 G5*2 F5*2 D5*2 G5*2 F5*2 E5*2 C5*2 F5*2 E5*2 D5*2 B4*2 E5*2 D5*2 C5*4 A4*4 A#4*8 D5*8 F5*4 D5*4 A#4*4 A4*4 G#4*4 r*8 E4*4 G#4*8 r*4 G#4*4 B4*8 r*4 B4*4 D5*4 B4*4 G#4*4 E4*4 F4*16 E4*4 r*12 A4*8 r*8 C5*8 r*8 F5*40 D5*6 A#4*2 G#4*4 G#4*4 r*8 C5*16 r*4 A4*4 G#4*6 A4*2 E4*8 r*8', c:'Am E Am E Am Am,Dm Am Am,Dm Am Dm,E E,Am Bb Bb,Dm E E E E7 Dm Am Am Am Dm Dm Bb E7 Am Am,E7 Am'}
+    },
+    form:'S1 | S2', coda:{chord:'Am', beats:[0]} },
+  { id:'die-forelle', cat:'クラシック', title:'ます', composer:'シューベルト', feel:'はねる魚のような明るい歌',
+    leads:['vn', 'cl', 'fl', 'pf'], bpb:2, spb:4, tempo:96, gim:'sway',
+    sec:{
+      S1:{m:'r*6 G#4*2 C#5*2 C#5*2 F5*2 F5*2 C#5*4 G#4*2 G#4*2 G#4*3 G#4*1 D#5*1 C#5*1 C5*1 A#4*1 G#4*4 r*2 G#4*2 C#5*2 C#5*2 F5*2 F5*2 C#5*4 G#4*2 C#5*2 C5*2 A#4*1 C5*1 C#5*2 G4*2 G#4*4 r*2 G#4*2 C5*2 C5*2 C#5*1 C5*1 A#4*1 C5*1 C#5*4 G#4*2 C#5*2 C5*2 C5*2 C5*1 F#5*1 D#5*1 C5*1 C#5*6 C#5*2 A#4*2 A#4*2 A#4*2 C#5*2 C#5*4 G#4*2 G#4*2 G#4*3 G#4*1 D#5*2 C5*2 C#5*6 C#5*2 C5*1 A#4*1 A#4*2 A#4*1 C#5*1 C5*1 D#5*1 C#5*4 G#4*2 G#4*2 G#4*3 G#4*1 D#5*2 C5*2 C#5*4 r*52', c:'G#7 C# C# G#7 C# C# C# D#7 G# G#7 C# G#7 C# F# C# G#7 C# F#,G#7 C# G#7 C# C# C#,F# F#,C# G#7,C# C# C#,G#7'},
+      S2:{m:'r*6 F4*2 F4*2 F4*2 F4*2 C5*2 C#5*4 A#4*2 r*4 F4*2 F4*3 C5*1 C#5*4 r*6 C#5*2 C#5*2 C#5*2 C#5*2 C#5*2 C#5*2 C#5*2 C#5*4 A#4*2 r*1 A#4*1 D#5*4 D#5*1 A#4*1 G4*1 D#4*1 C5*4 r*2 G#4*2 C#5*3 C#5*1 C5*3 C5*1 F5*2 A#4*2 r*2 A#4*2 D#5*4 D#5*2 E5*2 F5*2 C#5*2 C5*2 D#5*2 C#5*4 r*2 C#5*2 A#4*2 A#4*2 A#4*2 C#5*2 C#5*4 G#4*2 G#4*2 G#4*3 G#4*1 D#5*2 C5*2 C#5*6 C#5*2 C5*1 A#4*1 A#4*2 A#4*1 C#5*1 C5*1 D#5*1 C#5*4 G#4*2 G#4*2 G#4*3 G#4*1 D#5*2 C5*2 C#5*4 r*4', c:'F#,Fm C#,Fm C# C#,Fm C# C# C# C#,A#m D#m,D# Fm,C# C#,Fm A#m D#m,C#m C#,G# C# A#m C# C#,G# C# A#m C# G#7 C#'}
+    },
+    form:'S1 | S2', coda:{chord:'C#', beats:[0]} },
+  { id:'gnossienne-1', cat:'クラシック', title:'グノシエンヌ第1番', composer:'サティ', feel:'不思議な響きのゆっくりした旋律',
+    leads:['pf', 'fl', 'cl', 'vn'], bpb:4, spb:4, tempo:72, soft:true, gim:'wide',
+    sec:{
+      S1:{m:'r*4 C5*2 D#5*2 D5*4 C5*4 B4*8 B4*8 r*4 C5*2 D#5*2 D5*4 C5*4 F5*8 F5*8 r*4 C5*2 D#5*2 D5*4 C5*4 B4*8 G4*8 G4*4 G4*8 G4*2 r*2 G4*4 F4*4 F4*8 F4*16', c:'Fm Fm Fm Fm Fm Fm Fm Fm Fm'},
+      S2:{m:'A#4*8 G4*8 A#4*8 G4*8 G4*4 F4*4 F4*8 F4*16 A#4*8 G4*8 A#4*8 G4*8 G4*4 F4*4 F4*8 F4*16 r*2 C5*2 D5*2 E5*2 F5*2 G5*2 B5*2 G5*2 F5*4 F5*4 F5*8 F5*8 E5*8 C5*8 B4*8 G4*4 F4*4 F4*8 F4*16', c:'Fm Bbm,Fm Fm Fm Fm Bbm,Fm Fm Fm Fm Fm Fm Fm Fm Fm'}
+    },
+    form:'S1 | S2', coda:{chord:'Fm', beats:[0]} },
+  { id:'humoresque', cat:'クラシック', title:'ユーモレスク', composer:'ドヴォルザーク', feel:'はずむ付点のやさしい旋律',
+    leads:['vn', 'cl', 'fl', 'pf'], bpb:2, spb:8, tempo:60, soft:true, gim:'sway',
+    sec:{
+      S1:{m:'G4*3 A4*1 G4*3 A4*1 B4*3 D5*1 E5*3 D5*1 G5*3 F#5*1 A5*3 G5*1 F#5*3 A5*1 G5*3 E5*1 D5*3 D5*1 E5*3 D5*1 G5*3 E5*1 D5*3 B4*1 A4*12 r*4 G4*3 A4*1 G4*3 A4*1 B4*3 D5*1 E5*3 D5*1 G5*3 F#5*1 A5*3 G5*1 F#5*3 A5*1 G5*3 E5*1 D5*3 D5*1 G5*3 G4*1 A4*4 D5*4 G4*12 r*4', c:'G C G D7 G C G,D7 G'},
+      S2:{m:'B4*4 B5*3 A5*1 A5*4 G5*4 G5*4 F#5*3 E5*1 E5*4 D5*4 D5*4 C5*3 E5*1 D5*4 C5*4 B4*2 A4*2 G4*8 G4*2 A4*2 B4*4 B5*3 A5*1 A5*4 G5*4 G5*4 F#5*3 E5*1 E5*4 D5*4 D5*2 C5*2 D5*2 E5*2 B4*2 A4*2 B4*2 D5*1 C5*1 B4*4 A#4*8 A4*4 G4*3 A4*1 G4*3 A4*1 B4*3 D5*1 E5*3 D5*1 G5*3 F#5*1 A5*3 G5*1 F#5*3 A5*1 G5*3 E5*1 D5*3 D5*1 E5*3 D5*1 G5*3 E5*1 D5*3 B4*1 A4*12 r*4 G4*3 A4*1 G4*3 A4*1 B4*3 D5*1 E5*3 D5*1 G5*3 F#5*1 A5*3 G5*1 F#5*3 A5*1 G5*3 E5*1 D5*3 D5*1 A#5*3 D5*1 C#5*3 A#5*1 A5*3 D5*1 G5*12 r*4', c:'G,Em C,E Am,D G G,Em C,E Am,D7 Eb,D7 G C G D7 G C G,D7 G'},
+      S3:{m:'G4*2 A4*2 A#4*2 A4*2 A#4*4 A4*2 G4*2 F4*4 C4*4 D4*2 F4*6 G4*2 A4*2 A#4*2 A4*2 A#4*4 A4*2 G4*2 F4*4 D5*4 A#4*8 G4*2 A4*2 A#4*2 A4*2 A#4*4 A4*2 G4*2 F4*4 C4*4 D4*2 F4*6 G4*2 A4*2 A#4*2 A4*2 A#4*4 A4*2 G4*2 G4*4 D#5*4 D5*8 G5*2 A5*2 A#5*2 A5*2 A#5*4 A5*2 G5*2 F5*2 A5*1 G5*1 F5*2 C5*2 D5*1 G5*1 F5*6 G5*2 A5*2 A#5*2 A5*2 C6*2 A#5*2 A5*2 G5*2 F5*4 C6*4 D6*1 C6*1 A#5*6 G5*2 A5*2 A#5*2 A5*2 C6*2 A#5*2 A5*2 G5*2 F5*2 G5*2 F5*2 C5*2 D5*2 F5*6 G5*2 A5*2 A#5*2 A5*2 A#5*4 A5*2 G5*2 G5*4 F6*2 D#6*2 D6*8', c:'Gm,Eb F,Bb Gm,Eb F,Bb Gm,Eb F,Bb Gm,Eb Cm,D7 Gm,Eb F,Bb Gm,Eb F,Bb Gm,Eb F,Bb Gm,Eb Cm,D7'},
+      S4:{m:'B4*4 B5*3 A5*1 A5*4 G5*4 G5*4 F#5*3 E5*1 E5*4 D5*4 D5*4 C5*3 E5*1 D5*4 C5*4 B4*2 A4*2 G4*8 G4*2 A4*2 B4*4 B5*3 A5*1 A5*4 G5*4 G5*4 F#5*3 E5*1 E5*4 D5*4 D5*2 C5*2 D5*2 E5*2 B4*2 A4*2 B4*2 D5*1 C5*1 B4*4 D5*4 G5*8', c:'G,Em C,E Am,D G G,Em C,E Am,D7 G'}
+    },
+    form:'S1 S2 | S3 S4', coda:{chord:'G', beats:[0]} },
+  { id:'pavane-ravel', cat:'クラシック', title:'亡き王女のためのパヴァーヌ', composer:'ラヴェル', feel:'ゆるやかで古風な舞曲',
+    leads:['vn', 'cl', 'fl', 'pf'], bpb:2, spb:4, tempo:58, soft:true, pad:true, gim:'wide',
+    sec:{
+      S1:{m:'G4*8 G4*2 A4*2 F#4*2 E4*2 D4*4 E4*2 F#4*2 F#4*2 E4*2 E4*4 B4*8 B4*2 C5*2 A4*2 G4*2 F#4*4 G4*2 A4*2 A4*2 B4*2 G4*2 F#4*2 E4*4 F#4*2 G4*2 G4*2 A4*2 F#4*2 E4*2 F#4*8 F#4*2 A4*2 F#4*2 E4*2 F#4*4 B4*8 B4*4 B4*8 B4*2 A4*2 D5*2 B4*2 B4*4 A4*4 G4*4 A4*4 E4*8 E4*2 D4*2 G4*2 F#4*2 E4*2 B3*2 D4*2 E4*2 F#4*8 E4*8 F#4*8 B3*2 D4*2 F#4*2 B4*2 F#5*4 G5*4 G5*2 F#5*2 G5*2 A5*2 D5*4 C#5*12 D5*4 E5*4 E5*2 D5*2 E5*2 F#5*2 B4*4 A4*4 F#4*8 A4*4 B4*4 B4*2 A4*2 B4*2 C#5*2 F#4*4 E4*4 r*2 D4*2 E4*2 F#4*2 E4*4 D4*4', c:'G C G,Bm Em Am Am D Bm C C Bm F#m,D Bm Bm Am Am Bm,D D Em G,C Em,Bm Bm Am Bm Bm Bm,G G Em Em Bm,Em Em Em,A F#m F#m,Bm Bm Em,Am D Am,D'},
+      S2:{m:'r*4 B3*1 E4*1 B4*1 E5*1 B5*8 B5*2 A5*2 D6*2 B5*2 B5*4 A5*4 G5*4 A5*4 E5*8 E5*2 D5*2 G5*2 F#5*2 E5*2 B4*2 D5*2 E5*2 F#5*4 E5*4 F#5*8 E5*4 D5*12', c:'Bm,Em Am Am,G G,D G,D Em Em,C Em,G E,D Bm C,D G'}
+    },
+    form:'S1 | S2', coda:{chord:'G', beats:[0]} },
+  { id:'le-cygne', cat:'クラシック', title:'白鳥（「動物の謝肉祭」より）', composer:'サン＝サーンス', feel:'水面をすべるようにゆったり歌う',
+    leads:['vn', 'cl', 'fl', 'pf'], bpb:3, spb:4, tempo:72, soft:true, gim:'wide',
+    sec:{
+      S1:{m:'r*12 G5*4 F#5*4 B4*4 E5*4 D5*4 G4*4 A4*8 A4*2 B4*2 C5*8 r*4 E4*8 F#4*2 G4*2 A4*2 B4*2 C5*2 D5*2 E5*2 F#5*2 B5*12 B5*2 r*10 G5*4 F#5*4 B4*4 E5*4 D5*4 G4*4 A#4*8 A#4*2 B4*2 C#5*12 F#4*6 G#4*2 A#4*2 B4*2 C#5*2 D5*2 E5*2 F#5*2 G#5*2 A#5*2 D6*12 D6*2 r*10', c:'G G G G,Em C C Am,C G G G G G,Em F#,A F#,Bm Bm,F# Bm Bm'},
+      S2:{m:'G6*4 F#6*4 B5*4 E6*4 D6*4 G5*4 A5*8 A5*2 B5*2 C6*8 r*4 E5*8 F#5*2 G5*2 A5*2 B5*2 C6*2 D6*2 E6*2 F#6*2 B6*24 B5*4 A5*4 E5*4 G5*4 F#5*4 C5*4 E5*4 D5*4 G4*4 A4*4 B4*4 G4*4 B4*12 C5*4 D5*4 B4*4 E5*12 E6*4 F#6*4 D6*4 G6*24 G6*12 G6*12', c:'Bm,G G G,Em Am Am,C Am,D Bm,G G,E7 Am Am,D7 G C,D7 Em C,D7 Em,C Am,D7 G G G G'}
+    },
+    form:'S1 | S2', coda:{chord:'G', beats:[0]} },
+  { id:'salut-damour', cat:'クラシック', title:'愛の挨拶', composer:'エルガー', feel:'やさしく語りかける旋律',
+    leads:['vn', 'cl', 'fl', 'pf'], bpb:2, spb:4, tempo:80, soft:true, gim:'sway',
+    sec:{
+      S1:{m:'r*16 G#5*4 B4*2 G#5*2 F#5*2 E5*2 D#5*2 E5*2 A5*4 A5*4 A5*4 B4*2 r*2 G#5*4 C5*2 G#5*2 F#5*2 E5*2 D#5*2 E5*2 F#5*4 F#5*4 F#5*6 G5*2 G#5*4 B4*2 G#5*2 F#5*2 E5*2 D#5*2 E5*2 C#6*4 C#6*4 C#6*4 B5*2 A5*2 G#5*4 F#5*2 E5*2 C#5*4 D#5*4 E5*8', c:'E E E E F#m B7 E,Ab C#m F#m B7 E E A,C#m F#m E B7 E'},
+      S2:{m:'G5*4 F#5*2 E5*2 C5*4 D5*2 E5*2 F#5*4 E5*2 D5*2 B4*4 C5*2 D5*2 E5*4 F#5*2 G5*2 A5*4 B5*2 C6*2 D6*4 F#6*2 E6*2 D6*6 C6*2 B5*4 A5*2 G5*2 E5*4 F#5*2 G5*2 B5*2 A5*2 G5*2 F#5*2 D#5*4 E5*2 F#5*2 G5*4 A5*2 B5*2 C6*4 G6*3 F#6*1 E6*8 B5*8 E7*8 B6*8 E6*8 B5*8 C#6*12 B5*2 A5*2', c:'G,Bm Am,D D G G,D D G,Gm D G Em,C F#m,B B7 Em B7,Em E B7 E B7 F#m B7 F#m B7'},
+      S3:{m:'G#5*4 B4*2 G#5*2 F#5*2 E5*2 D#5*2 E5*2 A5*4 A5*4 A5*4 B4*2 r*2 G#5*4 C5*2 G#5*2 F#5*2 E5*2 D#5*2 E5*2 F#5*4 F#5*4 F#5*6 G5*2 G#5*4 B4*2 G#5*2 F#5*2 E5*2 D#5*2 E5*2 C#6*4 C#6*4 C#6*4 D#6*2 E6*2 A6*2 F#6*4 E6*2 D6*2 C6*2 F#5*3 C#6*1 C#6*2 B5*4 G#5*2 F#5*2 E5*2 B4*3 C5*1 A5*2 F#5*4 E5*2 D5*2 C5*2 F#4*3 C#5*1 C#5*4 B4*2 G#4*2 F#4*2 E4*2 B3*3 C4*1 C#4*2 G#3*2 A3*2 B3*2 C#4*2 A4*2 G#4*2 F#4*2 E4*2 C4*2 C#4*2 D#4*2 E4*2 E5*2 D#5*2 C#5*2 B4*2 D#4*2 F#4*2 E4*2 D#4*2 B4*2 B4*3 G#4*1 G#4*4 F#4*4 C#4*4 D#4*4 E4*8', c:'E E,A F#m B7 E,Ab C#m F#,Ebm B7 E E,C#m A,C#m F#m,A F#m B,E E E,Abm F#m B,E E,C#m C#m,E A,Abm F#m C#m,Em Eb,F# B7,E B7 F#m B7 E'}
+    },
+    form:'S1 S2 | S3', coda:{chord:'E', beats:[0]} },
+  { id:'ombra-mai-fu', cat:'クラシック', title:'オンブラ・マイ・フ（「セルセ」より）', composer:'ヘンデル', feel:'木かげをたたえるおだやかな歌',
+    leads:['vn', 'cl', 'fl', 'tp'], bpb:3, spb:4, tempo:62, soft:true, pad:true, gim:'wide',
+    sec:{
+      S1:{m:'r*16 C5*8 C5*12 C5*4 A4*4 G4*3 F4*1 F4*12 r*32 D4*4 E4*4 F4*1 G4*1 A4*2 G4*6 F4*2 G4*4 D5*4 D5*4 E5*4 F5*6 C5*2 C5*4 r*2 D5*2 A#4*6 A4*2 A4*8 F4*4 F4*4 E4*4 D4*3 C4*1 C4*4', c:'Dm,F Bb,F F,C F,C7 F Gm,F F,Gm F F,Gm Gm,Am F,Dm Bb Gm Dm,Em Bb,Am'},
+      S2:{m:'r*8 A#4*4 A#4*4 A4*4 G4*6 F4*2 F4*4 E5*4 E5*4 D5*4 C#5*6 D5*1 C#5*1 D5*4 r*2 G4*2 E4*6 D4*2 D4*4 A#4*8 A#4*4 A4*2 G4*2 A4*4 G4*3 F4*1 G4*4 D5*4 D5*4 C5*4 A#4*3 A4*1 A4*8 r*4 F5*4 F5*4 E5*4 D5*6 C5*2 C5*4 C5*2 B4*2 B4*6 B4*2 C5*6 D5*2 C5*4 A#4*2 A4*2 G4*6 E5*2 F5*12 G4*1 A4*1 A#4*2 A4*4 G4*3 F4*1 F4*4', c:'Dm,Gm Gm,F F,Am C,Dm C,F Am F,Bb C,Dm G,C F Am,Dm Bb F F F,Bb C7,Dm Bb,C7 C7,F'}
+    },
+    form:'S1 | S2', coda:{chord:'F', beats:[0]} },
+  { id:'barcarolle-hoffmann', cat:'クラシック', title:'「ホフマン物語」より 舟歌', composer:'オッフェンバック', feel:'ゆらゆら揺れる舟の歌',
+    leads:['fl', 'cl', 'vn', 'pf'], bpb:2, spb:3, tempo:58, soft:true, gim:'sway',
+    sec:{
+      S1:{m:'r*12 B4*2 C5*1 C5*2 B4*1 B4*1 A4*1 C5*1 C5*2 B4*1 B4*1 A4*1 C5*1 C5*2 B4*1 B4*3 B4*1 r*2 B4*2 C5*1 C5*2 B4*1 B4*1 A4*1 C5*1 C5*2 B4*1 B4*1 A4*1 C5*1 C5*2 B4*1 B4*6 D5*2 E5*1 E5*2 F#5*1 F#5*2 G5*1 G5*2 F#5*1 F#5*2 E5*1 E5*2 D5*1 D5*6 D5*2 E5*1 E5*2 F#5*1 F#5*2 G5*1 G5*2 F#5*1 F#5*2 E5*1 E5*2 D5*1 D5*3 D5*1 r*1 D5*1 D5*2 E5*1 E5*2 F5*1 G5*6 G5*1 D5*1 E5*1 F5*1 E5*1 D5*1 E5*3 E5*1 r*1 E5*1 E5*2 F#5*1 F#5*2 G5*1 A5*6 A5*1 E5*1 F#5*1 G5*1 F#5*1 E5*1 D5*2 r*1 D4*1 F#4*1 A4*1 D5*4 F#5*1 E5*1 D5*3 D4*1 F#4*1 A4*1 D5*3 D5*1 F#5*1 E5*1 D5*2 r*1 D5*3 D5*6', c:'G G G D7 D7 G G D7 D7 G G,Bm D,G D7 G G,Bm D,G D7 G G,Em G G C A7 Am,A A D Bm D D,Bm D,G D'},
+      S2:{m:'D5*3 D5*2 E5*1 F#5*3 F#5*2 F#5*1 G5*2 r*1 D5*1 G5*2 D5*1 A5*2 A5*3 G5*1 B5*2 D5*1 G5*2 D5*1 A5*2 A5*3 G5*1 B5*2 B5*3 G5*1 B5*2 B5*3 D5*1 G5*2 G5*3 B4*1 D5*2 D5*3 D5*1 B4*2 B4*3 G4*6 G4*6 G4*6 G4*6', c:'G D7 G G,D G G,D G G G G G C G D7,G G'}
+    },
+    form:'S1 | S2', coda:{chord:'G', beats:[0]} },
+  { id:'meditation-thais', cat:'クラシック', title:'「タイス」の瞑想曲', composer:'マスネ', feel:'祈るようにのびやかなヴァイオリン',
+    leads:['vn', 'fl', 'cl', 'pf'], bpb:4, spb:6, tempo:62, soft:true, pad:true, gim:'wide',
+    sec:{
+      S1:{m:'r*3 E4*3 G4*3 C#5*3 B4*3 D4*3 G4*3 D5*3 C#5*3 G4*3 A4*3 E5*3 F5*3 F4*3 A#4*3 F5*3 F#5*12 F#5*3 D5*3 A4*2 D5*2 F#5*2 B5*12 C#6*6 D6*6 F#5*12 F#5*4 D5*2 A4*2 D5*1 F#5*1 A5*2 C6*12 D6*6 E6*6 F#6*12 F#6*3 D#6*3 B5*2 F#5*2 D#5*2 A5*4 G5*2 E5*2 B4*2 G4*2 F#5*4 E5*2 B4*2 G4*2 E4*2 D5*4 A4*2 D4*2 F#4*2 A4*2 B4*6 C#5*3 D5*3 E5*12 F#5*6 G5*6 E5*6 F#5*6 B4*6 E5*6 E5*12 E5*12 D5*18 D5*3 A4*3', c:'A7 A7 D Bm D C,Em B7 Em,A7 D,Bm A7 A7 A7 D'},
+      S2:{m:'r*18 A5*3 C6*3 F6*9 E6*3 G6*3 F6*3 C6*3 G#5*3 F5*3 E5*3 G5*3 F5*3 F5*3 E5*3 C5*3 G#4*3 F4*5 E4*1 E4*9 F4*6 F4*3 F4*5 E4*1 E4*6 E4*3 F4*6 F4*3 F4*5 E4*1 E4*6 E4*3 G4*6 A#4*3 A#4*4 G4*2 E4*2 G4*1 A#4*1 C#5*2 E5*3 F5*3 F#5*3 G5*3 G5*3 F#5*3 F5*3 E5*3 G5*3 A5*3 A#5*3 B5*3 B5*9 G5*6 E5*6 C#5*3', c:'Am Bbm,Fm Bbm,Fm Bbm C#m,Fm C#dim A7 A7 Em,A7'},
+      S3:{m:'F#6*12 F#6*3 D#6*3 B5*2 F#5*2 D#5*2 A5*4 G5*2 E5*2 B4*2 G4*2 F#5*4 E5*2 B4*2 G4*2 E4*2 D5*4 A4*2 D4*2 F#4*2 A4*2 B4*6 C#5*3 D5*3 E5*12 F#5*6 G5*6 E5*6 F#5*6 B4*6 E5*6 E5*12 E5*12 r*3 F#4*3 A4*3 D5*3 F#5*3 A5*3 D6*6', c:'B7 Em,A7 D,Bm A7 A7 A7 D'}
+    },
+    form:'S1 | S2 S3', coda:{chord:'D', beats:[0]} },
+  { id:'colonel-bogey', cat:'マーチ・吹奏楽', title:'ボギー大佐', composer:'アルフォード', feel:'口笛で知られる軽快な行進曲',
+    leads:['tp', 'cl', 'fl'], bpb:2, spb:4, tempo:116, gim:'swell',
+    sec:{
+      S1:{m:'D#5*2 r*2 D5*3 C5*1 A#4*2 G4*2 D#4*2 G4*2 A#4*2 A#4*1 C5*1 A#4*2 A#4*1 C5*1 A#4*8 A#4*2 G4*1 r*7 G4*2 G#4*2 A#4*2 G5*2 r*2 G5*2 r*2 D#5*8 A#4*2 G4*1 r*7 G4*2 G#4*2 G4*2 A#4*2 r*2 A#4*2 r*2 G#4*8 G#4*2 F4*1 r*7 F4*2 G4*2 G#4*2 A#4*2 G4*1 r*7 G4*2 A4*2 G4*2 F4*2 A#4*1 r*3 G4*2 A4*2 F4*2 r*2 C5*2 A#4*8 A#4*2 r*6 A#4*2 G4*2 r*6 G4*2 G#4*2 A#4*2 G5*2 r*2 G5*2 r*2 D#5*8 A#4*2 G4*2 r*6 G4*2 G#4*2 G4*2 A#4*2 r*2 A#4*2 r*2 G#4*8 G#4*2 F4*2 r*6 C5*2 D5*2 C5*2 D#5*2 A#4*2 r*6 A#4*2 G#4*2 G4*2 F4*2 C5*2 r*2 D#4*2 D4*2 A#4*2 r*2 A#4*2 D#4*8 D#4*2 r*6', c:'Ab,Bb7 Eb Bb7 Bb7 Eb Eb Eb Eb Eb Eb Bb7 Bb7 Bb7 Bb7 Eb C7 F7 F7 Bb Bb7 Eb Eb Eb Eb Eb Eb Eb Ab Fm,Bb7 Bb7 Eb Eb,C7 Fm Bb7 Eb Eb'},
+      S2:{m:'D#4*2 r*6 D#5*2 D#5*1 F5*1 G5*2 G5*2 G5*8 G5*2 D#5*1 F5*1 G5*1 F5*1 D#5*1 D5*1 D#5*8 r*2 D#5*2 r*2 D#5*2 r*2 D#5*2 r*2 D#5*2 r*2 D#5*1 D#5*1 D#5*2 D#5*2 D#5*2 r*2 F#5*4 G5*2 D#5*1 D5*1 D#5*4 D#5*2 r*2 E5*4 F5*2 r*1 C5*1 B4*1 C5*1 B4*1 C5*1 F5*2 r*6 D#5*2 D#5*1 F5*1 G5*4 D5*2 D#5*1 D5*1 G5*4 r*2 D#5*1 F5*1 G5*2 D#5*2 C5*2 r*6 D#5*2 D#5*1 F5*1 G5*2 G5*2 G5*8 G5*2 D#5*1 F5*1 G5*1 F5*1 D#5*1 D5*1 D#5*8 r*2 D#5*2 r*2 D#5*2 r*2 D#5*2 r*2 D#5*2 r*2 D#5*1 D#5*1 D#5*2 D#5*2 D#5*2 r*2 F#5*4 G5*2 D#5*1 D5*1 D#5*4 D#5*2 r*2 E5*4 F5*2 r*1 C5*1 B4*1 C5*1 B4*1 C5*1 F5*2 r*6 D#5*2 D#5*1 F5*1 G5*4 D5*2 D#5*1 D5*1 G5*4 r*2 D#5*1 F5*1 G5*2 D#5*2 C5*2 r*6 C5*2 r*6 A#4*8 A#4*2 G4*2 r*6 G4*2 G#4*2 A#4*2 G5*2 r*2 G5*2 r*2 D#5*8 A#4*2 G4*2 r*6 G4*2 G#4*2 G4*2 A#4*2 r*2 A#4*2 r*2 G#4*8 G#4*2 F4*2 r*6 F4*2 G4*2 G#4*2 A#4*2 G4*2 r*6 G4*2 A4*2 G4*2 F4*2 A#4*2 r*2 G4*2 A4*2 F4*2 r*2 C5*2 A#4*8 A#4*2 r*6 A#4*2 G4*2 r*6 G4*2 G#4*2 A#4*2 G5*2 r*2 G5*2 r*2 D#5*8 A#4*2 G4*2 r*6 G4*2 G#4*2 G4*2 A#4*2 r*2 A#4*2 r*2 G#4*8 G#4*2 F4*2 r*6 C5*2 D5*2 C5*2 D#5*2 A#4*2 r*6 A#4*2 G#4*2 G4*2 F4*2 C5*2 r*2 D#4*2 D4*2 A#4*2 r*2 A#4*2 D#4*8', c:'Eb,Gm Cm,Eb Cm,Eb Cm Ab,Cm Cm Ebm Eb,Ab Ab,Fm Cm B,Em Fm,Cm Fm,Ab Cm G Bb,Eb Cm,Eb Cm Cm,Eb Cm,B Cm Cm,Eb Cm Abm,Ab Ab Cm Cm,C Fm,Cm Fm,Ab Eb Bb,Eb Eb Cm,Eb Bb7 Bb7 Eb Eb Eb Eb Eb Eb Bb7 Bb7 Bb7 Bb7 Eb C7 F7 F7 Bb Bb7 Eb Eb Eb Eb Eb Eb Eb Ab Fm,Bb7 Bb7 Eb Eb,C7 Fm Bb7 Eb'}
+    },
+    form:'S1 | S2', coda:{chord:'Eb', beats:[0]} },
+  { id:'akatombo', cat:'アジア・日本', title:'赤とんぼ', composer:'山田耕筰', feel:'なつかしい夕焼けの歌',
+    leads:['fl', 'cl', 'vn'], bpb:3, spb:2, tempo:66, soft:true, gim:'wide',
+    sec:{
+      S1:{m:'G4*1 C5*1 C5*3 D5*1 E5*1 G5*1 C6*1 A5*1 G5*2 A5*1 C5*1 C5*2 D5*2 E5*4 r*2 E5*1 A5*1 G5*3 A5*1 C6*1 A5*1 G5*1 A5*1 G5*1 E5*1 G5*1 E5*1 C5*1 E5*1 D5*1 C5*1 C5*4 r*2', c:'C C,F F,G C Am,C F,C C,G7 C'}
+    },
+    form:'S1 | S1', coda:{chord:'C', beats:[0]} },
+  { id:'furusato', cat:'アジア・日本', title:'ふるさと', composer:'岡野貞一', feel:'ふるさとを思うゆったりした歌',
+    leads:['fl', 'cl', 'vn'], bpb:3, spb:2, tempo:76, soft:true, gim:'wide',
+    sec:{
+      S1:{m:'C5*2 C5*2 C5*2 D5*3 E5*1 D5*2 E5*2 E5*2 F5*2 G5*4 r*2 F5*2 G5*2 A5*2 E5*3 F5*1 E5*2 D5*2 D5*2 B4*2 C5*4 r*2 D5*1 C5*1 D5*2 G4*2 C5*1 D5*1 E5*2 E5*2 F5*1 E5*1 F5*3 A5*1 G5*1 F5*1 E5*2 r*2 G5*2 G5*2 G5*2 C5*3 D5*1 E5*2 F5*2 F5*2 D5*2 C5*4 r*2', c:'C G7 C C F C G7 C G7 C F C C Am Dm,G7 C'}
+    },
+    form:'S1 | S1', coda:{chord:'C', beats:[0]} },
+  { id:'skaters-waltz', cat:'クラシック', title:'スケーターズ・ワルツ', composer:'ワルトトイフェル', feel:'氷の上をすべるような円舞曲',
+    leads:['fl', 'cl', 'vn', 'tp'], bpb:3, spb:2, tempo:168, gim:'sway',
+    sec:{
+      S1:{m:'C6*6 A#5*4 D5*2 F5*6 D#5*4 D5*2 D5*6 C5*6 A#4*6 A#4*2 r*4 D5*6 F5*4 G5*2 G5*6 G5*6 D#5*6 G5*4 A5*2 A5*6 A5*6 C6*6 A#5*4 D5*2 F5*6 D#5*4 D5*2 D5*6 C5*6 A#4*6 A#4*2 r*4', c:'F7 Bb Bb F7 Bb F7 Bb Bb Bb Bb Eb Eb Cm F7 F7 F7 F7 Bb Bb F7 Bb F7 Bb Bb'},
+      S2:{m:'A#4*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A5*2 A5*2 F5*2 A5*2 A5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A#5*2 A#5*2 F5*2 A#5*2 A#5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A5*2 A5*2 F5*2 A5*2 A5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A5*2 A5*2 F5*2 A5*2 A5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A#5*2 A#5*2 F5*2 A#5*2 A#5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A5*2 A5*2 F5*2 A5*2 A5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 D5*6 F5*4 G5*2 G5*6 G5*6 D#5*6 G5*4 A5*2 A5*6 A5*6 C6*6 A#5*4 D5*2 F5*6 D#5*4 D5*2 D5*6 C5*6 A#4*6 A#4*2 r*4', c:'Bb Bb Bb F F Cm F,Cm Bb Bb Bb Bb F F Bb Bb F F Bb Bb F F Cm F,Cm Bb Bb Bb Gm,Bb F F Bb Bb F F Bb Bb Eb Eb Cm F7 F7 F7 F7 Bb Bb F7 Bb F7 Bb Bb'}
+    },
+    form:'S1 | S2', coda:{chord:'Bb', beats:[0]} }
 ];
 
 const PC = {C:0, D:2, E:4, F:5, G:7, A:9, B:11};
