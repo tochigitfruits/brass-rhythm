@@ -36,7 +36,7 @@ test('おてほん（自動演奏）・一時停止・メニューへ', async ({
   await page.waitForTimeout(2000);
   await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   watch.st.action = '「メニューへもどる」を押した';
-  await page.locator('#quitBtn').click().catch(() => {});
+  await page.locator('#quitBtn').click({ timeout: 4000 }).catch(() => {});
   await expect(page.locator('#menu')).toBeVisible();
 });
 
@@ -51,23 +51,23 @@ test('演奏する（叩く）・やりなおし', async ({ page, watch }) => {
   for (const k of ['a', 's', 'd', 'ArrowLeft', 'ArrowDown', 'ArrowRight']) { await page.keyboard.press(k); await page.waitForTimeout(80); }
   await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   watch.st.action = '「最初からやりなおす」を押した';
-  await page.locator('#retryBtn').click().catch(() => {});
+  await page.locator('#retryBtn').click({ timeout: 4000 }).catch(() => {});
   await page.waitForTimeout(2000);
   await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-  await page.locator('#quitBtn').click().catch(() => {});
+  await page.locator('#quitBtn').click({ timeout: 4000 }).catch(() => {});
   await expect(page.locator('#menu')).toBeVisible();
 });
 
 test('タペストリー・設定', async ({ page, watch }) => {
   await start(page, watch);
   watch.st.action = '「タペストリー」を開いた';
-  await page.locator('#tpOpen').click();
+  await page.locator('#tpOpen').click({ timeout: 8000 });
   await page.waitForTimeout(800);
-  await explore(page, watch, { name: 'タペストリー', maxClicks: 20, stateKey: where, restore: async pg => { await toMenu(pg); await pg.locator('#tpOpen').click().catch(() => {}); await pg.waitForTimeout(500); } });
+  await explore(page, watch, { name: 'タペストリー', maxClicks: 20, stateKey: where, restore: async pg => { await toMenu(pg); await pg.locator('#tpOpen').click({ timeout: 4000 }).catch(() => {}); await pg.waitForTimeout(500); } });
   await toMenu(page);
   watch.st.action = '「設定」を開いた';
-  await page.locator('#setOpen').click();
+  await page.locator('#setOpen').click({ timeout: 8000 });
   await page.waitForTimeout(400);
-  await explore(page, watch, { name: '設定', maxClicks: 25, skip: ['#reloadBtn'], dialogs: false, root: '#setDlg', stateKey: where, restore: async pg => { await toMenu(pg); await pg.locator('#setOpen').click().catch(() => {}); await pg.waitForTimeout(300); } });
+  await explore(page, watch, { name: '設定', maxClicks: 25, skip: ['#reloadBtn'], dialogs: false, root: '#setDlg', stateKey: where, restore: async pg => { await toMenu(pg); await pg.locator('#setOpen').click({ timeout: 4000 }).catch(() => {}); await pg.waitForTimeout(300); } });
   await toMenu(page);
 });

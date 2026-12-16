@@ -11,22 +11,22 @@ for (const vp of VIEWPORTS) {
       await start(page, watch);
       await checkLayout(page, `メニュー・${vp.name}`, { mobile: vp.mobile });
       await shot(page, `メニュー・${vp.name}`);
-      await page.locator('#tpOpen').click().catch(() => {}); await page.waitForTimeout(800);
+      await page.locator('#tpOpen').click({ timeout: 4000 }).catch(() => {}); await page.waitForTimeout(800);
       await checkLayout(page, `タペストリー・${vp.name}`, { mobile: vp.mobile });
       await shot(page, `タペストリー・${vp.name}`);
       await toMenu(page);
-      await page.locator('#setOpen').click().catch(() => {}); await page.waitForTimeout(400);
+      await page.locator('#setOpen').click({ timeout: 4000 }).catch(() => {}); await page.waitForTimeout(400);
       await checkLayout(page, `設定・${vp.name}`, { mobile: vp.mobile });
       await shot(page, `設定・${vp.name}`);
       await toMenu(page);
       watch.st.action = '「スタート」を押した';
-      await page.locator('#startBtn').click().catch(() => {});
+      await page.locator('#startBtn').click({ timeout: 4000 }).catch(() => {});
       await tapAround(page, 2500);
       await shot(page, `演奏中・${vp.name}`);
       await page.keyboard.press('Escape'); await page.waitForTimeout(400);
       await checkLayout(page, `一時停止・${vp.name}`, { mobile: vp.mobile });
       await shot(page, `一時停止・${vp.name}`);
-      await page.locator('#quitBtn').click().catch(() => {});
+      await page.locator('#quitBtn').click({ timeout: 4000 }).catch(() => {});
     });
   });
 }

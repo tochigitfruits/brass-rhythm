@@ -11,6 +11,7 @@ module.exports = defineConfig({
   workers: 3,
   reporter: [['list'], ['json', { outputFile: 'results.json' }], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   use: {
+    actionTimeout: 10000,
     baseURL: `http://127.0.0.1:${PORT}`,
     viewport: { width: 1280, height: 900 },
     locale: 'ja-JP',

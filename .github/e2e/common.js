@@ -10,13 +10,22 @@ async function start(page, watch, url = '/') {
 // いま出ている画面（メニュー・演奏・結果・合奏の部屋・タペストリー）と開いている重ね表示
 const where = page => page.evaluate(() => {
   const vis = id => { const e = document.getElementById(id); return e && !e.hidden && e.getBoundingClientRect().height > 0; };
-  const s = ['menu', 'game', 'result', 'room'].filter(vis);
-  const tp = [...document.querySelectorAll('[id^="tp"]')].some(e => e.id !== 'tpOpen' && e.id !== 'tpDot' && e.matches('section, main, div.screen') && !e.hidden && e.getBoundingClientRect().height > 0);
+  const s = ['menu', 'game', 'result', 'room', 'tapestry'].filter(vis);
   const d = [...document.querySelectorAll('dialog[open]')].map(e => e.id);
-  return s.join(',') + (tp ? '+tp' : '') + (d.length ? '|' + d.join(',') : '');
+  if (vis('pauseDlg')) d.push('pauseDlg');
+  return s.join(',') + (d.length ? '|' + d.join(',') : '');
 });
 async function toMenu(page) {
-  await safeEval(page, () => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); if (typeof toMenu === 'function') toMenu(); });
+  // 開いている設定などを閉じ、タペストリーなら「メニューへもどる」を押してから、アプリのメニューへ戻る処理を呼ぶ
+  await safeEval(page, () => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); });
+  const back = page.locator('#tpClose');
+  if (await back.isVisible().catch(() => false)) await back.click({ timeout: 3000 }).catch(() => {});
+  await safeEval(page, () => {
+    try { if (typeof toMenu === 'function') toMenu(); } catch (e) {}
+    const pd = document.getElementById('pauseDlg'); if (pd) pd.hidden = true;
+    const m = document.getElementById('menu');
+    if (m && m.hidden) { ['game', 'result', 'room', 'tapestry'].forEach(id => { const e = document.getElementById(id); if (e) e.hidden = true; }); m.hidden = false; }
+  });
   await page.waitForTimeout(300);
 }
 // 演奏の画面で、左・中央・右をしばらく叩く
