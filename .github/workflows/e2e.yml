@@ -1,0 +1,67 @@
+name: 動作テスト（ブラウザ）
+# 公開アプリを実際のブラウザ（Chromium）で開き、例外・読み込み失敗・読み込み中のまま止まる状態がないかを確かめます。
+# テストの中身は .github/e2e/ にあります（アプリ本体のファイルは変えません）。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '30 19 * * *'   # 毎日 4:30（日本時間）
+    - cron: '30 7 * * *'    # 毎日 16:30（日本時間）
+permissions:
+  contents: write   # 結果を e2e-status ブランチに置くため（main には書かない）
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  e2e:
+    name: ブラウザで開いて確かめる
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: .github/e2e
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .github/e2e/package-lock.json
+      - name: テストの道具を入れる
+        run: npm ci
+      - name: ブラウザを入れる
+        run: npx playwright install --with-deps chromium
+      - name: テストを実行
+        run: npx playwright test
+      - name: 結果のまとめ
+        if: always()
+        run: node summary.js
+      - name: 結果を e2e-status ブランチに置く（毎日のチェックが git だけで読めるように）
+        if: always() && github.ref_type == 'branch' && !startsWith(github.ref_name, 'e2e-status')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f status.json ] || exit 0
+          rm -rf /tmp/e2e-status && mkdir /tmp/e2e-status
+          cp status.json /tmp/e2e-status/
+          [ -f summary.md ] && cp summary.md /tmp/e2e-status/
+          [ -d shots ] && cp -r shots /tmp/e2e-status/   # 画面の写真（いろいろな幅）
+          cd /tmp/e2e-status
+          git init -q -b e2e-status
+          git add .
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "動作テストの結果（${GITHUB_SHA::7}・${GITHUB_EVENT_NAME}）"
+          # main の結果は e2e-status、ほかのブランチ（テストの手直し用）は e2e-status-ブランチ名 に置く
+          DEST=e2e-status; [ "$GITHUB_REF_NAME" = main ] || DEST="e2e-status-$GITHUB_REF_NAME"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$DEST"
+      - name: 結果を保存
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: e2e-report
+          path: |
+            .github/e2e/playwright-report/
+            .github/e2e/test-results/
+            .github/e2e/results.json
+          retention-days: 14
+          if-no-files-found: ignore
