@@ -500,7 +500,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-16-10';   // 公開のたびに上げる
+const VERSION = '2026-12-16-11';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -2850,10 +2850,10 @@ function tpWrite(notes){   // 曲全体のオクターブを決め、それよ�
     for(const n of ns){ let w = n.p + 2 + 12 * use; while(w > TP_HI) w -= 12; while(w < TP_LO) w += 12; n.w = w; }
   }
 }
-const PF_TRAVEL = 1.6, TP_TRAVEL = 1.9, PF_LOOK = 1.0, PF_SHIFT = .32;   // 落ちてくる秒数・鍵盤を動かし始める先読み・動く秒数
+const PF_TRAVEL = 1.6, TP_TRAVEL = 1.9, PF_LOOK = PF_TRAVEL + 1.0, PF_SHIFT = .45;   // 鍵盤は、新しい範囲の音が上に見え始める前（約2.6秒前）に動かす   // 落ちてくる秒数・鍵盤を動かし始める先読み・動く秒数
 function pfPlan(notes, nW){   // 鍵盤の見える範囲（左はしの白鍵の番号）を、時刻ごとに決める
   const need = n => { const a = wIdx(n.p); return [a, a + BLACK[n.p % 12]]; };
-  const fit = (lo, i) => { let s = 0; for(let j = i; j < notes.length && notes[j].t < notes[i].t + 4; j++){ const [a, b] = need(notes[j]); if(a >= lo && b <= lo + nW - 1) s += 1 / (1 + (j - i) * .05); } return s; };
+  const fit = (lo, i) => { let s = 0; for(let j = i; j < notes.length && notes[j].t < notes[i].t + 7; j++){ const [a, b] = need(notes[j]); if(a >= lo && b <= lo + nW - 1) s += 1 / (1 + (j - i) * .05); } return s; };
   const choose = (i, cur) => { const [a, b] = need(notes[i]); let best = a, bs = -1e9; for(let lo = b - nW + 1; lo <= a; lo++){ const s = fit(lo, i) - Math.abs(lo - cur) * .002; if(s > bs){ bs = s; best = lo; } } return best; };
   if(!notes.length) return [{t:-1e9, lo:wIdx(60) - (nW >> 1), from:wIdx(60) - (nW >> 1)}];
   let lo = choose(0, wIdx(notes[0].p) - (nW >> 1));
@@ -2861,9 +2861,12 @@ function pfPlan(notes, nW){   // 鍵盤の見える範囲（左はしの白鍵�
   for(let i = 1; i < notes.length; i++){
     const [a, b] = need(notes[i]);
     if(a >= lo && b <= lo + nW - 1) continue;
-    const nl = choose(i, lo), pv = notes[i - 1], pe = Math.max(pv.t, pv.end || 0);
-    let t = Math.min(notes[i].t - .3, Math.max(notes[i].t - PF_LOOK, pe + .02));
-    t = Math.max(t, plan[plan.length - 1].t + .01);
+    const nl = choose(i, lo), inN = n => { const [x, y] = need(n); return x >= nl && y <= nl + nW - 1; };
+    // 新しい範囲にも入る手前の音はそのまま弾けるので、その分さかのぼって早めに動かす
+    let k = i; while(k > 0 && notes[k - 1].t > notes[i].t - PF_LOOK - 3 && inN(notes[k - 1])) k--;
+    const pv = k > 0 ? notes[k - 1] : null, pe = pv ? Math.max(pv.t, pv.end || 0) : -1e9;
+    let t = Math.min(notes[i].t - .3, Math.max(notes[i].t - PF_LOOK, pe + .05));
+    t = Math.max(t, plan[plan.length - 1].t + .5, Math.min(plan[plan.length - 1].t + .01, notes[i].t - .3));
     plan.push({t, lo:nl, from:lo}); lo = nl;
   }
   // パソコンのキーボード（A〜' の18音）：その範囲で弾く音が一番多く入るドを A にする（見えている鍵盤の中から選ぶ）
@@ -3037,7 +3040,8 @@ function tpHit(x, y){
 }
 function realDown(e){
   if(S.paused || S.done || S.auto) return;
-  const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, P = S.P[0], now = visTime();
+  if(cv.clientWidth !== W || cv.clientHeight !== H) resize();   // iPhone は回転直後に古い大きさのまま resize が来ることがある
+  const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / (r.width || W), y = (e.clientY - r.top) * H / (r.height || H), P = S.P[0], now = visTime();
   if(S.inst === 'pf'){
     const p = pfHit(x, y); if(p === null) return;
     pointers.set(e.pointerId, {real:'pf', p}); pfDown(P, p, e.pointerId, now);
@@ -3084,6 +3088,7 @@ const FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic UI",sans-serif';
 ['--real-scrim', '--key-white', '--key-white-2', '--key-black', '--key-text', '--key-sub', '--key-press', '--key-wrong', '--hint-ring', '--panel', '--color-text', '--color-muted', '--color-border', '--color-primary', '--color-primary-contrast', '--color-miss', '--color-surface', '--color-surface-2'].forEach(k => RC[k.slice(2)] = tok(k));
 function rr(x, y, w, h, r){ g.beginPath(); if(g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
 function drawReal(now, pulse){
+  if(cv.clientWidth !== W || cv.clientHeight !== H){ resize(); }
   const P = S.P[0], L = S.L;
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   g.drawImage(geo.bg, 0, 0, W, H);
