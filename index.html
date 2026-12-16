@@ -84,6 +84,14 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
 .filter .chips button[aria-checked="true"],.filter .chips button[aria-pressed="true"]{background:var(--color-primary)}
 .flabel{margin:0 0 var(--space-2);font-size:16px;font-weight:700;color:var(--color-text)}
 .toggles{margin-top:var(--space-1);padding-top:var(--space-3);border-top:1px dashed var(--color-border)}
+.searchrow{margin-top:var(--space-6)}
+.searchbox{position:relative;display:flex;align-items:center;margin-top:var(--space-2)}
+.searchbox svg{position:absolute;left:14px;color:var(--color-gold);pointer-events:none}
+#songSearch{width:100%;min-height:48px;padding:0 48px 0 44px;border-radius:999px;border:1px solid var(--color-border);background:rgba(7,11,36,.6);color:var(--color-text);font:inherit;font-size:16px}
+#songSearch::placeholder{color:var(--color-muted)}
+#songSearch:focus-visible{outline:2px solid var(--color-gold);outline-offset:2px}
+#songSearch::-webkit-search-cancel-button{display:none}
+.searchclear{position:absolute;right:4px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--color-text);font-size:22px;cursor:pointer}
 .listrow{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-3);margin:var(--space-6) 0 var(--space-2);padding-top:var(--space-3);border-top:2px solid var(--color-border)}
 .listrow .listhead{margin:0;padding:0;border:0}
 .randbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--space-4);border-radius:999px;border:1px solid var(--color-gold, #d9b45a);background:var(--color-glass-2, rgba(7,11,36,.5));color:var(--color-text);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
@@ -361,6 +369,13 @@ body{background:transparent}
     <div id="catList" class="chips" role="radiogroup" aria-labelledby="hCat"></div>
     <div class="chips toggles"><button type="button" id="shortOnly" aria-pressed="false">ショートだけ</button></div>
   </section>
+  <div class="searchrow" role="search">
+    <label for="songSearch" class="flabel">曲名・作曲者でさがす</label>
+    <div class="searchbox"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+      <input id="songSearch" type="search" enterkeyhint="search" autocomplete="off" placeholder="例：ショパン、月、ワルツ" aria-describedby="searchNote">
+      <button type="button" id="searchClear" class="searchclear" aria-label="検索をけす" hidden>×</button></div>
+    <small id="searchNote" class="hint" hidden>検索中はレベル・ジャンルの絞り込みを使わず、全曲からさがします。</small>
+  </div>
   <div class="listrow"><h3 id="hList" class="listhead" aria-live="polite">曲</h3>
     <button type="button" id="randBtn" class="randbtn" aria-label="今の一覧からランダムに曲を選ぶ"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg><span>ランダム</span></button></div>
   <div id="songList" class="choices songs" role="radiogroup" aria-labelledby="hList"></div>
@@ -582,7 +597,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-16-17';   // 公開のたびに上げる
+const VERSION = '2026-12-17-1';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -4227,7 +4242,7 @@ function showParts(){
 }
 if(!(sel.level in LEVELS)) sel.level = 0;
 $('randBtn').addEventListener('click', () => {   // 今の一覧（レベル・ジャンル・ショートの絞り込みどおり）から1曲えらぶ
-  const bs = [...$('songList').children].filter(b => b.getAttribute('aria-disabled') !== 'true');
+  const bs = [...$('songList').querySelectorAll('button')].filter(b => b.getAttribute('aria-disabled') !== 'true');
   if(!bs.length) return;
   const cur = bs.findIndex(b => b.getAttribute('aria-checked') === 'true');
   let i = Math.floor(Math.random() * bs.length);
@@ -4235,8 +4250,19 @@ $('randBtn').addEventListener('click', () => {   // 今の一覧（レベル・�
   bs[i].click(); bs[i].focus({preventScroll:true});
   bs[i].scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 });
+// 検索：ひらがな／カタカナ、全角／半角、大文字／小文字、空白・記号の違いを気にせず探す
+const normQ = t => (t || '').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/[\s・「」『』（）()〈〉、。,.\-ー～〜!！?？]/g, '');
+let searchQ = '';
+{
+  const inp = $('songSearch'), clr = $('searchClear');
+  const apply = () => { searchQ = normQ(inp.value); clr.hidden = !inp.value; $('searchNote').hidden = !searchQ; showSongs(); };
+  inp.addEventListener('input', apply);
+  inp.addEventListener('keydown', e => { if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); inp.blur(); } if(e.key === 'Escape'){ inp.value = ''; apply(); } });
+  clr.addEventListener('click', () => { inp.value = ''; apply(); inp.focus(); });
+}
 function showSongs(){
-  const inCat = ORDER.filter(x => (sel.cat === 'すべて' || x.cat === sel.cat) && (!sel.lv || x.lv === sel.lv) && (!sel.short || x.short));
+  const hit = x => [x.title, x.composer, x.feel, x.cat].some(t => normQ(t).includes(searchQ));
+  const inCat = searchQ ? ORDER.filter(hit) : ORDER.filter(x => (sel.cat === 'すべて' || x.cat === sel.cat) && (!sel.lv || x.lv === sel.lv) && (!sel.short || x.short));
   const open = inCat.filter(isOpen), list = open;   // まだ開いていない曲は見せない（何が増えるかはお楽しみ）
   if(!isOpen(SONGS[sel.song]) || (open.length && !open.includes(SONGS[sel.song]))) sel.song = SONGS.indexOf(open[0] || ORDER[0]);
   radio($('songList'), list, list.indexOf(SONGS[sel.song]), it => { sel.song = SONGS.indexOf(it); store.set('br.songId', it.id); prefetchScene(); showParts(); },
@@ -4253,7 +4279,8 @@ function showSongs(){
     }});
   const ts = totalStars(), oc = openCount();
   $('progSum').textContent = '合計★' + ts + '　全' + oc + '曲（メダルは左から かんたん・ふつう・むずかしい・極み）';
-  $('hList').textContent = '曲（' + list.length + '曲）';
+  $('hList').textContent = (searchQ ? '検索結果（' : '曲（') + list.length + '曲）';
+  if(searchQ && !list.length){ const p = document.createElement('p'); p.className = 'hint'; p.textContent = '見つかりませんでした。別のことばで試してください。'; $('songList').append(p); }
   showParts();
 }
 function showCats(){
