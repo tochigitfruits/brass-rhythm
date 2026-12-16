@@ -20,7 +20,7 @@
   --color-primary:#ffd166; --color-primary-contrast:#1b1430;
   --color-miss:#ff9aa8; --color-good:#9be7ff; --color-perfect:#fff2b8;
   --medal-gold:#f2c230; --medal-silver:#cdd2dc; --medal-bronze:#d08c55;
-  --lane-0:#ff7a90; --lane-1:#ffd166; --lane-2:#5fd4ff;
+  --lane-0:#ff7a90; --lane-1:#ffd166; --lane-2:#5fd4ff; --lane-3:#7ee6a1; --lane-4:#c9a8ff;   /* 記号の色：○ △ □ と、極みで増える ◇ ☆ */
   --sky-1:#070b24; --sky-2:#1a1550; --sky-3:#47236b; --sky-4:#8a3f6c;
   --mount-far:#2a1d55; --mount-near:#120f33; --floor:#06071a;
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px;
@@ -52,6 +52,8 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
 .choices{display:grid;gap:var(--space-2)}
 .choices.cols2{grid-template-columns:1fr 1fr}
 .choices.cols3{grid-template-columns:repeat(3,1fr)}
+.choices.cols4{grid-template-columns:repeat(2,1fr)}
+@media (min-width:560px){.choices.cols4{grid-template-columns:repeat(4,1fr)}}
 .choices.songs{max-height:46vh;overflow-y:auto;padding:var(--space-1);border:1px solid var(--color-border);border-radius:var(--radius-md)}
 @media (min-width:560px){.choices.songs{grid-template-columns:1fr 1fr}}
 .choice{
@@ -64,7 +66,7 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
 .choice small{display:block;font-size:14px;color:var(--color-muted);line-height:1.5;overflow-wrap:anywhere}
 .choice[aria-checked="true"]{background:var(--color-surface-2);border-color:var(--color-primary)}
 .choice[aria-checked="true"] strong::after{content:" ✓";color:var(--color-primary)}
-.cols3 .choice{text-align:center;padding:var(--space-3) var(--space-2)}
+.cols3 .choice,.cols4 .choice{text-align:center;padding:var(--space-3) var(--space-2)}
 .chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-2)}
 .chips button{min-height:44px;padding:0 var(--space-4);background:var(--color-surface);border:2px solid var(--color-border);border-radius:22px;font-size:16px}
 .chips button[aria-checked="true"],.chips button[aria-pressed="true"]{background:var(--color-primary);color:var(--color-primary-contrast);border-color:var(--color-primary);font-weight:700}
@@ -244,16 +246,16 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
     <div id="duoLList" class="choices cols2" role="radiogroup" aria-labelledby="hDuoL"></div>
     <h3 id="hDuoR" class="flabel">右手（画面の右半分）</h3>
     <div id="duoRList" class="choices cols2" role="radiogroup" aria-labelledby="hDuoR"></div>
-    <p class="hint">スマホを横向きにして両手で持ち、左の親指で左手のパート、右の親指で右手のパートを演奏します（キーボードは左 S / D / F、右 J / K / L）。左右には別のパートを選びます（反対側と同じパートを選ぶと左右が入れかわります）。メロディの楽器ちがいは同じ譜面なので、メロディはどちらか片方だけです。</p>
+    <p class="hint">スマホを横向きにして両手で持ち、左の親指で左手のパート、右の親指で右手のパートを演奏します（キーボードは左 S / D / F、右 J / K / L。極みは左 A / S / D / F / G、右 H / J / K / L / ;）。左右には別のパートを選びます（反対側と同じパートを選ぶと左右が入れかわります）。メロディの楽器ちがいは同じ譜面なので、メロディはどちらか片方だけです。</p>
   </div>
 
   <h2 id="hLevel">むずかしさ</h2>
-  <div id="levelList" class="choices cols3" role="radiogroup" aria-labelledby="hLevel"></div>
+  <div id="levelList" class="choices cols4" role="radiogroup" aria-labelledby="hLevel"></div>
 
 
   <button id="startBtn" class="primary" type="button">スタート</button>
   <button id="demoBtn" class="secondary" type="button">おてほんを1回聞く（自動演奏）</button>
-  <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしいで★3（曲ごとに一番多いものを数えます）。曲はレベル1（やさしい）〜5（むずかしい）に分かれていて、どのレベルからでも遊べます。<br>操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
+  <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしい・極みで★3（曲ごとに一番多いものを数えます）。曲はレベル1（やさしい）〜5（むずかしい）に分かれていて、どのレベルからでも遊べます。<br>操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。<br>極み：道が5つになり、左から ○ ◇ △ ☆ □。2つ並んで来る記号（和音）は2本の指で同時に押します（キーボードは D / F / スペース / J / K）。にぎやかな曲ほど和音が多く、ゆっくりの曲はほとんどありません。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
 
 
 </main>
@@ -376,9 +378,11 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 const $ = id => document.getElementById(id);
 const rootStyle = getComputedStyle(document.documentElement);
 const tok = n => rootStyle.getPropertyValue(n).trim();
-const LANE_COL = [tok('--lane-0'), tok('--lane-1'), tok('--lane-2')];
+const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形ごとの色（0 ○、1 △、2 □、3 ◇、4 ☆）
+const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
+const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-16-2-duo';   // 公開のたびに上げる
+const VERSION = '2026-12-16-2-duo-kiwami';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
@@ -400,9 +404,12 @@ const VOICES = {
 const LEVELS = [
   {id:0, name:'かんたん', desc:'後半は拍の頭だけ'},
   {id:1, name:'ふつう', desc:'全部の音'},
-  {id:2, name:'むずかしい', desc:'音が増え判定もきびしい'}
+  {id:2, name:'むずかしい', desc:'音が増え判定もきびしい'},
+  {id:3, name:'極み', desc:'5つの記号と2つ同時の和音'}
 ];
-const WINDOWS = [[.065, .15], [.06, .13], [.05, .1]];   // [PERFECT, GOOD] 秒
+// [PERFECT, GOOD] 秒。極みはむずかしいと同じ：2本の指で同時に押す和音は指どうしが20〜40ミリ秒ずれやすいので、これ以上きびしくしない
+const WINDOWS = [[.065, .15], [.06, .13], [.05, .1], [.05, .1]];
+const KIWAMI = 3;   // 極みのレベル番号
 const GIMMICK = {                                        // 道のうねり方（cyc: 何小節で1往復、amp: 振れ幅）
   none:null,
   sway:{cyc:2, amp:p => .4},
@@ -1448,7 +1455,7 @@ const starsOf = id => (prog[id] && prog[id].stars) || 0;
 const totalStars = () => SONGS.reduce((a, x) => a + starsOf(x.id), 0);
 const openCount = () => SONGS.length;   // 全曲いつでも遊べる（レベル別に並べる）
 const isOpen = song => ORDER.indexOf(song) < openCount();
-const starText = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const starText = n => (n = Math.min(3, n), '★'.repeat(n) + '☆'.repeat(3 - n));
 function medalEl(rank, label){
   const m = document.createElement('span'), d = MEDAL[rank];
   m.className = 'medal ' + (d ? d[1] : 'none'); m.textContent = d ? d[0] : '';
@@ -1521,6 +1528,7 @@ function buildSong(song, leadId, speed){
   for(let b = -count; b < 0; b++) add(b * g0.spb, at => hat(at, .5));
 
   let pos = 0, r2 = false, key = 0;
+  const harm = [];
   const lastKey = tokens.filter(t => t !== '|').length - 1;
   for(const t of tokens){
     if(t === '|'){ r2 = true; continue; }
@@ -1538,6 +1546,7 @@ function buildSong(song, leadId, speed){
     }
     for(let b = 0; b < sc.bars; b++){
       const cs = sc.ch[b], s0 = pos + b * bar, ca = cs[0];
+      harm.push({s0, bar, spb, bpb, cs, v});   // 極みの和音づくりで使う（その小節の和音）
       const chordAt = o => cs[Math.min(cs.length - 1, Math.floor(o * cs.length / bar))], cb = chordAt(bar / 2);
       if(song.pad){   // のばす伴奏：半小節ごとに和音と低音をのばし、打楽器はごく弱く
         [0, bar / 2].forEach(o => {
@@ -1546,8 +1555,8 @@ function buildSong(song, leadId, speed){
           add(s, at => bass('tb', c.bass, at, d, v * .8), mk('tb', s, K, {p:c.bass, hold:hl}));
           const ns = mk('hn', s, K, {p:c.v[2], hold:hl});
           for(const n of c.v) add(s, at => horn('hn', n, at, d, v * .5), ns);
-          if(o === 0) add(s, at => kick(at, v * .35), mk('pc', s, K, {lane:0}));
-          else add(s, at => snare(at, v * .12), mk('pc', s, K, {lane:1}));
+          if(o === 0) add(s, at => kick(at, v * .35), mk('pc', s, K, {lane:0, lane5:0}));
+          else add(s, at => snare(at, v * .12), mk('pc', s, K, {lane:1, lane5:2}));
         });
         continue;
       }
@@ -1566,10 +1575,10 @@ function buildSong(song, leadId, speed){
           add(se, at => bass('tb', r + 12, at, dur(se, half) * .8, v * .85), mk('tb', se, K, {p:r, x}));
         }
         const cy = R2 && o === 0 && (b % 4 === 0 || (K === lastKey && b % 2 === 0));
-        const nk = mk('pc', s, K, {lane:cy ? 2 : 0});
+        const nk = mk('pc', s, K, {lane:cy ? 2 : 0, lane5:cy ? 4 : o === 0 ? 0 : 1, cy});
         add(s, at => kick(at, v * pv), nk);
         if(cy) add(s, at => cymbal(at, v * .8 * pv), nk);
-        if(R2 && bpb !== 2) add(s + hc, at => kick(at, v * .8 * pv), mk('pc', s + hc, K, {lane:0, x:true}));
+        if(R2 && bpb !== 2) add(s + hc, at => kick(at, v * .8 * pv), mk('pc', s + hc, K, {lane:0, lane5:1, x:true}));
       });
       stabO.forEach(o => {
         const c = chordAt(o); if(!c) return;
@@ -1578,10 +1587,10 @@ function buildSong(song, leadId, speed){
         for(const n of c.v) add(s, at => horn('hn', n, at, len, v * .6), ns);
         const sx = bpb === 2 ? s - so : s + hc, ne = mk('hn', sx, K, {p:c.v[2], x:true});
         for(const n of c.v) add(sx, at => horn('hn', n, at, dur(sx, bpb === 2 ? so : half) * .8, v * .5), ne);
-        add(s, at => snare(at, v * pv * (K === 0 && !R2 ? .5 : 1)), mk('pc', s, K, {lane:1}));
+        add(s, at => snare(at, v * pv * (K === 0 && !R2 ? .5 : 1)), mk('pc', s, K, {lane:1, lane5:2}));
         if(!(bpb === 2 && spb < 4)){
           const sp = s + (bpb === 2 ? 1 : hc);
-          add(sp, at => snare(at, v * .5 * pv), mk('pc', sp, K, {lane:1, x:!R2, e:true}));
+          add(sp, at => snare(at, v * .5 * pv), mk('pc', sp, K, {lane:1, lane5:3, x:!R2, e:true}));
         }
       });
     }
@@ -1592,7 +1601,8 @@ function buildSong(song, leadId, speed){
     const c = parseChord(coda.chord), lanes = [0, 2, 0, 1, 2], {spb, bpb, pv} = gl;
     coda.beats.forEach((bt, i) => {
       const s = pos + bt * spb, last = i === coda.beats.length - 1, d = last ? dur(s, bpb * spb) : dur(s, spb * .6);
-      const nn = {}; for(const p in ch) nn[p] = mk(p, s, 'coda', {lane:last ? 1 : lanes[i % 5], hold:last && p !== 'pc' ? bpb * spb * .9 : 0});
+      const ln = last ? 1 : lanes[i % 5], nn = {};
+      for(const p in ch) nn[p] = mk(p, s, 'coda', {lane:ln, lane5:ln * 2, hold:last && p !== 'pc' ? bpb * spb * .9 : 0, cv:c, last});
       c.v.forEach(n => add(s, at => L1('lead', n + 12, at, d, .8), nn.lead));
       c.v.forEach(n => add(s, at => horn('hn', n, at, d, .8), nn.hn));
       add(s, at => bass('tb', c.bass, at, d, 1), nn.tb);
@@ -1611,6 +1621,7 @@ function buildSong(song, leadId, speed){
     }
     for(const n of ch[p]) if(n.pair) n.lane = n.pair.lane < 2 ? n.pair.lane + 1 : 1;
   }
+  kiwami(song, ch, harm, tOf, dur, add, mk, {L1, pv:gl.pv, dyn});
   for(const p in ch){
     ch[p].sort((a, b) => a.step - b.step);
     for(const n of ch[p]){ n.t = tOf(n.step); n.end = n.hold ? tOf(n.step + n.hold) : 0; }
@@ -1624,8 +1635,87 @@ function buildSong(song, leadId, speed){
   const beatKind = b => { const g = uni ? g0 : segB(b), x = uni ? b : b - g.b0; return ((x % g.bpb) + g.bpb) % g.bpb === 0 ? 2 : g.bpb === 4 && x % 2 === 0 ? 1 : 0; };
   return {ev, ch, tOf, T, N, endT, step0, count, spb0:g0.spb, beatOf, stepOfBeat, beatKind};
 }
+/* 極み（5つの道と和音）
+   ・音の高さ → 5つの道：区間ごとの音域を5等分（○△□の3等分と同じ考え方。高い音ほど右）。打楽器は 大太鼓0・1、小太鼓2・3、シンバル4
+   ・和音：曲の和音（コード）の構成音から、主の音の下（右寄りの音のとき）か上（左寄りのとき）に3〜9半音はなれた音を選び、2つ同時押しにする
+     メロディが速く音の多い曲ほど多く（全体の音の数のおよそ15〜30%まで）、ゆっくりの曲・のばす伴奏の曲には付けない。
+     小節の頭 → 小節のまん中 → 拍の頭 の順に選び、裏拍・長押し・前後の音と0.16秒より近い音・和音のない所には付けない */
+const KIWAMI_D0 = 2.2, KIWAMI_D1 = 4.6;   // メロディの1秒あたりの音数：D0 以下は和音なし、D1 以上で最大
+function kiwamiRatio(song){
+  if(song.pad) return 0;
+  const f = (density(song) - KIWAMI_D0) / (KIWAMI_D1 - KIWAMI_D0);
+  return f <= 0 ? 0 : .12 + .26 * Math.min(1, f);   // 和音の数 ÷ 主の記号の数（最大 .38 → 和音の記号が全体のおよそ28%）
+}
+function kiwami(song, ch, harm, tOf, dur, add, mk, ctx){
+  const lane5Of = (r, q) => r[0] === r[1] ? 2 : Math.max(0, Math.min(4, Math.floor((q - r[0]) / (r[1] - r[0]) * 5)));
+  const rng = {};
+  for(const p of ['lead', 'hn', 'tb']){
+    const rs = rng[p] = {};
+    for(const n of ch[p]) if(n.lane5 === undefined && !n.pair){ const r = rs[n.sec] = rs[n.sec] || [Infinity, -Infinity]; r[0] = Math.min(r[0], n.p); r[1] = Math.max(r[1], n.p); }
+    for(const n of ch[p]) if(n.lane5 === undefined && !n.pair) n.lane5 = lane5Of(rs[n.sec], n.p);
+    for(const n of ch[p]) if(n.pair) n.lane5 = n.pair.lane5 < 4 ? n.pair.lane5 + 1 : 3;
+  }
+  const ratio = kiwamiRatio(song);
+  if(!ratio) return;
+  const harmAt = st => { let lo = 0, hi = harm.length - 1; while(lo < hi){ const m = (lo + hi + 1) >> 1; if(harm[m].s0 <= st) lo = m; else hi = m - 1; } return harm[lo]; };
+  for(const p of ['lead', 'hn', 'tb', 'pc']){
+    const ns = ch[p].filter(n => keepNote(n, KIWAMI)).sort((a, b) => a.step - b.step);
+    const T = ns.map(n => tOf(n.step)), E = ns.map((n, i) => n.hold ? tOf(n.step + n.hold) : T[i]);
+    const cand = [];
+    ns.forEach((n, i) => {
+      if(n.hold) return;
+      if(i > 0 && T[i] - E[i - 1] < .16) return;
+      if(i + 1 < ns.length && T[i + 1] - T[i] < .16) return;
+      let q = null, L, pr;
+      if(n.sec === 'coda'){
+        if(n.last) return;
+        L = n.lane5 >= 2 ? n.lane5 - 2 : n.lane5 + 2; pr = 3;
+        q = p === 'pc' ? 0 : p === 'tb' ? n.cv.bass + 7 : n.cv.v[0] + (p === 'lead' ? 12 : 0);
+      }else if(p === 'pc'){
+        if(!n.cy) return;   // シンバル（大太鼓といっしょに鳴る）だけ：右のシンバル＋左の大太鼓
+        L = 0; q = 0; pr = 4;
+      }else{
+        const h = harmAt(n.step), o = n.step - h.s0, c = h.cs[Math.min(h.cs.length - 1, Math.floor(o * h.cs.length / h.bar))];
+        if(!c) return;
+        pr = o === 0 ? 3 : (h.bpb % 2 === 0 && o === h.bar / 2) ? 2 : o % h.spb === 0 ? 1 : 0;
+        if(pr === 0) return;
+        const pcs = new Set(c.v.map(x => x % 12)), down = n.lane5 >= 2;
+        for(let d = 3; d <= 9 && q === null; d++){ const x = down ? n.p - d : n.p + d; if(pcs.has(x % 12) && x % 12 !== n.p % 12) q = x; }
+        if(q === null) return;
+        const r = rng[p][n.sec]; L = lane5Of(r, q);
+        L = down ? Math.max(0, Math.min(L, n.lane5 - 1)) : Math.min(4, Math.max(L, n.lane5 + 1));
+      }
+      if(L === n.lane5) return;
+      // その道に近い時刻の記号（長押し中も）があれば付けない
+      for(let j = Math.max(0, i - 8); j < Math.min(ns.length, i + 9); j++){
+        if(j !== i && ns[j].lane5 === L && T[j] - .3 < T[i] && E[j] + .3 > T[i]) return;
+      }
+      cand.push({n, i, L, q, pr});
+    });
+    const want = Math.round(ns.length * ratio), pick = [];
+    for(const pr of [4, 3, 2, 1]){   // 強い拍から順に、同じ強さの中では曲全体に均等に散らす
+      const cs = cand.filter(c => c.pr === pr), m = Math.min(cs.length, pr === 4 ? cs.length : want - pick.length);
+      for(let k = 0; k < m; k++) pick.push(cs[Math.floor((k + .5) * cs.length / m)]);
+      if(pick.length >= want) break;
+    }
+    const used = [];   // 選んだ和音どうしが同じ道で近すぎないように
+    for(const c of pick.sort((a, b) => a.i - b.i)){
+      if(used.some(u => u.L === c.L && Math.abs(u.t - T[c.i]) < .3)) continue;
+      used.push({L:c.L, t:T[c.i]});
+      const n = c.n, s = n.step, nx = c.i + 1 < ns.length ? ns[c.i + 1].step - s : 4;
+      const d = Math.min(dur(s, nx), 60 / 80) * .85, v = ctx.dyn(s), q = c.q;
+      const k = mk(p, s, n.sec, {k:true, lane:n.lane, lane5:c.L, p:q, chordOf:n});
+      if(p === 'lead') add(s, at => ctx.L1('lead', q, at, d, v * .5), k);
+      else if(p === 'hn') add(s, at => horn('hn', q, at, d, v * .45), k);
+      else if(p === 'tb') add(s, at => bass('tb', q, at, d, v * .6), k);
+      else add(s, at => kick(at, v * .6 * ctx.pv), k);
+    }
+  }
+}
 function keepNote(n, level){
-  if(n.x) return level === 2;
+  if(n.k) return level === KIWAMI;    // 極みだけ：和音のもう1つの記号
+  if(n.pair) return level === 2;      // むずかしいの同時押し（極みは和音に置きかえる）
+  if(n.x) return level >= 2;
   if(n.e) return level >= 1;
   return true;
 }
@@ -1803,6 +1893,13 @@ function shapePath(c, lane, x, y, r){
   else if(lane === 1){
     const rr = r * 1.18;
     c.moveTo(x, y - rr); c.lineTo(x + rr * .95, y + rr * .68); c.lineTo(x - rr * .95, y + rr * .68); c.closePath();
+  }else if(lane === 3){   // ◇
+    const rr = r * 1.2;
+    c.moveTo(x, y - rr); c.lineTo(x + rr * .82, y); c.lineTo(x, y + rr); c.lineTo(x - rr * .82, y); c.closePath();
+  }else if(lane === 4){   // ☆
+    const ro = r * 1.22, ri = ro * .47;
+    for(let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5, rk = k % 2 ? ri : ro; c.lineTo(x + Math.cos(a) * rk, y + .06 * r + Math.sin(a) * rk); }
+    c.closePath();
   }else{
     const s = r * .9, q = r * .2;
     c.moveTo(x - s + q, y - s); c.lineTo(x + s - q, y - s); c.quadraticCurveTo(x + s, y - s, x + s, y - s + q);
@@ -1823,12 +1920,17 @@ function makeSprite(lane){
   return c;
 }
 // 舞台1つぶんの大きさと奥行きの刻み。duo（1人で合奏）のときは横半分の舞台を2つ並べるので、横長・低めの画面に合わせて詰める
-function makeGeo(w, h, duo, dpr){
+// nl：道の数（3、極みは5）。道の全体の幅は3つでも5つでも同じで、5つのときは1本ずつ細く・記号を小さくする
+function makeGeo(w, h, duo, dpr, nl){
+  nl = nl || 3;
   const fw = Math.min(w, 640), cx = w / 2;
-  const R = duo ? Math.max(26, Math.min(fw * .105, h * .11, 48)) : Math.max(30, Math.min(fw * .115, 52));
+  const R = nl === 5 ? (duo ? Math.max(20, Math.min(fw * .072, h * .085, 36)) : Math.max(22, Math.min(fw * .078, 38)))
+    : duo ? Math.max(26, Math.min(fw * .105, h * .11, 48)) : Math.max(30, Math.min(fw * .115, 52));
   const ty = duo ? h - Math.max(R * 2, h * .14) : h - Math.max(R * 2.2, h * .16);
   const vy = duo ? Math.max(h * .34, 110) : Math.max(h * .3, 150);
-  const G = {W:w, H:h, cx, fw, R, ty, vy, gap:fw * .31, tx:[cx - fw * .31, cx, cx + fw * .31], duo};
+  // gap：道1本の幅、wg：うねり・光の柱の大きさの単位（3つの道の1本ぶん。道の数で変えない）、sh：道ごとの記号の形
+  const wg = fw * .31, gap = wg * 3 / nl, lanes = [...Array(nl).keys()], lc = (nl - 1) / 2;
+  const G = {W:w, H:h, cx, fw, R, ty, vy, gap, wg, nl, lc, tx:lanes.map(i => cx + (i - lc) * gap), sh:lanes.map(i => shapeOf(i, nl)), duo};
   // 床を描くときの奥行きの刻み（手前ほど細かく）。2つ描く duo では刻みを減らす
   const steps = duo ? 40 : 56, sMax = (h - vy) / (ty - vy) + .05; G.ss = [sMax];
   for(let i = 0; i <= steps; i++) G.ss.push(Math.pow(1 - i / steps, 1.6) * (1 - .045) + .045);
@@ -1836,7 +1938,7 @@ function makeGeo(w, h, duo, dpr){
   G.off = new Float32Array(G.ss.length); G.offAt = NaN; G.marks = [];   // 毎フレーム使い回す（作り直さない）
   G.floorGr = g.createLinearGradient(0, vy, 0, h);
   G.floorGr.addColorStop(0, tok('--sky-4')); G.floorGr.addColorStop(.12, tok('--sky-3')); G.floorGr.addColorStop(.5, tok('--sky-2')); G.floorGr.addColorStop(1, tok('--sky-1'));
-  G.laneGr = [0, 1, 2].map(i => { const gr = g.createLinearGradient(0, vy, 0, ty); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, LANE_COL[i]); return gr; });
+  G.laneGr = lanes.map(i => { const gr = g.createLinearGradient(0, vy, 0, ty); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, LANE_COL[G.sh[i]]); return gr; });
   // 動かない部分（夜空・山）は一度だけ描く
   const bgc = document.createElement('canvas'); bgc.width = Math.round(w * dpr); bgc.height = Math.round(h * dpr);
   const b = bgc.getContext('2d'); b.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1867,10 +1969,10 @@ function resize(){
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const duo = !!(S && S.duo), w = duo ? W / 2 : W;
-  geo = makeGeo(w, H, duo, dpr);   // duo の左右は同じ大きさなので1つを共有する
+  geo = makeGeo(w, H, duo, dpr, S ? S.nl : 3);   // duo の左右は同じ大きさなので1つを共有する
   if(S) S.P.forEach((P, i) => { P.geo = geo; P.x0 = i * w; });
 }
-sprites = [0, 1, 2].map(makeSprite);
+sprites = [0, 1, 2, 3, 4].map(makeSprite);   // 記号の形ごと（○△□◇☆）
 const DIVIDER = tok('--color-border');
 
 /* =====================================================================
@@ -1914,15 +2016,15 @@ function startGame(opt){
   if(o.net) start = ac.currentTime + (o.startAt - net.offset - pnow()) / 1000 - (ac.outputLatency || ac.baseLatency || 0);   // 全端末で同じ時刻に音が出るようにそろえる
   const ps = partsOf(song);
   S = {
-    net:!!o.net, auto:!!o.demo, duo, song, built, evIdx:0, start, spb:song.spb, bpb:song.bpb, lead, speed, level:sel.level,
+    net:!!o.net, auto:!!o.demo, duo, song, built, evIdx:0, start, spb:song.spb, bpb:song.bpb, lead, speed, level:sel.level, nl:sel.level === KIWAMI ? 5 : 3,
     wave:reduceMotion ? null : GIMMICK[song.gim || 'none'], prog:0, score:0,
     winP:WINDOWS[sel.level][0], winG:WINDOWS[sel.level][1],
     paused:false, done:false, shownScore:-1,
     P:ids.map((id, side) => ({
       id, pk:pks[side], side, name:ps.find(p => p.id === id).name, geo:null, x0:0,
-      notes:built.ch[pks[side]].filter(n => keepNote(n, sel.level)).map(n => { n.sel = true; return {t:n.t, end:n.end, lane:n.lane, snd:n.snd, st:0, ht:0}; }),
+      notes:built.ch[pks[side]].filter(n => keepNote(n, sel.level)).map(n => { n.sel = true; return {t:n.t, end:n.end, lane:sel.level === KIWAMI ? n.lane5 : n.lane, snd:n.snd, st:0, ht:0}; }),
       head:0, score:0, combo:0, maxCombo:0, np:0, ng:0, nm:0, ne:0,
-      flash:[0, 0, 0], down:[0, 0, 0], holding:[null, null, null], fx:[], texts:[], comboPop:0
+      flash:[0, 0, 0, 0, 0], down:[0, 0, 0, 0, 0], holding:[null, null, null, null, null], fx:[], texts:[], comboPop:0
     })),
     motes:Array.from({length:reduceMotion ? 0 : duo ? 12 : 26}, () => ({x:Math.random(), y:Math.random(), s:.3 + Math.random() * .7, r:1 + Math.random() * 2.2}))
   };
@@ -1931,7 +2033,8 @@ function startGame(opt){
   $('partLbl').textContent = (S.auto ? 'おてほん｜' : '') + song.title + '｜' + (duo ? '1人で合奏' : S.P[0].name) + (speed !== 100 ? '｜速さ' + speed + '%' : '');
   $('duoLbls').hidden = !duo;
   if(duo){ $('duoL').textContent = '左　' + S.P[0].name; $('duoR').textContent = '右　' + S.P[1].name; }
-  cv.setAttribute('aria-label', duo ? 'リズムゲームの画面。左半分が' + S.P[0].name + '、右半分が' + S.P[1].name + 'で、それぞれ左から丸・三角・四角です' : 'リズムゲームの画面。左が丸、中央が三角、右が四角です');
+  const order = S.nl === 5 ? '丸・ひし形・三角・星・四角' : '丸・三角・四角';
+  cv.setAttribute('aria-label', duo ? 'リズムゲームの画面。左半分が' + S.P[0].name + '、右半分が' + S.P[1].name + 'で、それぞれ左から' + order + 'です' : 'リズムゲームの画面。左から' + order + 'です');
   resize();
   if(duo && portrait()) pause('ready');   // 縦のままなら横向きになるまで待つ（時計を止めておく）
   checkRot();
@@ -1968,11 +2071,15 @@ function pump(){
   const ev = S.built.ev, lim = ac.currentTime - S.start + .28;
   while(S.evIdx < ev.length && ev[S.evIdx].t < lim){
     const e = ev[S.evIdx++];
-    if(e.n && (e.n.sel || e.n.x)) continue;   // 自分のパートの記号はタップで鳴らす
+    if(e.n && (e.n.sel || e.n.x || e.n.k)) continue;   // 自分のパートの記号はタップで鳴らす
     e.fn(Math.max(ac.currentTime + .005, S.start + e.t));
   }
 }
-function say(P, lane, now, s, c){ P.texts.push({x:P.geo.tx[lane], t:now, s, c:tok(c)}); }
+function say(P, lane, now, s, c){
+  const x = P.geo.tx[lane], o = P.texts.find(t => t.s === s && now - t.t < .05);
+  if(o){ o.x = (o.x + x) / 2; return; }   // 和音（同時に2つ）は判定の文字を1つにまとめて2つの道のまん中に出す
+  P.texts.push({x, t:now, s, c:tok(c)});
+}
 function burst(P, lane, now, n){
   const parts = [];
   if(!reduceMotion) for(let i = 0; i < (S.duo ? n >> 1 : n); i++){
@@ -2032,7 +2139,7 @@ function frame(){
         if(n.t > now - S.winG) break;
         if(n.st === 0) judge(P, n, 'miss', now);
       }
-      for(let l = 0; l < 3; l++){ const n = P.holding[l]; if(n && now >= n.end - .02) endHold(P, l, now, true); }
+      for(let l = 0; l < S.nl; l++){ const n = P.holding[l]; if(n && now >= n.end - .02) endHold(P, l, now, true); }
       while(P.head < P.notes.length && P.notes[P.head].st !== 0 && P.notes[P.head].st !== 4 && Math.max(P.notes[P.head].t, P.notes[P.head].end) < now - .5) P.head++;
     }
     if(now > S.built.endT){ finish(); return; }
@@ -2073,7 +2180,7 @@ function draw(now){
   g.globalAlpha = 1; g.fillStyle = DIVIDER; g.fillRect(W / 2 - 1.5, 0, 3, H);   // 左右の境目
 }
 function drawStage(P, now, beat, pulse, prog){
-  const G = P.geo, {cx, R, ty, vy, gap, tx, ss, zz, W, H} = G, tOf = S.built.tOf;
+  const G = P.geo, {cx, R, ty, vy, gap, wg, nl, lc, tx, sh, ss, zz, W, H} = G, tOf = S.built.tOf, hw = nl / 2;
   const fog = z => z <= 1 ? 1 : Math.max(0, 1 - (z - 1) / 3.2);
   const Y = s => vy + (ty - vy) * s;
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
@@ -2089,19 +2196,20 @@ function drawStage(P, now, beat, pulse, prog){
   if(G.offAt !== now){ for(let i = 0; i < n; i++) off[i] = wave(zz[i], now); G.offAt = now; }
   const strip = (x0, x1) => {
     g.beginPath();
-    for(let i = 0; i < n; i++) g.lineTo(cx + (x0 + off[i]) * gap * ss[i], Y(ss[i]));
-    for(let i = n - 1; i >= 0; i--) g.lineTo(cx + (x1 + off[i]) * gap * ss[i], Y(ss[i]));
+    for(let i = 0; i < n; i++) g.lineTo(cx + (x0 * gap + off[i] * wg) * ss[i], Y(ss[i]));
+    for(let i = n - 1; i >= 0; i--) g.lineTo(cx + (x1 * gap + off[i] * wg) * ss[i], Y(ss[i]));
     g.closePath();
   };
-  g.fillStyle = G.floorGr; strip(-1.5, 1.5); g.fill();
-  for(let i = 0; i < 3; i++){
+  g.fillStyle = G.floorGr; strip(-hw, hw); g.fill();
+  for(let i = 0; i < nl; i++){
     const f = Math.max(0, 1 - (now - P.flash[i]) / .25), hold = P.holding[i] ? .2 : 0;
-    g.globalAlpha = .2 + .3 * f + hold; g.fillStyle = G.laneGr[i]; strip(i - 1.5, i - .5); g.fill();
+    g.globalAlpha = .2 + .3 * f + hold; g.fillStyle = G.laneGr[i]; strip(i - hw, i + 1 - hw); g.fill();
   }
   g.globalAlpha = 1; g.lineWidth = 1.5;
-  for(const X of [-1.5, -.5, .5, 1.5]){
-    g.strokeStyle = Math.abs(X) > 1 ? 'rgba(255,226,170,.7)' : 'rgba(255,255,255,.22)';
-    g.beginPath(); for(let i = 0; i < n; i++) g.lineTo(cx + (X + off[i]) * gap * ss[i], Y(ss[i])); g.stroke();
+  for(let k = 0; k <= nl; k++){
+    const X = k - hw;
+    g.strokeStyle = k === 0 || k === nl ? 'rgba(255,226,170,.7)' : 'rgba(255,255,255,.22)';
+    g.beginPath(); for(let i = 0; i < n; i++) g.lineTo(cx + (X * gap + off[i] * wg) * ss[i], Y(ss[i])); g.stroke();
   }
   // 地平線の光（消失点）
   g.globalCompositeOperation = 'lighter';
@@ -2124,13 +2232,13 @@ function drawStage(P, now, beat, pulse, prog){
     marks[nm++] = bt; marks[nm++] = z;
   }
   for(let i = nm - 2; i >= 0; i -= 2){
-    const bt = marks[i], z = marks[i + 1], s = scaleAt(z), y = Y(s), bk = S.built.beatKind(bt), bar = bk === 2, a = fog(z), mx = cx + wave(z, now) * gap * s;
+    const bt = marks[i], z = marks[i + 1], s = scaleAt(z), y = Y(s), bk = S.built.beatKind(bt), bar = bk === 2, a = fog(z), mx = cx + wave(z, now) * wg * s;
     g.globalAlpha = (bar ? .55 : .2) * a; g.strokeStyle = '#ffe2aa'; g.lineWidth = Math.max(1, (bar ? 3 : 1.5) * s);
-    g.beginPath(); g.moveTo(mx - 1.5 * gap * s, y); g.lineTo(mx + 1.5 * gap * s, y); g.stroke();
+    g.beginPath(); g.moveTo(mx - hw * gap * s, y); g.lineTo(mx + hw * gap * s, y); g.stroke();
     if(bk){
-      const hgt = gap * 2.6 * s, w = Math.max(1.5, gap * .2 * s);
+      const hgt = wg * 2.6 * s, w = Math.max(1.5, wg * .2 * s);
       for(let side = -1; side <= 1; side += 2){
-        const x = mx + side * 2.15 * gap * s;
+        const x = mx + side * 2.15 * wg * s;
         if(x < -w || x > W + w) continue;
         const cg = g.createLinearGradient(0, y - hgt, 0, y);
         cg.addColorStop(0, 'rgba(255,226,170,0)'); cg.addColorStop(.25, 'rgba(255,226,170,.9)'); cg.addColorStop(1, 'rgba(255,150,120,.5)');
@@ -2149,13 +2257,13 @@ function drawStage(P, now, beat, pulse, prog){
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   // 判定枠
   g.lineJoin = 'round';
-  for(let i = 0; i < 3; i++){
-    const f = Math.max(P.holding[i] ? .7 : 0, 1 - (now - P.flash[i]) / .18), r = R * (1 + .05 * pulse - .06 * Math.min(1, f));
-    shapePath(g, i, tx[i], ty, r);
+  for(let i = 0; i < nl; i++){
+    const f = Math.max(P.holding[i] ? .7 : 0, 1 - (now - P.flash[i]) / .18), r = R * (1 + .05 * pulse - .06 * Math.min(1, f)), col = LANE_COL[sh[i]];
+    shapePath(g, sh[i], tx[i], ty, r);
     g.fillStyle = 'rgba(7,11,36,.55)'; g.fill();
-    if(f > 0){ g.globalAlpha = f * .55; g.fillStyle = LANE_COL[i]; g.fill(); g.globalAlpha = 1; }
-    g.lineWidth = 4; g.strokeStyle = LANE_COL[i]; g.stroke();
-    g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.7)'; shapePath(g, i, tx[i], ty, r * .8); g.stroke();
+    if(f > 0){ g.globalAlpha = f * .55; g.fillStyle = col; g.fill(); g.globalAlpha = 1; }
+    g.lineWidth = nl === 5 ? 3 : 4; g.strokeStyle = col; g.stroke();
+    g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.7)'; shapePath(g, sh[i], tx[i], ty, r * .8); g.stroke();
   }
   // 流れてくる記号（奥のものから描く）
   const farA = z => z > FAR - .5 ? Math.max(0, (FAR - z) / .5) : 1;
@@ -2169,10 +2277,10 @@ function drawStage(P, now, beat, pulse, prog){
       const z0 = nt.st === 4 ? 0 : Math.max(z, -.2), z1 = Math.min(FAR, (nt.end - now) / TRAVEL);
       if(z1 > z0){
         g.beginPath();
-        for(let k = 0; k <= 10; k++){ const zk = z0 + (z1 - z0) * k / 10, s = scaleAt(zk); g.lineTo(cx + (nt.lane - 1 + wave(zk, now)) * gap * s - R * .42 * s, Y(s)); }
-        for(let k = 10; k >= 0; k--){ const zk = z0 + (z1 - z0) * k / 10, s = scaleAt(zk); g.lineTo(cx + (nt.lane - 1 + wave(zk, now)) * gap * s + R * .42 * s, Y(s)); }
+        for(let k = 0; k <= 10; k++){ const zk = z0 + (z1 - z0) * k / 10, s = scaleAt(zk); g.lineTo(cx + ((nt.lane - lc) * gap + wave(zk, now) * wg) * s - R * .42 * s, Y(s)); }
+        for(let k = 10; k >= 0; k--){ const zk = z0 + (z1 - z0) * k / 10, s = scaleAt(zk); g.lineTo(cx + ((nt.lane - lc) * gap + wave(zk, now) * wg) * s + R * .42 * s, Y(s)); }
         g.closePath();
-        g.globalAlpha = (nt.st === 4 ? .85 : .6) * dim * farA(z0); g.fillStyle = LANE_COL[nt.lane]; g.fill();
+        g.globalAlpha = (nt.st === 4 ? .85 : .6) * dim * farA(z0); g.fillStyle = LANE_COL[sh[nt.lane]]; g.fill();
         g.globalAlpha = .9 * dim * farA(z0); g.lineWidth = 1.5; g.strokeStyle = '#ffffff'; g.stroke();
       }
     }
@@ -2181,10 +2289,10 @@ function drawStage(P, now, beat, pulse, prog){
     let a = z < 0 ? 1 + z / .07 : farA(z);
     if(a <= 0) continue;
     a *= dim;
-    const x = cx + (nt.lane - 1 + wave(z, now)) * gap * s, y = Y(s), r = Math.max(2, R * .84 * s);
-    g.globalAlpha = a * .3; g.fillStyle = LANE_COL[nt.lane];
+    const x = cx + ((nt.lane - lc) * gap + wave(z, now) * wg) * s, y = Y(s), r = Math.max(2, R * .84 * s);
+    g.globalAlpha = a * .3; g.fillStyle = LANE_COL[sh[nt.lane]];
     g.beginPath(); g.ellipse(x, y + r * 1.05, r * 1.15, r * .3, 0, 0, 7); g.fill();
-    g.globalAlpha = a; const d = r * 4; g.drawImage(sprites[nt.lane], x - d / 2, y - d / 2, d, d);
+    g.globalAlpha = a; const d = r * 4; g.drawImage(sprites[sh[nt.lane]], x - d / 2, y - d / 2, d, d);
   }
   g.globalAlpha = 1;
   // 当たったときの光
@@ -2192,9 +2300,9 @@ function drawStage(P, now, beat, pulse, prog){
   prune(P.fx, now, .5);
   for(const f of P.fx){
     const k = (now - f.t) / .5, x = tx[f.lane];
-    g.globalAlpha = 1 - k; g.lineWidth = 5 * (1 - k) + 1; g.strokeStyle = LANE_COL[f.lane];
-    shapePath(g, f.lane, x, ty, R * (1 + k * 1.3)); g.stroke();
-    g.fillStyle = LANE_COL[f.lane];
+    g.globalAlpha = 1 - k; g.lineWidth = 5 * (1 - k) + 1; g.strokeStyle = LANE_COL[sh[f.lane]];
+    shapePath(g, sh[f.lane], x, ty, R * (1 + k * 1.3)); g.stroke();
+    g.fillStyle = LANE_COL[sh[f.lane]];
     for(const q of f.parts){
       const dt = now - f.t;
       g.beginPath(); g.arc(x + q.vx * dt, ty + q.vy * dt + 260 * dt * dt, q.r * (1 - k), 0, 7); g.fill();
@@ -2261,7 +2369,7 @@ function finish(){
     const before = openCount(), ri = RANKS.indexOf(rank), cur = p.lv[sel.level];
     p.best = Math.max(p.best, ...res.map(r => r.score));
     if(cur === undefined || ri > RANKS.indexOf(cur)) p.lv[sel.level] = rank;
-    if(ri >= 1) p.stars = Math.max(p.stars, sel.level + 1);
+    if(ri >= 1) p.stars = Math.max(p.stars, Math.min(3, sel.level + 1));   // ★は3つまで（極みも★3。メダルは4つ目の枠に入る）
     prog[S.song.id] = p; store.set('br.prog', prog);
     news = ORDER.slice(before, openCount());
   }
@@ -2300,7 +2408,7 @@ function finish(){
 function pause(why){
   if(!S || S.paused || S.done || S.net) return;   // 合奏中は止められない
   S.paused = true; ac.suspend();
-  for(const P of S.P) for(let l = 0; l < 3; l++){ if(P.holding[l]){ P.holding[l].st = 1; P.holding[l] = null; } P.down[l] = 0; }
+  for(const P of S.P) for(let l = 0; l < S.nl; l++){ if(P.holding[l]){ P.holding[l].st = 1; P.holding[l] = null; } P.down[l] = 0; }
   const ready = why === 'ready';   // 縦向きで始めたとき：横向きになったら「スタート」
   $('pauseTitle').textContent = ready ? '準備ができました' : '一時停止中';
   $('resumeBtn').textContent = ready ? 'スタート' : 'つづける';
@@ -2331,16 +2439,20 @@ cv.addEventListener('pointerdown', e => {
   e.preventDefault(); if(!geo || !S) return;
   const x = e.clientX - cv.getBoundingClientRect().left, P = S.duo ? S.P[x < W / 2 ? 0 : 1] : S.P[0], G = P.geo;
   const rel = (x - P.x0 - (G.cx - G.fw / 2)) / G.fw;
-  const lane = rel < 1 / 3 ? 0 : rel < 2 / 3 ? 1 : 2;
+  const lane = Math.max(0, Math.min(G.nl - 1, Math.floor(rel * G.nl)));   // 道の数で等分（外側は端の道）
   pointers.set(e.pointerId, [P, lane]); press(P, lane);
 });
 const up = e => { const v = pointers.get(e.pointerId); if(v){ pointers.delete(e.pointerId); release(v[0], v[1]); } };
 cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', up);
 const KEYS = {a:0, s:1, d:2, A:0, S:1, D:2, ArrowLeft:0, ArrowDown:1, ArrowRight:2, j:0, k:1, l:2};
 const DUO_KEYS = {s:[0, 0], d:[0, 1], f:[0, 2], j:[1, 0], k:[1, 1], l:[1, 2]};   // 1人で合奏：左 S/D/F、右 J/K/L
+const KEYS5 = {d:0, f:1, ' ':2, j:3, k:4};   // 極み：D F スペース J K（○ ◇ △ ☆ □）
+const DUO_KEYS5 = {a:[0, 0], s:[0, 1], d:[0, 2], f:[0, 3], g:[0, 4], h:[1, 0], j:[1, 1], k:[1, 2], l:[1, 3], ';':[1, 4], '+':[1, 4]};   // 極みの1人で合奏：左 A〜G、右 H〜;（JIS配列の ; は Shift で + になるので両方）
 function keyOf(e){
   if(!S) return null;
-  if(S.duo){ const k = DUO_KEYS[e.key.length === 1 ? e.key.toLowerCase() : '']; return k ? [S.P[k[0]], k[1]] : null; }
+  const c = e.key.length === 1 ? e.key.toLowerCase() : '';
+  if(S.duo){ const k = (S.nl === 5 ? DUO_KEYS5 : DUO_KEYS)[c]; return k ? [S.P[k[0]], k[1]] : null; }
+  if(S.nl === 5) return c in KEYS5 ? [S.P[0], KEYS5[c]] : null;
   return e.key in KEYS ? [S.P[0], KEYS[e.key]] : null;
 }
 document.addEventListener('keydown', e => {
@@ -2354,11 +2466,11 @@ document.addEventListener('keydown', e => {
     }
     return;
   }
-  if(e.repeat) return;
   const k = keyOf(e);
-  if(k){ e.preventDefault(); press(k[0], k[1]); }
+  if(k) e.preventDefault();   // 押しっぱなしのくり返しも止める（スペースでボタンが押されないように）
+  if(k && !e.repeat) press(k[0], k[1]);
 });
-document.addEventListener('keyup', e => { if($('game').hidden) return; const k = keyOf(e); if(k) release(k[0], k[1]); });
+document.addEventListener('keyup', e => { if($('game').hidden) return; const k = keyOf(e); if(k){ e.preventDefault(); release(k[0], k[1]); } });   // スペースでボタンが押されないように
 window.addEventListener('resize', () => { if(!$('game').hidden){ resize(); checkRot(); } });
 matchMedia('(orientation: portrait)').addEventListener('change', () => { if(!$('game').hidden) checkRot(); });
 document.addEventListener('visibilitychange', () => { if(document.hidden) pause(); else if(ac && net.on) ac.resume(); });
@@ -2446,7 +2558,7 @@ function showSongs(){
       m.append(lv, st, md, bs); return m;
     }});
   const ts = totalStars(), oc = openCount();
-  $('progSum').textContent = '合計★' + ts + '　全' + oc + '曲（メダルは左から かんたん・ふつう・むずかしい）';
+  $('progSum').textContent = '合計★' + ts + '　全' + oc + '曲（メダルは左から かんたん・ふつう・むずかしい・極み）';
   $('hList').textContent = '曲（' + list.length + '曲）';
   showParts();
 }

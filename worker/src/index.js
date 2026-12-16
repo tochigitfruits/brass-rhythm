@@ -55,7 +55,7 @@ export default {
         for (let i = 0; i < 8; i++) {
           const code = String(1000 + Math.floor(Math.random() * 9000));
           const r = await env.DB.prepare('INSERT OR IGNORE INTO rooms (code,song,level,near,state,start_at,host,updated) VALUES (?,?,?,1,?,0,?,?)')
-            .bind(code, b.song, int(b.level, 0, 2), 'lobby', pid, now).run();
+            .bind(code, b.song, int(b.level, 0, 3), 'lobby', pid, now).run();
           if (r.meta.changes) {
             await env.DB.prepare('INSERT INTO players (room,pid,name,part,seen) VALUES (?,?,?,?,?)').bind(code, pid, name, PART.test(String(b.part)) ? b.part : '', now).run();
             return json(await view(env, code, pid));
@@ -87,7 +87,7 @@ export default {
         const st = [env.DB.prepare('UPDATE players SET seen=?, part=?, score=?, combo=?, acc=?, done=? WHERE room=? AND pid=?')
           .bind(now, part, int(b.score, 0, 9999999), int(b.combo, 0, 99999), int(b.acc, 0, 100), b.done ? 1 : 0, code, pid)];
         if (isHost && b.set && SONG.test(String(b.set.song))) {
-          st.push(env.DB.prepare('UPDATE rooms SET song=?, level=?, near=?, updated=? WHERE code=?').bind(b.set.song, int(b.set.level, 0, 2), b.set.near ? 1 : 0, now, code));
+          st.push(env.DB.prepare('UPDATE rooms SET song=?, level=?, near=?, updated=? WHERE code=?').bind(b.set.song, int(b.set.level, 0, 3), b.set.near ? 1 : 0, now, code));
         }
         await env.DB.batch(st);
         return json(await view(env, code, pid));
