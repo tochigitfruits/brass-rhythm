@@ -84,6 +84,11 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
 .filter .chips button[aria-checked="true"],.filter .chips button[aria-pressed="true"]{background:var(--color-primary)}
 .flabel{margin:0 0 var(--space-2);font-size:16px;font-weight:700;color:var(--color-text)}
 .toggles{margin-top:var(--space-1);padding-top:var(--space-3);border-top:1px dashed var(--color-border)}
+.listrow{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-3);margin:var(--space-6) 0 var(--space-2);padding-top:var(--space-3);border-top:2px solid var(--color-border)}
+.listrow .listhead{margin:0;padding:0;border:0}
+.randbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 var(--space-4);border-radius:999px;border:1px solid var(--color-gold, #d9b45a);background:var(--color-glass-2, rgba(7,11,36,.5));color:var(--color-text);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.randbtn:active{transform:scale(.96)}
+.randbtn svg{color:var(--color-gold, #d9b45a)}
 .listhead{margin:var(--space-6) 0 var(--space-2);padding-top:var(--space-3);border-top:2px solid var(--color-border);font-size:18px;font-weight:700;color:var(--color-text)}
 .badge{display:inline-block;margin-left:var(--space-2);padding:0 var(--space-2);border:1px solid var(--color-good);border-radius:var(--radius-sm);font-size:13px;font-weight:700;line-height:1.6;color:var(--color-good);vertical-align:2px;white-space:nowrap}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin-top:var(--space-1);font-size:14px;color:var(--color-muted);line-height:1.5}
@@ -356,7 +361,8 @@ body{background:transparent}
     <div id="catList" class="chips" role="radiogroup" aria-labelledby="hCat"></div>
     <div class="chips toggles"><button type="button" id="shortOnly" aria-pressed="false">ショートだけ</button></div>
   </section>
-  <h3 id="hList" class="listhead" aria-live="polite">曲</h3>
+  <div class="listrow"><h3 id="hList" class="listhead" aria-live="polite">曲</h3>
+    <button type="button" id="randBtn" class="randbtn" aria-label="今の一覧からランダムに曲を選ぶ"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg><span>ランダム</span></button></div>
   <div id="songList" class="choices songs" role="radiogroup" aria-labelledby="hList"></div>
 
   <h2 id="hPart">パート</h2>
@@ -576,7 +582,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-16-16';   // 公開のたびに上げる
+const VERSION = '2026-12-16-17';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -2498,18 +2504,18 @@ function coverDraw(c, im, x, y, w, h, hz, vy){
 }
 // 演奏中の背景：曲ごとに1回だけ、暗く・少しぼかした絵を作る（毎フレームは drawImage 1回だけ）
 function paintScene(b, im, w, h, vy, song, key){
-  const dpr = b.canvas.width / w, sw = Math.max(8, Math.round(w * dpr / 3)), sh = Math.max(8, Math.round(h * dpr / 3));
+  const dpr = b.canvas.width / w, sw = Math.max(8, Math.round(w * dpr / 2)), sh = Math.max(8, Math.round(h * dpr / 2));
   const sm = document.createElement('canvas'); sm.width = sw; sm.height = sh;   // 1/3に縮めてから広げると、軽くぼける
   const s = sm.getContext('2d'); s.imageSmoothingQuality = 'high';
   coverDraw(s, im, 0, 0, sw, sh, BG[key].hz, vy * sh / h);
   b.imageSmoothingEnabled = true; b.imageSmoothingQuality = 'high';
   b.drawImage(sm, 0, 0, w, h);
   const m = moodOf(song), SH = tok('--scene-shade');
-  b.fillStyle = 'rgba(' + SH + ',' + (.63 - .05 * m).toFixed(3) + ')'; b.fillRect(0, 0, w, h);   // 明るさ およそ35〜45%
+  b.fillStyle = 'rgba(' + SH + ',' + (.4 - .05 * m).toFixed(3) + ')'; b.fillRect(0, 0, w, h);   // 明るさ およそ55〜65%（絵が見えるように）
   b.fillStyle = m >= 0 ? 'rgba(' + tok('--tint-warm') + ',' + (.1 * m).toFixed(3) + ')' : 'rgba(' + tok('--tint-cool') + ',' + (-.13 * m).toFixed(3) + ')';
   b.fillRect(0, 0, w, h);
   const fl = b.createLinearGradient(0, vy, 0, h);   // 道のあたり（床）はさらに暗く
-  fl.addColorStop(0, 'rgba(' + SH + ',0)'); fl.addColorStop(.35, 'rgba(' + SH + ',.35)'); fl.addColorStop(1, 'rgba(' + SH + ',.6)');
+  fl.addColorStop(0, 'rgba(' + SH + ',0)'); fl.addColorStop(.35, 'rgba(' + SH + ',.18)'); fl.addColorStop(1, 'rgba(' + SH + ',.4)');
   b.fillStyle = fl; b.fillRect(0, vy, w, h - vy);
 }
 function setScenery(mode, key){   // メニュー（題名の絵）・結果（曲の絵を明るめに）・なし
@@ -2538,7 +2544,7 @@ function makeGeo(w, h, duo, dpr, nl){
   G.laneGr = lanes.map(i => { const gr = g.createLinearGradient(0, vy, 0, ty); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, LANE_COL[G.sh[i]]); return gr; });
   // 床：絵があるときは半透明（絵が透けて見える）。暗さは paintScene の床のかげと合わせる
   G.floorGrS = g.createLinearGradient(0, vy, 0, h);
-  G.floorGrS.addColorStop(0, 'rgba(20,16,48,.5)'); G.floorGrS.addColorStop(.4, 'rgba(10,10,34,.72)'); G.floorGrS.addColorStop(1, 'rgba(6,7,26,.86)');
+  G.floorGrS.addColorStop(0, 'rgba(20,16,48,.35)'); G.floorGrS.addColorStop(.4, 'rgba(10,10,34,.55)'); G.floorGrS.addColorStop(1, 'rgba(6,7,26,.7)');
   G.dpr = dpr; G.duoN = duo;
   paintBg(G);
   return G;
@@ -4220,6 +4226,15 @@ function showParts(){
   radio($('duoRList'), ps, ps.findIndex(p => p.id === sel.duoR), pick(1), lbl);
 }
 if(!(sel.level in LEVELS)) sel.level = 0;
+$('randBtn').addEventListener('click', () => {   // 今の一覧（レベル・ジャンル・ショートの絞り込みどおり）から1曲えらぶ
+  const bs = [...$('songList').children].filter(b => b.getAttribute('aria-disabled') !== 'true');
+  if(!bs.length) return;
+  const cur = bs.findIndex(b => b.getAttribute('aria-checked') === 'true');
+  let i = Math.floor(Math.random() * bs.length);
+  if(bs.length > 1 && i === cur) i = (i + 1 + Math.floor(Math.random() * (bs.length - 1))) % bs.length;
+  bs[i].click(); bs[i].focus({preventScroll:true});
+  bs[i].scrollIntoView({block:'center', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+});
 function showSongs(){
   const inCat = ORDER.filter(x => (sel.cat === 'すべて' || x.cat === sel.cat) && (!sel.lv || x.lv === sel.lv) && (!sel.short || x.short));
   const open = inCat.filter(isOpen), list = open;   // まだ開いていない曲は見せない（何が増えるかはお楽しみ）
