@@ -24,7 +24,7 @@ for (const vp of VIEWPORTS) {
       await tapAround(page, 2500);
       await shot(page, `演奏中・${vp.name}`);
       await page.keyboard.press('Escape'); await page.waitForTimeout(400);
-      await checkLayout(page, `一時停止・${vp.name}`, { mobile: vp.mobile });
+      await checkLayout(page, `一時停止・${vp.name}`, { mobile: vp.mobile, root: '#pauseDlg' });
       await shot(page, `一時停止・${vp.name}`);
       await page.locator('#quitBtn').click({ timeout: 4000 }).catch(() => {});
     });
