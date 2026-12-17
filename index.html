@@ -543,6 +543,13 @@ body{background:transparent}
   <h3 class="dsub"><label for="bgSel">背景</label></h3>
   <select id="bgSel" class="sel" aria-describedby="bgHint"></select>
   <p id="bgHint" class="hint">演奏中の背景です。「自動」は曲のジャンルや雰囲気に合わせて選びます。</p>
+  <h3 class="dsub"><label for="fxSel">演出</label></h3>
+  <select id="fxSel" class="sel" aria-describedby="fxHint">
+    <option value="low">ひかえめ（今までの見た目）</option>
+    <option value="mid">ふつう</option>
+    <option value="high">はなやか</option>
+  </select>
+  <p id="fxHint" class="hint">ふつうの1パートで遊ぶときの見た目です。曲が盛り上がる所で道が上下に波打ち、光が強くなります。音のない所では、カメラが引いて先の道を見せます。記号の流れる速さや判定は変わりません。端末の「視差効果を減らす」がオンのときは、いつも「ひかえめ」になります。</p>
   <h3 class="dsub">実演奏</h3>
   <div class="ens realset">
     <label class="check"><input type="checkbox" id="realNames"> 鍵盤に音名（ドレミ）を出す</label>
@@ -597,7 +604,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-17-3';   // 公開のたびに上げる
+const VERSION = '2026-12-17-4';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -634,7 +641,11 @@ const GIMMICK = {                                        // 道のうねり方�
   snake:{cyc:1, amp:p => .25 + .25 * p},
   swell:{cyc:2, amp:p => .05 + .75 * p}
 };
-const TURK_A = 'C5*2 r*2 D5*1 C5 B4 C5 | E5*2 r*2 F5*1 E5 D#5 E5 | B5*1 A5 G#5 A5 B5 A5 G#5 A5 | C6*4 A5*2 C6*2 | B5*2 A5 G5 A5 | B5 A5 G5 A5 | B5 A5 G5 F#5 | ';
+// 演出の強さ（設定 br.fx）：low＝ひかえめ（今までの見た目）、mid＝ふつう（既定）、high＝はなやか
+const FX_KEYS = ['low', 'mid', 'high'];
+const fxPref = () => { const i = FX_KEYS.indexOf(store.get('br.fx', 'mid')); return i < 0 ? 1 : i; };
+const FX_DEBUG = /[?&]fxdebug\b/.test(location.search);   // 動作確認用：盛り上がりの曲線を画面に出す
+const TURK_A ='C5*2 r*2 D5*1 C5 B4 C5 | E5*2 r*2 F5*1 E5 D#5 E5 | B5*1 A5 G#5 A5 B5 A5 G#5 A5 | C6*4 A5*2 C6*2 | B5*2 A5 G5 A5 | B5 A5 G5 A5 | B5 A5 G5 F#5 | ';
 const TURK_R = 'C5*2 r*2 D5*1 C5 B4 C5 | E5*2 r*2 F5*1 E5 D#5 E5 | B5*1 A5 G#5 A5 B5 A5 G#5 A5 | C6*4 A5*2 B5*2 | C6*2 B5 A5 G#5 | A5 E5 F5 D5 | C5*4 B4*3 A4*1 | A4*4 ';
 const ELISE = 'E5*1 D#5 E5 B4 D5 C5 | A4*2 r*1 C4 E4 A4 | B4*2 r*1 E4 G#4 B4 | C5*2 r*1 E4 E5 D#5 | E5 D#5 E5 B4 D5 C5 | A4*2 r*1 C4 E4 A4 | B4*2 r*1 E4 C5 B4 | ';
 const ENT_1 = 'E4*1 C5*2 E4*1 C5*2 E4*1 C5*6 C5*1 D5 D#5 | E5*1 C5 D5 E5*2 B4*1 D5*2 C5*6 D4*1 D#4 | E4*1 C5*2 E4*1 C5*2 E4*1 C5*7 A4*1 G4 | F#4*1 A4 C5 E5*2 D5*1 C5 A4 D5*6 D4*1 D#4 | E4*1 C5*2 E4*1 C5*2 E4*1 C5*6 C5*1 D5 D#5 | E5*1 C5 D5 E5*2 B4*1 D5*2 C5*4 r*2 C5*1 D5 | E5*1 C5 D5 E5*2 C5*1 D5 C5 | E5*1 C5 D5 E5*2 C5*1 D5 C5 | E5*1 C5 D5 E5*2 B4*1 D5*2 C5*6 ';
@@ -2548,7 +2559,7 @@ function coverDraw(c, im, x, y, w, h, hz, vy){
   c.drawImage(im, x + (w - dw) / 2, y + top, dw, dh);
 }
 // 演奏中の背景：曲ごとに1回だけ、暗く・少しぼかした絵を作る（毎フレームは drawImage 1回だけ）
-function paintScene(b, im, w, h, vy, song, key){
+function paintScene(b, im, w, h, vy, song, key, hi){   // hi：演出の山場用（かげを薄く・少し暖かく）
   const dpr = b.canvas.width / w, sw = Math.max(8, Math.round(w * dpr / 2)), sh = Math.max(8, Math.round(h * dpr / 2));
   const sm = document.createElement('canvas'); sm.width = sw; sm.height = sh;   // 1/3に縮めてから広げると、軽くぼける
   const s = sm.getContext('2d'); s.imageSmoothingQuality = 'high';
@@ -2556,11 +2567,12 @@ function paintScene(b, im, w, h, vy, song, key){
   b.imageSmoothingEnabled = true; b.imageSmoothingQuality = 'high';
   b.drawImage(sm, 0, 0, w, h);
   const m = moodOf(song), SH = tok('--scene-shade');
-  b.fillStyle = 'rgba(' + SH + ',' + (.4 - .05 * m).toFixed(3) + ')'; b.fillRect(0, 0, w, h);   // 明るさ およそ55〜65%（絵が見えるように）
+  b.fillStyle = 'rgba(' + SH + ',' + (.4 - .05 * m - (hi ? .2 : 0)).toFixed(3) + ')'; b.fillRect(0, 0, w, h);   // 明るさ およそ55〜65%（絵が見えるように）
   b.fillStyle = m >= 0 ? 'rgba(' + tok('--tint-warm') + ',' + (.1 * m).toFixed(3) + ')' : 'rgba(' + tok('--tint-cool') + ',' + (-.13 * m).toFixed(3) + ')';
   b.fillRect(0, 0, w, h);
+  if(hi){ b.fillStyle = 'rgba(' + tok('--tint-warm') + ',.12)'; b.fillRect(0, 0, w, h); }
   const fl = b.createLinearGradient(0, vy, 0, h);   // 道のあたり（床）はさらに暗く
-  fl.addColorStop(0, 'rgba(' + SH + ',0)'); fl.addColorStop(.35, 'rgba(' + SH + ',.18)'); fl.addColorStop(1, 'rgba(' + SH + ',.4)');
+  fl.addColorStop(0, 'rgba(' + SH + ',0)'); fl.addColorStop(.35, 'rgba(' + SH + ',' + (hi ? .12 : .18) + ')'); fl.addColorStop(1, 'rgba(' + SH + ',' + (hi ? .32 : .4) + ')');
   b.fillStyle = fl; b.fillRect(0, vy, w, h - vy);
 }
 function setScenery(mode, key){   // メニュー（題名の絵）・結果（曲の絵を明るめに）・なし
@@ -2584,6 +2596,10 @@ function makeGeo(w, h, duo, dpr, nl){
   for(let i = 0; i <= steps; i++) G.ss.push(Math.pow(1 - i / steps, 1.6) * (1 - .045) + .045);
   G.zz = G.ss.map(s => (1 / s - 1) / DEPTH_K);
   G.off = new Float32Array(G.ss.length); G.offAt = NaN; G.marks = [];   // 毎フレーム使い回す（作り直さない）
+  // 演出のときの床の刻み：判定の線の下（-0.2）と、奥行き 0〜4.8 を 0.04 ずつ（道は奥で細くなって終わる）
+  const fz = [-.2]; for(let k = 0; k <= FX_ZN; k++) fz.push(k * FX_ZD);
+  G.fz = Float32Array.from(fz); G.fS = new Float32Array(fz.length); G.fW = new Float32Array(fz.length); G.fH = new Float32Array(fz.length);
+  G.fT = Float32Array.from(fz, z => sm01((FX_ZN * FX_ZD - z) / 1.3));   // 道幅の先細り（奥行き 3.5 から。記号のある所 2.6 までは 1）
   G.floorGr = g.createLinearGradient(0, vy, 0, h);
   G.floorGr.addColorStop(0, tok('--sky-4')); G.floorGr.addColorStop(.12, tok('--sky-3')); G.floorGr.addColorStop(.5, tok('--sky-2')); G.floorGr.addColorStop(1, tok('--sky-1'));
   G.laneGr = lanes.map(i => { const gr = g.createLinearGradient(0, vy, 0, ty); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, LANE_COL[G.sh[i]]); return gr; });
@@ -2601,8 +2617,16 @@ function paintBg(G){
   const b = bgc.getContext('2d'); b.setTransform(dpr, 0, 0, dpr, 0, 0);
   const key = S && S.scene, im = key ? loadImg(key) : null;
   G.scene = imgReady(im);
-  G.bg = bgc;
-  if(G.scene){ paintScene(b, im, w, h, vy, S.song, key); return; }
+  G.bg = bgc; G.bgHi = null;
+  if(G.scene){
+    paintScene(b, im, w, h, vy, S.song, key);
+    if(S.fx && !duo){   // 山場で重ねる、明るく暖かい背景（曲ごとに1回だけ作る）
+      const hc = document.createElement('canvas'); hc.width = bgc.width; hc.height = bgc.height;
+      const x = hc.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      paintScene(x, im, w, h, vy, S.song, key, true); G.bgHi = hc;
+    }
+    return;
+  }
   const sky = b.createLinearGradient(0, 0, 0, vy);
   sky.addColorStop(0, tok('--sky-1')); sky.addColorStop(.5, tok('--sky-2')); sky.addColorStop(.85, tok('--sky-3')); sky.addColorStop(1, tok('--sky-4'));
   b.fillStyle = sky; b.fillRect(0, 0, w, vy + 2);
@@ -2694,6 +2718,16 @@ function startGame(opt){
     })),
     motes:Array.from({length:reduceMotion ? 0 : duo ? 12 : 26}, () => ({x:Math.random(), y:Math.random(), s:.3 + Math.random() * .7, r:1 + Math.random() * 2.2}))
   };
+  // 演出（ふつうの1パートだけ。ひかえめ・動きを減らす設定では今までどおり）
+  S.fx = !duo && !reduceMotion ? fxPref() : 0;
+  if(S.fx){
+    S.fxE = energyOf(song, built, S.P[0].notes, S.lead);
+    S.fxA = S.fx === 2 ? 1.4 : 1; S.fxE.cg = S.fx === 2 ? 1 : .6;
+    S.fxSpk = 0; S.fxKind = 0; S.fxXn = 0; S.fxVn = 0; S.fxRoll = 0; S.fxOi = 0;
+    S.fxNeon = moodOf(song) >= 0 ? '255,206,140' : '150,205,255';
+    S.fxEi = 0; S.fxFlash = -9; S.fxRot = 0; S.fxMp = 0; S.fxLast = null; S.fxSi = 0;
+    for(let i = 0; i < 18; i++) S.motes.push({x:Math.random(), y:Math.random(), s:.5 + Math.random() * .9, r:1 + Math.random() * 2.4});   // 盛り上がりで増える光
+  }
   $('menu').hidden = true; $('result').hidden = true; $('room').hidden = true; $('game').hidden = false; $('pauseDlg').hidden = true;
   $('pauseBtn').hidden = S.net; $('others').textContent = '';
   $('partLbl').textContent = (S.auto ? 'おてほん｜' : '') + song.title + '｜' + (duo ? '1人で合奏' : S.P[0].name) + (speed !== 100 ? '｜速さ' + speed + '%' : '');
@@ -2836,6 +2870,242 @@ function wave(z, now){
   const far = z > 1.2 ? Math.max(.3, 1 - (z - 1.2) / 2) : 1;   // 遠くは振れ幅を抑えて見やすく
   return w.amp(S.prog) * ramp * far * Math.sin(2 * Math.PI * S.built.beatOf(stepAt(now + z * TRAVEL)) / (S.bpb * w.cyc));
 }
+/* =====================================================================
+   演出（ふつうの1パート）
+   ・盛り上がり E（0〜1）：曲を作るときに、小節ごとのメロディの音の多さ・後半（2回目）か・音の高さ・和音の変わる数・曲の進み具合から作り、
+     約2小節でならして、曲ごとに 0〜1 へ広げる（どの曲にも静かな所と山場ができる）。
+     E が .75 以上の所が2小節以上続くと「山場」、.3 以下が2小節以上続くと「静か」。山場が終わりの方にない曲は、最後の数小節を山場にする
+   ・時刻ごとの表（0.05秒きざみ）にしておき、毎フレームは表を引くだけ
+   ・道の起伏 hill：その地点に「これから着く」音楽の E で決める。判定の線（奥行き0）では必ず0、奥行き .45 までに少しずつ効く
+   ・音のない所（2秒以上）だけ、カメラが引いて先の道を見せる（次の記号が判定の線に着く0.8秒前には元に戻る）
+   ===================================================================== */
+const FX_DT = .05, FX_ZD = .04, FX_ZN = 120;   // 表の時間きざみ、起伏の奥行ききざみと数（奥行き 0〜4.8）
+const sm01 = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+function energyOf(song, built, notes, lead){
+  const {tOf, beatOf, stepOfBeat, ch} = built, bpb = song.bpb || 4;
+  const toks = song.form.split(/\s+/).filter(Boolean), names = [];
+  let r2k = Infinity;
+  for(const t of toks){ if(t === '|'){ if(r2k === Infinity) r2k = names.length; } else names.push(t.split('@')[0]); }
+  // 区間ごとの「1小節あたりの和音の数」
+  const chordN = names.map(nm => {
+    const sc = song.sec[nm], bars = sc && sc.c ? sc.c.split(/\s+/).filter(Boolean) : [];
+    if(!bars.length) return 1;
+    let s = 0; for(const b of bars){ const a = b.split(','); s += a[0] === 'N' ? 0 : new Set(a).size; }
+    return s / bars.length;
+  });
+  let lastStep = 0;
+  for(const p in ch) for(const n of ch[p]) lastStep = Math.max(lastStep, n.step + (n.hold || 0));
+  const barOf = s => Math.max(0, Math.floor(beatOf(s) / bpb + 1e-6));
+  const NB = barOf(lastStep) + 1;
+  const cnt = new Float64Array(NB), ps = new Float64Array(NB), pn = new Float64Array(NB), secOf = new Int32Array(NB).fill(-1), coda = new Uint8Array(NB);
+  for(const n of ch.lead){
+    if(n.x || n.k) continue;
+    const b = barOf(n.step); if(b >= NB) continue;
+    cnt[b]++; if(n.p){ ps[b] += n.p; pn[b]++; }
+    if(n.sec === 'coda') coda[b] = 1; else secOf[b] = n.sec;
+  }
+  for(const p of ['pc', 'tb', 'hn']) for(const n of ch[p]){ const b = barOf(n.step); if(b < NB && secOf[b] < 0 && n.sec !== 'coda') secOf[b] = n.sec; if(b < NB && n.sec === 'coda') coda[b] = 1; }
+  for(let b = 1; b < NB; b++) if(secOf[b] < 0) secOf[b] = secOf[b - 1];
+  const t0b = b => tOf(stepOfBeat(b * bpb));
+  const dens = new Float64Array(NB), hgt = new Float64Array(NB), chd = new Float64Array(NB);
+  let pAll = 0, nAll = 0;
+  for(let b = 0; b < NB; b++){ pAll += ps[b]; nAll += pn[b]; }
+  const pMean = nAll ? pAll / nAll : 60;
+  for(let b = 0; b < NB; b++){
+    dens[b] = cnt[b] / Math.max(.2, t0b(b + 1) - t0b(b));
+    hgt[b] = pn[b] ? ps[b] / pn[b] : pMean;
+    chd[b] = secOf[b] >= 0 ? chordN[secOf[b]] || 1 : 1;
+  }
+  const nrm = a => { let lo = Infinity, hi = -Infinity; for(const v of a){ lo = Math.min(lo, v); hi = Math.max(hi, v); } return a.map(v => hi > lo ? (v - lo) / (hi - lo) : .5); };
+  const dN = nrm(dens), hN = nrm(hgt), cN = nrm(chd);
+  const raw = new Float64Array(NB);
+  for(let b = 0; b < NB; b++){
+    const r2 = coda[b] || (secOf[b] >= r2k) ? 1 : 0;
+    raw[b] = .44 * dN[b] + .2 * r2 + .14 * hN[b] + .12 * cN[b] + .1 * (b / Math.max(1, NB - 1));
+    if(!cnt[b] && !coda[b]) raw[b] *= .6;   // メロディのない小節（前奏・間奏）
+  }
+  for(let b = 0; b < NB; b++) if(coda[b]) raw[b] = 1;   // しめくくり
+  const smo = new Float64Array(NB);   // 約2小節でならす
+  for(let b = 0; b < NB; b++){ let s = 0, w = 0; for(let d = -3; d <= 3; d++){ const j = b + d; if(j < 0 || j >= NB) continue; const k = Math.exp(-d * d / 2); s += raw[j] * k; w += k; } smo[b] = s / w; }
+  const srt = Array.from(smo).sort((a, b) => a - b), lo = srt[Math.floor(NB * .1)], hi = srt[Math.min(NB - 1, Math.floor(NB * .98))];
+  const E = Array.from(smo, v => hi > lo ? Math.max(0, Math.min(1, (v - lo) / (hi - lo))) : .5);
+  const runs = (test, min) => { const r = []; let a = -1; for(let b = 0; b <= NB; b++){ const ok = b < NB && test(E[b]); if(ok && a < 0) a = b; if(!ok && a >= 0){ if(b - a >= min) r.push([a, b]); a = -1; } } return r; };
+  const eS = E.slice().sort((a, b) => a - b), q = f => eS[Math.min(NB - 1, Math.floor(NB * f))];
+  const thC = Math.max(.75, q(.72)), thQ = Math.min(.3, q(.3));   // 山場は曲のおよそ3割まで
+  const clB = runs(e => e >= thC, 2), qB = runs(e => e <= thQ, 2);
+  if(!clB.some(r => r[1] > NB * .75)) clB.push([Math.max(0, NB - 4), NB]);   // 終わりの盛り上がりは必ず入れる
+  // 時刻ごとの表
+  const tA = -lead - 1, tB = built.endT + FAR * TRAVEL + 4, n = Math.ceil((tB - tA) / FX_DT) + 1;
+  const Et = new Float32Array(n), Ct = new Float32Array(n), Qt = new Float32Array(n), Kt = new Float32Array(n), Bt = new Float32Array(n);
+  const bc = Float64Array.from({length:NB}, (x, b) => (t0b(b) + t0b(b + 1)) / 2);
+  const inR = (rs, b) => rs.some(r => b >= r[0] && b < r[1]);
+  const clBar = Uint8Array.from({length:NB}, (x, b) => inR(clB, b)), qBar = Uint8Array.from({length:NB}, (x, b) => inR(qB, b));
+  const entries = clB.map(r => t0b(r[0])), barLen = NB > 1 ? (t0b(NB) - t0b(0)) / NB : 2;
+  let j = 0, bb = 0;
+  for(let i = 0; i < n; i++){
+    const t = tA + i * FX_DT;
+    while(j + 1 < NB && bc[j + 1] <= t) j++;
+    Et[i] = t <= bc[0] ? E[0] * sm01((t - tA) / Math.max(.1, bc[0] - tA)) : j + 1 >= NB ? E[NB - 1] * Math.max(0, 1 - (t - bc[NB - 1]) / 4) : E[j] + (E[j + 1] - E[j]) * (t - bc[j]) / (bc[j + 1] - bc[j]);
+    while(bb + 1 < NB && t0b(bb + 1) <= t) bb++;
+    const inside = t >= t0b(0) && t < t0b(NB);
+    Ct[i] = inside && clBar[bb] ? 1 : 0; Qt[i] = inside ? (qBar[bb] ? 1 : 0) : 1;
+    Bt[i] = beatOf(t <= 0 ? t / built.step0 : stepAtB(built, t));
+    let k = 0; for(const te of entries){ const d = (t - te) / (barLen * .55); if(d > -3 && d < 3) k += Math.exp(-d * d); }
+    Kt[i] = Math.min(1, k);
+  }
+  const beatS = Math.max(.2, (built.tOf(built.spb0 * 4) - built.tOf(0)) / 4);   // 曲の始めの1拍の秒数
+  const blur = a => {   // 1拍強の箱型を2回：山場・静かの出入りが2拍ほどでなめらかに変わる
+    const w = Math.max(2, Math.round(Math.max(.5, beatS * 1.1) / FX_DT)), tmp = new Float32Array(a.length);
+    for(let pass = 0; pass < 2; pass++){
+      let s = 0; for(let i = 0; i < a.length; i++){ s += a[i]; if(i >= w) s -= a[i - w]; tmp[i] = s / Math.min(i + 1, w); }
+      for(let i = 0; i < a.length; i++) a[i] = tmp[Math.min(a.length - 1, i + (w >> 1))];
+    }
+  };
+  blur(Ct); blur(Qt);
+  // 音のない所（2秒以上。長押し中は含めない）：カメラの見せ場。kind 0：引いて高く 1：横から 2：低く速く 3：前奏（高い所から舞い降りる）
+  const sp = []; let prev = -lead, gi = 0;
+  for(const nt of notes){
+    if(nt.t - prev >= 2 || (prev === -lead && nt.t + lead >= 1.6)){
+      const intro = prev === -lead, a = intro ? -lead : prev + .5, b = nt.t - .8;
+      if(b - a >= .8) sp.push({a, b, intro, kind:intro ? 3 : gi++ % 3});
+    }
+    prev = Math.max(prev, nt.t, nt.end || 0);
+  }
+  if(built.endT - prev >= 2) sp.push({a:prev + .5, b:built.endT + 2, intro:false, kind:gi % 3});
+  // 小節の始まりの時刻と、区間の変わり目
+  const Tb = Float64Array.from({length:NB + 1}, (x, b) => t0b(b));
+  const barAt = t => { let lo = 0, hi = NB; if(t < Tb[0]) return -1; if(t >= Tb[NB]) return NB; while(hi - lo > 1){ const m = (lo + hi) >> 1; if(Tb[m] <= t) lo = m; else hi = m; } return lo; };
+  const secStart = []; for(let b = 0; b < NB; b++) if(b === 0 || secOf[b] !== secOf[b - 1] || coda[b] !== coda[b - 1]) secStart.push(b);
+  // コース（横の曲がり）：区間の始めから4小節ずつ、曲ごとに決まった曲がり方（左右の大きな曲がり・ほぼまっすぐ・S字）。記号が多い所は曲がりを弱く
+  let hs = 7; for(const ch2 of song.id) hs = (hs * 31 + ch2.charCodeAt(0)) % 2147483647;
+  const rnd = seeded(hs || 1);
+  const pdn = new Float64Array(NB); for(const nt of notes){ const b = barAt(nt.t); if(b >= 0 && b < NB) pdn[b]++; }
+  const kb = new Float64Array(NB); let dir = rnd() < .5 ? -1 : 1, ph = 0, pat = 0;
+  for(let b = 0; b < NB; b++){
+    if(secStart.includes(b) || ph >= 4){ ph = 0; pat = Math.floor(rnd() * 4); dir = rnd() < .72 ? -dir : dir; }
+    const v = pat === 0 ? 1 : pat === 1 ? .2 : pat === 2 ? (ph < 2 ? 1 : -1) : 1.35;
+    const dn = pdn[b] / Math.max(.2, Tb[b + 1] - Tb[b]);
+    kb[b] = dir * v * (.65 + .35 * E[b]) * (1 - .45 * Math.max(0, Math.min(1, (dn - 2.5) / 4)));
+    ph++;
+  }
+  const Kc = new Float32Array(n), Xt = new Float64Array(n), Vt = new Float64Array(n), Rt = new Float32Array(n);
+  for(let i = 0; i < n; i++){ const b = barAt(tA + i * FX_DT); Kc[i] = b >= 0 && b < NB ? kb[b] * .5 : 0; }
+  const blurW = (a, sec) => { const w = Math.max(2, Math.round(sec / FX_DT)), tmp = new Float32Array(a.length);
+    for(let pass = 0; pass < 2; pass++){ let s = 0; for(let i = 0; i < a.length; i++){ s += a[i]; if(i >= w) s -= a[i - w]; tmp[i] = s / Math.min(i + 1, w); } for(let i = 0; i < a.length; i++) a[i] = tmp[Math.min(a.length - 1, i + (w >> 1))]; } };
+  blurW(Kc, barLen * .8);
+  for(let i = 1; i < n; i++){ Vt[i] = Vt[i - 1] + Kc[i] * FX_DT; Xt[i] = Xt[i - 1] + Vt[i] * FX_DT; }
+  // 演奏中のカメラの傾き（奥だけ）：区間の変わり目・山場の入りで、左右交互に少し傾けて戻す（2小節）
+  const rollEv = secStart.map(b => Tb[b]).concat(entries).sort((a, b) => a - b);
+  rollEv.forEach((te, j) => { const d = barLen * 2, sg = j % 2 ? -1 : 1; for(let i = Math.max(0, Math.floor((te - tA) / FX_DT)); i < n; i++){ const u = (tA + i * FX_DT - te) / d; if(u > 1) break; if(u >= 0) Rt[i] += sg * Math.sin(Math.PI * u) ** 2; } });
+  for(let i = 0; i < n; i++) Rt[i] = Math.max(-1, Math.min(1, Rt[i]));
+  // 道ぞいの景色（光の線画）：区間の始め・山場の入りのアーチ、道の外を流れる図形と光の粒。rk が小さいものほど静かな所でも出る
+  const ob = [];
+  for(const b of secStart) ob.push({t:Tb[b], k:0, x:0, h:0, sz:1, rk:0});
+  for(const te of entries) ob.push({t:te, k:0, x:0, h:0, sz:1.15, rk:0});
+  for(let t = tA + 1; t < tB; t += .3 + rnd() * .25) ob.push({t, k:1 + Math.floor(rnd() * 3), x:(rnd() < .5 ? -1 : 1) * (2.7 + rnd() * 3.2), h:rnd() * 2.8, sz:.25 + rnd() * .35, rk:rnd()});
+  for(let t = tA + 1; t < tB; t += .1 + rnd() * .12) ob.push({t, k:4, x:(rnd() < .5 ? -1 : 1) * (2.2 + rnd() * 5), h:rnd() * 3.6, sz:.6 + rnd() * .8, rk:rnd()});
+  ob.sort((a, b) => a.t - b.t);
+  const O = {t:Float64Array.from(ob, o => o.t), k:Uint8Array.from(ob, o => o.k), x:Float32Array.from(ob, o => o.x), h:Float32Array.from(ob, o => o.h), sz:Float32Array.from(ob, o => o.sz), rk:Float32Array.from(ob, o => o.rk)};
+  return {E, NB, clB, qB, entries, t0:tA, Et, Ct, Qt, Kt, Bt, Xt, Vt, Rt, O, sp, bpb, barT:b => t0b(b), cg:1};
+}
+function stepAtB(built, t){   // stepAt と同じ（S がまだないときに使う）
+  const T = built.T; let lo = 0, hi = built.N;
+  if(t >= T[hi]) return hi;
+  while(hi - lo > 1){ const m = (lo + hi) >> 1; if(T[m] <= t) lo = m; else hi = m; }
+  return lo + (t - T[lo]) / (T[lo + 1] - T[lo] || 1);
+}
+function fxAt(F, a, t){   // 表を時刻 t で引く（線形補間）
+  const x = (t - F.t0) / FX_DT, n = a.length - 1;
+  if(x <= 0) return a[0];
+  if(x >= n) return a[n];
+  const i = x | 0; return a[i] + (a[i + 1] - a[i]) * (x - i);
+}
+function fxSet(F, now){   // 見せ場の強さ（0〜1）と種類
+  while(S.fxSi < F.sp.length && F.sp[S.fxSi].b <= now) S.fxSi++;
+  const p = F.sp[S.fxSi];
+  if(!p || now <= p.a) return p && p.intro ? 1 : 0;
+  if(p.intro) return sm01((p.b - now) / Math.min(3.6, p.b - p.a));   // 前奏：高い所から、最初の記号までに舞い降りる
+  const d = Math.min(1.1, (p.b - p.a) * .4);
+  return sm01((now - p.a) / d) * sm01((p.b - now) / d);
+}
+// 起伏の高さ（道の上下。正で上がる）。z：奥行き、t：その地点が判定の線に着く時刻
+function hillRaw(F, z, t, amp){
+  if(z <= 0) return 0;
+  const r = Math.min(1, z / .45), ramp = r * r * (3 - 2 * r), far = z > 2.8 ? Math.max(.4, 1 - (z - 2.8) / 3) : 1;
+  const e = fxAt(F, F.Et, t), c = fxAt(F, F.Ct, t), q = fxAt(F, F.Qt, t), k = fxAt(F, F.Kt, t), b = fxAt(F, F.Bt, t);
+  const ph8 = Math.sin(2 * Math.PI * b / (F.bpb * 8)), ph2 = Math.sin(2 * Math.PI * b / (F.bpb * 2));
+  return ramp * far * amp * (.12 + .38 * e + .75 * k + (.1 + .16 * e) * ph8 + .22 * c * ph2 - .08 * q);   // 下がる向きは見えにくいので、ほぼ上がる向きだけで作る
+}
+const fovM = (F, z, cl, amp) => z <= .25 ? 1 : 1 - .05 * amp * cl * sm01((z - .25) / .5);   // 山場で遠くを少し小さく（広角）。z ≤ .25 は変えない
+// 1フレームぶんの床の形（奥行きの刻みごとの 大きさ・横のずれ・上下のずれ）。記号もこの表から引く
+function fxFrame(G, F, now, vy, ty, cl, spk, kind, amp){
+  const fz = G.fz, n = fz.length, fs = G.fS, fw = G.fW, fh = G.fH, D = ty - vy, HPX = G.H * .17 * (1 + (kind === 1 ? .4 : kind === 2 ? 1.6 : 1.3) * spk);
+  let prevY = 0, prevF = 0;
+  for(let i = 0; i < n; i++){
+    const z = fz[i], s = scaleAt(z) * fovM(F, z, cl, amp), yf = vy + D * s;
+    fs[i] = s; fw[i] = fxWave(G, F, z, now, s);
+    let y = yf - hillRaw(F, z, now + z * TRAVEL, amp) * HPX * Math.sqrt(s);
+    if(i > 0){ const lim = prevY - .45 * (prevF - yf); if(y > lim) y = lim; }   // 奥ほど上：手前の山に奥の記号が隠れないように
+    fh[i] = y - yf; prevY = y; prevF = yf;
+  }
+}
+// 横のずれ（道1本ぶん wg を単位に）：今までのうねり＋コースの曲がり（判定の線に着く時刻で決まる）＋奥だけの傾き。z ≤ .25 は今までと同じ
+function fxWave(G, F, z, now, s){
+  const w = wave(z, now);
+  if(z <= .25) return w;
+  const spk = S.fxSpk, kind = S.fxKind, t = now + z * TRAVEL;
+  const r = sm01((z - .25) / .3), c = fxAt(F, F.Ct, t);
+  let m = 1 - .35 * c;
+  if(spk > 0) m += spk * (kind === 1 ? 1.2 : .5);
+  const rel = fxAt(F, F.Xt, t) - S.fxXn - S.fxVn * (t - now), L = G.W * .4;
+  let px = rel * F.cg * (1 + spk * (kind === 1 ? 1.4 : kind === 3 ? 1.2 : .4)) * G.wg * s + (G.ty - G.vy) * (1 - s) * S.fxRoll;
+  px = L * Math.tanh(px / L) * (1 - .45 * sm01((z - 2.4) / 2.2));   // 奥の端でも画面の外へ出すぎない（いちばん奥は少し戻す）
+  return w * (1 + (m - 1) * r) + sm01((z - .25) / .35) * px / (G.wg * s);
+}
+function fxHy(G, z){   // 奥行き z の上下のずれ（表から補間）
+  if(z <= 0) return 0;
+  let x = 1 + z / FX_ZD; const m = FX_ZN + 1;
+  if(x >= m) return G.fH[m];
+  const i = x | 0; return G.fH[i] + (G.fH[i + 1] - G.fH[i]) * (x - i);
+}
+// 道ぞいの景色（光の線画）。道の外（図形・粒）と、道をくぐるアーチ。判定の線の近くでは消える
+function fxScenery(G, F, now, sZ, wZ, yZ, cl, calm, spk, fog){
+  const O = F.O, n = O.t.length, wg = G.wg, cx = G.cx, tMax = now + 4.2 * TRAVEL, show = .4 + .6 * cl + .3 * spk - .15 * calm;
+  while(S.fxOi < n && O.t[S.fxOi] < now + .05 * TRAVEL) S.fxOi++;
+  const col = S.fxNeon;
+  g.strokeStyle = 'rgb(' + col + ')'; g.fillStyle = 'rgb(' + col + ')';
+  for(let i = S.fxOi; i < n && O.t[i] < tMax; i++){
+    const k = O.k[i]; if(k && O.rk[i] > show) continue;
+    const z = (O.t[i] - now) / TRAVEL, s = sZ(z), near = sm01((z - (k ? .15 : .35)) / .4);
+    const a = fog(z) * near * (k === 4 ? .55 : .7) * (.6 + .6 * cl);
+    if(a < .02) continue;
+    const bx = cx + wZ(z) * wg * s, by = yZ(z, s), R = O.sz[i] * wg * s;
+    g.globalAlpha = Math.min(1, a);
+    if(k === 4){ const x = bx + O.x[i] * wg * s, y = by - O.h[i] * wg * s, q = Math.max(1, R * .5); g.fillRect(x - q, y - .5, q * 2, 1); g.fillRect(x - .5, y - q, 1, q * 2); continue; }
+    g.lineWidth = Math.max(1, (k ? 2.2 : 3.2) * s * (1 + .4 * cl));
+    g.beginPath();
+    if(k === 0){   // アーチ（道をくぐる門）
+      const hw = 2.1 * wg * s * O.sz[i], ht = 2.5 * wg * s * O.sz[i];
+      g.moveTo(bx - hw, by); g.lineTo(bx - hw, by - ht * .62); g.quadraticCurveTo(bx - hw, by - ht, bx, by - ht); g.quadraticCurveTo(bx + hw, by - ht, bx + hw, by - ht * .62); g.lineTo(bx + hw, by);
+      g.moveTo(bx - hw * .82, by - ht * .55); g.lineTo(bx + hw * .82, by - ht * .55);
+    }else{
+      const x = bx + O.x[i] * wg * s, y = by - O.h[i] * wg * s, an = now * (.6 + O.rk[i]) + i;
+      if(k === 1) g.arc(x, y, R, 0, 7);
+      else{ const m = k === 2 ? 4 : 3; for(let j = 0; j <= m; j++){ const t = an + j * 2 * Math.PI / m; g.lineTo(x + Math.cos(t) * R, y + Math.sin(t) * R); } }
+    }
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+let glowSpr = null;
+function glowSprite(){   // 当たったときのにじみ（1回だけ作る）
+  if(glowSpr) return glowSpr;
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.25, 'rgba(255,240,210,.45)'); gr.addColorStop(1, 'rgba(255,220,160,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+  return (glowSpr = c);
+}
 function prune(a, now, life){   // 古くなった光・文字を取り除く（配列を作り直さない）
   let j = 0;
   for(let i = 0; i < a.length; i++) if(now - a[i].t < life) a[j++] = a[i];
@@ -2854,24 +3124,67 @@ function draw(now){
   g.globalAlpha = 1; g.fillStyle = DIVIDER; g.fillRect(W / 2 - 1.5, 0, 3, H);   // 左右の境目
 }
 function drawStage(P, now, beat, pulse, prog){
-  const G = P.geo, {cx, R, ty, vy, gap, wg, nl, lc, tx, sh, ss, zz, W, H} = G, tOf = S.built.tOf, hw = nl / 2;
+  const G = P.geo, {cx, R, ty, gap, wg, nl, lc, tx, sh, W, H} = G, tOf = S.built.tOf, hw = nl / 2;
+  const F = S.fx && !G.duo ? S.fxE : null, amp = F ? S.fxA : 1;   // 演出（ふつうの1パートだけ。F がないときは今までと同じ描き方）
   const fog = z => z <= 1 ? 1 : Math.max(0, 1 - (z - 1) / 3.2);
+  let vy = G.vy, cl = 0, calm = 0, spk = 0, kind = 0, fdt = 0;
+  if(F){
+    fdt = S.fxLast === null ? 0 : Math.max(0, Math.min(.1, now - S.fxLast)); S.fxLast = now;
+    cl = fxAt(F, F.Ct, now); calm = fxAt(F, F.Qt, now) * (1 - cl);
+    spk = fxSet(F, now); kind = spk > 0 ? F.sp[S.fxSi].kind : 0;
+    S.fxSpk = spk; S.fxKind = kind; S.fxXn = fxAt(F, F.Xt, now); S.fxVn = fxAt(F, F.Vt, now); S.fxRoll = fxAt(F, F.Rt, now) * (S.fx === 2 ? .07 : .045);
+    while(S.fxEi < F.entries.length && F.entries[S.fxEi] <= now){ if(now - F.entries[S.fxEi] < .4) S.fxFlash = F.entries[S.fxEi]; S.fxEi++; }   // 山場に入った瞬間
+  }
+  // 山場：カメラが少し前へ（地平線を少し下げ、奥を少し広角に。背景の絵は拡大しない：毎フレームの拡大描画は重いため）
+  const dyc = F ? Math.min(G.vy * .03, 8 * cl * amp) : 0;
+  if(F){ vy += dyc + spk * [-.08, -.02, .05, -.13][kind] * H; }   // 見せ場：カメラが上がって見下ろす／低く構える
   const Y = s => vy + (ty - vy) * s;
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-  g.drawImage(G.bg, 0, 0, W, H);
+  if(F){
+    const ha = G.bgHi ? Math.min(1, cl * (.7 + .3 * amp)) : 0;   // 山場の明るい背景（入りきったら1枚だけ描く）
+    if(ha < .99) g.drawImage(G.bg, 0, 0, W, H);
+    if(ha > .004){ g.globalAlpha = ha; g.drawImage(G.bgHi, 0, 0, W, H); g.globalAlpha = 1; }
+    else if(!G.bgHi && cl > .004){ g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,170,100,' + (.07 * cl).toFixed(3) + ')'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
+    if(calm > .004){ g.fillStyle = 'rgba(4,6,22,' + (.2 * calm).toFixed(3) + ')'; g.fillRect(0, 0, W, H); }
+  }else g.drawImage(G.bg, 0, 0, W, H);
   // 曲が進むほど空が熱を帯びる
   if(prog > .05){
     const heat = g.createLinearGradient(0, 0, 0, vy);
-    heat.addColorStop(0, 'rgba(255,96,48,0)'); heat.addColorStop(1, 'rgba(255,96,48,' + (.3 * prog).toFixed(3) + ')');
+    heat.addColorStop(0, 'rgba(255,96,48,0)'); heat.addColorStop(1, 'rgba(255,96,48,' + (.3 * prog * (F ? 1 + .4 * cl : 1)).toFixed(3) + ')');
     g.fillStyle = heat; g.fillRect(0, 0, W, vy);
   }
+  // 見せ場：舞台全体を少し引いて（傾けて）見せる。音のない所だけ
+  if(spk > 0){
+    const dir = S.fxSi % 2 ? -1 : 1;
+    let sk = 1, rot = 0, py = vy, ox = 0;
+    if(kind === 3){ sk = 1 - .36 * spk; rot = .07 * spk * dir; }                         // 前奏：高く広く
+    else if(kind === 0){ sk = 1 - .2 * spk; }                                             // 引いて高く
+    else if(kind === 1){ sk = 1 - .1 * spk; rot = .4 * spk * dir; py = (vy + ty) / 2; ox = -dir * .1 * W * spk; }   // 横から（道が画面をななめに横切る）
+    else { sk = 1 + .1 * spk; py = H; }                                                   // 低く速く
+    g.save(); g.translate(cx + ox, py); g.rotate(rot); g.scale(sk, sk); g.translate(-cx, -py);
+  }
   // 床（うねりに合わせて毎回描く）。左右の舞台は同じ形なので、うねりは1フレームに1回だけ計算する
-  const n = ss.length, off = G.off;
-  if(G.offAt !== now){ for(let i = 0; i < n; i++) off[i] = wave(zz[i], now); G.offAt = now; }
+  let n, SS, OFF, HY = null;
+  if(F){ fxFrame(G, F, now, vy, ty, cl, spk, kind, amp); n = G.fz.length; SS = G.fS; OFF = G.fW; HY = G.fH; }
+  else{
+    n = G.ss.length; SS = G.ss; OFF = G.off;
+    if(G.offAt !== now){ for(let i = 0; i < n; i++) OFF[i] = wave(G.zz[i], now); G.offAt = now; }
+  }
+  const yAt = HY ? i => Y(SS[i]) + HY[i] : i => Y(SS[i]);
+  const TP = F ? G.fT : null;
+  // 記号・拍の線など、任意の奥行き z の位置（演出なしは今までの式）
+  const sZ = F ? z => scaleAt(z) * fovM(F, z, cl, amp) : scaleAt;
+  const wZ = F ? z => fxWave(G, F, z, now, sZ(z)) : z => wave(z, now);
+  const yZ = F ? (z, s) => Y(s) + fxHy(G, z) : (z, s) => Y(s);
   const strip = (x0, x1) => {
     g.beginPath();
-    for(let i = 0; i < n; i++) g.lineTo(cx + (x0 * gap + off[i] * wg) * ss[i], Y(ss[i]));
-    for(let i = n - 1; i >= 0; i--) g.lineTo(cx + (x1 * gap + off[i] * wg) * ss[i], Y(ss[i]));
+    if(TP){
+      for(let i = 0; i < n; i++) g.lineTo(cx + (x0 * gap * TP[i] + OFF[i] * wg) * SS[i], yAt(i));
+      for(let i = n - 1; i >= 0; i--) g.lineTo(cx + (x1 * gap * TP[i] + OFF[i] * wg) * SS[i], yAt(i));
+    }else{
+      for(let i = 0; i < n; i++) g.lineTo(cx + (x0 * gap + OFF[i] * wg) * SS[i], yAt(i));
+      for(let i = n - 1; i >= 0; i--) g.lineTo(cx + (x1 * gap + OFF[i] * wg) * SS[i], yAt(i));
+    }
     g.closePath();
   };
   g.fillStyle = G.scene ? G.floorGrS : G.floorGr; strip(-hw, hw); g.fill();
@@ -2883,18 +3196,41 @@ function drawStage(P, now, beat, pulse, prog){
   for(let k = 0; k <= nl; k++){
     const X = k - hw;
     g.strokeStyle = k === 0 || k === nl ? 'rgba(255,226,170,.7)' : 'rgba(255,255,255,.22)';
-    g.beginPath(); for(let i = 0; i < n; i++) g.lineTo(cx + (X * gap + off[i] * wg) * ss[i], Y(ss[i])); g.stroke();
+    g.beginPath();
+    if(TP) for(let i = 0; i < n; i++) g.lineTo(cx + (X * gap * TP[i] + OFF[i] * wg) * SS[i], yAt(i));
+    else for(let i = 0; i < n; i++) g.lineTo(cx + (X * gap + OFF[i] * wg) * SS[i], yAt(i));
+    g.stroke();
+  }
+  if(F){   // 道のふち（レール）：山場で光り、光の筋が手前へ走る。静かな所は弱く
+    const ra = Math.min(1, .12 + .75 * cl * amp + .15 * pulse * cl) * (1 - .5 * calm);
+    g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(255,196,120,' + ra.toFixed(3) + ')';
+    g.lineWidth = 2 + 1.6 * cl * (1 + .6 * pulse);
+    for(let k = 0; k <= nl; k += nl){ const X = k - hw; g.beginPath(); for(let i = 1; i < n - 8; i++) g.lineTo(cx + (X * gap * TP[i] + OFF[i] * wg) * SS[i], yAt(i)); g.stroke(); }
+    const cs = Math.max(cl, kind === 2 ? spk : 0);
+    if(cs > .02){
+      g.strokeStyle = '#fff0d0';
+      for(let j = 0; j < 6; j++){
+        const z0 = (1 - ((now * (kind === 2 ? .55 + .6 * spk : .55) + j / 6) % 1)) * 3.4, z1 = z0 + .3;
+        const s0 = sZ(z0), s1 = sZ(z1), y0 = yZ(z0, s0), y1 = yZ(z1, s1), w0 = wZ(z0), w1 = wZ(z1);
+        g.globalAlpha = cs * fog(z0) * .8 * sm01((z0 - .12) / .5); g.lineWidth = Math.max(1, Math.min(3, 4 * s0));
+        for(let k = 0; k <= nl; k += nl){ const X = k - hw; g.beginPath(); g.moveTo(cx + (X * gap + w0 * wg) * s0, y0); g.lineTo(cx + (X * gap + w1 * wg) * s1, y1); g.stroke(); }
+      }
+      g.globalAlpha = 1;
+    }
+    fxScenery(G, F, now, sZ, wZ, yZ, cl, calm, spk, fog);
+    g.globalCompositeOperation = 'source-over';
   }
   // 地平線の光（消失点）
   g.globalCompositeOperation = 'lighter';
   if(!reduceMotion){
     g.save(); g.beginPath(); g.rect(0, 0, W, vy); g.clip();
-    g.translate(cx, vy); g.rotate(now * .1);
-    g.fillStyle = 'rgba(255,220,150,' + (.04 + .03 * pulse + .03 * prog).toFixed(3) + ')';
+    if(F){ S.fxRot += fdt * (.1 + .22 * cl); g.translate(cx, vy); g.rotate(S.fxRot); }
+    else{ g.translate(cx, vy); g.rotate(now * .1); }
+    g.fillStyle = 'rgba(255,220,150,' + (F ? Math.max(.015, .04 + .03 * pulse + .03 * prog + (.06 + .05 * pulse) * cl * amp - .025 * calm) : .04 + .03 * pulse + .03 * prog).toFixed(3) + ')';
     for(let i = 0; i < 12; i++){ g.rotate(Math.PI / 6); g.beginPath(); g.moveTo(0, 0); g.lineTo(-20, -H * .5); g.lineTo(20, -H * .5); g.closePath(); g.fill(); }
     g.restore();
   }
-  const or = R * 2.2 + pulse * 14, og = g.createRadialGradient(cx, vy, 0, cx, vy, or);
+  const or = R * 2.2 + pulse * 14 + (F ? cl * R * .8 : 0), og = g.createRadialGradient(cx, vy, 0, cx, vy, or);
   og.addColorStop(0, 'rgba(255,255,255,.95)'); og.addColorStop(.2, 'rgba(255,226,160,.75)');
   og.addColorStop(.55, 'rgba(255,140,110,' + (.16 + .2 * prog).toFixed(3) + ')'); og.addColorStop(1, 'rgba(255,140,110,0)');
   g.fillStyle = og; g.beginPath(); g.arc(cx, vy, or, 0, 7); g.fill();
@@ -2905,25 +3241,35 @@ function drawStage(P, now, beat, pulse, prog){
     const z = (tOf(S.built.stepOfBeat(bt)) - now) / TRAVEL; if(z > zMax) break;
     marks[nm++] = bt; marks[nm++] = z;
   }
+  const pk = F ? 1 + .45 * cl * amp * pulse : 1, pa = F ? 1 + .5 * cl - .4 * calm : 1;   // 山場：柱が拍に合わせて伸び、明るく
   for(let i = nm - 2; i >= 0; i -= 2){
-    const bt = marks[i], z = marks[i + 1], s = scaleAt(z), y = Y(s), bk = S.built.beatKind(bt), bar = bk === 2, a = fog(z), mx = cx + wave(z, now) * wg * s;
+    const bt = marks[i], z = marks[i + 1], s = sZ(z), y = yZ(z, s), bk = S.built.beatKind(bt), bar = bk === 2, a = fog(z), mx = cx + wZ(z) * wg * s;
     g.globalAlpha = (bar ? .55 : .2) * a; g.strokeStyle = '#ffe2aa'; g.lineWidth = Math.max(1, (bar ? 3 : 1.5) * s);
-    g.beginPath(); g.moveTo(mx - hw * gap * s, y); g.lineTo(mx + hw * gap * s, y); g.stroke();
+    const lw = F ? hw * gap * s * sm01((FX_ZN * FX_ZD - z) / 1.3) : hw * gap * s;
+    g.beginPath(); g.moveTo(mx - lw, y); g.lineTo(mx + lw, y); g.stroke();
     if(bk){
-      const hgt = wg * 2.6 * s, w = Math.max(1.5, wg * .2 * s);
+      const hgt = wg * 2.6 * s * pk, w = Math.max(1.5, wg * .2 * s);
       for(let side = -1; side <= 1; side += 2){
         const x = mx + side * 2.15 * wg * s;
         if(x < -w || x > W + w) continue;
         const cg = g.createLinearGradient(0, y - hgt, 0, y);
         cg.addColorStop(0, 'rgba(255,226,170,0)'); cg.addColorStop(.25, 'rgba(255,226,170,.9)'); cg.addColorStop(1, 'rgba(255,150,120,.5)');
-        g.globalAlpha = .5 * a; g.fillStyle = cg; g.fillRect(x - w / 2, y - hgt, w, hgt);
-        g.globalAlpha = .35 * a; g.beginPath(); g.ellipse(x, y, w * 2.2, w * .6, 0, 0, 7); g.fill();
+        g.globalAlpha = Math.min(1, .5 * a * pa); g.fillStyle = cg; g.fillRect(x - w / 2, y - hgt, w, hgt);
+        g.globalAlpha = Math.min(1, .35 * a * pa); g.beginPath(); g.ellipse(x, y, w * 2.2, w * .6, 0, 0, 7); g.fill();
       }
     }
   }
   // ただよう光
   g.fillStyle = '#ffe6b0';
-  for(const m of S.motes){
+  if(F){
+    S.fxMp += fdt * (1 + 2.2 * cl * amp - .5 * calm);
+    for(let i = 0; i < S.motes.length; i++){
+      const m = S.motes[i], extra = i >= 26 ? cl : 1; if(extra < .02) continue;
+      const y = ((m.y - S.fxMp * .03 * m.s) % 1 + 1) % 1;
+      g.globalAlpha = (.12 + .25 * Math.sin((y + m.x) * 9 + now) ** 2) * extra * (1 + .6 * cl) * (1 - .4 * calm);
+      g.beginPath(); g.arc(m.x * W + Math.sin(now * m.s + m.y * 9) * 12, y * vy, m.r * (1 + .3 * cl), 0, 7); g.fill();
+    }
+  }else for(const m of S.motes){
     const y = ((m.y - now * .03 * m.s) % 1 + 1) % 1;
     g.globalAlpha = .12 + .25 * Math.sin((y + m.x) * 9 + now) ** 2;
     g.beginPath(); g.arc(m.x * W + Math.sin(now * m.s + m.y * 9) * 12, y * vy, m.r, 0, 7); g.fill();
@@ -2939,8 +3285,8 @@ function drawStage(P, now, beat, pulse, prog){
     g.lineWidth = nl === 5 ? 3 : 4; g.strokeStyle = col; g.stroke();
     g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.7)'; shapePath(g, sh[i], tx[i], ty, r * .8); g.stroke();
   }
-  // 流れてくる記号（奥のものから描く）
-  const farA = z => z > FAR - .5 ? Math.max(0, (FAR - z) / .5) : 1;
+  // 流れてくる記号（奥のものから描く）。演出のときは奥での現れ方をなめらかに
+  const farA = F ? z => z > FAR - .8 ? sm01((FAR - z) / .8) : 1 : z => z > FAR - .5 ? Math.max(0, (FAR - z) / .5) : 1;
   const notes = P.notes;
   let last = P.head;
   while(last < notes.length && (notes[last].t - now) / TRAVEL <= FAR) last++;
@@ -2950,20 +3296,21 @@ function drawStage(P, now, beat, pulse, prog){
     if(nt.end){   // 長押しの帯
       const z0 = nt.st === 4 ? 0 : Math.max(z, -.2), z1 = Math.min(FAR, (nt.end - now) / TRAVEL);
       if(z1 > z0){
+        const ks = F ? 16 : 10;
         g.beginPath();
-        for(let k = 0; k <= 10; k++){ const zk = z0 + (z1 - z0) * k / 10, s = scaleAt(zk); g.lineTo(cx + ((nt.lane - lc) * gap + wave(zk, now) * wg) * s - R * .42 * s, Y(s)); }
-        for(let k = 10; k >= 0; k--){ const zk = z0 + (z1 - z0) * k / 10, s = scaleAt(zk); g.lineTo(cx + ((nt.lane - lc) * gap + wave(zk, now) * wg) * s + R * .42 * s, Y(s)); }
+        for(let k = 0; k <= ks; k++){ const zk = z0 + (z1 - z0) * k / ks, s = sZ(zk); g.lineTo(cx + ((nt.lane - lc) * gap + wZ(zk) * wg) * s - R * .42 * s, yZ(zk, s)); }
+        for(let k = ks; k >= 0; k--){ const zk = z0 + (z1 - z0) * k / ks, s = sZ(zk); g.lineTo(cx + ((nt.lane - lc) * gap + wZ(zk) * wg) * s + R * .42 * s, yZ(zk, s)); }
         g.closePath();
         g.globalAlpha = (nt.st === 4 ? .85 : .6) * dim * farA(z0); g.fillStyle = LANE_COL[sh[nt.lane]]; g.fill();
         g.globalAlpha = .9 * dim * farA(z0); g.lineWidth = 1.5; g.strokeStyle = '#ffffff'; g.stroke();
       }
     }
     if(nt.st === 4 || nt.st === 5) continue;
-    const s = scaleAt(z);
+    const s = sZ(z);
     let a = z < 0 ? 1 + z / .07 : farA(z);
     if(a <= 0) continue;
     a *= dim;
-    const x = cx + ((nt.lane - lc) * gap + wave(z, now) * wg) * s, y = Y(s), r = Math.max(2, R * .84 * s);
+    const x = cx + ((nt.lane - lc) * gap + wZ(z) * wg) * s, y = yZ(z, s), r = Math.max(2, R * .84 * s);
     g.globalAlpha = a * .3; g.fillStyle = LANE_COL[sh[nt.lane]];
     g.beginPath(); g.ellipse(x, y + r * 1.05, r * 1.15, r * .3, 0, 0, 7); g.fill();
     g.globalAlpha = a; const d = r * 4; g.drawImage(sprites[sh[nt.lane]], x - d / 2, y - d / 2, d, d);
@@ -2974,29 +3321,45 @@ function drawStage(P, now, beat, pulse, prog){
   prune(P.fx, now, .5);
   for(const f of P.fx){
     const k = (now - f.t) / .5, x = tx[f.lane];
+    if(F && k < .5){ const q = 1 - k * 2, d = R * (3.2 + 1.6 * k); g.globalAlpha = q * q * .55; g.drawImage(glowSprite(), x - d / 2, ty - d / 2, d, d); }   // にじみ
     g.globalAlpha = 1 - k; g.lineWidth = 5 * (1 - k) + 1; g.strokeStyle = LANE_COL[sh[f.lane]];
-    shapePath(g, sh[f.lane], x, ty, R * (1 + k * 1.3)); g.stroke();
+    shapePath(g, sh[f.lane], x, ty, R * (1 + (F ? 1 - (1 - k) * (1 - k) : k) * 1.3)); g.stroke();
     g.fillStyle = LANE_COL[sh[f.lane]];
     for(const q of f.parts){
       const dt = now - f.t;
       g.beginPath(); g.arc(x + q.vx * dt, ty + q.vy * dt + 260 * dt * dt, q.r * (1 - k), 0, 7); g.fill();
     }
   }
+  // 山場に入った瞬間：光の輪と、消失点から広がる光の筋
+  if(F && now - S.fxFlash < .8){
+    const k = (now - S.fxFlash) / .8, e = 1 - (1 - k) * (1 - k) * (1 - k), q = 1 - k;
+    g.globalAlpha = .16 * q * q * amp; g.fillStyle = '#fff2da'; g.fillRect(0, 0, W, H);
+    g.globalAlpha = .75 * q; g.strokeStyle = '#ffe0a8'; g.lineWidth = 3 + 10 * q;
+    g.beginPath(); g.ellipse(cx, vy + (ty - vy) * .5 * e, R + W * .75 * e, (R + W * .75 * e) * .42, 0, 0, 7); g.stroke();
+    g.strokeStyle = '#fff6e4'; g.lineWidth = 2.5;
+    const r0 = R + Math.max(W, H) * .35 * e, r1 = r0 + Math.max(W, H) * .25 * q;
+    for(let j = 0; j < 18; j++){ const an = j * 2.39996 + .3, c = Math.cos(an), sn = Math.sin(an); g.globalAlpha = .55 * q; g.beginPath(); g.moveTo(cx + c * r0, vy + sn * r0 * .7); g.lineTo(cx + c * r1, vy + sn * r1 * .7); g.stroke(); }
+  }
   g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  if(spk > 0) g.restore();
   // 判定の文字
   g.textAlign = 'center'; g.textBaseline = 'middle';
   prune(P.texts, now, .55);
   g.font = '700 ' + Math.round(Math.max(14, R * .42)) + 'px "Noto Sans JP","Hiragino Sans",sans-serif';
   for(const t of P.texts){
     const k = (now - t.t) / .55;
-    g.globalAlpha = 1 - k * k; g.fillStyle = t.c; g.fillText(t.s, t.x, ty - R * 1.5 - k * 18);
+    if(F){   // 出てすぐ少し大きく、上へはゆっくり止まるように、消えるのは終わりの方だけ
+      const u = Math.min(1, k / .22), sc = 1 + .32 * (1 - u) * (1 - u), rise = 1 - (1 - k) * (1 - k) * (1 - k);
+      g.globalAlpha = k < .55 ? 1 : 1 - sm01((k - .55) / .45); g.fillStyle = t.c;
+      g.save(); g.translate(t.x, ty - R * 1.5 - rise * 20); g.scale(sc, sc); g.fillText(t.s, 0, 0); g.restore();
+    }else{ g.globalAlpha = 1 - k * k; g.fillStyle = t.c; g.fillText(t.s, t.x, ty - R * 1.5 - k * 18); }
   }
   // コンボ（空の部分に出す。duo では楽器名とぶつからないよう外側の端に）
   if(P.combo >= 3){
-    const pop = Math.max(0, 1 - (now - P.comboPop) / .15);
-    const ccx = G.duo ? (P.side === 0 ? W * .16 : W * .84) : cx, cy = G.duo ? Math.max(84, vy * .66) : Math.max(96, vy * .52), cr = G.duo ? R * .85 : R * .95;
+    const p0 = Math.max(0, 1 - (now - P.comboPop) / (F ? .2 : .15)), pop = F ? p0 * p0 : p0;
+    const ccx = G.duo ? (P.side === 0 ? W * .16 : W * .84) : cx, cy = G.duo ? Math.max(84, vy * .66) : Math.max(96, (F ? G.vy : vy) * .52), cr = G.duo ? R * .85 : R * .95;
     g.globalAlpha = .95; g.fillStyle = '#ffffff';
-    g.font = '800 ' + Math.round(cr * (1 + .12 * pop)) + 'px "Noto Sans JP","Hiragino Sans",sans-serif';
+    g.font = '800 ' + Math.round(cr * (1 + (F ? .16 : .12) * pop)) + 'px "Noto Sans JP","Hiragino Sans",sans-serif';
     g.fillText(String(P.combo), ccx, cy);
     g.globalAlpha = .85; g.font = '600 ' + Math.round(Math.max(13, R * .3)) + 'px "Noto Sans JP","Hiragino Sans",sans-serif';
     g.fillText('COMBO', ccx, cy + cr * .76);
@@ -3006,9 +3369,25 @@ function drawStage(P, now, beat, pulse, prog){
     const c = Math.min(S.built.count, Math.ceil(-now / (S.lead / S.built.count)));
     g.globalAlpha = .95; g.fillStyle = '#ffffff';
     g.font = '800 ' + Math.round(R * 1.6) + 'px "Noto Sans JP","Hiragino Sans",sans-serif';
-    g.fillText(String(c), cx, vy + (ty - vy) * .55);
+    g.fillText(String(c), cx, (F ? G.vy : vy) + (ty - (F ? G.vy : vy)) * .55);
   }
   g.globalAlpha = 1;
+  if(F && FX_DEBUG) fxDebug(F, now, W, cl, calm, spk);
+  if(F && FX_DEBUG) S.fxProj = {now, cl, spk, sZ, wZ, yZ, vy};
+}
+function fxDebug(F, now, W, cl, calm, spk){   // ?fxdebug：盛り上がりの曲線（山場は赤、静かは青、白い線が今）
+  const x0 = 8, y0 = 64, w = Math.min(W - 16, 300), h = 40, NB = F.NB;
+  g.globalAlpha = .7; g.fillStyle = '#000'; g.fillRect(x0 - 2, y0 - 2, w + 4, h + 18);
+  for(let b = 0; b < NB; b++){
+    const inC = F.clB.some(r => b >= r[0] && b < r[1]), inQ = F.qB.some(r => b >= r[0] && b < r[1]);
+    g.globalAlpha = 1; g.fillStyle = inC ? '#ff5a4a' : inQ ? '#5aa0ff' : '#cccccc';
+    const bw = w / NB; g.fillRect(x0 + b * bw, y0 + h * (1 - F.E[b]), Math.max(1, bw - .5), h * F.E[b]);
+  }
+  const last = F.barT(NB), fr = Math.max(0, Math.min(1, (now - F.barT(0)) / (last - F.barT(0))));
+  g.fillStyle = '#fff'; g.fillRect(x0 + w * fr - 1, y0 - 2, 2, h + 4);
+  g.font = '11px monospace'; g.textAlign = 'left'; g.textBaseline = 'top';
+  g.fillText('E ' + fxAt(F, F.Et, now).toFixed(2) + '  C ' + cl.toFixed(2) + '  Q ' + calm.toFixed(2) + '  set ' + spk.toFixed(2), x0, y0 + h + 3);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
 }
 /* =====================================================================
    実演奏（ピアノの鍵盤・B♭トランペットの指づかいで、メロディを本物の楽器のように弾く。横向き専用）
@@ -4775,9 +5154,18 @@ function prefetchScene(){   // 選んだ曲の絵だけを、メニューが落�
   add('none', 'なし（従来の夜空）');
   s.value = cur === 'none' || BG[cur] ? cur : 'auto';
   s.addEventListener('change', () => { store.set('br.bg', s.value); prefetchScene(); });
+  const f = $('fxSel'); f.value = FX_KEYS[fxPref()];
+  f.addEventListener('change', () => store.set('br.fx', f.value));
 })();
 prefetchScene();
 window.__br = {SONGS, buildSong, keepNote, density, state:() => S, now:() => S && ac ? visTime() : null, tpFinger, realPos, wwDecode, wwFinger, tpNote,
+  fxPlan:(i, lv) => { const so = SONGS[i], b = buildSong(so, so.leads[0]), ns = b.ch.lead.filter(n => keepNote(n, lv || 1)).map(n => ({t:n.t, end:n.end}));
+    return energyOf(so, b, ns, b.count * b.step0 * b.spb0).sp.map(p => [so.title, +p.a.toFixed(1), +p.b.toFixed(1), p.kind]); },
+  energy:() => { const F = S && S.fxE; if(!F) return null; const bt = b => +F.barT(b).toFixed(2);
+    return {bars:F.E.map(v => +v.toFixed(3)), climax:F.clB.map(r => [bt(r[0]), bt(r[1])]), calm:F.qB.map(r => [bt(r[0]), bt(r[1])]), entries:F.entries.map(v => +v.toFixed(2)), set:F.sp.map(p => [+p.a.toFixed(2), +p.b.toFixed(2), p.kind])}; },
+  // 動作確認用（?fxdebug）：今のフレームで、奥行き z・道 lane の記号が描かれる位置と大きさ。old：演出なしの式
+  proj:(z, lane) => { const q = S && S.fxProj, G = S && S.P[0].geo; if(!q || !G) return null; const s = q.sZ(z), so = scaleAt(z), lx = (lane - G.lc) * G.gap;
+    return {now:q.now, cl:q.cl, spk:q.spk, x:G.cx + (lx + q.wZ(z) * G.wg) * s, y:q.yZ(z, s), s, xo:G.cx + (lx + wave(z, q.now) * G.wg) * so, so, yo:G.vy + (G.ty - G.vy) * so}; },
   free:() => S && S.free ? {inst:S.inst, disp:freeDisp(), name:(d => d.w === null || d.w === undefined ? '' : pName(d.w))(freeDisp()), voice:S.F.voice ? {m:S.F.voice.m, id:S.F.voice.id} : null,
     pf:[...S.F.pf.values()].map(o => ({p:o.p, id:o.v.id})), bk:!!S.bk, met:!!S.met, lo:S.F.lo, guide:(q => q && {cur:q.cur && pName(q.cur.w), next:q.next && pName(q.next.w), gt:q.gt})(freeGuideNow())} : null};
 })();
