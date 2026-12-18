@@ -556,7 +556,7 @@ body{background:transparent}
     <option value="mid">ふつう</option>
     <option value="high">はなやか</option>
   </select>
-  <p id="fxHint" class="hint">ふつうの1パートで遊ぶときの見た目です。曲ごとに道が左右に曲がり、盛り上がる所では光が強くなります（道は上下には動かないので、記号の高さはいつも同じです）。音のない所では、カメラが引いて先の道を見せます。記号の流れる速さや判定は変わりません。端末の「視差効果を減らす」がオンのときは、いつも「ひかえめ」になります。</p>
+  <p id="fxHint" class="hint">ふつうの1パートで遊ぶときの見た目です。曲ごとに道が左右に曲がり、盛り上がる所では光が強くなります（道は上下には動かないので、記号の高さはいつも同じです）。曲の間はカメラは動きません（前奏と終わりだけ動きます）。記号の流れる速さや判定は変わりません。端末の「視差効果を減らす」がオンのときは、いつも「ひかえめ」になります。</p>
   <h3 class="dsub">実演奏</h3>
   <div class="ens realset">
     <label class="check"><input type="checkbox" id="realNames"> 鍵盤に音名（ドレミ）を出す</label>
@@ -2769,7 +2769,8 @@ function startGame(opt){
   if(S.fx){
     S.fxE = energyOf(song, built, S.P[0].notes, S.lead);
     S.fxA = S.fx === 2 ? 1.4 : 1; S.fxE.cg = S.fx === 2 ? 1 : .6;
-    S.fxSpk = 0; S.fxKind = 0; S.fxXn = 0; S.fxVn = 0; S.fxOi = 0;
+    fxCourse(S.fxE, S.fx);
+    S.fxSpk = 0; S.fxKind = 0; S.fxOi = 0;
     S.fxNeon = moodOf(song) >= 0 ? '255,206,140' : '150,205,255';
     S.fxEi = 0; S.fxFlash = -9; S.fxRot = 0; S.fxMp = 0; S.fxLast = null; S.fxSi = 0;
     for(let i = 0; i < 18; i++) S.motes.push({x:Math.random(), y:Math.random(), s:.5 + Math.random() * .9, r:1 + Math.random() * 2.4});   // 盛り上がりで増える光
@@ -2922,8 +2923,9 @@ function wave(z, now){
      約2小節でならして、曲ごとに 0〜1 へ広げる（どの曲にも静かな所と山場ができる）。
      E が .75 以上の所が2小節以上続くと「山場」、.3 以下が2小節以上続くと「静か」。山場が終わりの方にない曲は、最後の数小節を山場にする
    ・時刻ごとの表（0.05秒きざみ）にしておき、毎フレームは表を引くだけ
-   ・道は上下には動かさない（記号の高さ・大きさは、どの奥行きでも ひかえめ と同じ）。曲がりは横だけ
-   ・音のない所（2秒以上）だけ、カメラが引いて先の道を見せる（次の記号が判定の線に着く0.8秒前には元に戻る）
+   ・道は上下には動かさない（記号の高さ・大きさは、どの奥行きでも ひかえめ と同じ）。曲がりは横だけで、ゆっくりした1本の正弦のうねり（fxWave）
+   ・曲の間はカメラを動かさない（引き・傾き・地平線・大きさを変えない）。動くのは前奏（最初の記号が着く1.2秒前に止まりきる）と最後の記号のあとだけ
+   ・山場は光・色・景色・粒・道のふちの光で見せる（道そのものは動かさない）
    ===================================================================== */
 const FX_DT = .05, FX_ZD = .04, FX_ZN = 120;   // 表の時間きざみ、床の奥行ききざみと数（奥行き 0〜4.8）
 const sm01 = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
@@ -3008,38 +3010,22 @@ function energyOf(song, built, notes, lead){
     }
   };
   blur(Ct); blur(Qt);
-  // 音のない所（2秒以上。長押し中は含めない）：カメラの見せ場。kind 0：引いて高く 1：横から 2：低く速く 3：前奏（高い所から舞い降りる）
-  const sp = []; let prev = -lead, gi = 0;
-  for(const nt of notes){
-    if(nt.t - prev >= 2 || (prev === -lead && nt.t + lead >= 1.6)){
-      const intro = prev === -lead, a = intro ? -lead : prev + .5, b = nt.t - .8;
-      if(b - a >= .8) sp.push({a, b, intro, kind:intro ? 3 : gi++ % 3});
-    }
-    prev = Math.max(prev, nt.t, nt.end || 0);
+  // カメラの見せ場は前奏と終わりだけ。曲の間（最初の記号が近づいてから最後の記号まで）はカメラを動かさない
+  // kind 3：前奏（高い所から舞い降りる。最初の記号が判定の線に着く1.2秒前には止まりきる） 0：最後の記号のあと、引いて高く
+  const sp = []; let prev = -lead;
+  if(notes.length){
+    const b = notes[0].t - 1.2;
+    if(b + lead >= .8) sp.push({a:-lead, b, intro:true, kind:3});
+    for(const nt of notes) prev = Math.max(prev, nt.t, nt.end || 0);
   }
-  if(built.endT - prev >= 2) sp.push({a:prev + .5, b:built.endT + 2, intro:false, kind:gi % 3});
+  if(built.endT - prev >= 2) sp.push({a:prev + .5, b:built.endT + 2, intro:false, kind:0});
   // 小節の始まりの時刻と、区間の変わり目
   const Tb = Float64Array.from({length:NB + 1}, (x, b) => t0b(b));
   const barAt = t => { let lo = 0, hi = NB; if(t < Tb[0]) return -1; if(t >= Tb[NB]) return NB; while(hi - lo > 1){ const m = (lo + hi) >> 1; if(Tb[m] <= t) lo = m; else hi = m; } return lo; };
   const secStart = []; for(let b = 0; b < NB; b++) if(b === 0 || secOf[b] !== secOf[b - 1] || coda[b] !== coda[b - 1]) secStart.push(b);
-  // コース（横の曲がり）：区間の始めから4小節ずつ、曲ごとに決まった曲がり方（左右の大きな曲がり・ほぼまっすぐ・S字）。記号が多い所は曲がりを弱く
   let hs = 7; for(const ch2 of song.id) hs = (hs * 31 + ch2.charCodeAt(0)) % 2147483647;
   const rnd = seeded(hs || 1);
-  const pdn = new Float64Array(NB); for(const nt of notes){ const b = barAt(nt.t); if(b >= 0 && b < NB) pdn[b]++; }
-  const kb = new Float64Array(NB); let dir = rnd() < .5 ? -1 : 1, ph = 0, pat = 0;
-  for(let b = 0; b < NB; b++){
-    if(secStart.includes(b) || ph >= 4){ ph = 0; pat = Math.floor(rnd() * 4); dir = rnd() < .72 ? -dir : dir; }
-    const v = pat === 0 ? 1 : pat === 1 ? .2 : pat === 2 ? (ph < 2 ? 1 : -1) : 1.35;
-    const dn = pdn[b] / Math.max(.2, Tb[b + 1] - Tb[b]);
-    kb[b] = dir * v * (.65 + .35 * E[b]) * (1 - .45 * Math.max(0, Math.min(1, (dn - 2.5) / 4)));
-    ph++;
-  }
-  const Kc = new Float32Array(n), Xt = new Float64Array(n), Vt = new Float64Array(n);
-  for(let i = 0; i < n; i++){ const b = barAt(tA + i * FX_DT); Kc[i] = b >= 0 && b < NB ? kb[b] * .5 : 0; }
-  const blurW = (a, sec) => { const w = Math.max(2, Math.round(sec / FX_DT)), tmp = new Float32Array(a.length);
-    for(let pass = 0; pass < 2; pass++){ let s = 0; for(let i = 0; i < a.length; i++){ s += a[i]; if(i >= w) s -= a[i - w]; tmp[i] = s / Math.min(i + 1, w); } for(let i = 0; i < a.length; i++) a[i] = tmp[Math.min(a.length - 1, i + (w >> 1))]; } };
-  blurW(Kc, barLen * .8);
-  for(let i = 1; i < n; i++){ Vt[i] = Vt[i - 1] + Kc[i] * FX_DT; Xt[i] = Xt[i - 1] + Vt[i] * FX_DT; }
+  rnd(); for(let b = 0, ph = 0; b < NB; b++, ph++) if(secStart.includes(b) || ph >= 4){ ph = 0; rnd(); rnd(); }   // 景色の並びを前と同じにするため（前は4小節ずつの曲がりにここで乱数を使っていた）
   // 道ぞいの景色（光の線画）：区間の始め・山場の入りのアーチ、道の外を流れる図形と光の粒。rk が小さいものほど静かな所でも出る
   const ob = [];
   for(const b of secStart) ob.push({t:Tb[b], k:0, x:0, h:0, sz:1, rk:0});
@@ -3048,7 +3034,15 @@ function energyOf(song, built, notes, lead){
   for(let t = tA + 1; t < tB; t += .1 + rnd() * .12) ob.push({t, k:4, x:(rnd() < .5 ? -1 : 1) * (2.2 + rnd() * 5), h:rnd() * 3.6, sz:.6 + rnd() * .8, rk:rnd()});
   ob.sort((a, b) => a.t - b.t);
   const O = {t:Float64Array.from(ob, o => o.t), k:Uint8Array.from(ob, o => o.k), x:Float32Array.from(ob, o => o.x), h:Float32Array.from(ob, o => o.h), sz:Float32Array.from(ob, o => o.sz), rk:Float32Array.from(ob, o => o.rk)};
-  return {E, NB, clB, qB, entries, t0:tA, Et, Ct, Qt, Kt, Bt, Xt, Vt, O, sp, bpb, barT:b => t0b(b), cg:1, secB:secStart};
+  // 横のうねり（ふつう・はなやか）：曲ごとに1つだけ。ゆっくりした正弦（1往復 8小節以上・12秒以上）で、記号のまばらな曲ほど小さく
+  const nf = notes.length ? notes[0].t : 0, nl = notes.length ? notes[notes.length - 1].t : 1;
+  const cDen = notes.length / Math.max(4, nl - nf);
+  let bsMin = Infinity;
+  for(let i = 0; i + 1 < n; i++){ const t = tA + i * FX_DT; if(t < nf - FAR * TRAVEL || t > nl + 1) continue; const d = Bt[i + 1] - Bt[i]; if(d > 1e-6) bsMin = Math.min(bsMin, FX_DT / d); }
+  if(!isFinite(bsMin)) bsMin = beatS;
+  const cBars = Math.max(8, 4 * Math.ceil(12 / (4 * bpb * bsMin)));
+  return {E, NB, clB, qB, entries, t0:tA, Et, Ct, Qt, Kt, Bt, O, sp, bpb, barT:b => t0b(b), cg:1, secB:secStart,
+    cDen, cBars, cP:cBars * bpb, cSec:cBars * bpb * bsMin, cA:0};
 }
 function stepAtB(built, t){   // stepAt と同じ（S がまだないときに使う）
   const T = built.T; let lo = 0, hi = built.N;
@@ -3075,18 +3069,21 @@ function fxFrame(G, F, now){
   const fz = G.fz, n = fz.length, fs = G.fS, fw = G.fW;
   for(let i = 0; i < n; i++){ const z = fz[i], s = scaleAt(z); fs[i] = s; fw[i] = fxWave(G, F, z, now, s); }
 }
-// 横のずれ（道1本ぶん wg を単位に）：今までのうねり＋コースの曲がり（判定の線に着く時刻で決まる）。z ≤ .25 は今までと同じ
+// 横のうねりの大きさ（画面の幅に対する割合）。奥の端の振れは ふつう ±6%（左右の端から端まで12%）・はなやか ±11%（22%）まで、
+// 奥の端が横へ動く速さは ふつう 毎秒4%・はなやか 毎秒7%（画面の幅に対して）まで。記号のまばらな（ゆっくりした）曲ほど小さくする
+const FX_CRS = [null, {a:.06, v:.04}, {a:.11, v:.07}];
+function fxCourse(F, lv){
+  const c = FX_CRS[lv]; if(!c){ F.cA = 0; return; }
+  const f = Math.max(0, Math.min(1, (F.cDen - 1) / 3));
+  F.cA = Math.min(c.a * (.35 + .65 * f), c.v * F.cSec / (2 * Math.PI));
+}
+// 横のずれ（道1本ぶん wg を単位に）。判定の線の近く z ≤ .25 は ひかえめ と同じ（曲のうねり wave）。
+// その先は、曲のうねりを重ねず、z = .25 のずれを奥へ向かってなめらかに0へ戻し、ゆっくりした1本の正弦のうねりだけにする。カメラ・道の上下・大きさは動かさない
 function fxWave(G, F, z, now, s){
-  const w = wave(z, now);
-  if(z <= .25) return w;
-  const spk = S.fxSpk, kind = S.fxKind, t = now + z * TRAVEL;
-  const r = sm01((z - .25) / .3), c = fxAt(F, F.Ct, t);
-  let m = 1 - .35 * c;
-  if(spk > 0) m += spk * (kind === 1 ? 1.2 : .5);
-  const rel = fxAt(F, F.Xt, t) - S.fxXn - S.fxVn * (t - now), L = G.W * .4;
-  let px = rel * F.cg * (1 + spk * (kind === 1 ? 1.4 : kind === 3 ? 1.2 : .4)) * G.wg * s;
-  px = L * Math.tanh(px / L) * (1 - .45 * sm01((z - 2.4) / 2.2));   // 奥の端でも画面の外へ出すぎない（いちばん奥は少し戻す）
-  return w * (1 + (m - 1) * r) + sm01((z - .25) / .35) * px / (G.wg * s);
+  if(z <= .25) return wave(z, now);
+  const ph = 2 * Math.PI * fxAt(F, F.Bt, now + z * TRAVEL) / F.cP;
+  const px = F.cA * G.W * sm01((z - .25) / 1.2) * (1 - .3 * sm01((z - 2.6) / 2)) * Math.sin(ph);
+  return wave(.25, now) * (1 - sm01((z - .25) / 1.1)) + px / (G.wg * s);   // 判定の線の近くのずれは、そのまま先でゆっくり道のまん中へ戻す
 }
 // 道ぞいの景色（光の線画）。道の外（図形・粒）と、道をくぐるアーチ。判定の線の近くでは消える
 function fxScenery(G, F, now, sZ, wZ, yZ, cl, calm, spk, fog){
@@ -3153,10 +3150,10 @@ function drawStage(P, now, beat, pulse, prog){
     fdt = S.fxLast === null ? 0 : Math.max(0, Math.min(.1, now - S.fxLast)); S.fxLast = now;
     cl = fxAt(F, F.Ct, now); calm = fxAt(F, F.Qt, now) * (1 - cl);
     spk = fxSet(F, now); kind = spk > 0 ? F.sp[S.fxSi].kind : 0;
-    S.fxSpk = spk; S.fxKind = kind; S.fxXn = fxAt(F, F.Xt, now); S.fxVn = fxAt(F, F.Vt, now);
+    S.fxSpk = spk; S.fxKind = kind;
     while(S.fxEi < F.entries.length && F.entries[S.fxEi] <= now){ if(now - F.entries[S.fxEi] < .4) S.fxFlash = F.entries[S.fxEi]; S.fxEi++; }   // 山場に入った瞬間
   }
-  if(F && spk > 0) vy += spk * [-.08, -.02, .05, -.13][kind] * H;   // 見せ場（音のない所だけ）   // 見せ場：カメラが上がって見下ろす／低く構える
+  if(F && spk > 0) vy += spk * (kind === 3 ? -.13 : -.08) * H;   // 見せ場（前奏・終わりだけ）：カメラが上がって見下ろす
   const Y = s => vy + (ty - vy) * s;
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   if(F){
@@ -3172,15 +3169,10 @@ function drawStage(P, now, beat, pulse, prog){
     heat.addColorStop(0, 'rgba(255,96,48,0)'); heat.addColorStop(1, 'rgba(255,96,48,' + (.3 * prog * (F ? 1 + .4 * cl : 1)).toFixed(3) + ')');
     g.fillStyle = heat; g.fillRect(0, 0, W, vy);
   }
-  // 見せ場：舞台全体を少し引いて（傾けて）見せる。音のない所だけ
+  // 見せ場：舞台全体を少し引いて（傾けて）見せる。前奏と、最後の記号のあとだけ
   if(spk > 0){
-    const dir = S.fxSi % 2 ? -1 : 1;
-    let sk = 1, rot = 0, py = vy, ox = 0;
-    if(kind === 3){ sk = 1 - .36 * spk; rot = .07 * spk * dir; }                         // 前奏：高く広く
-    else if(kind === 0){ sk = 1 - .2 * spk; }                                             // 引いて高く
-    else if(kind === 1){ sk = 1 - .1 * spk; rot = .4 * spk * dir; py = (vy + ty) / 2; ox = -dir * .1 * W * spk; }   // 横から（道が画面をななめに横切る）
-    else { sk = 1 + .1 * spk; py = H; }                                                   // 低く速く
-    g.save(); g.translate(cx + ox, py); g.rotate(rot); g.scale(sk, sk); g.translate(-cx, -py);
+    const dir = S.fxSi % 2 ? -1 : 1, sk = kind === 3 ? 1 - .36 * spk : 1 - .2 * spk, rot = kind === 3 ? .07 * spk * dir : 0;   // 前奏：高く広く／終わり：引いて高く
+    g.save(); g.translate(cx, vy); g.rotate(rot); g.scale(sk, sk); g.translate(-cx, -vy);
   }
   // 床（うねりに合わせて毎回描く）。左右の舞台は同じ形なので、うねりは1フレームに1回だけ計算する
   let n, SS, OFF;
@@ -3225,11 +3217,11 @@ function drawStage(P, now, beat, pulse, prog){
     g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(255,196,120,' + ra.toFixed(3) + ')';
     g.lineWidth = 2 + 1.6 * cl * (1 + .6 * pulse);
     for(let k = 0; k <= nl; k += nl){ const X = k - hw; g.beginPath(); for(let i = 1; i < n - 8; i++) g.lineTo(cx + (X * gap * TP[i] + OFF[i] * wg) * SS[i], yAt(i)); g.stroke(); }
-    const cs = Math.max(cl, kind === 2 ? spk : 0);
+    const cs = cl;
     if(cs > .02){
       g.strokeStyle = '#fff0d0';
       for(let j = 0; j < 6; j++){
-        const z0 = (1 - ((now * (kind === 2 ? .55 + .6 * spk : .55) + j / 6) % 1)) * 3.4, z1 = z0 + .3;
+        const z0 = (1 - ((now * .55 + j / 6) % 1)) * 3.4, z1 = z0 + .3;
         const s0 = sZ(z0), s1 = sZ(z1), y0 = yZ(z0, s0), y1 = yZ(z1, s1), w0 = wZ(z0), w1 = wZ(z1);
         g.globalAlpha = cs * fog(z0) * .8 * sm01((z0 - .12) / .5); g.lineWidth = Math.max(1, Math.min(3, 4 * s0));
         for(let k = 0; k <= nl; k += nl){ const X = k - hw; g.beginPath(); g.moveTo(cx + (X * gap + w0 * wg) * s0, y0); g.lineTo(cx + (X * gap + w1 * wg) * s1, y1); g.stroke(); }
@@ -6176,6 +6168,9 @@ prefetchScene();
 window.__br = {SONGS, buildSong, keepNote, density, state:() => S, now:() => S && ac ? visTime() : null, tpFinger, realPos, wwDecode, tpNote, WW, wwBtnsFor, wwSlideNote, wwText, wwRecText, wwm:wm, wwRead:() => S ? wwRead(S.free ? S.F : S.P[0], S.inst) : null, wwCur:() => S && isWw(S.inst) ? wwSlideCur(S.free ? S.F : S.P[0], S.inst) : null, wwSlide:() => sel.wwInput,
   fxPlan:(i, lv) => { const so = SONGS[i], b = buildSong(so, so.leads[0]), ns = b.ch.lead.filter(n => keepNote(n, lv || 1)).map(n => ({t:n.t, end:n.end}));
     return energyOf(so, b, ns, b.count * b.step0 * b.spb0).sp.map(p => [so.title, +p.a.toFixed(1), +p.b.toFixed(1), p.kind]); },
+  fxCrs:(i, lv, fx) => { const so = SONGS[i], b = buildSong(so, so.leads[0]), ns = b.ch.lead.filter(n => keepNote(n, lv || 1)).map(n => ({t:n.t, end:n.end}));
+    const F = energyOf(so, b, ns, b.count * b.step0 * b.spb0); fxCourse(F, fx); return {id:so.id, den:+F.cDen.toFixed(2), bars:F.cBars, sec:+F.cSec.toFixed(1), a:+F.cA.toFixed(4), v:+(2 * Math.PI * F.cA / F.cSec).toFixed(4),
+      first:ns.length ? +ns[0].t.toFixed(2) : null, last:ns.length ? +ns[ns.length - 1].t.toFixed(2) : null, sp:F.sp.map(p => [+p.a.toFixed(2), +p.b.toFixed(2), p.kind])}; },
   energy:() => { const F = S && S.fxE; if(!F) return null; const bt = b => +F.barT(b).toFixed(2);
     return {bars:F.E.map(v => +v.toFixed(3)), climax:F.clB.map(r => [bt(r[0]), bt(r[1])]), calm:F.qB.map(r => [bt(r[0]), bt(r[1])]), entries:F.entries.map(v => +v.toFixed(2)), set:F.sp.map(p => [+p.a.toFixed(2), +p.b.toFixed(2), p.kind])}; },
   // 動作確認用（?fxdebug）：今のフレームで、奥行き z・道 lane の記号が描かれる位置と大きさ。old：演出なしの式
