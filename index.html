@@ -3459,12 +3459,12 @@ function oneBuild(song, built, notes, lead, fxl, spd){
       // 宙返り・らせんは、記号の間かくがどこも楽譜の 0.2秒以上ある所だけ（たて画面でも読みやすいように）
       const roomy = fxl === 2 && minGap(ent - 1.8 / spd, ent + Math.max(6, 4 * barLen * spd) / spd + 1.8 / spd) >= .2;
       if(roomy && ne % 2 === 0){   // 宙返り（少し横へずれて重ならない）
-        const Lu = clampV(2.4 * barLen * spd, 4.2, 5.6), d = Lu / spd, sd = rnd() < .5 ? -1 : 1;
+        const Lu = clampV(3 * barLen * spd, 5.6, 7.2), d = Lu / spd, sd = rnd() < .5 ? -1 : 1;
         span(ent, ent + d, (i, u) => { lpA[i] = 2 * Math.PI * ramp(u); frz[i] = 1; });
         let prev = 0; span(ent, ent + d, (i, u) => { const v = .7 * sd * ramp(u); dsh[i] = v - prev; prev = v; });
         special.push({a:ent, b:ent + d, kind:'loop'}); busyEnd = ent + d + .3 * barLen; shotPh[shotPh.length - 1].sp = 'loop';
       }else if(roomy){   // らせん（1周で1以上のぼる）
-        const Lu = clampV(4 * barLen * spd, 6, 9), d = Lu / spd;
+        const Lu = clampV(5 * barLen * spd, 8, 11), d = Lu / spd;
         span(ent, ent + d, (i, u) => { hxA[i] = dir * 2 * Math.PI * ramp(u); hxT[i] = .26 * Math.min(1, sm01(u * 5), sm01((1 - u) * 5)); frz[i] = 1; });
         special.push({a:ent, b:ent + d, kind:'helix'}); busyEnd = ent + d + .3 * barLen; shotPh[shotPh.length - 1].sp = 'helix';
       }else{   // ふつう：下り＋バンクの大きな曲がり
@@ -3582,7 +3582,7 @@ function oneShots(O, rnd, notes){
   for(const p of O.shotPh){
     let k;
     if(p.sp === 'loop') k = 'side';
-    else if(p.sp === 'helix') k = rnd() < .5 ? 'side' : 'diag';
+    else if(p.sp === 'helix') k = rnd() < .5 ? 'top' : 'diag';
     else if(p.sp === 'dive') k = rnd() < .5 ? 'front' : 'side';
     else if(p.e < .35) k = ['behind', 'top', 'side'][Math.floor(rnd() * 3)];
     else if(p.inCl) k = (lv === 2 ? ['front', 'low', 'diag', 'side'] : ['front', 'low', 'side'])[Math.floor(rnd() * (lv === 2 ? 4 : 3))];
@@ -3605,9 +3605,10 @@ function oneLayout(){
   const L = 26, Rr = W - 26, Tp = top + 22, Bt = H - 26, cxs = (L + Rr) / 2, cys = (Tp + Bt) / 2;
   O.box = [L, Rr, Tp, Bt, cxs, cys];
   const safe = ONE_SAFE[land ? 1 : 0], safe2 = ONE_SAFE_SIDE[land ? 1 : 0];
-  // 安全な構図のどちらへ寄せるか（0＝ふつう、1＝横から）：宙返り・らせんのあたりは横から
+  // 安全な構図のどちらへ寄せるか（0＝ふつう、1＝横から）：宙返りのあたりは横から
   const sw0 = new Uint8Array(n), alt = new Uint8Array(n);
-  for(const sp of O.special){ const a = Math.max(0, Math.floor((sp.a - 1.5 - O.t0) / dt)), b = Math.min(n - 1, Math.ceil((sp.b + 1 - O.t0) / dt)); for(let i = a; i <= b; i++) sw0[i] = 1; }
+  for(const sp of O.special){ if(sp.kind !== 'loop') continue;   // らせんは1.6秒の間に1周しないので、ふつうの安全な構図でよい
+    const a = Math.max(0, Math.floor((sp.a - 1.5 - O.t0) / dt)), b = Math.min(n - 1, Math.ceil((sp.b + 1 - O.t0) / dt)); for(let i = a; i <= b; i++) sw0[i] = 1; }
   O.sw = new Float32Array(n);
   const mkSW = () => { const w = Math.round(.6 / dt), pre = new Float64Array(n + 1), sw = O.sw;
     for(let i = 0; i < n; i++) sw[i] = sw0[i] ^ alt[i];
@@ -3615,7 +3616,7 @@ function oneLayout(){
   mkSW();
   const SW = O.sw, SA = [safe.phi * D2R, safe.th * D2R, safe.D, safe.wu, safe.wt], SB = [safe2.phi * D2R, safe2.th * D2R, safe2.D, safe2.wu, safe2.wt];
   // 予定の配列
-  if(!O.nom || O.nom.length !== n * 6){ O.nom = new Float32Array(n * 6); O.kq = new Float32Array(n); O.kf = new Float32Array(n); O.Dq = new Float32Array(n); O.cm = new Float32Array(n * 10); O.ok = new Uint8Array(n); }
+  if(!O.nom || O.nom.length !== n * 6){ O.nom = new Float32Array(n * 6); O.kq = new Float32Array(n); O.kf = new Float32Array(n); O.Dq = new Float32Array(n); O.cm = new Float32Array(n * 12); O.ok = new Uint8Array(n); }
   const nom = O.nom, shots = O.shots, lv = O.fxl, oaK = lv === 2 ? 1.7 : lv ? 1 : 0;
   let si = 0;
   for(let i = 0; i < n; i++){
@@ -3646,7 +3647,7 @@ function oneLayout(){
       if(k > 5){ const e2 = Math.min(1, k - 5); pose[1] += (10 - 18 * w) * D2R * e2; pose[0] += 8 * w * D2R * e2; pose[5] = 1 - .2 * e2; } }
   };
   const lw = Math.round(ONE_LOOK / ds), sw = Math.max(2, Math.round(.6 / ds)), st = Math.max(1, Math.round(.1 / ds));
-  const cam = new Float64Array(16), tmpN = [];
+  const cam = new Float64Array(16), tmpN = [], FA = new Float64Array(80), FX = new Float64Array(80), FY = new Float64Array(80), BB = new Float64Array(4);
   // 1つの時刻 i・構図 pose のカメラを作る（D：決めた近さ、なければ全部入る近さにする）
   const build = (i, Dset, out) => {
     const c = Math.min(n - 1, i + (lw >> 1)), a = Math.max(0, c - sw), b = Math.min(n - 1, c + sw), m = b - a + 1;
@@ -3671,17 +3672,24 @@ function oneLayout(){
     hx /= l; hy /= l; hz /= l;
     const Rx = fy * hz - fz * hy, Ry = fz * hx - fx * hz, Rz = fx * hy - fy * hx;   // 画面の右
     const fl = focal * pose[5];
-    let D = Dset;
-    if(!(D > 0)){   // 全部入る近さ
-      D = .55;
-      for(let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + lw + 2); j += (j < i ? 2 : st)){
-        const qx = O.PX[j] - gx, qy = O.PY[j] - gy, qz = O.PZ[j] - gz, a2 = qx * dx + qy * dy + qz * dz, X = qx * Rx + qy * Ry + qz * Rz, Y = qx * hx + qy * hy + qz * hz;
-        let zr = .35;
-        zr = Math.max(zr, X > 0 ? fl * X / (Rr - cxs) : fl * -X / (cxs - L), Y > 0 ? fl * Y / (cys - Tp) : fl * -Y / (Bt - cys));
-        D = Math.max(D, a2 + zr);
-      }
-      D *= pose[2];
+    // 窓（ランナー〜1.6秒先）のレールの点を、カメラの向きの座標で（a：カメラ向きの成分、X：右、Y：上）
+    let np = 0;
+    for(let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + lw + 2) && np < 80; j += (j < i ? 2 : st)){
+      const qx = O.PX[j] - gx, qy = O.PY[j] - gy, qz = O.PZ[j] - gz;
+      FA[np] = qx * dx + qy * dy + qz * dz; FX[np] = qx * Rx + qy * Ry + qz * Rz; FY[np] = qx * hx + qy * hy + qz * hz; np++;
     }
+    const bw = Rr - L, bh2 = Bt - Tp;
+    const fits = D => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for(let k = 0; k < np; k++){ const z = D - FA[k]; if(z < .35) return false; const sx = fl * FX[k] / z, sy = -fl * FY[k] / z; if(sx < x0) x0 = sx; if(sx > x1) x1 = sx; if(sy < y0) y0 = sy; if(sy > y1) y1 = sy; }
+      BB[0] = x0; BB[1] = x1; BB[2] = y0; BB[3] = y1; return x1 - x0 <= bw && y1 - y0 <= bh2; };
+    let D = Dset;
+    if(!(D > 0)){   // 全部入る近さ（画面の中心は窓の外わくのまん中に合わせるので、片寄った形でも大きく映せる）
+      let lo = .55, hi = .55;
+      if(!fits(lo)){ hi = 1; while(!fits(hi) && hi < 400) hi *= 1.6; lo = hi / 1.6; for(let it = 0; it < 14; it++){ const m = (lo + hi) / 2; if(fits(m)) hi = m; else lo = m; } }
+      D = hi * pose[2];
+    }
+    fits(D);
+    out[10] = (L + Rr) / 2 - (BB[0] + BB[1]) / 2; out[11] = (Tp + Bt) / 2 - (BB[2] + BB[3]) / 2;
     out[0] = gx + dx * D; out[1] = gy + dy * D; out[2] = gz + dz * D; out[3] = fx; out[4] = fy; out[5] = fz; out[6] = hx; out[7] = hy; out[8] = hz; out[9] = fl;
     return D;
   };
@@ -3693,7 +3701,7 @@ function oneLayout(){
     while(nj < notes.length && notes[nj].t < t) nj++;
     while(nj > 0 && notes[nj - 1].t >= t) nj--;
     cam[0] = c[0]; cam[1] = c[1]; cam[2] = c[2]; cam[3] = c[3]; cam[4] = c[4]; cam[5] = c[5]; cam[6] = c[6]; cam[7] = c[7]; cam[8] = c[8];
-    cam[9] = c[4] * c[8] - c[5] * c[7]; cam[10] = c[5] * c[6] - c[3] * c[8]; cam[11] = c[3] * c[7] - c[4] * c[6]; cam[12] = c[9]; cam[13] = cxs; cam[14] = cys;
+    cam[9] = c[4] * c[8] - c[5] * c[7]; cam[10] = c[5] * c[6] - c[3] * c[8]; cam[11] = c[3] * c[7] - c[4] * c[6]; cam[12] = c[9]; cam[13] = c[10]; cam[14] = c[11];
     const rp = onePos(O, i); if(!oneProjA(cam, rp[0], rp[1], rp[2], pts, 0)){ why[0]++; return false; }
     let m = 1;
     if(!oneIn(pts, 0, W - 6, H - 6, top + 6) || pts[0] < 10){ why[1]++; return false; }
@@ -3705,11 +3713,11 @@ function oneLayout(){
     tmpN[0] = t;
     for(let a = 0; a < m; a++) for(let b = a + 1; b < m; b++){
       if((tmpN[b] - tmpN[a]) * spd < ONE_SEPT - 1e-6) continue;
-      if(Math.hypot(pts[a * 3] - pts[b * 3], pts[a * 3 + 1] - pts[b * 3 + 1]) < ONE_SEPPX + 4){ why[a ? 5 : 4]++; return false; }   // 時刻の間でも守れるよう少し余裕をもつ
+      if(Math.hypot(pts[a * 3] - pts[b * 3], pts[a * 3 + 1] - pts[b * 3 + 1]) < ONE_SEPPX + (a ? 6 : 4)){ why[a ? 5 : 4]++; return false; }   // 時刻の間でも守れるよう少し余裕をもつ
     }
     return true;
   };
-  const kq = O.kq, kf = O.kf, Dq = O.Dq, cm = O.cm, out = new Float64Array(10);
+  const kq = O.kq, kf = O.kf, Dq = O.Dq, cm = O.cm, out = new Float64Array(12);
   const i0 = Math.max(0, Math.floor((O.swA - .3 - O.t0) / dt)), i1 = Math.min(n - lw - 2, Math.ceil((O.endT + 1 - O.t0) / dt));
   kq.fill(0);
   // 1回目：時刻ごとに、だめなら1段ずつ安全な構図へ
@@ -3728,11 +3736,12 @@ function oneLayout(){
     maxf(kq, kf, kR); blur(kf, kR >> 1);
     for(let i = 0; i < n; i++){ rung(i, kf[i]); Dq[i] = build(i, 0, out); }
     const dm = new Float32Array(n); maxf(Dq, dm, dR); blur(dm, dR >> 1); for(let i = 0; i < n; i++) Dq[i] = Math.max(Dq[i], dm[i]);
-    for(let i = 0; i < n; i++){ rung(i, kf[i]); build(i, Dq[i], out); for(let c = 0; c < 10; c++) cm[i * 10 + c] = out[c]; }
+    for(let i = 0; i < n; i++){ rung(i, kf[i]); build(i, Dq[i], out); for(let c = 0; c < 12; c++) cm[i * 12 + c] = out[c]; }
+    for(let c = 10; c < 12; c++){ const tq2 = new Float32Array(n); for(let i = 0; i < n; i++) tq2[i] = cm[i * 12 + c]; blur(tq2, Math.round(.3 / dt)); for(let i = 0; i < n; i++) cm[i * 12 + c] = tq2[i]; }   // 画面の中心のずれもなめらかに
     // 確かめ：だめな所は1段上げてやり直す
     let bump = 0; viol = 0; nj = 0;
     for(let i = i0; i <= i1; i++){
-      for(let c = 0; c < 10; c++) out[c] = cm[i * 10 + c];
+      for(let c = 0; c < 12; c++) out[c] = cm[i * 12 + c];
       const ok = check(i, out); O.ok[i] = ok ? 1 : 0;
       if(!ok){ if(kq[i] < ONE_KMAX){ kq[i] = Math.min(ONE_KMAX, Math.max(kq[i], Math.floor(kf[i]) + 1)); bump++; } else viol++; }
     }
@@ -3749,14 +3758,15 @@ function oneProjA(c, x, y, z, out, k){   // カメラ c で点を画面へ。前
 }
 const oneIn = (p, k, W, H, top) => p[k] >= 4 && p[k] <= W - 4 && p[k + 1] >= top && p[k + 1] <= H - 4;
 function oneCam(O, t){   // 時刻 t のカメラ（予定の表を補間）→ O.cam
-  const u = Math.max(0, Math.min(O.n - 1.001, (t - O.t0) / O.dt)), i = Math.floor(u), f = u - i, a = i * 10, b = a + 10, cm = O.cm, c = O.cam;
+  const u = Math.max(0, Math.min(O.n - 1.001, (t - O.t0) / O.dt)), i = Math.floor(u), f = u - i, a = i * 12, b = a + 12, cm = O.cm, c = O.cam;
+  const px = cm[a + 10] + (cm[b + 10] - cm[a + 10]) * f, py = cm[a + 11] + (cm[b + 11] - cm[a + 11]) * f;
   for(let k = 0; k < 10; k++) c[k] = cm[a + k] + (cm[b + k] - cm[a + k]) * f;
   let l = Math.hypot(c[3], c[4], c[5]); c[3] /= l; c[4] /= l; c[5] /= l;
   const d = c[6] * c[3] + c[7] * c[4] + c[8] * c[5]; c[6] -= d * c[3]; c[7] -= d * c[4]; c[8] -= d * c[5];
   l = Math.hypot(c[6], c[7], c[8]); c[6] /= l; c[7] /= l; c[8] /= l;
   const fl = c[9];
   c[9] = c[4] * c[8] - c[5] * c[7]; c[10] = c[5] * c[6] - c[3] * c[8]; c[11] = c[3] * c[7] - c[4] * c[6];
-  c[12] = fl; c[13] = O.box[4]; c[14] = O.box[5];
+  c[12] = fl; c[13] = px; c[14] = py;
   return c;
 }
 // 空（曲の背景の絵を暗くして大きめに1回だけ描く。回転しても端が見えないよう正方形）
@@ -3915,8 +3925,8 @@ function drawOne(now, pulse){
     const a = Math.max(nt.oi, nt.st === 4 ? ui : nt.oi), b = (nt.end - O.t0) / O.dt; if(b <= a) continue;
     g.beginPath(); const zz = onePoly(O, c, a, b);
     const w = Math.max(4, Math.min(22, fl * ONE_HW * 2.4 / zz)), dim = nt.st === 5 ? .35 : 1, on = nt.st === 4 ? 1.25 : 1;
-    g.strokeStyle = col.hold; g.globalAlpha = .25 * dim * on; g.lineWidth = w * 1.4; g.stroke();
-    g.globalAlpha = .85 * dim; g.lineWidth = w * .45; g.stroke();
+    g.strokeStyle = col.hold; g.globalAlpha = .3 * dim * on; g.lineWidth = w * 1.8; g.stroke();
+    g.globalAlpha = .9 * dim; g.lineWidth = w * .6; g.stroke();
   }
   // 記号（輪）と、近づくと縮む輪：まず画面の位置を出し（となりの輪と重ならない大きさにする）、奥のものから描く
   let n1 = n0; while(n1 < notes.length && notes[n1].t < tB) n1++;
@@ -4039,7 +4049,7 @@ function oneInit(song, built){
 // 確かめ用：曲全体を step 秒ごとに、読みやすさ（ランナーと1.6秒先までの記号が画面の中・0.12秒以上はなれた記号が28px以上）を調べる
 function oneCheckAll(step){
   const O = S.one, notes = S.P[0].notes, W = O.W, H = O.H, top = O.top, spd = O.spd, pts = new Float64Array(600), tt = [];
-  let samples = 0, off = 0, close = 0, minSep = Infinity, worst = [], nj = 0, maxRot = 0, prevF = null, prevT = 0;
+  let samples = 0, off = 0, close = 0, closeR = 0, worstR = [], minSep = Infinity, worst = [], nj = 0, maxRot = 0, prevF = null, prevT = 0;
   for(let t = -O.lead; t <= O.endT; t += step || .1){
     const c = oneCam(O, t); samples++;
     if(prevF){ const d = Math.acos(clampV(prevF[0] * c[3] + prevF[1] * c[4] + prevF[2] * c[5], -1, 1)) / (t - prevT) / D2R;
@@ -4055,15 +4065,16 @@ function oneCheckAll(step){
       tt[m++] = q.t;
     }
     if(bad){ off++; if(worst.length < 8) worst.push([+t.toFixed(2), bad]); continue; }
-    let cbad = false;
+    let cbad = false, rbad = false;
     for(let a = 0; a < m; a++) for(let b = a + 1; b < m; b++){
       if((tt[b] - tt[a]) * spd < ONE_SEPT - 1e-6) continue;
       const d = Math.hypot(pts[a * 3] - pts[b * 3], pts[a * 3 + 1] - pts[b * 3 + 1]); minSep = Math.min(minSep, d);
-      if(d < ONE_SEPPX && !cbad){ cbad = [+(tt[a] - t).toFixed(2), +(tt[b] - t).toFixed(2), +d.toFixed(1)]; }
+      if(d < ONE_SEPPX){ if(a === 0){ if(!rbad) rbad = [+(tt[b] - t).toFixed(2), +d.toFixed(1)]; } else if(!cbad) cbad = [+(tt[a] - t).toFixed(2), +(tt[b] - t).toFixed(2), +d.toFixed(1)]; }
     }
     if(cbad){ close++; if(worst.length < 8) worst.push([+t.toFixed(2), 'close'].concat(cbad)); }
+    if(rbad){ closeR++; if(worstR.length < 6) worstR.push([+t.toFixed(2)].concat(rbad)); }
   }
-  return {samples, off, close, minSep:+minSep.toFixed(1), worst, maxRotNear:+maxRot.toFixed(1), rotT:O.rotT, planViol:O.planViol, planMs:Math.round(O.planMs), selfX:O.selfX, selfMin:+O.selfMin.toFixed(2), fx:O.fxl, W, H};
+  return {samples, off, close, closeR, worstR, minSep:+minSep.toFixed(1), worst, maxRotNear:+maxRot.toFixed(1), rotT:O.rotT, planViol:O.planViol, planMs:Math.round(O.planMs), selfX:O.selfX, selfMin:+O.selfMin.toFixed(2), fx:O.fxl, W, H};
 }
 function oneShotAt(t){ const sh = S.one.shots; let k = sh[0].k; for(const s of sh) if(s.t <= t) k = s.k; return k; }
 function finishOne(){
