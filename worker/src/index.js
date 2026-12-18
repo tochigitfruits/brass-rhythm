@@ -37,6 +37,31 @@ async function view(env, code, pid) {
   };
 }
 
+// 日本国内向けの曲：日本の著作権法では保護期間が満了しているが、ほかの国では保護期間中の曲。
+// 曲のデータはリポジトリにも静的ファイルにも置かず、D1 の jp_songs にだけ入れる。日本から接続したときだけ返し、
+// それ以外は曲名も出さずに空の一覧を返す。ブラウザにもCDNにも残さない（private, no-store）。
+// 国の判定は Cloudflare の request.cf.country。動作確認用の x-br-test-country は wrangler dev で DEV=1 のときだけ使う
+const JP_HEADERS = {'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store', ...CORS};
+const jpOut = o => new Response(JSON.stringify(o), {status: 200, headers: JP_HEADERS});
+async function jpSongs(req, env) {
+  let country = req.cf?.country || '';
+  if (env.DEV === '1' && req.headers.has('x-br-test-country')) country = String(req.headers.get('x-br-test-country')).toUpperCase();
+  if (country !== 'JP' || !env.DB) return jpOut({songs: []});
+  try {
+    await env.DB.prepare('CREATE TABLE IF NOT EXISTS jp_songs (id TEXT PRIMARY KEY, title TEXT, data TEXT, credit TEXT, sort INTEGER, updated INTEGER)').run();
+    const rs = await env.DB.prepare('SELECT id, title, data, credit FROM jp_songs ORDER BY sort, id').all();
+    const songs = [];
+    for (const r of rs.results || []) {
+      let data; try { data = JSON.parse(r.data); } catch (e) { continue; }
+      if (!data || data.id !== r.id) continue;
+      songs.push({id: r.id, title: r.title, credit: r.credit || '', data});
+    }
+    return jpOut({songs});
+  } catch (e) {
+    return jpOut({songs: []});
+  }
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: CORS});
@@ -54,6 +79,7 @@ export default {
         const h = new Headers(req.headers); h.set('x-br-id', String(me.id));
         return env.LIVE.get(env.LIVE.idFromName(code)).fetch(new Request(req.url, {headers: h}));
       }
+      if (path === '/jp-songs' && req.method === 'GET') return jpSongs(req, env);
       if (req.method !== 'POST') return bad('見つかりません', 404);
       const b = await req.json().catch(() => ({}));
       const name = clean(b.name, 12) || 'ななし';

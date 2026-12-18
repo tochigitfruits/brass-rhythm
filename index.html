@@ -98,6 +98,8 @@ h2{margin:var(--space-6) 0 var(--space-2);font-size:16px;color:var(--color-muted
 .randbtn:active{transform:scale(.96)}
 .randbtn svg{color:var(--color-gold, #d9b45a)}
 .listhead{margin:var(--space-6) 0 var(--space-2);padding-top:var(--space-3);border-top:2px solid var(--color-border);font-size:18px;font-weight:700;color:var(--color-text)}
+.badge.jp{border-color:var(--color-perfect);color:var(--color-perfect)}
+.credit,#roomStatus{white-space:pre-line}
 .badge{display:inline-block;margin-left:var(--space-2);padding:0 var(--space-2);border:1px solid var(--color-good);border-radius:var(--radius-sm);font-size:13px;font-weight:700;line-height:1.6;color:var(--color-good);vertical-align:2px;white-space:nowrap}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);margin-top:var(--space-1);font-size:14px;color:var(--color-muted);line-height:1.5}
 .stars{color:var(--color-primary);letter-spacing:2px;white-space:nowrap}
@@ -388,6 +390,7 @@ body{background:transparent}
   <div class="listrow"><h3 id="hList" class="listhead" aria-live="polite">曲</h3>
     <button type="button" id="randBtn" class="randbtn" aria-label="今の一覧からランダムに曲を選ぶ"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg><span>ランダム</span></button></div>
   <div id="songList" class="choices songs" role="radiogroup" aria-labelledby="hList"></div>
+  <p id="songCredit" class="hint credit" aria-live="polite" hidden></p>
 
   <h2 id="hPart">パート</h2>
   <div id="modeList" class="chips modes" role="radiogroup" aria-label="遊び方"></div>
@@ -628,7 +631,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-18-7';   // 公開のたびに上げる
+const VERSION = '2026-12-19-2';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -2672,7 +2675,7 @@ const BG = {
   christmasroom:{name:'クリスマスの部屋', hz:.6}, starryhill:{name:'きらきら星の丘', hz:.5}, flowerfield:{name:'ちょうちょうの花畑', hz:.48},
   london:{name:'川の橋の町', hz:.45}
 };
-const CAT_BG = {'クラシック':'hall', 'ロシア':'russia', 'ショパン':'salon', '映画で有名な曲':'cinema', 'マーチ・吹奏楽':'march',
+const CAT_BG = {'ジャズ・スタンダード':'jazzcity', 'クラシック':'hall', 'ロシア':'russia', 'ショパン':'salon', '映画で有名な曲':'cinema', 'マーチ・吹奏楽':'march',
   '世界の歌':'world', 'アジア・日本':'asia', 'クリスマス':'christmas', 'こどもの歌':'kids'};
 const bgUrl = k => 'bg/' + k + '.webp';
 const catBg = cat => BG[CAT_BG[cat]] ? CAT_BG[cat] : 'hall';
@@ -5759,6 +5762,7 @@ function showMode(){
   });
 }
 function showParts(){
+  { const c = $('songCredit'), s0 = SONGS[sel.song]; c.hidden = !(s0 && s0.jp); c.textContent = s0 && s0.jp ? '日本国内向けの曲｜' + s0.title + '\n' + s0.credit : ''; }
   const song = SONGS[sel.song], ps = partsOf(song), duo = sel.mode === 'duo', real = sel.mode === 'real', free = sel.mode === 'free';
   if(!ps.some(p => p.id === sel.part)) sel.part = ps[0].id;
   $('partList').hidden = duo || real || free; $('oneHint').hidden = sel.mode !== 'one'; $('duoBox').hidden = !duo; $('realBox').hidden = !real; $('freeBox').hidden = !free;
@@ -5805,7 +5809,9 @@ function showSongs(){
   if(!isOpen(SONGS[sel.song]) || (open.length && !open.includes(SONGS[sel.song]))) sel.song = SONGS.indexOf(open[0] || ORDER[0]);
   radio($('songList'), list, list.indexOf(SONGS[sel.song]), it => { sel.song = SONGS.indexOf(it); store.set('br.songId', it.id); prefetchScene(); showParts(); },
     x => isOpen(x) ? [x.title, x.composer + '／' + x.feel] : [x.title, '合計★' + ((ORDER.indexOf(x) - 9) * 2) + 'で開く（あと★' + ((ORDER.indexOf(x) - 9) * 2 - totalStars()) + '）'],
-    {locked:x => !isOpen(x), badge:x => { if(!x.short) return null; const s = document.createElement('span'); s.className = 'badge'; s.textContent = 'ショート'; return s; }, extra:x => {
+    {locked:x => !isOpen(x), badge:x => { if(!x.short && !x.jp) return null; const f = document.createDocumentFragment();
+      for(const [on, cls, t] of [[x.short, 'badge', 'ショート'], [x.jp, 'badge jp', '日本国内向け']]) if(on){ const s = document.createElement('span'); s.className = cls; s.textContent = t; f.append(s); }
+      return f; }, extra:x => {
       if(!isOpen(x)) return null;
       const p = prog[x.id] || {best:0, stars:0, lv:{}}, m = document.createElement('span'); m.className = 'meta';
       const lv = document.createElement('span'); lv.textContent = '曲レベル ' + '●'.repeat(x.lv) + '○'.repeat(5 - x.lv);
@@ -5849,7 +5855,7 @@ function fixCat(){   // しぼりこみで選んだレベル・分類が0曲に�
   if(sel.lv && !SONGS.some(x => x.lv === sel.lv && (!sel.short || x.short))) { sel.lv = 0; store.set('br.lv', 0); }
   if(sel.cat !== 'すべて' && !SONGS.some(x => x.cat === sel.cat && (!sel.lv || x.lv === sel.lv) && (!sel.short || x.short))) sel.cat = 'すべて';
 }
-const CAT_ORDER = ['クラシック', 'ロシア', 'ショパン', '映画で有名な曲', 'マーチ・吹奏楽', '世界の歌', 'アジア・日本', 'クリスマス', 'こどもの歌'];
+const CAT_ORDER = ['クラシック', 'ロシア', 'ショパン', '映画で有名な曲', 'マーチ・吹奏楽', '世界の歌', 'ジャズ・スタンダード', 'アジア・日本', 'クリスマス', 'こどもの歌'];
 sel.short = !!store.get('br.short', false);
 fixCat();
 $('shortOnly').addEventListener('click', () => { sel.short = !sel.short; store.set('br.short', sel.short); fixCat(); showCats(); showSongs(); });
@@ -5966,7 +5972,7 @@ async function netTick(){
   if(!net.on || net.busy) return;
   net.busy = true;
   try{
-    const body = {code:net.code, pid:net.pid, part:sel.part};
+    const body = {code:net.code, pid:net.pid, part:net.missing ? 'NA' : sel.part};   // NA：この端末にない曲（日本国内向けの曲を国外で）
     if(S && S.net){ body.score = Math.round(S.score); body.combo = S.P[0].combo; if(S.done){ body.done = 1; body.acc = S.accPct || 0; } }
     if(net.host && net.pending){ body.set = net.pending; net.pending = null; }
     applyNet(await call('/sync', body));
@@ -5978,11 +5984,13 @@ async function netTick(){
 function applyNet(j){
   net.fail = 0; net.room = j.room; net.players = j.players; net.host = j.host;
   if(S && S.mp) mpPoll(j.players);
-  const song = SONGS.find(x => x.id === j.room.song) || SONGS[0], ps = partsOf(song);
-  if(!ps.some(p => p.id === sel.part)) sel.part = ps[0].id;
+  // ホストが選んだ曲がこの端末にないとき（日本国内向けの曲を国外で）は、曲を始めずに知らせる
+  const found = SONGS.find(x => x.id === j.room.song); net.missing = !found;
+  const song = found || SONGS[0], ps = partsOf(song);
+  if(found && !ps.some(p => p.id === sel.part)) sel.part = ps[0].id;
   if(j.room.state === 'play' && j.room.startAt !== net.lastStart){
     net.lastStart = j.room.startAt;
-    if(j.room.startAt - (pnow() + net.offset) > 800 && !(S && !S.done)){ startEnsemble(song); return; }
+    if(found && j.room.startAt - (pnow() + net.offset) > 800 && !(S && !S.done)){ startEnsemble(song); return; }
   }
   renderRoom(song, ps); renderEns();
   if(S && S.net && !S.done && !S.mp) $('others').textContent = j.players.filter(p => !p.me).map(p => p.name + ' ' + p.score.toLocaleString('ja-JP')).join('\n');
@@ -6000,8 +6008,10 @@ function renderRoom(song, ps){
   if($('room').hidden) return;
   $('roomCode').textContent = net.code;
   const one = !!net.room.one, lvs = one ? LEVELS.slice(0, 3) : LEVELS;
-  $('roomSong').textContent = song.title + '｜' + (one ? '単音（リズムだけ）｜' : '') + (lvs[net.room.level] || lvs[lvs.length - 1]).name;
-  const key = song.id + '|' + net.host + '|' + one;
+  const miss = !!net.missing, NA = 'この曲は日本国内向けのため、ここでは遊べません';
+  $('roomSong').textContent = miss ? (jp.state === 'loading' ? '曲を読み込んでいます…' : NA) : song.title + '｜' + (one ? '単音（リズムだけ）｜' : '') + (lvs[net.room.level] || lvs[lvs.length - 1]).name;
+  $('roomParts').hidden = miss;
+  const key = (miss ? '!' + net.room.song : song.id) + '|' + net.host + '|' + one;
   if(net.shown !== key){
     net.shown = key;
     radio($('roomParts'), ps, ps.findIndex(p => p.id === sel.part), it => { sel.part = it.id; netTick(); }, p => [p.name, p.desc]);
@@ -6016,11 +6026,14 @@ function renderRoom(song, ps){
   const ul = $('roomMembers'); ul.textContent = '';
   for(const p of net.players){
     const li = document.createElement('li'), pn = ps.find(x => x.id === p.part);
-    li.textContent = p.name + (p.host ? '（ホスト）' : '') + (p.me ? '（自分）' : '') + '｜' + (pn ? pn.name : 'パートを選んでいます');
+    li.textContent = p.name + (p.host ? '（ホスト）' : '') + (p.me ? '（自分）' : '') + '｜' + (p.part === 'NA' ? 'この曲は日本国内向けのため、この端末では遊べません' : pn ? pn.name : 'パートを選んでいます');
     if(p.me) li.className = 'me';
     ul.append(li);
   }
-  $('roomStatus').textContent = (net.host ? 'メンバーがそろったら「合奏をはじめる」を押してください。同じメロディを2人で重ねることもできます。' : 'ホストが始めるのを待っています。始まると自動で画面が切り替わります。') + (one ? '単音では、みんなの光が自分の光の横を走ります。' : '');
+  const cant = net.players.filter(p => !p.me && p.part === 'NA').map(p => p.name);
+  $('roomStatus').textContent = miss ? NA + '。ホストが別の曲を選ぶと、いっしょに遊べます。'
+    : (net.host ? 'メンバーがそろったら「合奏をはじめる」を押してください。同じメロディを2人で重ねることもできます。' : 'ホストが始めるのを待っています。始まると自動で画面が切り替わります。') + (one ? '単音では、みんなの光が自分の光の横を走ります。' : '')
+      + (cant.length ? '\n' + cant.join('・') + ' さんの端末では、この曲（日本国内向け）は遊べません。いっしょに遊ぶときは別の曲を選んでください。' : '');
 }
 function renderEns(){
   if($('result').hidden || !S || !S.net) return;
@@ -6491,7 +6504,82 @@ function prefetchScene(){   // 選んだ曲の絵だけを、メニューが落�
   f.addEventListener('change', () => store.set('br.fx', f.value));
 })();
 prefetchScene();
-window.__br = {SONGS, buildSong, keepNote, density, state:() => S, now:() => S && ac ? visTime() : null, tpFinger, realPos, wwDecode, tpNote, WW, wwBtnsFor, wwSlideNote, wwText, wwRecText, wwm:wm, wwRead:() => S ? wwRead(S.free ? S.F : S.P[0], S.inst) : null, wwCur:() => S && isWw(S.inst) ? wwSlideCur(S.free ? S.F : S.P[0], S.inst) : null, wwSlide:() => sel.wwInput,
+/* =====================================================================
+   日本国内向けの曲
+   日本の著作権法では保護期間が満了していても、ほかの国（アメリカなど）では保護期間中の曲がある。
+   そういう曲は、このファイル（世界中に配信される）には入れず、日本国内から接続したときだけサーバー（/api/jp-songs）が返す。
+   受け取った曲は内蔵の曲と同じように確かめてから一覧に足す。保存は端末のメモリだけ（localStorage などには残さない）。
+   読み込めなかったとき・0曲のときは、今までどおり内蔵の曲だけで動く。
+   ===================================================================== */
+const jp = {state:'idle', n:0, err:''};
+const JP_ID = /^jp-[a-z0-9-]{1,37}$/;
+function jpSong(raw, credit){   // 形を確かめて、決まった項目だけを写す。正しくない曲は null
+  if(!raw || typeof raw !== 'object' || !JP_ID.test(raw.id) || SONGS.some(x => x.id === raw.id)) return null;
+  const str = (v, n) => typeof v === 'string' && v.length > 0 && v.length <= n ? v : null;
+  const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi ? v : null;
+  const s = {id:raw.id, title:str(raw.title, 60), composer:str(raw.composer, 40), feel:str(raw.feel, 40), cat:str(raw.cat, 20), form:str(raw.form, 400),
+    bpb:int(raw.bpb, 2, 12), spb:int(raw.spb, 1, 12), credit:str(credit, 800)};
+  if(Object.values(s).some(v => v === null)) return null;
+  if(!Array.isArray(raw.leads) || !raw.leads.length || raw.leads.length > 6 || !raw.leads.every(x => Object.prototype.hasOwnProperty.call(VOICES, x))) return null;
+  s.leads = raw.leads.slice();
+  const okT = t => typeof t === 'number' && t >= 20 && t <= 300;
+  if(okT(raw.tempo)) s.tempo = raw.tempo;
+  else if(Array.isArray(raw.tempo) && raw.tempo.length >= 2 && raw.tempo.length <= 32 && raw.tempo.every(p => Array.isArray(p) && p.length === 2 && p[0] >= 0 && p[0] <= 1 && okT(p[1]))) s.tempo = raw.tempo.map(p => p.slice());
+  else return null;
+  if(raw.tempi !== undefined) return null;   // 区間ごとの速さ（メドレー）は受けつけない
+  for(const k of ['soft', 'pad', 'lift']) if(raw[k] === true) s[k] = true;
+  if(raw.stab !== undefined){ if(!int(raw.stab, 1, 12)) return null; s.stab = raw.stab; }
+  if(raw.gim !== undefined){ if(!Object.prototype.hasOwnProperty.call(GIMMICK, raw.gim)) return null; s.gim = raw.gim; }
+  if(raw.bg !== undefined && BG[raw.bg]) s.bg = raw.bg;
+  if(!raw.sec || typeof raw.sec !== 'object') return null;
+  s.sec = {};
+  for(const [k, v] of Object.entries(raw.sec)){
+    if(!/^S\d{1,3}$/.test(k) || !v || typeof v !== 'object' || !str(v.m, 20000) || !str(v.c, 4000) || (v.b !== undefined && !str(v.b, 20000))) return null;
+    s.sec[k] = {m:v.m, c:v.c}; if(v.b !== undefined) s.sec[k].b = v.b;
+  }
+  if(!s.form.split(/\s+/).filter(t => t && t !== '|').every(t => Object.prototype.hasOwnProperty.call(s.sec, t))) return null;
+  const cd = raw.coda;
+  if(!cd || typeof cd.chord !== 'string' || !Array.isArray(cd.beats) || !cd.beats.length || !cd.beats.every(b => Number.isInteger(b) && b >= 0 && b < 16)) return null;
+  s.coda = {chord:cd.chord, beats:cd.beats.slice()};
+  try{   // 内蔵の曲と同じ作り方で全部のメロディ楽器の譜面を作ってみる（書き方の誤りはここで例外になる）
+    parseChord(s.coda.chord);
+    for(const ld of s.leads){ const b = buildSong(s, ld); if(!b.ch.lead.length || !(b.endT > 5)) return null; }
+    const d = density(s), sec = songSeconds(s); if(!(d > 0 && isFinite(d) && sec > 0 && isFinite(sec))) return null;
+  }catch(e){ return null; }
+  s.jp = true;
+  return s;
+}
+function jpMerge(list){
+  const base = SONGS.filter(x => !x.jp), dens = base.map(density).sort((a, b) => a - b), added = [];
+  for(const it of list){
+    const s = jpSong(it && it.song, it && it.credit); if(!s) continue;
+    const d = density(s), i = dens.filter(v => v < d).length;
+    s.lv = Math.min(5, Math.floor(i * 5 / dens.length) + 1); s.secs = songSeconds(s); s.short = s.secs < SHORT_SEC;   // 内蔵の曲のレベルは変えない
+    SONGS.push(s); added.push(s);
+    const at = ORDER.findIndex(x => density(x) > d); ORDER.splice(at < 0 ? ORDER.length : at, 0, s);
+  }
+  return added;
+}
+async function loadJpSongs(){
+  jp.state = 'loading';
+  try{
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 8000);
+    const r = await fetch(API + '/jp-songs', {cache:'no-store', signal:ctl.signal}); clearTimeout(tm);
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(), list = Array.isArray(j && j.songs) ? j.songs.slice(0, 200) : [];
+    const added = jpMerge(list.map(x => ({song:x && x.data, credit:x && x.credit})));
+    jp.n = added.length; jp.state = 'done';
+    if(added.length){
+      const want = store.get('br.songId', '');   // 前回えらんだ曲が日本国内向けの曲なら、選び直しておく（まだほかの曲を選んでいなければ）
+      if(!jp.touched){ const k = SONGS.findIndex(x => x.id === want); if(k >= 0) sel.song = k; }
+      fixCat(); showCats(); showSongs();
+    }
+  }catch(e){ jp.state = 'done'; jp.err = String(e && e.message || e); }
+  if(net.on){ net.shown = ''; if(net.room) applyNet({room:net.room, players:net.players, host:net.host}); }
+}
+$('songList').addEventListener('click', () => { jp.touched = true; }, true);
+loadJpSongs();
+window.__br = {SONGS, buildSong, jp:() => ({state:jp.state, n:jp.n, err:jp.err, ids:SONGS.filter(x => x.jp).map(x => x.id)}), keepNote, density, state:() => S, now:() => S && ac ? visTime() : null, tpFinger, realPos, wwDecode, tpNote, WW, wwBtnsFor, wwSlideNote, wwText, wwRecText, wwm:wm, wwRead:() => S ? wwRead(S.free ? S.F : S.P[0], S.inst) : null, wwCur:() => S && isWw(S.inst) ? wwSlideCur(S.free ? S.F : S.P[0], S.inst) : null, wwSlide:() => sel.wwInput,
   fxPlan:(i, lv) => { const so = SONGS[i], b = buildSong(so, so.leads[0]), ns = b.ch.lead.filter(n => keepNote(n, lv || 1)).map(n => ({t:n.t, end:n.end}));
     return energyOf(so, b, ns, b.count * b.step0 * b.spb0).sp.map(p => [so.title, +p.a.toFixed(1), +p.b.toFixed(1), p.kind]); },
   fxCrs:(i, lv, fx) => { const so = SONGS[i], b = buildSong(so, so.leads[0]), ns = b.ch.lead.filter(n => keepNote(n, lv || 1)).map(n => ({t:n.t, end:n.end}));
