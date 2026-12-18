@@ -617,7 +617,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-18-4';   // 公開のたびに上げる
+const VERSION = '2026-12-18-5';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -1885,6 +1885,29 @@ const SONGS = [
       S1:{m:'C6*6 A#5*4 D5*2 F5*6 D#5*4 D5*2 D5*6 C5*6 A#4*6 A#4*2 r*4 D5*6 F5*4 G5*2 G5*6 G5*6 D#5*6 G5*4 A5*2 A5*6 A5*6 C6*6 A#5*4 D5*2 F5*6 D#5*4 D5*2 D5*6 C5*6 A#4*6 A#4*2 r*4', c:'F7 Bb Bb F7 Bb/F F7 Bb Bb Bb Bb/D Eb Eb Cm F7 F7 F7 F7 Bb Bb F7 Bb/F F7 Bb Bb'},
       S2:{m:'A#4*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A5*2 A5*2 F5*2 A5*2 A5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A#5*2 A#5*2 F5*2 A#5*2 A#5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A5*2 A5*2 F5*2 A5*2 A5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A5*2 A5*2 F5*2 A5*2 A5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A#5*2 A#5*2 F5*2 A#5*2 A#5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 A5*2 A5*2 F5*2 A5*2 A5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 F5*2 G5*2 D5*6 F5*4 G5*2 G5*6 G5*6 D#5*6 G5*4 A5*2 A5*6 A5*6 C6*6 A#5*4 D5*2 F5*6 D#5*4 D5*2 D5*6 C5*6 A#4*6 A#4*2 r*4', c:'Bb Bb Bb/D F/C F,F/A Cm F,Cm Bb Bb/D Bb Bb/D F F Bb Bb F/A F Bb Bb/D F/C,F,F F Cm F,Cm Bb Bb/D Bb Gm,Bb F/C,F,F F Bb Bb/D F/A F Bb Bb/D Eb Eb Cm F7 F7 F7 F7 Bb Bb F7 Bb/F F7 Bb Bb', b:'A#2*2 r*4 A#2*2 r*4 D3*2 r*4 C3*2 r*4 F3*2 r*4 C3*2 r*4 F3*2 r*4 A#2*2 r*4 D3*2 r*4 A#2*2 r*4 D3*2 r*4 C3*2 r*4 F3*2 r*4 A#2*2 r*4 D3*2 r*4 A2*2 r*4 F2*2 G2*2 A2*2 A#2*2 r*4 D3*2 r*4 C3*2 r*4 F3*2 r*4 C3*2 r*4 F3*2 r*4 A#2*2 r*4 D3*2 r*4 A#2*2 r*4 D3*2 r*4 C3*2 r*4 F3*2 r*4 A#2*2 r*4 D3*2 r*4 A2*2 r*4 F2*2 G2*2 A2*2 A#2*2 r*4 D3*2 r*4 C3*2 r*4 F2*2 r*4 C3*2 r*4 F3*2 r*4 D3*2 r*4 D3*2 r*4 G2*2 r*4 G2*2 r*4 C3*2 r*4 C3*2 r*4 F3*2 r*4 F2*2 r*4 A#2*2 F3*2 D3*2 A#2*2 r*4'}
     },
+    form:'S1 | S2', coda:{chord:'Bb', beats:[0]} },
+  { id:'bolero', cat:'映画で有名な曲', bg:'gypsy', title:'ボレロ', composer:'ラヴェル', feel:'映画「愛と哀しみのボレロ」でも有名な、小太鼓のくり返しにのる旋律',
+    leads:['fl', 'cl', 'tp', 'vn'], bpb:3, spb:12, tempo:72, soft:true, pad:true, gim:'swell',
+    snare:['0 6 8 10 12 18 20 22 24 30', '0 6 8 10 12 18 20 22 24 26 28 30 32 34'],
+    sec:{
+      S1:{m:'r*72', c:'C C'},
+      S2:{m:'C5*12 C5*6 B4*3 C5*3 D5*3 C5*3 B4*3 A4*3 C5*6 C5*3 A4*3 C5*12 C5*6 B4*3 C5*3 A4*3 G4*3 E4*3 F4*3 G4*24 G4*3 F4*3 E4*3 D4*3 E4*3 F4*3 G4*3 A4*3 G4*12 G4*12 G4*3 A4*3 B4*3 A4*3 G4*3 F4*3 E4*3 D4*3 E4*3 D4*3 C4*6 C4*6 C4*3 D4*3 E4*6 F4*6 D4*12 G4*24 G4*24 G4*6 r*6 D5*12 D5*9 C5*3 B4*3 A4*3 B4*3 C5*3', c:'C C C G G C G G G'},
+      S3:{m:'D5*3 C5*3 B4*6 B4*3 C5*3 B4*3 A4*3 C5*3 B4*3 A4*3 F4*3 F4*6 F4*3 F4*3 F4*6 A4*6 C5*3 A4*3 B4*3 G4*3 F4*6 F4*3 F4*3 F4*6 A4*6 B4*3 G4*3 A4*3 F4*3 D4*6 D4*3 C4*3 D4*12 D4*6 D4*3 D4*3 D4*6 F4*6 A4*3 F4*3 G4*3 E4*3 D4*6 D4*3 C4*3 D4*12 D4*6 D4*3 C4*3 D4*6 E4*3 F4*3 G4*24 G4*3 F4*3 E4*3 D4*3 C4*6 r*30', c:'G7 F F Dm Dm Dm G7 C'}
+    },
+    form:'S1 S2 | S3', coda:{chord:'C', beats:[0]} },
+  { id:'barber-overture', cat:'クラシック', bg:'opera', title:'「セビリアの理髪師」序曲', composer:'ロッシーニ', feel:'テレビやCMでおなじみ、だんだん盛り上がるロッシーニ・クレッシェンド',
+    leads:['vn', 'fl', 'cl', 'tp'], bpb:4, spb:4, tempo:160, gim:'snake',
+    sec:{
+      S1:{m:'r*26 B5*2 B5*2 B5*2 C6*2 B5*2 r*8 B5*2 B5*2 C6*2 B5*2 r*6 B5*2 B5*2 B5*2 C6*2 B5*2 r*2 A5*2 A5*2 G5*2 r*2 F#5*2 F#5*2 E5*1 r*1 E5*6 G5*2 G5*2 G5*2 F#5*2 E5*2 r*2 G5*2 F#5*2 E5*2 r*2 G5*2 B5*2 F#5*1 r*1 F#5*6 F#5*2 G5*2 A5*2 A5*2 G5*2 G5*1 F#5*1 E5*2 E5*1 D5*1 C5*2 C5*1 B4*1 A#4*2 B4*4 r*16 B4*4 B4*2 E5*2 D5*2 C5*2 B4*2 E5*2 D5*2 C5*2 B4*2 E5*2 D5*2 C5*2', c:'Em Em Em Em Em Em Em B/Eb Em,C7 Bm,Em/B Em C,Am', b:'E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 E3*6 r*2 D#3*6 r*2 D#3*6 r*2 E3*6 r*2 C3*6 r*2 B2*4 r*44'},
+      S2:{m:'C5*2 B4*1 r*1 B4*2 A4*1 r*1 A4*2 G4*1 r*1 G4*2 F#4*1 r*1 E4*2 r*24 B5*2 B5*2 B5*2 C6*2 B5*2 r*8 B5*2 B5*2 C6*2 B5*2 r*6 B5*2 B5*2 B5*2 C6*2 B5*2 r*2 A5*2 A5*2 G5*2 r*2 F#5*2 F#5*2 E5*1 r*1 E5*6 G5*2 F#5*2 E5*2 D5*2 E6*2 D6*6 C6*2 B5*2 A5*2 B5*2 C6*2 B5*6 A5*2 G5*2 F#5*2 B5*1 A5*1 G5*2 G5*1 F#5*1 E5*2 E5*1 D5*1 C5*2 C5*1 B4*1 A4*2 G4*1 A4*1 B4*2 B4*1 A4*1 G4*2 F#4*1 G4*1 A4*2 A4*1 G4*1 F#4*2 E4*12 E4*1 G4*1 r*1 B4*1', c:'Am,Em Em Em Em Em Em Em D/F# G,B7/Eb Em,Am Em/B Em', b:'r*16 E2*6 r*2 E2*6 r*2 E2*6 r*2 E2*6 r*2 E2*6 r*2 E2*6 r*2 E2*6 r*2 E2*6 r*2 E2*6 r*2 E2*6 r*2 E2*6 r*2 E2*6 r*2 F#2*6 r*2 F#2*6 r*2 G2*6 r*2 D#2*6 r*2 E2*6 r*2 A2*6 r*2 B2*6 r*2 B2*6 r*2 E3*8 E3*8'}
+    },
+    form:'S1 | S2', coda:{chord:'Em', beats:[0]} },
+  { id:'mozart-40-1', cat:'クラシック', bg:'palace', title:'交響曲第40番 第1楽章', composer:'モーツァルト', feel:'CMやテレビでおなじみ、ささやくように始まる短調の旋律',
+    leads:['vn', 'fl', 'cl', 'tp'], bpb:2, spb:4, tempo:104, gim:'snake',
+    sec:{
+      S1:{m:'r*6 D#5*1 D5*1 D5*2 D#5*1 D5*1 D5*2 D#5*1 D5*1 D5*2 A#5*2 r*2 A#5*1 A5*1 G5*2 G5*1 F5*1 D#5*2 D#5*1 D5*1 C5*2 C5*2 r*2 D5*1 C5*1 C5*2 D5*1 C5*1 C5*2 D5*1 C5*1 C5*2 A5*2 r*2 A5*1 G5*1 F#5*2 F#5*1 D#5*1 D5*2 D5*1 C5*1 A#4*2 A#4*2 r*2 A#5*1 A5*1 A5*2 C6*2 F#5*2 A5*2 G5*2 D5*2 r*2 A#5*1 A5*1 A5*2 C6*2 F#5*2 A5*2 G5*2 A#5*2 A5*1 G5*1 F5*1 D#5*1 D5*8 C#5*8 D5*4 r*2 D4*1 D4*1 D4*4 r*2 D4*1 D4*1 D4*4 r*2 D4*1 D4*1 D4*2 D4*1 D4*1 D4*2 D4*1 D4*1 D4*4 r*2 D#5*1 D5*1', c:'Gm Gm Gm Gm,Cm/G Cm/G Cm/G D7/F# D7 Gm D7/C Gm/Bb D7/C Gm/Bb Gm/E Eb7 D D,G7/D D,G7/D D D,Gm', b:'G2*2 r*6 G3*2 r*6 G2*2 r*6 G3*2 r*6 G2*2 r*6 G3*2 r*6 F#2*2 r*6 D3*2 r*6 G2*2 r*6 C3*8 A#2*8 C3*8 A#2*8 E3*8 D#3*8 D3*8 D3*8 D3*8 D3*4 D3*4 D3*4 r*4'},
+      S2:{m:'D5*2 D#5*1 D5*1 D5*2 D#5*1 D5*1 D5*2 A#5*2 r*2 A#5*1 A5*1 G5*2 G5*1 F5*1 D#5*2 D#5*1 D5*1 C5*2 C5*2 r*2 F5*1 D#5*1 D#5*2 F5*1 D#5*1 D#5*2 F5*1 D#5*1 D#5*2 C6*2 r*2 C6*1 A#5*1 A5*2 A5*1 G5*1 F5*2 F5*1 D#5*1 A#5*8 F5*6 r*1 F5*1 D#5*2 G5*2 A#5*2 r*2 D5*2 F5*2 A#5*2 r*1 D5*1 C5*2 D#5*2 G5*2 C5*2 A#4*2 D5*2 F5*2 r*1 F5*1 E5*1 F5*1 G5*1 A5*1 A#5*1 C6*1 C#6*1 F5*1 E5*1 F5*1 G5*1 A5*1 A#5*1 C6*1 C#6*1 F5*1 E5*1 F5*1 G5*1 A5*1 A#5*1 C6*1 C#6*1 F5*1 E5*1 F5*1 G5*1 A5*1 A#5*1 C6*1 C#6*1 E5*1 F5*4 C6*2 A5*2 C#6*4 E5*2 G5*2 F5*4 C6*1 A5*1 C6*1 A5*1 C#6*1 A#5*1 C#6*1 A#5*1 E5*1 G5*1 E5*1 G5*1 F5*2 r*2 F4*2 r*2', c:'Gm Gm Gm,Cm/G Eb,Gm/Bb Cm7 F7 F7 Bb/D F/A Eb/Bb Bb/F Cm/Eb Bb/D C7 C7,A7/C# C7,A7/C# Cm F7 Bbm/F,C7/F F7 Bbm/G,Bb/F F', b:'r*8 G2*2 r*6 G3*2 r*6 D#2*2 r*6 C3*2 r*6 F2*2 r*6 F3*2 r*8 A#2*2 A#2*4 A2*4 A2*4 G2*1 r*3 G2*4 F2*4 F2*4 D#2*4 D#2*4 D2*4 D2*4 C2*8 C2*4 C#2*4 C2*4 C#2*4 C2*4 r*4 F2*4 F2*4 F2*4 F2*4 F2*4 F2*4 F2*4 F2*4 F2*2 r*2 F2*2 r*2'}
+    },
     form:'S1 | S2', coda:{chord:'Bb', beats:[0]} }
 ];
 
@@ -2085,6 +2108,15 @@ function buildSong(song, leadId, speed, opt){
             else add(s, at => snare(at, v * .12), mk('pc', s, K, {lane:1, lane5:2}));
           }
         });
+        if(song.snare){   // 楽譜の小太鼓のリズム（ボレロなど）：song.snare は小節ごとのステップ位置の並び（くり返して使う）。拍の頭は ふつう、8分の裏は ふつう から、それより細かい音は むずかしい だけ
+          const pat = song.snare[Math.round(s0 / bar) % song.snare.length].split(' ').map(Number);
+          for(const o of pat){
+            const s = s0 + o, beat = o % spb === 0, eighth = o % (spb / 2) === 0;
+            if(o === 0){ const nk = mk('pc', s, K, {lane:0, lane5:0}); add(s, at => kick(at, v * .4), nk); add(s, at => snare(at, v * .45), nk); continue; }
+            add(s, at => snare(at, v * (beat ? .45 : eighth ? .38 : .3)), mk('pc', s, K, {lane:1, lane5:beat ? 2 : 3, e:!beat && eighth, x:!eighth}));
+          }
+          continue;
+        }
         if(bpb === 3) for(let bt = 0; bt < 3; bt++){   // 3拍子：1拍目に弱い大太鼓、2・3拍目にごく弱く小太鼓
           if(!c3(bt)) continue;
           const s = s0 + bt * spb;
