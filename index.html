@@ -3438,7 +3438,8 @@ function oneBuild(song, built, notes, lead, fxl, spd){
   const ramp = u => u - Math.sin(2 * Math.PI * u) / (2 * Math.PI);   // 0→1（始めと終わりで曲がり方が0）
   const NB = F.NB, bt = b => F.barT(b), barLen = NB > 1 ? (bt(NB) - bt(0)) / NB : 2, secB = new Set(F.secB);
   const ph = []; let b0 = 0;
-  for(let b = 1; b <= NB; b++) if(b === NB || secB.has(b) || b - b0 >= 4){ ph.push([b0, b]); b0 = b; }
+  const entB = new Set(F.clB.map(r => r[0]));   // 山場の入りでもフレーズを区切る（入りで宙返り・らせん・下りを始めるため）
+  for(let b = 1; b <= NB; b++) if(b === NB || secB.has(b) || entB.has(b) || b - b0 >= 4){ ph.push([b0, b]); b0 = b; }
   const ents = F.entries.filter(te => te > bt(0) + barLen * .5 || F.entries.length === 1);
   const special = [];   // 宙返り・らせん {a, b, kind}
   let dir = rnd() < .5 ? -1 : 1, ne = 0, busyEnd = -1e9;
@@ -3527,7 +3528,7 @@ function oneBuild(song, built, notes, lead, fxl, spd){
   // 毎フレーム使い回す配列（作り直さない）
   const maxR = Math.ceil(11 / ds) + 4;
   O.rl = new Float32Array(maxR * 7); O.rv = new Uint8Array(maxR); O.bh = new Int16Array(24); O.bn = new Int16Array(maxR);
-  O.cam = new Float64Array(16); O.pp = new Float64Array(3); O.pv = new Float32Array(32); O.perf = new Float32Array(240); O.pi = 0;
+  O.nb = new Float32Array(1024); O.cam = new Float64Array(16); O.pp = new Float64Array(3); O.pv = new Float32Array(32); O.perf = new Float32Array(240); O.pi = 0;
   O.roll = 0; O.ei = 0; O.flash = -9;
   return O;
 }
@@ -3914,23 +3915,36 @@ function drawOne(now, pulse){
     const a = Math.max(nt.oi, nt.st === 4 ? ui : nt.oi), b = (nt.end - O.t0) / O.dt; if(b <= a) continue;
     g.beginPath(); const zz = onePoly(O, c, a, b);
     const w = Math.max(4, Math.min(22, fl * ONE_HW * 2.4 / zz)), dim = nt.st === 5 ? .35 : 1, on = nt.st === 4 ? 1.25 : 1;
-    g.strokeStyle = col.hold; g.globalAlpha = .35 * dim * on; g.lineWidth = w * 1.9; g.stroke();
-    g.globalAlpha = .9 * dim; g.lineWidth = w * .55; g.stroke();
+    g.strokeStyle = col.hold; g.globalAlpha = .25 * dim * on; g.lineWidth = w * 1.4; g.stroke();
+    g.globalAlpha = .85 * dim; g.lineWidth = w * .45; g.stroke();
   }
-  // 記号（輪）と、近づくと縮む輪：奥のものから
+  // 記号（輪）と、近づくと縮む輪：まず画面の位置を出し（となりの輪と重ならない大きさにする）、奥のものから描く
   let n1 = n0; while(n1 < notes.length && notes[n1].t < tB) n1++;
-  g.globalCompositeOperation = 'source-over';
-  for(let i = n1 - 1; i >= n0; i--){
+  const nb = O.nb; let m = 0;
+  for(let i = n0; i < n1 && m < 255; i++){
     const nt = notes[i]; if(nt.st === 1 || nt.st === 4 || nt.st === 5) continue;
     if(!oneProjA(c, nt.ox, nt.oy, nt.oz, pv, 0)) continue;
-    const dtn = nt.t - now, ahead = dtn * spd, r = Math.max(7, Math.min(40, fl * ONE_NR / pv[2]));
+    nb[m * 4] = pv[0]; nb[m * 4 + 1] = pv[1]; nb[m * 4 + 2] = Math.max(11, Math.min(36, fl * ONE_NR / pv[2])); nb[m * 4 + 3] = i; m++;
+  }
+  for(let q = 0; q < m; q++){   // となりとの距離の 0.45 倍まで（6px より小さくはしない）
+    let dmin = 1e9;
+    if(q > 0) dmin = Math.hypot(nb[q * 4] - nb[q * 4 - 4], nb[q * 4 + 1] - nb[q * 4 - 3]);
+    if(q + 1 < m) dmin = Math.min(dmin, Math.hypot(nb[q * 4] - nb[q * 4 + 4], nb[q * 4 + 1] - nb[q * 4 + 5]));
+    nb[q * 4 + 2] = Math.max(6, Math.min(nb[q * 4 + 2], dmin * .45));
+  }
+  g.globalCompositeOperation = 'source-over';
+  let nAp = 0;   // 縮む輪は、次の2つだけ（こんだ所で輪が重ならないように）
+  for(let q = 0; q < m; q++){ const nt = notes[nb[q * 4 + 3]]; if(nt.st === 0 && nt.t > now){ nAp = q; break; } nAp = m; }
+  for(let q = m - 1; q >= 0; q--){
+    const nt = notes[nb[q * 4 + 3]], x = nb[q * 4], y = nb[q * 4 + 1], r = nb[q * 4 + 2];
+    const dtn = nt.t - now, ahead = dtn * spd;
     let a = ahead < 0 ? Math.max(0, 1 + dtn / .15) : 1 - sm01((ahead - 2.3) / .9);
     if(nt.st === 2) a *= .35;
     if(a <= .01) continue;
-    g.globalAlpha = a; const d = r * 3.8; g.drawImage(O.spr[nt.end ? 1 : 0], pv[0] - d / 2, pv[1] - d / 2, d, d);
-    if(dtn > 0 && dtn < .6 && nt.st === 0){
+    g.globalAlpha = a; const d = r * 3.8; g.drawImage(O.spr[nt.end ? 1 : 0], x - d / 2, y - d / 2, d, d);
+    if(dtn > 0 && dtn < .6 && nt.st === 0 && q >= nAp && q < nAp + 2){
       const u = dtn / .6; g.globalAlpha = .3 + .6 * (1 - u); g.strokeStyle = nt.end ? col.hold : '#ffffff'; g.lineWidth = 2.5;
-      g.beginPath(); g.arc(pv[0], pv[1], r * (1.15 + 2.3 * u), 0, 7); g.stroke();
+      g.beginPath(); g.arc(x, y, r * 1.15 + (26 + r * 1.2) * u, 0, 7); g.stroke();
     }
   }
   // ランナー（光の頭と短い尾）
@@ -3955,10 +3969,10 @@ function drawOne(now, pulse){
   for(const f of P.fx){
     if(f.sx === undefined){ f.sx = rx; f.sy = ry; }
     const k = (now - f.t) / .5, big = f.parts.length >= 12 || !f.parts.length;
-    g.globalAlpha = (1 - k) * (1 - k) * (big ? .7 : .45); const d = (big ? 120 : 80) * (1 + k);
+    g.globalAlpha = (1 - k) * (1 - k) * (big ? .6 : .4); const d = (big ? 90 : 64) * (1 + .6 * k);
     g.drawImage(glowSprite(), f.sx - d / 2, f.sy - d / 2, d, d);
     g.globalAlpha = 1 - k; g.strokeStyle = col.acc; g.lineWidth = 4 * (1 - k) + 1;
-    g.beginPath(); g.arc(f.sx, f.sy, 18 + 70 * (1 - (1 - k) * (1 - k)), 0, 7); g.stroke();
+    g.beginPath(); g.arc(f.sx, f.sy, 14 + 44 * (1 - (1 - k) * (1 - k)), 0, 7); g.stroke();
     if(big && lv && cl > .2){ g.strokeStyle = '#fff4dc'; g.lineWidth = 2; g.globalAlpha = (1 - k) * .7 * cl; g.beginPath();
       for(let j = 0; j < 10; j++){ const an = j * .628 + f.t * 3, r0 = 26 + 60 * k, r1 = r0 + 30 * (1 - k); g.moveTo(f.sx + Math.cos(an) * r0, f.sy + Math.sin(an) * r0); g.lineTo(f.sx + Math.cos(an) * r1, f.sy + Math.sin(an) * r1); } g.stroke(); }
     g.fillStyle = col.acc; g.globalAlpha = 1 - k;
