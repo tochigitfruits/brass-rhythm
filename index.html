@@ -126,6 +126,13 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 .members li{background:var(--color-surface);border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4);overflow-wrap:anywhere}
 .members li.me{border:2px solid var(--color-primary)}
 .others{font-size:13px;line-height:1.4;color:var(--color-muted);font-variant-numeric:tabular-nums;white-space:pre}
+/* 単音のみんなで：自分を入れた順位（上位3人＋自分）。行の数は曲の間かわらない（レールの画面の上の端がずれないように） */
+.others .mprow{display:flex;align-items:center;gap:4px;font-size:12px;line-height:15px;height:15px;white-space:nowrap}
+.others .mprow i{flex:none;width:8px;height:8px;border-radius:50%}
+.others .mprow b{font-weight:600;min-width:1.1em}
+.others .mprow .n{display:inline-block;max-width:5.5em;overflow:hidden;text-overflow:ellipsis}
+.others .mprow.me{color:#fff;font-weight:700}
+.members .mpdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .adjust{display:flex;align-items:center;gap:var(--space-3)}
 .adjust button{
   width:56px;height:var(--tap-min);font-size:22px;line-height:1;
@@ -432,6 +439,8 @@ body{background:transparent}
   <h2>曲</h2>
   <p id="roomSong" class="roomsong"></p>
   <div id="roomHost" class="ens" hidden>
+    <label for="roomModeSel">あそび方</label>
+    <select id="roomModeSel"><option value="solo">ふつう（記号の場所を押す）</option><option value="one">単音（リズムだけ）</option></select>
     <label for="roomSongSel">曲を変える</label>
     <select id="roomSongSel"></select>
     <label for="roomLevelSel">むずかしさ</label>
@@ -578,6 +587,8 @@ body{background:transparent}
   <p class="hint">部屋をつくって4けたの番号を伝えると、別々の端末で同じ曲を同時に演奏できます（8人まで）。</p>
   <p class="hint">部屋をつくるときの曲：<strong id="ensSong"></strong>（メニューで選んだ曲）</p>
   <div class="ens" role="group" aria-labelledby="ensTitle">
+    <label for="ensMode">あそび方（部屋をつくるとき）</label>
+    <select id="ensMode"><option value="solo">ふつう（記号の場所を押す）</option><option value="one">単音（リズムだけ）：みんなの光がレールの横を走る</option></select>
     <label for="ensName">なまえ（12文字まで）</label>
     <input id="ensName" type="text" maxlength="12" autocomplete="nickname">
     <button id="ensCreate" class="secondary" type="button">この曲で部屋をつくる</button>
@@ -617,7 +628,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-18-4';   // 公開のたびに上げる
+const VERSION = '2026-12-18-6';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -2715,7 +2726,8 @@ const sel = {song:Math.max(0, SONGS.findIndex(x => x.id === store.get('br.songId
 sel.oneLevel = (v => v === 0 || v === 1 || v === 2 ? v : Math.min(2, +sel.level || 0))(store.get('br.oneLevel', -1));   // 単音のむずかしさ（極みはない）
 let S = null;   // 進行中のゲーム状態
 const pnow = () => performance.timeOrigin + performance.now();
-const net = {on:false, code:'', pid:'', host:false, room:null, players:[], offset:0, rtt:1e9, timer:null, lastStart:0, busy:false, fail:0, shown:'', pending:null};
+const net = {on:false, code:'', pid:'', host:false, room:null, players:[], offset:0, rtt:1e9, timer:null, lastStart:0, busy:false, fail:0, shown:'', pending:null,
+  ws:null, wsTimer:null, wsFail:0, wsNext:0, wsSeen:0, wsPing:0};   // ws：単音のみんなで遊ぶときの中継（なくても /sync で遊べる）
 let timer = null, raf = 0;
 function partsOf(song){
   return song.leads.map(id => ({id:'L:' + id, name:VOICES[id].name, desc:'メロディ'})).concat([
@@ -2738,7 +2750,7 @@ function startGame(opt){
   ac.resume();
   const song = SONGS[sel.song], duo = !o.net && !o.demo && sel.mode === 'duo';   // おてほん・オンライン合奏はいつも1パート
   const real = !o.net && sel.mode === 'real';   // 実演奏（おてほんも実演奏の画面で自動演奏）
-  const one = !o.net && sel.mode === 'one', lv = one ? sel.oneLevel : sel.level;   // 単音（おてほんも単音の画面で自動演奏）
+  const one = o.net ? !!o.one : sel.mode === 'one', lv = one ? (o.net ? Math.min(2, o.level | 0) : sel.oneLevel) : sel.level;   // 単音（おてほんも単音の画面で自動演奏。みんなで合奏の単音は部屋のむずかしさ）
   if(sel.mode === 'duo') fixDuo(song);
   const ids = real ? ['L:' + (song.leads.includes(sel.realInst) ? sel.realInst : song.leads[0])] : duo ? [sel.duoL, sel.duoR] : [o.demo && sel.mode === 'duo' ? sel.duoL : sel.part];
   const pks = ids.map(pkOf), leadId = ids.find(id => id.startsWith('L:'));
@@ -2777,6 +2789,7 @@ function startGame(opt){
   }
   $('menu').hidden = true; $('result').hidden = true; $('room').hidden = true; $('game').hidden = false; $('pauseDlg').hidden = true;
   $('pauseBtn').hidden = S.net; $('others').textContent = '';
+  if(S.net && one) mpInit();   // 単音のみんなで：ほかの人の光と順位（resize の前に順位の行を作り、画面の上の端を決める）
   $('partLbl').textContent = (S.auto ? 'おてほん｜' : '') + song.title + '｜' + (duo ? '1人で合奏' : S.P[0].name) + (one ? '｜単音' : '') + (speed !== 100 ? '｜速さ' + speed + '%' : '');
   $('duoLbls').hidden = !duo;
   $('rotMsg').textContent = '1人で合奏は、スマホを横向きにして両手で持って遊びます。横向きにすると始められます。';
@@ -2842,7 +2855,7 @@ function burst(P, lane, now, n){
 }
 function judge(P, n, kind, now){
   n.ht = now;
-  if(kind === 'miss'){ n.st = 2; P.combo = 0; P.nm++; say(P, n.lane, now, 'MISS', '--color-miss'); return; }
+  if(kind === 'miss'){ n.st = 2; P.combo = 0; P.nm++; say(P, n.lane, now, 'MISS', '--color-miss'); if(S.mp) mpHit('m', now); return; }
   P.combo++; P.maxCombo = Math.max(P.maxCombo, P.combo); P.comboPop = now;
   const pt = kind === 'perfect' ? 100 + Math.min(P.combo, 100) : 50 + Math.min(P.combo, 100) / 2;
   if(kind === 'perfect') P.np++; else P.ng++;
@@ -2851,12 +2864,13 @@ function judge(P, n, kind, now){
   say(P, n.lane, now, kind === 'perfect' ? 'PERFECT' : 'GOOD', kind === 'perfect' ? '--color-perfect' : '--color-good');
   burst(P, n.lane, now, kind === 'perfect' ? 14 : 8);
   if(n.end){ n.st = 4; P.holding[n.lane] = n; } else n.st = 1;   // 長押しは押し続ける
+  if(S.mp) mpHit(kind === 'perfect' ? 'p' : 'g', now);
 }
 function endHold(P, lane, now, done){
   const n = P.holding[lane]; if(!n) return;
   P.holding[lane] = null;
-  if(done){ n.st = 1; P.score += 60; S.score += 60; say(P, lane, now, 'HOLD', '--color-perfect'); burst(P, lane, now, 10); return; }
-  n.st = 5; n.ht = now; P.combo = 0; say(P, lane, now, 'はなした', '--color-miss');
+  if(done){ n.st = 1; P.score += 60; S.score += 60; say(P, lane, now, 'HOLD', '--color-perfect'); burst(P, lane, now, 10); if(S.mp) mpHit('h', now); return; }
+  n.st = 5; n.ht = now; P.combo = 0; say(P, lane, now, 'はなした', '--color-miss'); if(S.mp) mpHit('m', now);
   for(const gn of n.live || []) if(gn){ gn.gain.cancelScheduledValues(ac.currentTime); gn.gain.setTargetAtTime(0, ac.currentTime, .03); }
 }
 function press(P, lane){
@@ -2899,6 +2913,7 @@ function frame(){
     if(now > S.built.endT){ finish(); return; }
   }
   draw(now);
+  if(S.mp) mpTick(now);
   const sc = Math.round(S.score);
   if(sc !== S.shownScore){ S.shownScore = sc; $('scoreVal').textContent = sc.toLocaleString('ja-JP'); }
   $('progBar').style.transform = 'scaleX(' + Math.max(0, Math.min(1, now / S.built.endT)).toFixed(4) + ')';
@@ -3924,6 +3939,7 @@ function drawOne(now, pulse){
       g.globalAlpha = Math.min(1, (.55 + .3 * pulse) * fa); g.lineWidth = Math.max(1.5, Math.min(4, wpx * .3)); g.stroke(); }
   }
   g.globalCompositeOperation = 'lighter';
+  if(S.mp) oneMp(O, c, ui, now);   // みんなの光（自分の記号より先に・小さく暗く描くので、記号の上には重ならない）
   // 長押し：太く光るレール
   const notes = P.notes, tA = now - .3, tB = now + 3.2 / spd;
   let n0 = P.head; while(n0 < notes.length && notes[n0].t < tA && !notes[n0].end) n0++;
@@ -4089,8 +4105,9 @@ function finishOne(){
   const key = 'br3.one.' + S.song.id + '.' + P.id + '.' + S.level, prev = store.get(key, 0), best = practice ? prev : Math.max(prev, score);
   if(!practice) store.set(key, best);
   S.accPct = Math.round(acc * 100);
-  S.tail = setTimeout(stopAll, 1200);
+  if(!S.net) S.tail = setTimeout(stopAll, 1200);   // みんなで合奏のときは音の出口を残す（次の曲がタップなしで始まるため）
   cancelAnimationFrame(raf); clearInterval(timer);
+  if(S.mp) mpState(S.built.endT, true);
   const rm = $('resMedal'); rm.textContent = '';
   rm.append(medalEl(rank, ''), MEDAL[rank] ? MEDAL[rank][0] + 'メダルの成績' : 'メダルなしの成績');
   $('resStars').textContent = '';
@@ -4101,9 +4118,10 @@ function finishOne(){
   $('resScore').textContent = score.toLocaleString('ja-JP') + ' 点';
   $('resBest').textContent = (!practice && score > prev && prev > 0 ? '自己ベスト更新　' : '') + '単音の自己ベスト ' + best.toLocaleString('ja-JP') + ' 点　正確さ ' + Math.round(acc * 100) + '%';
   $('resP').textContent = P.np; $('resG').textContent = P.ng; $('resM').textContent = P.nm + (P.ne ? '（空振り ' + P.ne + '）' : ''); $('resC').textContent = P.maxCombo;
-  $('resStats').hidden = false; $('resDuo').hidden = true; $('resEns').hidden = true; $('roomBack').hidden = true; $('againBtn').hidden = false;
+  $('resStats').hidden = false; $('resDuo').hidden = true; $('resEns').hidden = !S.net; $('roomBack').hidden = !S.net; $('againBtn').hidden = S.net;
   setScenery(S.scene ? 'result' : 'plain', S.scene);
-  $('game').hidden = true; $('result').hidden = false; window.scrollTo(0, 0); $('againBtn').focus();
+  $('game').hidden = true; $('result').hidden = false; window.scrollTo(0, 0); (S.net ? $('roomBack') : $('againBtn')).focus();
+  if(S.net){ renderEns(); netTick(); }
 }
 /* =====================================================================
    実演奏（ピアノの鍵盤・B♭トランペットの指づかいで、メロディを本物の楽器のように弾く。横向き専用）
@@ -5519,7 +5537,8 @@ function resume(){
 }
 function toMenu(){
   if(S && S.tail) clearTimeout(S.tail);
-  if(net.on){ clearInterval(net.timer); net.on = false; }
+  if(net.on){ clearInterval(net.timer); clearInterval(net.wsTimer); net.on = false; }
+  wsClose();
   stopAll(); S = null; freeUi(false);
   $('rotDlg').hidden = true; leaveLandscape();
   $('game').hidden = true; $('result').hidden = true; $('room').hidden = true; $('tapestry').hidden = true; $('menu').hidden = false; window.scrollTo(0, 0);
@@ -5827,12 +5846,14 @@ async function enterRoom(create){
   try{
     net.rtt = 1e9;
     for(let i = 0; i < 4; i++) await call('/time');
-    const j = create ? await call('/room', {name, song:SONGS[sel.song].id, level:sel.level, part:sel.part}) : await call('/join', {code:$('ensCode').value.trim(), name});
+    const oneR = create && $('ensMode').value === 'one';
+    const j = create ? await call('/room', {name, song:SONGS[sel.song].id, level:oneR ? sel.oneLevel : sel.level, part:sel.part, one:oneR ? 1 : 0}) : await call('/join', {code:$('ensCode').value.trim(), name});
     Object.assign(net, {on:true, code:j.room.code, pid:j.pid, lastStart:j.room.startAt, fail:0, shown:'', pending:null});
     if($('ensDlg').open) $('ensDlg').close();
     $('menu').hidden = true; $('result').hidden = true; $('room').hidden = false; window.scrollTo(0, 0);
     applyNet(j);
     clearInterval(net.timer); net.timer = setInterval(netTick, 1200);
+    clearInterval(net.wsTimer); net.wsTimer = setInterval(wsBeat, 1000); wsBeat();
   }catch(e){ $('ensErr').textContent = e.message || '通信に失敗しました'; }
   $('ensCreate').disabled = $('ensJoin').disabled = false;
 }
@@ -5851,6 +5872,7 @@ async function netTick(){
 }
 function applyNet(j){
   net.fail = 0; net.room = j.room; net.players = j.players; net.host = j.host;
+  if(S && S.mp) mpPoll(j.players);
   const song = SONGS.find(x => x.id === j.room.song) || SONGS[0], ps = partsOf(song);
   if(!ps.some(p => p.id === sel.part)) sel.part = ps[0].id;
   if(j.room.state === 'play' && j.room.startAt !== net.lastStart){
@@ -5858,22 +5880,23 @@ function applyNet(j){
     if(j.room.startAt - (pnow() + net.offset) > 800 && !(S && !S.done)){ startEnsemble(song); return; }
   }
   renderRoom(song, ps); renderEns();
-  if(S && S.net && !S.done) $('others').textContent = j.players.filter(p => !p.me).map(p => p.name + ' ' + p.score.toLocaleString('ja-JP')).join('\n');
+  if(S && S.net && !S.done && !S.mp) $('others').textContent = j.players.filter(p => !p.me).map(p => p.name + ' ' + p.score.toLocaleString('ja-JP')).join('\n');
 }
 function startEnsemble(song){
-  sel.song = SONGS.indexOf(song); sel.level = net.room.level;
+  sel.song = SONGS.indexOf(song); if(!net.room.one) sel.level = net.room.level;
   const mine = partKey(sel.part), mute = new Set();
   if(net.room.near){   // 同じ場所：ほかの人が受け持つパートは鳴らさない。だれもいないパートはホストの端末だけが鳴らす
     const taken = new Set(net.players.filter(p => !p.me).map(p => partKey(p.part)));
     for(const k of ['lead', 'hn', 'tb', 'pc']) if(k !== mine && (taken.has(k) || !net.host)) mute.add(k);
   }
-  startGame({net:true, mute, startAt:net.room.startAt});
+  startGame({net:true, mute, startAt:net.room.startAt, one:net.room.one, level:net.room.level});
 }
 function renderRoom(song, ps){
   if($('room').hidden) return;
   $('roomCode').textContent = net.code;
-  $('roomSong').textContent = song.title + '｜' + LEVELS[net.room.level].name;
-  const key = song.id + '|' + net.host;
+  const one = !!net.room.one, lvs = one ? LEVELS.slice(0, 3) : LEVELS;
+  $('roomSong').textContent = song.title + '｜' + (one ? '単音（リズムだけ）｜' : '') + (lvs[net.room.level] || lvs[lvs.length - 1]).name;
+  const key = song.id + '|' + net.host + '|' + one;
   if(net.shown !== key){
     net.shown = key;
     radio($('roomParts'), ps, ps.findIndex(p => p.id === sel.part), it => { sel.part = it.id; netTick(); }, p => [p.name, p.desc]);
@@ -5881,8 +5904,8 @@ function renderRoom(song, ps){
     if(net.host){
       const ss = $('roomSongSel'), ls = $('roomLevelSel'); ss.textContent = ''; ls.textContent = '';
       ORDER.filter(x => isOpen(x) || x === song).forEach(x => { const op = document.createElement('option'); op.value = x.id; op.textContent = x.title; ss.append(op); });
-      LEVELS.forEach(l => { const op = document.createElement('option'); op.value = l.id; op.textContent = l.name; ls.append(op); });
-      ss.value = song.id; ls.value = net.room.level; $('roomNear').checked = net.room.near;
+      lvs.forEach(l => { const op = document.createElement('option'); op.value = l.id; op.textContent = l.name; ls.append(op); });
+      ss.value = song.id; ls.value = Math.min(lvs.length - 1, net.room.level); $('roomNear').checked = net.room.near; $('roomModeSel').value = one ? 'one' : 'solo';
     }
   }
   const ul = $('roomMembers'); ul.textContent = '';
@@ -5892,7 +5915,7 @@ function renderRoom(song, ps){
     if(p.me) li.className = 'me';
     ul.append(li);
   }
-  $('roomStatus').textContent = net.host ? 'メンバーがそろったら「合奏をはじめる」を押してください。同じメロディを2人で重ねることもできます。' : 'ホストが始めるのを待っています。始まると自動で画面が切り替わります。';
+  $('roomStatus').textContent = (net.host ? 'メンバーがそろったら「合奏をはじめる」を押してください。同じメロディを2人で重ねることもできます。' : 'ホストが始めるのを待っています。始まると自動で画面が切り替わります。') + (one ? '単音では、みんなの光が自分の光の横を走ります。' : '');
 }
 function renderEns(){
   if($('result').hidden || !S || !S.net) return;
@@ -5901,6 +5924,7 @@ function renderEns(){
   list.forEach((p, i) => {
     const li = document.createElement('li'), pn = ps.find(x => x.id === p.part);
     li.textContent = (i + 1) + '. ' + p.name + '｜' + (pn ? pn.name : '') + '｜' + (p.done ? p.score.toLocaleString('ja-JP') + ' 点｜正確さ ' + p.acc + '%' : '演奏中…');
+    if(S.mp){ const r = S.mp.byId.get(p.id), d = document.createElement('i'); d.className = 'mpdot'; d.style.background = p.me ? '#ffffff' : r ? r.col : 'transparent'; li.prepend(d); }   // 単音：光と同じ色
     if(p.me) li.className = 'me';
     ul.append(li);
   });
@@ -5912,7 +5936,8 @@ function renderEns(){
   }
 }
 function hostSet(){
-  net.pending = {song:$('roomSongSel').value, level:+$('roomLevelSel').value, near:$('roomNear').checked};
+  const one = $('roomModeSel').value === 'one';
+  net.pending = {song:$('roomSongSel').value, level:Math.min(one ? 2 : 3, +$('roomLevelSel').value), near:$('roomNear').checked, one};
   netTick();
 }
 $('ensName').value = store.get('br.name', '');
@@ -5921,6 +5946,7 @@ $('ensJoin').addEventListener('click', () => enterRoom(false));
 $('roomSongSel').addEventListener('change', hostSet);
 $('roomLevelSel').addEventListener('change', hostSet);
 $('roomNear').addEventListener('change', hostSet);
+$('roomModeSel').addEventListener('change', hostSet);
 $('roomLeave').addEventListener('click', toMenu);
 $('roomBack').addEventListener('click', () => { setScenery('title'); $('result').hidden = true; $('room').hidden = false; window.scrollTo(0, 0); net.shown = ''; netTick(); });
 $('roomStart').addEventListener('click', async () => {
@@ -5942,12 +5968,207 @@ $('reloadBtn').addEventListener('click', async () => {
   location.replace(location.pathname + '?v=' + Date.now());
 });
 function sheet(dlg, opener){   // 設定・合奏のシート（Escで閉じ、閉じたら開いたボタンへフォーカスを戻す）
-  opener.addEventListener('click', () => { if(dlg.id === 'ensDlg') $('ensSong').textContent = SONGS[sel.song].title; dlg.showModal(); });
+  opener.addEventListener('click', () => { if(dlg.id === 'ensDlg'){ $('ensSong').textContent = SONGS[sel.song].title; $('ensMode').value = sel.mode === 'one' ? 'one' : 'solo'; } dlg.showModal(); });
   dlg.querySelector('.dclose').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => { if(!$('menu').hidden) opener.focus(); });
 }
 sheet($('setDlg'), $('setOpen')); sheet($('ensDlg'), $('ensOpen'));
+/* =====================================================================
+   単音のみんなで（オンライン）
+   ・部屋のほかの人（7人まで）を、自分のレールの横を並んで走る色つきの光で見せる。位置はみんなでそろえた曲の時刻で決まるので、いつも自分と横並び
+     （横へのずれは「進む向き」と「カメラの向き」の両方に直角な向き。どの構図でも画面の上で横に並んで見える）
+   ・中継：部屋ごとの Durable Object へ WebSocket（/api/ws）。当たったとき {k:'h', t:曲の時刻, q:p/g/m/h, s:点, c:コンボ}、
+     ほかに1秒に4回まで {k:'s', t, s, c, a:正確さ, d:終わった}（当たった直後は送らない：当たりの知らせに点・コンボが入っているので）。
+     つながらないときは、つなぎ直しを少しずつ間をあけてためし、その間は今までどおり /sync（1.2秒ごと）の点だけで遊べる
+   ・ほかの人の光・はじける光は自分の記号より先に（下に）、小さく暗く描く。カメラの予定（読みやすさの点検）は自分の記号だけで決める
+   ・届くのが遅れた当たり：届いた時にその人の今の位置ではじける（巻き戻さない）。1秒より古いものは捨てる
+   ===================================================================== */
+const MP_COL = ['#56b4e9', '#ffa21f', '#3ddc97', '#b49cff', '#f0e442', '#ff6a3d', '#e58ad6', '#b8e65a'];   // 部屋に入った順の色（自分は白）。どの端末でも同じ人は同じ色
+function mpInit(){
+  const all = net.players.slice().sort((a, b) => a.id - b.id), others = [];
+  all.forEach((p, i) => {
+    if(p.me || others.length >= 7) return;
+    const k = others.length + 1;   // 右1・左1・右2・左2…の順に並べる
+    others.push({id:p.id, name:p.name, col:MP_COL[i % MP_COL.length], lane:(k & 1 ? 1 : -1) * Math.ceil(k / 2), score:0, combo:0, acc:0, done:false, fx:[], dim:-9, ws:0, gone:false});
+  });
+  const me = all.find(p => p.me);
+  S.mp = {others, byId:new Map(others.map(r => [r.id, r])), meName:me ? me.name : 'じぶん', last:0, lastHit:-1e9, rkKey:'', rows:[],
+    nHit:0, sent:0, sentS:0, rxH:0, rxS:0, bursts:0, drop:0, drawn:0, tags:0, po:null, nsx:new Float32Array(64), tagBox:[]};
+  const box = $('others'); box.textContent = '';
+  const nr = Math.min(4, others.length + 1);   // 上位3人＋自分まで（行の数は曲の間かわらない）
+  for(let i = 0; i < nr; i++){
+    const el = document.createElement('div'), d = document.createElement('i'), b = document.createElement('b'), n = document.createElement('span'), v = document.createElement('span');
+    el.className = 'mprow'; n.className = 'n'; el.append(d, b, n, v); box.append(el); S.mp.rows.push({el, d, b, n, v});
+  }
+  mpRank();
+}
+function mpRank(){
+  const M = S.mp, P = S.P[0];
+  const list = [{name:M.meName, score:Math.round(S.score), combo:P.combo, col:'#ffffff', me:true}]
+    .concat(M.others.filter(r => !r.gone).map(r => ({name:r.name, score:r.score, combo:r.combo, col:r.col, me:false})));
+  list.sort((a, b) => b.score - a.score || (a.me ? -1 : b.me ? 1 : 0));
+  const mi = list.findIndex(x => x.me), nr = M.rows.length, show = list.slice(0, nr).map((x, i) => [x, i + 1]);
+  if(mi >= nr) show[nr - 1] = [list[mi], mi + 1];
+  const key = show.map(([x, r]) => r + x.name + x.score + 'x' + x.combo).join('|');
+  if(key === M.rkKey) return;
+  M.rkKey = key;
+  M.rows.forEach((row, i) => {
+    const it = show[i];
+    if(!it){ row.el.className = 'mprow'; row.d.style.background = 'transparent'; row.b.textContent = row.n.textContent = row.v.textContent = ''; return; }
+    const [x, rank] = it;
+    row.el.className = 'mprow' + (x.me ? ' me' : ''); row.d.style.background = x.col; row.b.textContent = rank;
+    row.n.textContent = x.name; row.v.textContent = x.score.toLocaleString('ja-JP') + (x.combo >= 2 ? ' ×' + x.combo : '');
+  });
+}
+function mpPoll(players){   // /sync の答え：中継が止まっている人は /sync の点を使う。いなくなった人は光を消す
+  const M = S.mp, seen = new Set();
+  for(const p of players){
+    seen.add(p.id);
+    const r = M.byId.get(p.id); if(!r) continue;
+    r.gone = false;
+    if(pnow() - r.ws > 2500){ r.score = p.score; r.combo = p.combo; if(p.done){ r.done = true; r.acc = p.acc; } }
+    if(r.done && !p.done){ p.done = true; p.score = r.score; p.acc = r.acc; }   // 中継で先に届いた「終わった」
+  }
+  for(const r of M.others) if(!seen.has(r.id)) r.gone = true;
+}
+function mpSend(o){
+  const w = net.ws; if(!w || w.readyState !== 1) return false;
+  try{ w.send(JSON.stringify(o)); return true; }catch(e){ return false; }
+}
+function mpHit(q, now){
+  const M = S.mp; M.lastHit = pnow(); M.nHit++;
+  if(mpSend({k:'h', t:+now.toFixed(3), q, s:Math.round(S.score), c:S.P[0].combo})) M.sent++;
+}
+function mpState(now, fin){
+  const P = S.P[0], n = P.np + P.ng + P.nm, acc = fin ? S.accPct : Math.round(100 * (n ? accOf(P.np, P.ng, n, P.ne) : 1));
+  if(mpSend({k:'s', t:+now.toFixed(3), s:Math.round(S.score), c:P.combo, a:acc, d:fin ? 1 : 0})) S.mp.sentS++;
+}
+function mpTick(now){
+  const M = S.mp, t = pnow(); if(t - M.last < 250) return;
+  M.last = t; mpRank();
+  if(t - M.lastHit >= 250 && !S.done) mpState(now, false);
+}
+function mpMsg(e){
+  net.wsSeen = pnow();
+  const d = e.data; if(typeof d !== 'string' || d === 'pong') return;
+  let m; try{ m = JSON.parse(d); }catch(x){ return; }
+  if(m.k === 'hi'){ net.wsFail = 0; return; }
+  const M = S && S.mp; if(!M) return;
+  const r = M.byId.get(m.id); if(!r || m.k === 'bye') return;
+  r.ws = pnow(); r.score = m.s | 0; r.combo = m.c | 0;
+  if(m.k === 'h'){
+    M.rxH++;
+    if(S.done || !ac) return;
+    const now = visTime(); if(now - m.t > 1){ M.drop++; return; }   // 1秒より古い知らせは捨てる
+    if(m.q === 'm') r.dim = now; else { r.fx.push({t:now, q:m.q}); M.bursts++; }
+  }else if(m.k === 's'){
+    M.rxS++; r.acc = m.a | 0;
+    if(m.d && !r.done){ r.done = true; const p = net.players.find(x => x.id === m.id); if(p){ p.done = true; p.score = r.score; p.acc = r.acc; } renderEns(); }
+  }
+}
+// 中継の線：部屋が単音のときだけつなぐ。切れたら 0.5→1→2→4→8秒（6回より多く失敗したら30秒）あけてつなぎ直す。15秒ごとに ping（サーバーは眠ったまま pong を返す）
+function wsUrl(){
+  const u = new URL(API + '/ws', location.href);
+  u.protocol = u.protocol === 'https:' ? 'wss:' : 'ws:';
+  u.searchParams.set('room', net.code); u.searchParams.set('pid', net.pid);
+  return u.href;
+}
+function wsRetry(){
+  net.wsFail++;
+  net.wsNext = pnow() + (net.wsFail > 6 ? 30000 : Math.min(8000, 500 * 2 ** (net.wsFail - 1))) * (.8 + .4 * Math.random());
+}
+function wsOpen(){
+  if(!window.WebSocket || pnow() < net.wsNext) return;
+  let w; try{ w = new WebSocket(wsUrl()); }catch(e){ wsRetry(); return; }
+  net.ws = w; net.wsSeen = pnow(); net.wsPing = pnow();
+  w.onopen = () => { net.wsSeen = pnow(); };
+  w.onmessage = mpMsg;
+  w.onclose = w.onerror = () => { if(net.ws !== w) return; net.ws = null; try{ w.close(); }catch(e){} wsRetry(); };
+}
+function wsClose(){
+  const w = net.ws; net.ws = null;
+  if(w){ w.onclose = w.onerror = w.onmessage = null; try{ w.close(1000); }catch(e){} }
+}
+function wsBeat(){
+  if(!net.on || !net.room || !net.room.one || WS_OFF){ if(net.ws) wsClose(); return; }
+  const w = net.ws, t = pnow();
+  if(!w){ wsOpen(); return; }
+  if(w.readyState === 0 && t - net.wsSeen > 8000){ wsClose(); wsRetry(); return; }   // つながるのに時間がかかりすぎ
+  if(w.readyState !== 1) return;
+  if(t - net.wsSeen > 40000){ wsClose(); wsRetry(); return; }                         // 返事がない（切れている）
+  if(t - net.wsPing > 15000){ net.wsPing = t; try{ w.send('ping'); }catch(e){} }
+}
+const WS_OFF = /[?&]nows\b/.test(location.search);   // 動作確認用：中継を使わない（/sync だけで遊べるかを見る）
+// 単音の画面：ほかの人の光（自分の光の横）・当たったときにはじける光・名前
+function oneMp(O, c, ui, now){
+  const M = S.mp, pv = O.pv, fl = c[12], W = O.W, H = O.H;
+  const u = Math.max(0, Math.min(O.n - 1.001, ui)), k = Math.floor(u) * 3, rp = onePos(O, u), x0 = rp[0], y0 = rp[1], z0 = rp[2];
+  M.drawn = 0; M.tags = 0;
+  if(!oneProjA(c, x0, y0, z0, pv, 0)) return;
+  const rz = pv[2], tx = O.T[k], ty = O.T[k + 1], tz = O.T[k + 2];
+  // 横へずらす向き：進む向き × カメラの向き（どの構図でも画面の上で横に見える）。向きは前のフレームからなめらかにつなぐ
+  let ox = ty * c[5] - tz * c[4], oy = tz * c[3] - tx * c[5], oz = tx * c[4] - ty * c[3], l = Math.hypot(ox, oy, oz);
+  if(l < .2){ ox = O.R[k]; oy = O.R[k + 1]; oz = O.R[k + 2]; l = 1; }
+  ox /= l; oy /= l; oz /= l;
+  const po = M.po || (M.po = [O.R[k], O.R[k + 1], O.R[k + 2]]);
+  if(ox * po[0] + oy * po[1] + oz * po[2] < 0){ ox = -ox; oy = -oy; oz = -oz; }
+  ox = po[0] + (ox - po[0]) * .35; oy = po[1] + (oy - po[1]) * .35; oz = po[2] + (oz - po[2]) * .35; l = Math.hypot(ox, oy, oz) || 1;
+  ox /= l; oy /= l; oz /= l; po[0] = ox; po[1] = oy; po[2] = oz;
+  const core = Math.max(5, Math.min(14, fl * .022 / rz)), px = clampV(core * 2.3, 17, 27), s = px * rz / fl;   // 1レーンのずれ：画面で 17〜27px
+  // 自分のこれからの記号の画面の位置（名前を重ねない・近くの光をさらに暗くするため）
+  const P = S.P[0], notes = P.notes, nsx = M.nsx; let nn = 0;
+  for(let i = P.head; i < notes.length && nn < 32 && notes[i].t < now + ONE_LOOK / O.spd; i++){
+    const q = notes[i]; if(q.t < now - .1 || q.st === 1) continue;
+    if(oneProjA(c, q.ox, q.oy, q.oz, pv, 0)){ nsx[nn * 2] = pv[0]; nsx[nn * 2 + 1] = pv[1]; nn++; }
+  }
+  const nearNote = (x, y, r) => { for(let j = 0; j < nn; j++) if(Math.hypot(nsx[j * 2] - x, nsx[j * 2 + 1] - y) < r) return true; return false; };
+  const tl = .3 / O.ds, tags = M.tagBox; tags.length = 0;
+  const myx = O.rx === undefined ? -1e9 : O.rx, myy = O.ry === undefined ? -1e9 : O.ry;
+  for(const r of M.others){
+    if(r.gone) continue;
+    const L = r.lane * s, dx = ox * L, dy = oy * L, dz = oz * L;
+    if(!oneProjA(c, x0 + dx, y0 + dy, z0 + dz, pv, 0)) continue;
+    const hx = pv[0], hy = pv[1];
+    if(hx < -40 || hx > W + 40 || hy < O.top - 40 || hy > H + 40) continue;
+    M.drawn++;
+    const dim = (now - r.dim < .35 ? .35 : 1) * (nearNote(hx, hy, 22) ? .45 : 1);
+    g.globalCompositeOperation = 'lighter'; g.strokeStyle = r.col; g.fillStyle = r.col;
+    // 短い尾（レールに沿って、同じだけ横へずらす）
+    g.beginPath(); let st = false;
+    for(let uu = Math.max(0, ui - tl); ; uu = Math.min(ui, Math.floor(uu) + 1)){
+      const p = onePos(O, uu);
+      if(oneProjA(c, p[0] + dx, p[1] + dy, p[2] + dz, pv, 0)){ if(st) g.lineTo(pv[0], pv[1]); else { g.moveTo(pv[0], pv[1]); st = true; } } else st = false;
+      if(uu >= ui) break;
+    }
+    g.globalAlpha = .32 * dim; g.lineWidth = Math.max(1.5, core * .5); g.stroke();
+    // 頭（自分の光より小さく暗く）
+    g.globalAlpha = .2 * dim; g.beginPath(); g.arc(hx, hy, core * 1.25, 0, 7); g.fill();
+    g.globalAlpha = .8 * dim; g.beginPath(); g.arc(hx, hy, core * .55, 0, 7); g.fill();
+    g.globalAlpha = .55 * dim; g.lineWidth = 1.5; g.beginPath(); g.arc(hx, hy, core * .95, 0, 7); g.stroke();   // 色の輪（自分の白い光の近くでも色がわかるように）
+    // 当たったときにはじける輪（PERFECT は大きく、HOLD はその次、GOOD は小さく。MISS は光が少し暗くなるだけ）
+    prune(r.fx, now, .45);
+    for(const f of r.fx){
+      const kk = (now - f.t) / .45, e = 1 - (1 - kk) * (1 - kk), big = f.q === 'p' ? 1 : f.q === 'h' ? .8 : .5;
+      g.globalAlpha = (1 - kk) * .65 * (dim < 1 ? .6 : 1); g.lineWidth = 2.4 * big * (1 - kk) + .8;
+      g.beginPath(); g.arc(hx, hy, core * .6 + (8 + 16 * big) * e, 0, 7); g.stroke();
+      if(f.q === 'p'){ g.globalAlpha = (1 - kk) * (1 - kk) * .3; g.beginPath(); g.arc(hx, hy, core * (1.1 + 1.1 * e), 0, 7); g.fill(); }
+    }
+    // 名前（すき間があるときだけ：画面の中・自分の記号や光・ほかの名前に重ならない所）
+    g.font = '600 10px "Noto Sans JP","Hiragino Sans",sans-serif';
+    const tw = g.measureText(r.name).width + 6, up = hy - core - 10 > O.top + 10, ty2 = up ? hy - core - 9 : hy + core + 9, bx = hx - tw / 2;
+    let ok = bx >= 4 && bx + tw <= W - 4 && ty2 - 7 >= O.top + 4 && ty2 + 7 <= H - 4;
+    if(ok) for(let j = 0; j < nn && ok; j++){ const cx = clampV(nsx[j * 2], bx, bx + tw), cy = clampV(nsx[j * 2 + 1], ty2 - 7, ty2 + 7); if(Math.hypot(nsx[j * 2] - cx, nsx[j * 2 + 1] - cy) < 24) ok = false; }
+    if(ok){ const cx = clampV(myx, bx, bx + tw), cy = clampV(myy, ty2 - 7, ty2 + 7); if(Math.hypot(myx - cx, myy - cy) < core * 1.6 + 8) ok = false; }
+    if(ok) for(const b of tags) if(bx < b[0] + b[2] + 2 && b[0] < bx + tw + 2 && Math.abs(b[1] - ty2) < 15){ ok = false; break; }
+    if(ok){
+      tags.push([bx, ty2, tw]); M.tags++;
+      g.globalCompositeOperation = 'source-over'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.globalAlpha = .72 * dim; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.6)'; g.strokeText(r.name, hx, ty2); g.fillStyle = r.col; g.fillText(r.name, hx, ty2);
+    }
+  }
+  g.globalCompositeOperation = 'lighter'; g.globalAlpha = 1;
+}
 /* =====================================================================
    タペストリー：ジャンルごとに1段、曲ごとに1マス。段の絵はジャンルの背景（CAT_BG）を横長に切り出したもの。
    クリアした曲（どのむずかしさでもランクB以上）のマスに、その場所の絵が織物として織り込まれる。
@@ -6185,6 +6406,9 @@ window.__br = {SONGS, buildSong, keepNote, density, state:() => S, now:() => S &
       shots:O.shots.slice(1).map(s => [+s.t.toFixed(2), s.k]), special:O.special.map(s => [+s.a.toFixed(2), +s.b.toFixed(2), s.kind]), climax:O.F.clB.map(r => [+O.F.barT(r[0]).toFixed(2), +O.F.barT(r[1]).toFixed(2)]),
       selfX:O.selfX, planViol:O.planViol, count:S.P[0].notes.length, holds:S.P[0].notes.filter(n => n.end).map(n => [+n.t.toFixed(2), +n.end.toFixed(2)]).slice(0, 40)}; },
   oneCheck:step => S && S.one ? oneCheckAll(step) : null,
+  mp:() => { const M = S && S.mp; if(!M) return null; return {others:M.others.map(r => ({id:r.id, name:r.name, lane:r.lane, col:r.col, score:r.score, combo:r.combo, done:r.done, gone:r.gone})),
+    nHit:M.nHit, sent:M.sent, sentS:M.sentS, rxH:M.rxH, rxS:M.rxS, bursts:M.bursts, drop:M.drop, drawn:M.drawn, tags:M.tags, ws:net.ws ? net.ws.readyState : -1, rank:$('others').innerText}; },
+  netClock:() => ({srv:pnow() + net.offset, mus:S && ac ? visTime() : null, lat:ac ? (ac.outputLatency || ac.baseLatency || 0) : 0}),
   oneSeek:t => { if(!S || !S.one) return; const now = visTime(); S.start -= t - now; for(const n of S.P[0].notes) if(n.t < t - .3 && n.st === 0) n.st = 1;
     const ev = S.built.ev; let i = 0; while(i < ev.length && ev[i].t < t) i++; S.evIdx = i; S.one.ei = 0; S.one.flash = -9; },
   free:() => S && S.free ? {inst:S.inst, disp:freeDisp(), name:(d => d.w === null || d.w === undefined ? '' : pName(d.w))(freeDisp()), voice:S.F.voice ? {m:S.F.voice.m, id:S.F.voice.id} : null,

@@ -1,5 +1,8 @@
 // ブラスリズム 合奏サーバー
 // 役目：部屋の番号を発行し、曲・パート・開始時刻・得点を参加者どうしで共有する。音は送らない。
+// 部屋・メンバーは D1（今までどおり、1.2秒ごとの /sync）。単音のみんなで遊ぶときの「当たった」「いまの点」は、
+// 部屋ごとの Durable Object（RoomLive）が WebSocket でほかの人へそのまま中継する（/api/ws?room=番号&pid=…）。
+import { DurableObject } from 'cloudflare:workers';
 const CORS = {
   'access-control-allow-origin': '*',
   'access-control-allow-methods': 'GET,POST,OPTIONS',
@@ -19,7 +22,7 @@ async function view(env, code, pid) {
   const now = Date.now();
   const room = await env.DB.prepare('SELECT code,song,level,near,state,start_at,host FROM rooms WHERE code=?').bind(code).first();
   if (!room) return null;
-  const rs = await env.DB.prepare('SELECT pid,name,part,score,combo,acc,done FROM players WHERE room=? AND seen>? ORDER BY rowid').bind(code, now - ACTIVE).all();
+  const rs = await env.DB.prepare('SELECT rowid AS id,pid,name,part,score,combo,acc,done FROM players WHERE room=? AND seen>? ORDER BY rowid').bind(code, now - ACTIVE).all();
   const list = rs.results;
   // ホストがいなくなったら、問い合わせた人をホストにする
   if (!list.some(p => p.pid === room.host) && list.some(p => p.pid === pid)) {
@@ -28,8 +31,9 @@ async function view(env, code, pid) {
   }
   return {
     t: Date.now(), pid, host: room.host === pid,
-    room: {code: room.code, song: room.song, level: room.level, near: !!room.near, state: room.state, startAt: room.start_at},
-    players: list.map(p => ({name: p.name, part: p.part, score: p.score, combo: p.combo, acc: p.acc, done: !!p.done, host: p.pid === room.host, me: p.pid === pid}))
+    // near の1のくらい＝同じ場所で合奏、2のくらい＝単音（リズムだけ）で遊ぶ部屋（表の形を変えずに入れるため）
+    room: {code: room.code, song: room.song, level: room.level, near: !!(room.near & 1), one: !!(room.near & 2), state: room.state, startAt: room.start_at},
+    players: list.map(p => ({id: p.id, name: p.name, part: p.part, score: p.score, combo: p.combo, acc: p.acc, done: !!p.done, host: p.pid === room.host, me: p.pid === pid}))
   };
 }
 
@@ -41,6 +45,15 @@ export default {
     const path = url.pathname.slice(4);
     try {
       if (path === '/time') return json({t: now});
+      if (path === '/ws') {   // 単音のみんなで遊ぶときの中継（WebSocket）。部屋にいる人だけつなげる
+        if (req.headers.get('Upgrade') !== 'websocket') return bad('WebSocket で接続してください', 426);
+        const code = String(url.searchParams.get('room') ?? ''), pid = String(url.searchParams.get('pid') ?? '');
+        if (!CODE.test(code) || !env.LIVE) return bad('部屋の番号は4けたの数字です');
+        const me = await env.DB.prepare('SELECT rowid AS id FROM players WHERE room=? AND pid=?').bind(code, pid).first();
+        if (!me) return bad('部屋から外れました。入り直してください', 404);
+        const h = new Headers(req.headers); h.set('x-br-id', String(me.id));
+        return env.LIVE.get(env.LIVE.idFromName(code)).fetch(new Request(req.url, {headers: h}));
+      }
       if (req.method !== 'POST') return bad('見つかりません', 404);
       const b = await req.json().catch(() => ({}));
       const name = clean(b.name, 12) || 'ななし';
@@ -54,8 +67,8 @@ export default {
         const pid = crypto.randomUUID();
         for (let i = 0; i < 8; i++) {
           const code = String(1000 + Math.floor(Math.random() * 9000));
-          const r = await env.DB.prepare('INSERT OR IGNORE INTO rooms (code,song,level,near,state,start_at,host,updated) VALUES (?,?,?,1,?,0,?,?)')
-            .bind(code, b.song, int(b.level, 0, 3), 'lobby', pid, now).run();
+          const r = await env.DB.prepare('INSERT OR IGNORE INTO rooms (code,song,level,near,state,start_at,host,updated) VALUES (?,?,?,?,?,0,?,?)')
+            .bind(code, b.song, int(b.level, 0, 3), b.one ? 3 : 1, 'lobby', pid, now).run();
           if (r.meta.changes) {
             await env.DB.prepare('INSERT INTO players (room,pid,name,part,seen) VALUES (?,?,?,?,?)').bind(code, pid, name, PART.test(String(b.part)) ? b.part : '', now).run();
             return json(await view(env, code, pid));
@@ -87,7 +100,7 @@ export default {
         const st = [env.DB.prepare('UPDATE players SET seen=?, part=?, score=?, combo=?, acc=?, done=? WHERE room=? AND pid=?')
           .bind(now, part, int(b.score, 0, 9999999), int(b.combo, 0, 99999), int(b.acc, 0, 100), b.done ? 1 : 0, code, pid)];
         if (isHost && b.set && SONG.test(String(b.set.song))) {
-          st.push(env.DB.prepare('UPDATE rooms SET song=?, level=?, near=?, updated=? WHERE code=?').bind(b.set.song, int(b.set.level, 0, 3), b.set.near ? 1 : 0, now, code));
+          st.push(env.DB.prepare('UPDATE rooms SET song=?, level=?, near=?, updated=? WHERE code=?').bind(b.set.song, int(b.set.level, 0, 3), (b.set.near ? 1 : 0) | (b.set.one ? 2 : 0), now, code));
         }
         await env.DB.batch(st);
         return json(await view(env, code, pid));
@@ -107,3 +120,45 @@ export default {
     }
   }
 };
+
+// 部屋ごとの中継役（SQLite の Durable Object。保存はしない）。WebSocket のハイバネーションを使うので、
+// だれも送っていない間は眠っていて時間の料金がかからない。'ping' には眠ったまま 'pong' を返す（料金なし）
+const LIVE_MAX = 30;   // 1人あたり1秒に受けつける数（これを超えた分は捨てる）
+export class RoomLive extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.rate = new Map();
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+  }
+  async fetch(req) {
+    const id = int(req.headers.get('x-br-id'), 1, 2147483647, 0);
+    if (!id) return new Response('bad', {status: 400});
+    for (const old of this.ctx.getWebSockets(String(id))) { try { old.close(4000, 'replaced'); } catch (e) {} }   // つなぎ直し：前の線は閉じる
+    const [client, server] = Object.values(new WebSocketPair());
+    this.ctx.acceptWebSocket(server, [String(id)]);
+    server.serializeAttachment({id});
+    server.send(JSON.stringify({k: 'hi', id, t: Date.now()}));
+    return new Response(null, {status: 101, webSocket: client});
+  }
+  webSocketMessage(ws, msg) {
+    if (typeof msg !== 'string' || msg.length > 300) return;
+    const a = ws.deserializeAttachment() || {}, now = Date.now();
+    let r = this.rate.get(a.id); if (!r || now - r.t > 1000) { r = {t: now, n: 0}; this.rate.set(a.id, r); }
+    if (++r.n > LIVE_MAX) return;
+    let m; try { m = JSON.parse(msg); } catch (e) { return; }
+    if (!m || (m.k !== 'h' && m.k !== 's')) return;
+    // 決まった項目だけを数にして送る（名前などは D1 の /sync で配る）
+    const num = (v, lo, hi) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : 0; };
+    const out = {k: m.k, id: a.id, t: Math.round(num(m.t, -60, 3600) * 1000) / 1000, s: Math.round(num(m.s, 0, 9999999)), c: Math.round(num(m.c, 0, 99999))};
+    if (m.k === 'h') out.q = ['p', 'g', 'm', 'h'].includes(m.q) ? m.q : 'g';
+    else { out.a = Math.round(num(m.a, 0, 100)); out.d = m.d ? 1 : 0; }
+    this.cast(JSON.stringify(out), ws);
+  }
+  cast(s, from) { for (const o of this.ctx.getWebSockets()) if (o !== from) { try { o.send(s); } catch (e) {} } }
+  webSocketClose(ws, code) {
+    const a = ws.deserializeAttachment() || {};
+    if (a.id) this.cast(JSON.stringify({k: 'bye', id: a.id}), ws);
+    try { ws.close(code === 1005 || code === 1006 ? 1000 : code, 'bye'); } catch (e) {}
+  }
+  webSocketError(ws) { try { ws.close(1011, 'error'); } catch (e) {} }
+}

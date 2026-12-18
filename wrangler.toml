@@ -12,3 +12,12 @@ run_worker_first = ["/api/*"]
 binding = "DB"
 database_name = "brass-rhythm"
 database_id = "12bb0ad5-2a98-4115-87f0-7f39b2d24602"
+
+# 単音のみんなで遊ぶときの中継（部屋ごとの Durable Object・WebSocket）。無料プランで使える SQLite 型
+[[durable_objects.bindings]]
+name = "LIVE"
+class_name = "RoomLive"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomLive"]
