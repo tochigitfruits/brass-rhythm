@@ -383,6 +383,7 @@ body{background:transparent}
   <h2 id="hPart">パート</h2>
   <div id="modeList" class="chips modes" role="radiogroup" aria-label="遊び方"></div>
   <div id="partList" class="choices cols2" role="radiogroup" aria-labelledby="hPart"></div>
+  <p id="oneHint" class="hint" hidden>単音（リズムだけ）：押す場所は気にせず、リズムだけを合わせます。光るレールの上を走る光が輪に重なる瞬間に、画面のどこでもタップ（キーボードはスペース・F・J・D・K のどれでも）。速い所は両手の親指で交互にたたけます。光る帯は終わりまで押し続けます。記録は★・メダル・タペストリーとは別です。</p>
   <div id="duoBox" class="duobox" hidden>
     <h3 id="hDuoL" class="flabel">左手（画面の左半分）</h3>
     <div id="duoLList" class="choices cols2" role="radiogroup" aria-labelledby="hDuoL"></div>
@@ -409,6 +410,7 @@ body{background:transparent}
     <summary>遊び方</summary>
     <p class="hint">★のため方：正確さ70%以上でクリアすると、かんたんで★1、ふつうで★2、むずかしい・極みで★3（曲ごとに一番多いものを数えます）。曲はレベル1（やさしい）〜5（むずかしい）に分かれていて、どのレベルからでも遊べます。</p>
     <p class="hint">操作：奥から流れてくる ○ △ □ が手前の枠に重なる瞬間に、画面の左・中央・右をタップします。選んだパートの音はタップしたときだけ鳴ります。帯のついた記号は、帯が終わるまで押し続けます（キーボードは A / S / D または ← ↓ →）。</p>
+    <p class="hint">単音（リズムだけ）：押す場所を当てなくてよいモードです。光のレールが立体の世界を上下左右に曲がりながら進み、カメラも後ろ・真上・横・前などへ動きます。レールの上を走る光（ランナー）が輪に重なる瞬間に、画面のどこでもタップします（何本の指でも。キーボードはスペース・F・J・D・K）。輪に近づくと外側から縮む輪が出るので、見る向きが変わってもタイミングがわかります。2つ同時の記号は1つにまとめ、音は両方鳴ります。光る太い帯は、終わりまで押し続けます。かんたん・ふつう・むずかしいの3つで、記録（br3.one）は★・メダル・タペストリーとは別です。演出が「ひかえめ」か、視差効果を減らす設定のときは、カメラは後ろ上のままで、レールもゆるく曲がるだけです。</p>
     <p class="hint">極み：道が5つになり、左から ○ ◇ △ ☆ □。2つ並んで来る記号（和音）は2本の指で同時に押します（キーボードは D / F / スペース / J / K）。にぎやかな曲ほど和音が多く、ゆっくりの曲はほとんどありません。音が出ないときは本体の消音スイッチと音量を確認してください。</p>
     <p class="hint">実演奏：メロディを本物の楽器の弾き方で演奏します（横向き専用、かんたん・ふつう）。ピアノは落ちてくる音を下の鍵盤で弾き、鍵盤の範囲はメロディに合わせて自動で動きます。トランペットは右手で3つのピストン、左手で5段の息の高さ（倍音）を使い、本物の B♭トランペットと同じ指づかいで吹きます。リコーダー・フルート・クラリネットも、それぞれ本物の指づかいで吹きます（下の説明）。かんたんは、流れてくる音ごとにピストンの指づかいが大きく出て、ピストンが少しおくれても（0.24秒まで）入ります。ふつうのヒントは設定で消せます。正しい鍵盤・指づかいで、ちょうどの時に押すと音が出ます。記録は曲・楽器・むずかしさごとの自己ベストだけで、★・メダル・タペストリーは変わりません。</p>
     <p class="hint">リコーダー（実演奏・自由演奏）：ソプラノ・リコーダーの本物の指づかい（ジャーマン式）です。書いた音 ド C4〜レ D6（鳴る音は1オクターブ上）。うら穴（親指）は「とじる」「半分」の2つ。うら穴をとじて上から順にふさぐと 7つ＝ド〜1つ＝シ、上のド＝うら穴＋L2、上のレ＝L2 だけ。高いミから上はうら穴を半分あける（サミング）。R3・R4 は大小2つの穴で、大だけふさぐと半音上（ド♯・レ♯）。1本ずつでは、穴にさわっている間は自動で吹きます（設定で切れます）。</p>
@@ -613,7 +615,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-18-1';   // 公開のたびに上げる
+const VERSION = '2026-12-18-2';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -2679,6 +2681,7 @@ function resize(){
   if(S) S.P.forEach((P, i) => { P.geo = geo; P.x0 = i * w; });
   if(S && (S.real || S.free)) layoutReal();
   if(S && S.free) freeDom();
+  if(S && S.one) oneLayout();
 }
 sprites = [0, 1, 2, 3, 4].map(makeSprite);   // 記号の形ごと（○△□◇☆）
 const DIVIDER = tok('--color-border');
@@ -2689,11 +2692,12 @@ const DIVIDER = tok('--color-border');
    S.P：演奏するパートごとの舞台（ふつうは1つ、1人で合奏は左右2つ）。記号・判定・コンボ・押している指はここに持つ
    ===================================================================== */
 const sel = {song:Math.max(0, SONGS.findIndex(x => x.id === store.get('br.songId', ''))), cat:'すべて', lv:+store.get('br.lv', 1) || 0, part:store.get('br.part', ''), level:store.get('br.level', 0), off:store.get('br.off', 0), speed:store.get('br.speed', 100),
-  mode:(m => m === 'duo' || m === 'real' || m === 'free' ? m : 'solo')(store.get('br.mode', 'solo')), duoL:store.get('br.duoL', ''), duoR:store.get('br.duoR', ''),
+  mode:(m => m === 'duo' || m === 'real' || m === 'free' || m === 'one' ? m : 'solo')(store.get('br.mode', 'solo')), duoL:store.get('br.duoL', ''), duoR:store.get('br.duoR', ''),
   realInst:(i => ['pf', 'tp', 'rc', 'fl', 'cl'].includes(i) ? i : 'pf')(store.get('br.realInst', 'pf')), freeInst:(i => ['pf', 'tp', 'rc', 'fl', 'cl'].includes(i) ? i : 'pf')(store.get('br.freeInst', 'pf')),
   wwAuto:store.get('br.wwAuto', true) !== false,
   // 木管の押さえ方：slide＝スライド式（iPhone 向け・同時に4本まで）、full＝1本ずつ。はじめは、同時にさわれる指が5本以下か画面の短い辺が500px未満ならスライド式
   wwInput:(v => v === 'slide' || v === 'full' ? v : (navigator.maxTouchPoints || 0) <= 5 || Math.min(screen.width, screen.height) < 500 ? 'slide' : 'full')(store.get('br.wwInput', '')), bpm:Math.max(40, Math.min(200, +store.get('br.bpm', 96) || 96)), realLevel:store.get('br.realLevel', 0) === 1 ? 1 : 0, realNames:store.get('br.realNames', true) !== false, realHint:store.get('br.realHint', true) !== false};
+sel.oneLevel = (v => v === 0 || v === 1 || v === 2 ? v : Math.min(2, +sel.level || 0))(store.get('br.oneLevel', -1));   // 単音のむずかしさ（極みはない）
 let S = null;   // 進行中のゲーム状態
 const pnow = () => performance.timeOrigin + performance.now();
 const net = {on:false, code:'', pid:'', host:false, room:null, players:[], offset:0, rtt:1e9, timer:null, lastStart:0, busy:false, fail:0, shown:'', pending:null};
@@ -2719,6 +2723,7 @@ function startGame(opt){
   ac.resume();
   const song = SONGS[sel.song], duo = !o.net && !o.demo && sel.mode === 'duo';   // おてほん・オンライン合奏はいつも1パート
   const real = !o.net && sel.mode === 'real';   // 実演奏（おてほんも実演奏の画面で自動演奏）
+  const one = !o.net && sel.mode === 'one', lv = one ? sel.oneLevel : sel.level;   // 単音（おてほんも単音の画面で自動演奏）
   if(sel.mode === 'duo') fixDuo(song);
   const ids = real ? ['L:' + (song.leads.includes(sel.realInst) ? sel.realInst : song.leads[0])] : duo ? [sel.duoL, sel.duoR] : [o.demo && sel.mode === 'duo' ? sel.duoL : sel.part];
   const pks = ids.map(pkOf), leadId = ids.find(id => id.startsWith('L:'));
@@ -2731,20 +2736,21 @@ function startGame(opt){
   if(real){ startReal(o, song, built, speed, start, lead); return; }
   const ps = partsOf(song);
   S = {
-    net:!!o.net, auto:!!o.demo, duo, song, built, scene:sceneOf(song), evIdx:0, start, spb:song.spb, bpb:song.bpb, lead, speed, level:sel.level, nl:sel.level === KIWAMI ? 5 : 3,
+    net:!!o.net, auto:!!o.demo, duo, one, song, built, scene:sceneOf(song), evIdx:0, start, spb:song.spb, bpb:song.bpb, lead, speed, level:lv, nl:one ? 1 : lv === KIWAMI ? 5 : 3,
     wave:reduceMotion ? null : GIMMICK[song.gim || 'none'], prog:0, score:0,
-    winP:WINDOWS[sel.level][0], winG:WINDOWS[sel.level][1],
+    winP:WINDOWS[lv][0], winG:WINDOWS[lv][1],
     paused:false, done:false, shownScore:-1,
     P:ids.map((id, side) => ({
       id, pk:pks[side], side, name:ps.find(p => p.id === id).name, geo:null, x0:0,
-      notes:built.ch[pks[side]].filter(n => keepNote(n, sel.level)).map(n => { n.sel = true; return {t:n.t, end:n.end, lane:sel.level === KIWAMI ? n.lane5 : n.lane, snd:n.snd, st:0, ht:0}; }),
+      notes:built.ch[pks[side]].filter(n => keepNote(n, lv)).map(n => { n.sel = true; return {t:n.t, end:n.end, lane:lv === KIWAMI ? n.lane5 : n.lane, snd:n.snd, st:0, ht:0}; }),
       head:0, score:0, combo:0, maxCombo:0, np:0, ng:0, nm:0, ne:0,
       flash:[0, 0, 0, 0, 0], down:[0, 0, 0, 0, 0], holding:[null, null, null, null, null], fx:[], texts:[], comboPop:0
     })),
     motes:Array.from({length:reduceMotion ? 0 : duo ? 12 : 26}, () => ({x:Math.random(), y:Math.random(), s:.3 + Math.random() * .7, r:1 + Math.random() * 2.2}))
   };
   // 演出（ふつうの1パートだけ。ひかえめ・動きを減らす設定では今までどおり）
-  S.fx = !duo && !reduceMotion ? fxPref() : 0;
+  S.fx = !duo && !one && !reduceMotion ? fxPref() : 0;
+  if(one) oneInit(song, built);
   if(S.fx){
     S.fxE = energyOf(song, built, S.P[0].notes, S.lead);
     S.fxA = S.fx === 2 ? 1.4 : 1; S.fxE.cg = S.fx === 2 ? 1 : .6;
@@ -2755,14 +2761,14 @@ function startGame(opt){
   }
   $('menu').hidden = true; $('result').hidden = true; $('room').hidden = true; $('game').hidden = false; $('pauseDlg').hidden = true;
   $('pauseBtn').hidden = S.net; $('others').textContent = '';
-  $('partLbl').textContent = (S.auto ? 'おてほん｜' : '') + song.title + '｜' + (duo ? '1人で合奏' : S.P[0].name) + (speed !== 100 ? '｜速さ' + speed + '%' : '');
+  $('partLbl').textContent = (S.auto ? 'おてほん｜' : '') + song.title + '｜' + (duo ? '1人で合奏' : S.P[0].name) + (one ? '｜単音' : '') + (speed !== 100 ? '｜速さ' + speed + '%' : '');
   $('duoLbls').hidden = !duo;
   $('rotMsg').textContent = '1人で合奏は、スマホを横向きにして両手で持って遊びます。横向きにすると始められます。';
   if(duo){ $('duoL').textContent = '左　' + S.P[0].name; $('duoR').textContent = '右　' + S.P[1].name; }
   const order = S.nl === 5 ? '丸・ひし形・三角・星・四角' : '丸・三角・四角';
-  cv.setAttribute('aria-label', duo ? 'リズムゲームの画面。左半分が' + S.P[0].name + '、右半分が' + S.P[1].name + 'で、それぞれ左から' + order + 'です' : 'リズムゲームの画面。左から' + order + 'です');
+  cv.setAttribute('aria-label', one ? '単音（リズムだけ）の画面。どこをタップしてもかまいません。光がレールの上の輪に重なる瞬間にタップし、光る帯は終わりまで押し続けます' : duo ? 'リズムゲームの画面。左半分が' + S.P[0].name + '、右半分が' + S.P[1].name + 'で、それぞれ左から' + order + 'です' : 'リズムゲームの画面。左から' + order + 'です');
   resize();
-  if(S.scene && !(geo && geo.scene)){ const st = S; loadImg(S.scene, () => { if(S === st && geo){ paintBg(geo); if(S.P[1]) S.P[1].geo = geo; } }); }   // 読み終わるまでは夜空
+  if(S.scene && !(geo && geo.scene)){ const st = S; loadImg(S.scene, () => { if(S === st && geo){ paintBg(geo); if(S.P[1]) S.P[1].geo = geo; if(S.one) oneSky(); } }); }   // 読み終わるまでは夜空
   if(duo && portrait()) pause('ready');   // 縦のままなら横向きになるまで待つ（時計を止めておく）
   checkRot();
   clearInterval(timer); timer = setInterval(pump, 30);
@@ -3027,7 +3033,7 @@ function energyOf(song, built, notes, lead){
   for(let t = tA + 1; t < tB; t += .1 + rnd() * .12) ob.push({t, k:4, x:(rnd() < .5 ? -1 : 1) * (2.2 + rnd() * 5), h:rnd() * 3.6, sz:.6 + rnd() * .8, rk:rnd()});
   ob.sort((a, b) => a.t - b.t);
   const O = {t:Float64Array.from(ob, o => o.t), k:Uint8Array.from(ob, o => o.k), x:Float32Array.from(ob, o => o.x), h:Float32Array.from(ob, o => o.h), sz:Float32Array.from(ob, o => o.sz), rk:Float32Array.from(ob, o => o.rk)};
-  return {E, NB, clB, qB, entries, t0:tA, Et, Ct, Qt, Kt, Bt, Xt, Vt, O, sp, bpb, barT:b => t0b(b), cg:1};
+  return {E, NB, clB, qB, entries, t0:tA, Et, Ct, Qt, Kt, Bt, Xt, Vt, O, sp, bpb, barT:b => t0b(b), cg:1, secB:secStart};
 }
 function stepAtB(built, t){   // stepAt と同じ（S がまだないときに使う）
   const T = built.T; let lo = 0, hi = built.N;
@@ -3114,6 +3120,7 @@ function draw(now){
   const beat = S.built.beatOf(stepAt(now)), ph = beat - Math.floor(beat), pulse = reduceMotion ? 0 : Math.pow(1 - ph, 3);
   const prog = S.prog = Math.max(0, Math.min(1, now / S.built.endT));
   if(S.real){ drawReal(now, pulse); return; }
+  if(S.one){ drawOne(now, pulse); return; }
   if(!S.duo){ drawStage(S.P[0], now, beat, pulse, prog); return; }
   for(const P of S.P){   // 左右の舞台：同じ描き方を、それぞれの位置にずらして切り抜いて描く
     g.save(); g.translate(P.x0, 0); g.beginPath(); g.rect(0, 0, P.geo.W, P.geo.H); g.clip();
@@ -3385,6 +3392,686 @@ function fxDebug(F, now, W, cl, calm, spk){   // ?fxdebug：盛り上がりの�
   g.font = '11px monospace'; g.textAlign = 'left'; g.textBaseline = 'top';
   g.fillText('E ' + fxAt(F, F.Et, now).toFixed(2) + '  C ' + cl.toFixed(2) + '  Q ' + calm.toFixed(2) + '  set ' + spk.toFixed(2), x0, y0 + h + 3);
   g.textAlign = 'center'; g.textBaseline = 'middle';
+}
+/* =====================================================================
+   単音（リズムだけ）：どこをタップしてもよい1ボタンのモード
+   ・押す場所を当てなくてよいので、カメラは自由に動ける。光のレールが3Dの世界を上下左右に曲がりながら進み、
+     光（ランナー）がレールの上の輪（記号）に着く瞬間にタップする
+   ・レール：曲ごとに決まった3Dの道。盛り上がり E と区間・フレーズ（4小節）から、静かな所はゆるい曲がり、山場の前は上り、
+     山場の入りは下り＋バンクの大きな曲がり（はなやかは宙返り・らせん）、ほかは S字・バンク・上り下り。
+     0.05秒きざみで 位置・進む向き・上の向き を表にする。ランナーは楽譜の1秒でレール1だけ進む（速さの設定で遅くしても、記号の間かくは同じ）
+   ・カメラ：ランナーのまわりの構図（後ろ上・真上・横・前から振り返る・低く近く・ななめ）を、フレーズ・区間の変わり目で1.2秒かけて移す。
+     どの瞬間も「ランナーと1.6秒先（楽譜の秒）までの記号が画面の中にあり、0.12秒以上はなれた記号どうしは28px以上はなれて見える」ように、
+     曲の始めと画面の大きさが変わったときに全部の時刻を調べ、だめな所は安全な構図（たて画面は後ろ高く・横画面は横高く）へゆっくり寄せる
+   ・ひかえめ・視差効果を減らす設定：カメラは後ろ上のまま、レールはゆるく曲がるだけ
+   ・記録は br3.one.<曲>.<パート>.<むずかしさ>（★・メダル・タペストリーは変えない）
+   ===================================================================== */
+const ONE_DT = .05, ONE_LOOK = 1.6, ONE_SEPT = .12, ONE_SEPPX = 28, ONE_NR = .05, ONE_HW = .03, ONE_ZN = .12, ONE_KMAX = 6;
+const D2R = Math.PI / 180;
+// 構図：phi 横の角度（0＝後ろ・90＝右横・180＝前）、th 高さの角度、D 全部が入る近さの何倍まで引くか、wu 画面の上を世界の上にどれだけ合わせるか、wt 画面の上を進む向きにどれだけ合わせるか、oa 構図の中でゆっくり回る角度
+const ONE_SHOTS = {
+  behind:{phi:0, th:34, D:1.05, wu:.15, wt:0, oa:8, nm:'後ろ上'},
+  top:{phi:6, th:74, D:1.1, wu:0, wt:1, oa:14, nm:'真上'},
+  side:{phi:90, th:16, D:1.05, wu:.75, wt:0, oa:10, nm:'横'},
+  front:{phi:152, th:28, D:1.05, wu:.3, wt:0, oa:10, nm:'前から'},
+  low:{phi:14, th:9, D:1, wu:.1, wt:0, oa:6, nm:'低く近く'},
+  diag:{phi:48, th:46, D:1.05, wu:.35, wt:0, oa:12, nm:'ななめ'}
+};
+const ONE_SAFE = [{phi:0, th:60, D:1, wu:0, wt:.25}, {phi:72, th:52, D:1, wu:.2, wt:0}];   // 安全な構図：たて画面・横画面
+const ONE_SAFE_SIDE = [{phi:76, th:22, D:1, wu:.8, wt:0}, {phi:78, th:20, D:1, wu:.85, wt:0}];   // 宙返り・らせんのあたりの安全な構図（ななめ上の横から：輪も、入口と出口も重ならない）
+const ONE_POLY = {   // 浮かぶ図形（線画）：頂点と辺
+  v:[[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]], [[-.7,-.7,-.7],[.7,-.7,-.7],[.7,.7,-.7],[-.7,.7,-.7],[-.7,-.7,.7],[.7,-.7,.7],[.7,.7,.7],[-.7,.7,.7]], [[0,1,0],[.94,-.33,0],[-.47,-.33,.82],[-.47,-.33,-.82]]],
+  e:[[0,2,0,3,0,4,0,5,1,2,1,3,1,4,1,5,2,4,4,3,3,5,5,2], [0,1,1,2,2,3,3,0,4,5,5,6,6,7,7,4,0,4,1,5,2,6,3,7], [0,1,0,2,0,3,1,2,2,3,3,1]]
+};
+const clampV = (v, a, b) => v < a ? a : v > b ? b : v;
+function oneBuild(song, built, notes, lead, fxl, spd){
+  const F = energyOf(song, built, notes, lead);
+  const dt = ONE_DT, ds = spd * dt, t0 = -lead - 1.5, t1 = built.endT + 9 / spd + 2, n = Math.ceil((t1 - t0) / dt) + 2;
+  const ti = t => (t - t0) / dt;
+  let hs = 5; for(const c of song.id) hs = (hs * 31 + c.charCodeAt(0)) % 2147483647;
+  const rnd = seeded(hs || 1);
+  const kap = new Float32Array(n), thb = new Float32Array(n), lpA = new Float32Array(n), hxA = new Float32Array(n), hxT = new Float32Array(n), dsh = new Float32Array(n), frz = new Uint8Array(n);
+  const span = (a, b, fn) => { const L = b - a; if(L <= 0) return; const i0 = Math.max(0, Math.ceil(ti(a))), i1 = Math.min(n - 1, Math.floor(ti(b))); for(let i = i0; i <= i1; i++) fn(i, (t0 + i * dt - a) / L); };
+  const turn = (a, b, A) => { const Lu = (b - a) * spd; span(a, b, (i, u) => { kap[i] += A / Lu * 2 * Math.sin(Math.PI * u) ** 2; }); };   // 合わせて A ラジアン曲がる
+  const sbend = (a, b, A) => { const Lu = (b - a) * spd; span(a, b, (i, u) => { kap[i] += A / Lu * Math.PI * Math.sin(2 * Math.PI * u); }); };   // A まで曲がって戻る
+  const pitch = (a, b, A) => span(a, b, (i, u) => { thb[i] += A * Math.sin(Math.PI * u) ** 2; });
+  const ramp = u => u - Math.sin(2 * Math.PI * u) / (2 * Math.PI);   // 0→1（始めと終わりで曲がり方が0）
+  const NB = F.NB, bt = b => F.barT(b), barLen = NB > 1 ? (bt(NB) - bt(0)) / NB : 2, secB = new Set(F.secB);
+  const ph = []; let b0 = 0;
+  for(let b = 1; b <= NB; b++) if(b === NB || secB.has(b) || b - b0 >= 4){ ph.push([b0, b]); b0 = b; }
+  const ents = F.entries.filter(te => te > bt(0) + barLen * .5 || F.entries.length === 1);
+  const special = [];   // 宙返り・らせん {a, b, kind}
+  let dir = rnd() < .5 ? -1 : 1, ne = 0, busyEnd = -1e9;
+  const shotPh = [];
+  const minGap = (a2, b2) => { let m = Infinity, pt = -1e9; for(const nt of notes){ if(nt.t < a2) continue; if(nt.t >= b2) break; m = Math.min(m, (nt.t - pt) * spd); pt = nt.t; } return m; };
+  const nDen = (a2, b2) => { let c = 0; for(const nt of notes) if(nt.t >= a2 && nt.t < b2) c++; return c / Math.max(.1, (b2 - a2) * spd); };   // レール1あたりの記号の数
+  if(fxl) for(const te of ents) pitch(te - 2 * barLen, te + .15 * barLen, .42 * (1 - .55 * sm01((nDen(te - 2 * barLen, te) - 3) / 4)));   // 山場の前は上り
+  for(const [pa, pb] of ph){
+    const a = bt(pa), b = bt(pb), dk = 1 - .55 * sm01((nDen(a, b) - 3) / 4);   // 記号がこむ所は曲がり・上り下りを弱く（見やすさのため）
+    let e = 0; for(let k = pa; k < pb; k++) e += F.E[k]; e /= Math.max(1, pb - pa);
+    const ent = ents.find(te => te >= a - .05 && te < a + .6 * barLen), inCl = F.clB.some(r => pa < r[1] && pb > r[0]);
+    dir = rnd() < .7 ? -dir : dir;
+    shotPh.push({a, b, e, ent:ent !== undefined, inCl, sp:null});
+    if(a < busyEnd - .05) continue;
+    if(!fxl){ turn(a, b, dir * (.16 + .12 * rnd())); continue; }
+    if(ent !== undefined){
+      // 宙返り・らせんは、記号の間かくがどこも楽譜の 0.2秒以上ある所だけ（たて画面でも読みやすいように）
+      const roomy = fxl === 2 && minGap(ent - 1.8 / spd, ent + Math.max(6, 4 * barLen * spd) / spd + 1.8 / spd) >= .2;
+      if(roomy && ne % 2 === 0){   // 宙返り（少し横へずれて重ならない）
+        const Lu = clampV(2.4 * barLen * spd, 4.2, 5.6), d = Lu / spd, sd = rnd() < .5 ? -1 : 1;
+        span(ent, ent + d, (i, u) => { lpA[i] = 2 * Math.PI * ramp(u); frz[i] = 1; });
+        let prev = 0; span(ent, ent + d, (i, u) => { const v = .7 * sd * ramp(u); dsh[i] = v - prev; prev = v; });
+        special.push({a:ent, b:ent + d, kind:'loop'}); busyEnd = ent + d + .3 * barLen; shotPh[shotPh.length - 1].sp = 'loop';
+      }else if(roomy){   // らせん（1周で1以上のぼる）
+        const Lu = clampV(4 * barLen * spd, 6, 9), d = Lu / spd;
+        span(ent, ent + d, (i, u) => { hxA[i] = dir * 2 * Math.PI * ramp(u); hxT[i] = .26 * Math.min(1, sm01(u * 5), sm01((1 - u) * 5)); frz[i] = 1; });
+        special.push({a:ent, b:ent + d, kind:'helix'}); busyEnd = ent + d + .3 * barLen; shotPh[shotPh.length - 1].sp = 'helix';
+      }else{   // ふつう：下り＋バンクの大きな曲がり
+        pitch(ent, ent + 1.6 * barLen, -.6 * dk); turn(ent, ent + 2.4 * barLen, dir * (1.15 + .2 * rnd()) * dk);
+        if(b - ent > 3.2 * barLen) sbend(ent + 2.4 * barLen, b, -dir * .5 * dk);
+        shotPh[shotPh.length - 1].sp = 'dive';
+      }
+      ne++; continue;
+    }
+    if(e < .35){ turn(a, b, dir * (.25 + .25 * rnd()) * dk); continue; }   // 静か：ゆるい曲がり
+    const r = rnd();
+    if(inCl || r < .35) sbend(a, b, dir * (.55 + .35 * e) * dk);             // S字
+    else if(r < .7) turn(a, b, dir * (.8 + .5 * e) * dk);                    // バンクして大きく曲がる
+    else { turn(a, b, dir * .35 * dk); pitch(a, b, (rnd() < .5 ? -1 : 1) * .3 * dk); }   // 下り・上り
+  }
+  // 積分：進む向き psi（横）・th（上下）。ふだんは向きを前（+Z）へ、高さを盛り上がりに合わせた高さへ、ゆっくり戻す（どこまで行っても前へ進むので、宙返り・らせん以外は重ならない）
+  const PX = new Float32Array(n), PY = new Float32Array(n), PZ = new Float32Array(n), T = new Float32Array(n * 3), U = new Float32Array(n * 3), R = new Float32Array(n * 3), bet = new Float32Array(n), Nv = new Float32Array(n * 3);
+  let x = 0, y = 0, z = 0, psiF = 0, thF = 0, psiP = 0;
+  for(let i = 0; i < n; i++){
+    const t = t0 + i * dt;
+    psiF = clampV(psiF + (kap[i] - .07 * psiF) * ds, -1.35, 1.35);
+    const psi = psiF + hxA[i];
+    if(!frz[i]) thF = clampV(thb[i] - .09 * (y - (fxl ? 1.1 * fxAt(F, F.Et, t) : 0)), -.62, .62);
+    const th = thF + lpA[i] + hxT[i], cp = Math.cos(psi), sp = Math.sin(psi), ct = Math.cos(th), st = Math.sin(th);
+    T[i * 3] = sp * ct; T[i * 3 + 1] = st; T[i * 3 + 2] = cp * ct;
+    Nv[i * 3] = -sp * st; Nv[i * 3 + 1] = ct; Nv[i * 3 + 2] = -cp * st;
+    bet[i] = i ? (psi - psiP) / ds : 0; psiP = psi;
+    PX[i] = x; PY[i] = y; PZ[i] = z;
+    x += T[i * 3] * ds - cp * dsh[i]; y += T[i * 3 + 1] * ds; z += T[i * 3 + 2] * ds + sp * dsh[i];
+  }
+  // バンク（曲がる向きへ傾く）：曲がり方をならして決める
+  const bw = Math.max(2, Math.round(.5 / dt)), tmp = new Float32Array(n);
+  for(let pass = 0; pass < 2; pass++){ let s = 0; for(let i = 0; i < n; i++){ s += bet[i]; if(i >= bw) s -= bet[i - bw]; tmp[i] = s / Math.min(i + 1, bw); } for(let i = 0; i < n; i++) bet[i] = tmp[Math.min(n - 1, i + (bw >> 1))]; }
+  const bk = fxl ? .9 : .3;
+  for(let i = 0; i < n; i++){
+    const b = clampV(bk * bet[i], -.75, .75), cb = Math.cos(b), sb = Math.sin(b), k = i * 3;
+    const tx = T[k], ty = T[k + 1], tz = T[k + 2], nx = Nv[k], ny = Nv[k + 1], nz = Nv[k + 2];
+    const rx = ty * nz - tz * ny, ry = tz * nx - tx * nz, rz = tx * ny - ty * nx;   // T×N
+    const ux = nx * cb - rx * sb, uy = ny * cb - ry * sb, uz = nz * cb - rz * sb;
+    U[k] = ux; U[k + 1] = uy; U[k + 2] = uz;
+    R[k] = ty * uz - tz * uy; R[k + 1] = tz * ux - tx * uz; R[k + 2] = tx * uy - ty * ux;
+  }
+  // ならした位置・向き（カメラ用）の累積和
+  const CP = new Float64Array((n + 1) * 3), CT = new Float64Array((n + 1) * 3), CU = new Float64Array((n + 1) * 3);
+  for(let i = 0; i < n; i++){ const k = i * 3, m = k + 3; CP[m] = CP[k] + PX[i]; CP[m + 1] = CP[k + 1] + PY[i]; CP[m + 2] = CP[k + 2] + PZ[i];
+    for(let c = 0; c < 3; c++){ CT[m + c] = CT[k + c] + T[k + c]; CU[m + c] = CU[k + c] + U[k + c]; } }
+  let ymin = Infinity; for(let i = 0; i < n; i++) ymin = Math.min(ymin, PY[i]);
+  // 拍の目盛り（1：細かい目盛り、2：拍、3：小節の頭）
+  const tk = new Uint8Array(n); let pb = -1;
+  for(let i = 0; i < n; i++){
+    const t = t0 + i * dt, b = t <= 0 ? t / built.step0 : stepAtB(built, t), bb = built.beatOf(b), fb = Math.floor(bb + 1e-6);
+    tk[i] = fb !== pb && i ? (Math.floor(fb / (song.bpb || 4)) * (song.bpb || 4) === fb ? 3 : 2) : (i % Math.max(1, Math.round(.1 / ds)) === 0 ? 1 : 0);
+    pb = fb;
+  }
+  const O = {F, fxl, spd, dt, ds, t0, n, PX, PY, PZ, T, U, R, CP, CT, CU, tk, floorY:ymin - 1.6, special, shotPh, lead, endT:built.endT, ents};
+  // 記号のレール上の位置
+  for(const nt of notes){ const p = onePos(O, ti(nt.t)); nt.ox = p[0]; nt.oy = p[1]; nt.oz = p[2]; nt.oi = ti(nt.t); }
+  O.selfX = oneSelfCheck(O, notes);
+  oneScenery(O, rnd, built);
+  oneShots(O, rnd, notes);
+  // 毎フレーム使い回す配列（作り直さない）
+  const maxR = Math.ceil(11 / ds) + 4;
+  O.rl = new Float32Array(maxR * 7); O.rv = new Uint8Array(maxR); O.bh = new Int16Array(24); O.bn = new Int16Array(maxR);
+  O.cam = new Float64Array(16); O.pp = new Float64Array(3); O.pv = new Float32Array(32); O.perf = new Float32Array(240); O.pi = 0;
+  O.roll = 0; O.ei = 0; O.flash = -9;
+  return O;
+}
+const ONE_PT = [0, 0, 0];
+function onePos(O, u){   // 表の番号 u（小数）の位置
+  const n = O.n - 1, i = Math.max(0, Math.min(n - 1, Math.floor(u))), f = Math.max(0, Math.min(1, u - i));
+  ONE_PT[0] = O.PX[i] + (O.PX[i + 1] - O.PX[i]) * f; ONE_PT[1] = O.PY[i] + (O.PY[i + 1] - O.PY[i]) * f; ONE_PT[2] = O.PZ[i] + (O.PZ[i + 1] - O.PZ[i]) * f;
+  return ONE_PT;
+}
+// レールが記号の近くで重なっていないか（2秒ぶん以上はなれた所が 0.25 より近いと重なりとみなす）
+function oneSelfCheck(O, notes){
+  const cs = .5, map = new Map(), key = (a, b, c) => a * 73856093 ^ b * 19349663 ^ c * 83492791;
+  for(let i = 0; i < O.n; i += 1){ const k = key(Math.floor(O.PX[i] / cs), Math.floor(O.PY[i] / cs), Math.floor(O.PZ[i] / cs)); let a = map.get(k); if(!a) map.set(k, a = []); a.push(i); }
+  let bad = 0, minD = Infinity; const gap = 2 / O.ds;
+  for(const nt of notes){
+    const cx = Math.floor(nt.ox / cs), cy = Math.floor(nt.oy / cs), cz = Math.floor(nt.oz / cs); let near = Infinity;
+    for(let a = -1; a <= 1; a++) for(let b = -1; b <= 1; b++) for(let c = -1; c <= 1; c++){
+      const l = map.get(key(cx + a, cy + b, cz + c)); if(!l) continue;
+      for(const j of l){ if(Math.abs(j - nt.oi) < gap) continue; const d = Math.hypot(O.PX[j] - nt.ox, O.PY[j] - nt.oy, O.PZ[j] - nt.oz); if(d < near) near = d; }
+    }
+    if(near < .25) bad++; minD = Math.min(minD, near);
+  }
+  O.selfMin = minD;
+  return bad;
+}
+// 景色（光の線画）：区間の始め・山場の入りの門、山場で通り抜ける輪、柱、浮かぶ図形、光の流れ
+function oneScenery(O, rnd, built){
+  const F = O.F, ti = t => (t - O.t0) / O.dt, gates = [], pyl = [], poly = [];
+  for(const b of F.secB) gates.push({i:ti(F.barT(b)), k:0, r:.42, a:rnd() * Math.PI});
+  for(const te of F.entries) gates.push({i:ti(te), k:0, r:.5, a:rnd() * Math.PI});
+  for(const r of F.clB) for(let b = r[0]; b < r[1]; b++) gates.push({i:ti(F.barT(b) + (F.barT(b + 1) - F.barT(b)) * .5), k:1, r:.24, a:0});
+  gates.sort((a, b) => a.i - b.i);
+  for(let u = 2 / O.ds; u < O.n - 2; u += (.9 + rnd() * .6) / O.ds) pyl.push({i:u, s:rnd() < .5 ? -1 : 1, o:.6 + rnd() * .5});
+  for(let u = 1 / O.ds; u < O.n - 2; u += (.45 + rnd() * .5) / O.ds){
+    const p = onePos(O, u), k = Math.floor(u) * 3, sd = rnd() < .5 ? -1 : 1, off = 1.1 + rnd() * 3.2, up = -.8 + rnd() * 3;
+    poly.push({i:u, x:p[0] + O.R[k] * sd * off + O.U[k] * up * .4, y:p[1] + up, z:p[2] + O.R[k + 2] * sd * off, k:Math.floor(rnd() * 3), s:.12 + rnd() * .3, w:.3 + rnd() * .9, ph:rnd() * 6, rk:rnd()});
+  }
+  const pack = (a, f) => Float32Array.from(a, f);
+  O.gt = {i:pack(gates, o => o.i), k:Uint8Array.from(gates, o => o.k), r:pack(gates, o => o.r), a:pack(gates, o => o.a)};
+  O.py = {i:pack(pyl, o => o.i), s:pack(pyl, o => o.s), o:pack(pyl, o => o.o)};
+  O.ph = {i:pack(poly, o => o.i), x:pack(poly, o => o.x), y:pack(poly, o => o.y), z:pack(poly, o => o.z), k:Uint8Array.from(poly, o => o.k), s:pack(poly, o => o.s), w:pack(poly, o => o.w), p:pack(poly, o => o.ph), rk:pack(poly, o => o.rk)};
+}
+// 構図の予定：フレーズごとに1つ。前奏は遠く高い所から舞い降りる
+function oneShots(O, rnd, notes){
+  const lv = O.fxl, sh = [], first = notes.length ? notes[0].t : 1e9;
+  O.swA = -O.lead; O.swB = Math.max(O.swA + .8, Math.min(-.05, first - ONE_LOOK / O.spd - .1));
+  if(!lv){ sh.push({t:-1e9, k:'behind'}); O.shots = sh; return; }
+  const pool = lv === 2 ? ['behind', 'top', 'side', 'front', 'low', 'diag'] : ['behind', 'top', 'side', 'front', 'low'];
+  let prev = 'behind';
+  sh.push({t:-1e9, k:'behind'});
+  for(const p of O.shotPh){
+    let k;
+    if(p.sp === 'loop') k = 'side';
+    else if(p.sp === 'helix') k = rnd() < .5 ? 'side' : 'diag';
+    else if(p.sp === 'dive') k = rnd() < .5 ? 'front' : 'side';
+    else if(p.e < .35) k = ['behind', 'top', 'side'][Math.floor(rnd() * 3)];
+    else if(p.inCl) k = (lv === 2 ? ['front', 'low', 'diag', 'side'] : ['front', 'low', 'side'])[Math.floor(rnd() * (lv === 2 ? 4 : 3))];
+    else k = pool[Math.floor(rnd() * pool.length)];
+    if(k === prev) k = pool[(pool.indexOf(k) + 1 + Math.floor(rnd() * (pool.length - 1))) % pool.length];
+    const t = p.sp === 'loop' || p.sp === 'helix' ? Math.min(p.a, O.ents.find(te => te >= p.a - .05) || p.a) - 1.8 : p.a;   // 宙返り・らせんは入る前に横からの構図へ
+    if(t - sh[sh.length - 1].t < 2.5){ if(!p.sp || sh.length < 2) continue; sh.pop(); }   // 短すぎるフレーズは前の構図のまま（宙返り・らせんは前の構図をやめて入れる）
+    sh.push({t, k}); prev = k;
+  }
+  O.shots = sh;
+}
+// 画面の大きさに合わせてカメラの予定を作る（全部の時刻で読みやすさを調べ、だめな所は安全な構図へ寄せる）
+function oneLayout(){
+  const O = S.one, G = S.P[0].geo; if(!O || !G) return;
+  const tq = performance.now(), W = G.W, H = G.H, hud = $('hud').getBoundingClientRect(), top = Math.max(0, hud.bottom - cv.getBoundingClientRect().top);
+  const land = W > H, n = O.n, dt = O.dt, ds = O.ds, spd = O.spd, notes = S.P[0].notes;
+  O.W = W; O.H = H; O.top = top; O.land = land;
+  const fov = land ? 64 : 80, focal = H / (2 * Math.tan(fov * D2R / 2)) * (land ? 1 : Math.min(1, W / H * 2.1));
+  O.focal = focal;
+  const L = 26, Rr = W - 26, Tp = top + 22, Bt = H - 26, cxs = (L + Rr) / 2, cys = (Tp + Bt) / 2;
+  O.box = [L, Rr, Tp, Bt, cxs, cys];
+  const safe = ONE_SAFE[land ? 1 : 0], safe2 = ONE_SAFE_SIDE[land ? 1 : 0];
+  // 安全な構図のどちらへ寄せるか（0＝ふつう、1＝横から）：宙返り・らせんのあたりは横から
+  const sw0 = new Uint8Array(n), alt = new Uint8Array(n);
+  for(const sp of O.special){ const a = Math.max(0, Math.floor((sp.a - 1.5 - O.t0) / dt)), b = Math.min(n - 1, Math.ceil((sp.b + 1 - O.t0) / dt)); for(let i = a; i <= b; i++) sw0[i] = 1; }
+  O.sw = new Float32Array(n);
+  const mkSW = () => { const w = Math.round(.6 / dt), pre = new Float64Array(n + 1), sw = O.sw;
+    for(let i = 0; i < n; i++) sw[i] = sw0[i] ^ alt[i];
+    for(let pass = 0; pass < 2; pass++){ for(let i = 0; i < n; i++) pre[i + 1] = pre[i] + sw[i]; for(let i = 0; i < n; i++){ const lo = Math.max(0, i - w), hi = Math.min(n, i + w + 1); sw[i] = (pre[hi] - pre[lo]) / (hi - lo); } } };
+  mkSW();
+  const SW = O.sw, SA = [safe.phi * D2R, safe.th * D2R, safe.D, safe.wu, safe.wt], SB = [safe2.phi * D2R, safe2.th * D2R, safe2.D, safe2.wu, safe2.wt];
+  // 予定の配列
+  if(!O.nom || O.nom.length !== n * 6){ O.nom = new Float32Array(n * 6); O.kq = new Float32Array(n); O.kf = new Float32Array(n); O.Dq = new Float32Array(n); O.cm = new Float32Array(n * 10); O.ok = new Uint8Array(n); }
+  const nom = O.nom, shots = O.shots, lv = O.fxl, oaK = lv === 2 ? 1.7 : lv ? 1 : 0;
+  let si = 0;
+  for(let i = 0; i < n; i++){
+    const t = O.t0 + i * dt;
+    while(si + 1 < shots.length && shots[si + 1].t <= t) si++;
+    const cur = ONE_SHOTS[shots[si].k], ts = shots[si].t, te = si + 1 < shots.length ? shots[si + 1].t : ts + 20;
+    const poseOf = (sh, a, b, out) => { const u = (t - a) / Math.max(4, b - a), o = sh.oa * oaK * Math.sin(Math.PI * 2 * u) * (land && sh === ONE_SHOTS.behind ? 0 : 1);
+      out[0] = (sh.phi + o) * D2R; out[1] = (sh.th + o * .3) * D2R; out[2] = sh.D; out[3] = sh.wu; out[4] = sh.wt; };
+    const A = [0, 0, 0, 0, 0], B = [0, 0, 0, 0, 0];
+    poseOf(cur, ts, te, A);
+    if(land && !lv){ A[0] = 50 * D2R; A[1] = 44 * D2R; }   // ひかえめの横画面：後ろ上（ななめ）
+    const bd = 1.2, u = si > 0 ? (t - ts) / bd : 1;   // 構図の変わり目：1.2秒かけてなめらかに移す
+    if(u < 1 && si > 0){ const pv = ONE_SHOTS[shots[si - 1].k]; poseOf(pv, shots[si - 1].t, ts, B); const e = sm01(u); for(let c = 0; c < 5; c++) A[c] = B[c] + (A[c] - B[c]) * e; }
+    if(lv && t < O.swB){   // 前奏：遠く高い所から舞い降りる
+      const e = sm01((t - O.swA) / (O.swB - O.swA)), q = 1 - e;
+      A[0] += 140 * D2R * q; A[1] += (64 * D2R - A[1]) * q; A[2] *= 1 + 3.6 * q; A[3] += (.6 - A[3]) * q;
+    }
+    nom.set(A, i * 6);
+  }
+  // はしご：k 段目の構図（0＝予定どおり、4＝安全な構図、5・6＝さらに高く広く）
+  const pose = new Float32Array(6);
+  const rung = (i, k) => {
+    const b = i * 6, f = Math.min(1, k / 4);
+    for(let c = 0; c < 5; c++){ const sv = SA[c] + (SB[c] - SA[c]) * SW[i]; pose[c] = nom[b + c] + (sv - nom[b + c]) * f; }
+    pose[5] = 1;
+    // 5・6段目：ふつうはさらに高く（6段目は広角も）。横からの構図（宙返り・らせん）は逆に低く、真横へ
+    if(k > 4){ const e = Math.min(1, k - 4), w = SW[i]; pose[1] += (12 - 26 * w) * D2R * e; pose[0] += 10 * w * D2R * e;
+      if(k > 5){ const e2 = Math.min(1, k - 5); pose[1] += (10 - 18 * w) * D2R * e2; pose[0] += 8 * w * D2R * e2; pose[5] = 1 - .2 * e2; } }
+  };
+  const lw = Math.round(ONE_LOOK / ds), sw = Math.max(2, Math.round(.6 / ds)), st = Math.max(1, Math.round(.1 / ds));
+  const cam = new Float64Array(16), tmpN = [];
+  // 1つの時刻 i・構図 pose のカメラを作る（D：決めた近さ、なければ全部入る近さにする）
+  const build = (i, Dset, out) => {
+    const c = Math.min(n - 1, i + (lw >> 1)), a = Math.max(0, c - sw), b = Math.min(n - 1, c + sw), m = b - a + 1;
+    const ia = i, ib = Math.min(n - 1, i + lw), mm = ib - ia + 1;
+    const gx = (O.CP[(ib + 1) * 3] - O.CP[ia * 3]) / mm, gy = (O.CP[(ib + 1) * 3 + 1] - O.CP[ia * 3 + 1]) / mm, gz = (O.CP[(ib + 1) * 3 + 2] - O.CP[ia * 3 + 2]) / mm;
+    let tx = O.CT[(b + 1) * 3] - O.CT[a * 3], ty = O.CT[(b + 1) * 3 + 1] - O.CT[a * 3 + 1], tz = O.CT[(b + 1) * 3 + 2] - O.CT[a * 3 + 2];
+    let ux = O.CU[(b + 1) * 3] - O.CU[a * 3], uy = O.CU[(b + 1) * 3 + 1] - O.CU[a * 3 + 1], uz = O.CU[(b + 1) * 3 + 2] - O.CU[a * 3 + 2];
+    let l = Math.hypot(tx, ty, tz) || 1; tx /= l; ty /= l; tz /= l;
+    const du = ux * tx + uy * ty + uz * tz; ux -= du * tx; uy -= du * ty; uz -= du * tz; l = Math.hypot(ux, uy, uz);
+    if(l < 1e-3){ ux = O.U[c * 3]; uy = O.U[c * 3 + 1]; uz = O.U[c * 3 + 2]; l = 1; } ux /= l; uy /= l; uz /= l;
+    const rx = ty * uz - tz * uy, ry = tz * ux - tx * uz, rz = tx * uy - ty * ux;
+    const cp = Math.cos(pose[0]), sp = Math.sin(pose[0]), ct = Math.cos(pose[1]), sn = Math.sin(pose[1]);
+    // 高さの角度の軸：進む面の上と世界の上を wu でまぜる（宙返りの上で、横からのカメラがレールの下へ回りこまないように）
+    let ex = ux * (1 - pose[3]), ey = uy * (1 - pose[3]) + pose[3], ez = uz * (1 - pose[3]); l = Math.hypot(ex, ey, ez); if(l < .2){ ex = ux; ey = uy; ez = uz; l = 1; } ex /= l; ey /= l; ez /= l;
+    let dx = -ct * cp * tx + ct * sp * rx + sn * ex, dy = -ct * cp * ty + ct * sp * ry + sn * ey, dz = -ct * cp * tz + ct * sp * rz + sn * ez;
+    l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
+    // 画面の上：進む面の上・世界の上・進む向きをまぜる
+    let hx = ux * (1 - pose[3]) + tx * pose[4], hy = uy * (1 - pose[3]) + pose[3] + ty * pose[4], hz = uz * (1 - pose[3]) + tz * pose[4];
+    const fx = -dx, fy = -dy, fz = -dz;
+    let d2 = hx * fx + hy * fy + hz * fz; hx -= d2 * fx; hy -= d2 * fy; hz -= d2 * fz; l = Math.hypot(hx, hy, hz);
+    if(l < .15){ hx = ux; hy = uy; hz = uz; d2 = hx * fx + hy * fy + hz * fz; hx -= d2 * fx; hy -= d2 * fy; hz -= d2 * fz; l = Math.hypot(hx, hy, hz) || 1; }
+    hx /= l; hy /= l; hz /= l;
+    const Rx = fy * hz - fz * hy, Ry = fz * hx - fx * hz, Rz = fx * hy - fy * hx;   // 画面の右
+    const fl = focal * pose[5];
+    let D = Dset;
+    if(!(D > 0)){   // 全部入る近さ
+      D = .55;
+      for(let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + lw + 2); j += (j < i ? 2 : st)){
+        const qx = O.PX[j] - gx, qy = O.PY[j] - gy, qz = O.PZ[j] - gz, a2 = qx * dx + qy * dy + qz * dz, X = qx * Rx + qy * Ry + qz * Rz, Y = qx * hx + qy * hy + qz * hz;
+        let zr = .35;
+        zr = Math.max(zr, X > 0 ? fl * X / (Rr - cxs) : fl * -X / (cxs - L), Y > 0 ? fl * Y / (cys - Tp) : fl * -Y / (Bt - cys));
+        D = Math.max(D, a2 + zr);
+      }
+      D *= pose[2];
+    }
+    out[0] = gx + dx * D; out[1] = gy + dy * D; out[2] = gz + dz * D; out[3] = fx; out[4] = fy; out[5] = fz; out[6] = hx; out[7] = hy; out[8] = hz; out[9] = fl;
+    return D;
+  };
+  // 読みやすさを調べる（ランナーと 1.6秒先までの記号が画面の中・0.12秒以上はなれた記号が28px以上はなれている）
+  let nj = 0;
+  const pts = new Float64Array(200 * 3), why = O.why = [0, 0, 0, 0, 0, 0], whyK = O.whyK = {};
+  const check = (i, c) => {
+    const t = O.t0 + i * dt, tE = t + ONE_LOOK / spd;
+    while(nj < notes.length && notes[nj].t < t) nj++;
+    while(nj > 0 && notes[nj - 1].t >= t) nj--;
+    cam[0] = c[0]; cam[1] = c[1]; cam[2] = c[2]; cam[3] = c[3]; cam[4] = c[4]; cam[5] = c[5]; cam[6] = c[6]; cam[7] = c[7]; cam[8] = c[8];
+    cam[9] = c[4] * c[8] - c[5] * c[7]; cam[10] = c[5] * c[6] - c[3] * c[8]; cam[11] = c[3] * c[7] - c[4] * c[6]; cam[12] = c[9]; cam[13] = cxs; cam[14] = cys;
+    const rp = onePos(O, i); if(!oneProjA(cam, rp[0], rp[1], rp[2], pts, 0)){ why[0]++; return false; }
+    let m = 1;
+    if(!oneIn(pts, 0, W - 6, H - 6, top + 6) || pts[0] < 10){ why[1]++; return false; }
+    for(let j = nj; j < notes.length && notes[j].t <= tE && m < 199; j++){
+      const q = notes[j]; if(!oneProjA(cam, q.ox, q.oy, q.oz, pts, m * 3)){ why[2]++; return false; }
+      if(!oneIn(pts, m * 3, W - 6, H - 6, top + 6) || pts[m * 3] < 10){ why[3]++; return false; }
+      tmpN[m] = q.t; m++;
+    }
+    tmpN[0] = t;
+    for(let a = 0; a < m; a++) for(let b = a + 1; b < m; b++){
+      if((tmpN[b] - tmpN[a]) * spd < ONE_SEPT - 1e-6) continue;
+      if(Math.hypot(pts[a * 3] - pts[b * 3], pts[a * 3 + 1] - pts[b * 3 + 1]) < ONE_SEPPX + 4){ why[a ? 5 : 4]++; return false; }   // 時刻の間でも守れるよう少し余裕をもつ
+    }
+    return true;
+  };
+  const kq = O.kq, kf = O.kf, Dq = O.Dq, cm = O.cm, out = new Float64Array(10);
+  const i0 = Math.max(0, Math.floor((O.swA - .3 - O.t0) / dt)), i1 = Math.min(n - lw - 2, Math.ceil((O.endT + 1 - O.t0) / dt));
+  kq.fill(0);
+  // 1回目：時刻ごとに、だめなら1段ずつ安全な構図へ
+  nj = 0;
+  for(let i = i0; i <= i1; i++){
+    let k = 0;
+    for(; k <= ONE_KMAX; k++){ rung(i, k); build(i, 0, out); if(check(i, out)) break; if(!k){ const sk = oneShotAt(O.t0 + i * dt); whyK[sk] = (whyK[sk] || 0) + 1; } }
+    kq[i] = Math.min(k, ONE_KMAX);
+  }
+  const maxf = (src, dst, r) => { for(let i = 0; i < n; i++){ let v = 0; for(let j = Math.max(0, i - r); j <= Math.min(n - 1, i + r); j++) if(src[j] > v) v = src[j]; dst[i] = v; } };
+  const pre = new Float64Array(n + 1);
+  const blur = (a, r) => { for(let pass = 0; pass < 2; pass++){ for(let i = 0; i < n; i++) pre[i + 1] = pre[i] + a[i]; for(let i = 0; i < n; i++){ const lo = Math.max(0, i - r), hi = Math.min(n, i + r + 1); a[i] = (pre[hi] - pre[lo]) / (hi - lo); } } };
+  const kR = Math.round(1 / dt), dR = Math.round(.6 / dt);
+  let viol = 0;
+  for(let it = 0; it < 8; it++){
+    maxf(kq, kf, kR); blur(kf, kR >> 1);
+    for(let i = 0; i < n; i++){ rung(i, kf[i]); Dq[i] = build(i, 0, out); }
+    const dm = new Float32Array(n); maxf(Dq, dm, dR); blur(dm, dR >> 1); for(let i = 0; i < n; i++) Dq[i] = Math.max(Dq[i], dm[i]);
+    for(let i = 0; i < n; i++){ rung(i, kf[i]); build(i, Dq[i], out); for(let c = 0; c < 10; c++) cm[i * 10 + c] = out[c]; }
+    // 確かめ：だめな所は1段上げてやり直す
+    let bump = 0; viol = 0; nj = 0;
+    for(let i = i0; i <= i1; i++){
+      for(let c = 0; c < 10; c++) out[c] = cm[i * 10 + c];
+      const ok = check(i, out); O.ok[i] = ok ? 1 : 0;
+      if(!ok){ if(kq[i] < ONE_KMAX){ kq[i] = Math.min(ONE_KMAX, Math.max(kq[i], Math.floor(kf[i]) + 1)); bump++; } else viol++; }
+    }
+    if(!bump) break;
+  }
+  O.planViol = viol; O.planMs = performance.now() - tq;
+  oneSky();
+}
+function oneProjA(c, x, y, z, out, k){   // カメラ c で点を画面へ。前になければ false
+  const dx = x - c[0], dy = y - c[1], dz = z - c[2], zz = dx * c[3] + dy * c[4] + dz * c[5];
+  if(zz < ONE_ZN) return false;
+  out[k] = c[13] + c[12] * (dx * c[9] + dy * c[10] + dz * c[11]) / zz; out[k + 1] = c[14] - c[12] * (dx * c[6] + dy * c[7] + dz * c[8]) / zz; out[k + 2] = zz;
+  return true;
+}
+const oneIn = (p, k, W, H, top) => p[k] >= 4 && p[k] <= W - 4 && p[k + 1] >= top && p[k + 1] <= H - 4;
+function oneCam(O, t){   // 時刻 t のカメラ（予定の表を補間）→ O.cam
+  const u = Math.max(0, Math.min(O.n - 1.001, (t - O.t0) / O.dt)), i = Math.floor(u), f = u - i, a = i * 10, b = a + 10, cm = O.cm, c = O.cam;
+  for(let k = 0; k < 10; k++) c[k] = cm[a + k] + (cm[b + k] - cm[a + k]) * f;
+  let l = Math.hypot(c[3], c[4], c[5]); c[3] /= l; c[4] /= l; c[5] /= l;
+  const d = c[6] * c[3] + c[7] * c[4] + c[8] * c[5]; c[6] -= d * c[3]; c[7] -= d * c[4]; c[8] -= d * c[5];
+  l = Math.hypot(c[6], c[7], c[8]); c[6] /= l; c[7] /= l; c[8] /= l;
+  const fl = c[9];
+  c[9] = c[4] * c[8] - c[5] * c[7]; c[10] = c[5] * c[6] - c[3] * c[8]; c[11] = c[3] * c[7] - c[4] * c[6];
+  c[12] = fl; c[13] = O.box[4]; c[14] = O.box[5];
+  return c;
+}
+// 空（曲の背景の絵を暗くして大きめに1回だけ描く。回転しても端が見えないよう正方形）
+function oneSky(){
+  const O = S && S.one; if(!O || !O.W) return;
+  const W = O.W, H = O.H, side = Math.ceil(Math.hypot(W, H) * 1.18 + 80);
+  const c = O.sky || document.createElement('canvas'); c.width = c.height = side; O.sky = c; O.skyS = side;
+  const x = c.getContext('2d'), key = S.scene, im = key ? loadImg(key) : null, mood = moodOf(S.song);
+  if(imgReady(im)) coverDraw(x, im, 0, 0, side, side, BG[key] ? BG[key].hz : .5);
+  else{ const gr = x.createLinearGradient(0, 0, 0, side); gr.addColorStop(0, tok('--sky-1')); gr.addColorStop(.6, tok('--sky-2')); gr.addColorStop(1, tok('--sky-4')); x.fillStyle = gr; x.fillRect(0, 0, side, side); }
+  x.fillStyle = 'rgba(4,6,22,.7)'; x.fillRect(0, 0, side, side);
+  x.globalCompositeOperation = 'lighter'; x.fillStyle = mood >= 0 ? 'rgba(70,30,10,.25)' : 'rgba(10,30,70,.25)'; x.fillRect(0, 0, side, side);
+  const rnd = seeded(4242); x.fillStyle = '#ffffff';
+  for(let i = 0; i < 160; i++){ x.globalAlpha = .2 + rnd() * .6; const r = rnd() * 1.4 + .3; x.beginPath(); x.arc(rnd() * side, rnd() * side, r, 0, 7); x.fill(); }
+  x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+  const warm = mood >= 0;
+  O.col = warm ? {rail:'#ffd08f', glow:'#ff9a4a', ring:'#ffffff', acc:'#ff6fae', hold:'#ffe066', line:'#ffb36b', dark:'rgba(18,10,30,.78)'}
+    : {rail:'#a9dcff', glow:'#4aa8ff', ring:'#ffffff', acc:'#7affd6', hold:'#ffe066', line:'#7fc4ff', dark:'rgba(6,12,34,.78)'};
+  if(!O.spr){   // 記号（輪と光の玉）を1回だけ作る
+    const mk = (ring, core) => { const s = document.createElement('canvas'); s.width = s.height = 128; const q = s.getContext('2d');
+      const gr = q.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(.45, ring + '66'); gr.addColorStop(1, ring + '00');
+      q.fillStyle = gr; q.fillRect(0, 0, 128, 128);
+      q.lineWidth = 9; q.strokeStyle = ring; q.beginPath(); q.arc(64, 64, 34, 0, 7); q.stroke();
+      q.lineWidth = 3; q.strokeStyle = '#ffffff'; q.beginPath(); q.arc(64, 64, 34, 0, 7); q.stroke();
+      q.fillStyle = core; q.beginPath(); q.arc(64, 64, 15, 0, 7); q.fill(); return s; };
+    O.spr = [mk(O.col.acc, '#ffffff'), mk(O.col.hold, '#fff8d8')];
+  }
+}
+// 1フレームぶんを描く
+function drawOne(now, pulse){
+  const O = S.one, P = S.P[0], G = P.geo, W = G.W, H = G.H, F = O.F, lv = O.fxl, ds = O.ds, spd = O.spd, col = O.col, tp0 = performance.now();
+  if(!O.cm || !O.sky) return;
+  const c = oneCam(O, now), pv = O.pv, fl = c[12];
+  const cl = lv ? fxAt(F, F.Ct, now) : 0, calm = lv ? fxAt(F, F.Qt, now) * (1 - cl) : 0, ui = (now - O.t0) / O.dt;
+  // 空：カメラの向きに合わせてゆっくりずらし、画面の傾きに合わせて回す
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#05061a'; g.fillRect(0, 0, W, H);
+  {
+    const yaw = Math.atan2(c[3], c[5]), pit = Math.asin(clampV(c[4], -1, 1)), wr = c[10], wu = c[7];
+    if(Math.hypot(wr, wu) > .3){ let a = Math.atan2(wr, wu) - O.roll; a -= Math.round(a / (2 * Math.PI)) * 2 * Math.PI; O.roll += a * .25; }
+    const s = O.skyS;
+    g.save(); g.translate(W / 2, H / 2); g.rotate(O.roll);
+    g.drawImage(O.sky, -s / 2 - Math.sin(yaw) * 40, -s / 2 + pit * 60, s, s);
+    g.restore();
+    if(cl > .01){ g.globalCompositeOperation = 'lighter'; g.globalAlpha = .12 * cl * (1 + .5 * pulse); g.fillStyle = col.glow; g.fillRect(0, 0, W, H); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; }
+    if(calm > .01){ g.globalAlpha = .25 * calm; g.fillStyle = '#02030c'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+  }
+  // コンボ（世界の後ろ：記号が上に重なってもよい）
+  if(P.combo >= 3){
+    const p0 = Math.max(0, 1 - (now - P.comboPop) / .2), cy = O.top + 26, cx0 = 16;
+    g.textAlign = 'left'; g.textBaseline = 'middle'; g.globalAlpha = .85; g.fillStyle = '#ffffff';
+    g.font = '800 ' + Math.round(26 * (1 + .16 * p0 * p0)) + 'px "Noto Sans JP","Hiragino Sans",sans-serif'; g.fillText(String(P.combo), cx0, cy);
+    g.globalAlpha = .7; g.font = '600 12px "Noto Sans JP","Hiragino Sans",sans-serif'; g.fillText('COMBO', cx0 + 2, cy + 21); g.globalAlpha = 1;
+  }
+  g.globalCompositeOperation = 'lighter'; g.lineCap = 'round'; g.lineJoin = 'round';
+  // 床の格子（世界の下の面。向き・速さがわかるように）
+  {
+    const yf = O.floorY, cs = 1.5, ex = Math.round(c[0] / cs) * cs, ez = Math.round(c[2] / cs) * cs, R = 15;
+    g.strokeStyle = col.line; g.lineWidth = 1; g.globalAlpha = lv ? .16 + .08 * cl : .14; g.beginPath();
+    for(let k = -R; k <= R; k += cs){ oneSeg(c, ex + k, yf, ez - R, ex + k, yf, ez + R); oneSeg(c, ex - R, yf, ez + k, ex + R, yf, ez + k); }
+    g.stroke();
+  }
+  // 景色（光の線画）
+  const iA = ui - 3 / ds, iB = ui + 9 / ds, show = lv ? .45 + .55 * cl - .2 * calm : .35;
+  g.strokeStyle = col.line; g.fillStyle = col.line;
+  { // 柱
+    const Y = O.py; let j = oneLB(Y.i, iA);
+    g.lineWidth = 1.5; g.globalAlpha = .35; g.beginPath();
+    for(; j < Y.i.length && Y.i[j] < iB; j++){
+      const p = onePos(O, Y.i[j]), k = Math.floor(Y.i[j]) * 3, o = Y.s[j] * Y.o[j], x = p[0] + O.R[k] * o, y = p[1] + O.R[k + 1] * o, z = p[2] + O.R[k + 2] * o;
+      oneSeg(c, x, y + .12, z, x, O.floorY, z);
+      if(oneProjA(c, x, y + .12, z, pv, 0)){ const r = Math.min(6, fl * .025 / pv[2]); g.moveTo(pv[0] + r, pv[1]); g.arc(pv[0], pv[1], r, 0, 7); }
+    }
+    g.stroke();
+  }
+  { // 門・輪
+    const Q = O.gt; let j = oneLB(Q.i, iA);
+    for(; j < Q.i.length && Q.i[j] < iB; j++){
+      const ring = Q.k[j] === 1; if(ring && cl < .05 && lv) continue;
+      const ii = Q.i[j], p = onePos(O, ii), px = p[0], py = p[1], pz = p[2], k = Math.floor(ii) * 3, m = ring ? 14 : 6, r = Q.r[j];
+      const dz = (ii - ui) * ds; if(dz < -.4) continue;
+      let ok = true;
+      for(let v = 0; v <= m && ok; v++){ const a = Q.a[j] + v * 2 * Math.PI / m + (ring ? 0 : now * .3), ca = Math.cos(a) * r, sa = Math.sin(a) * r;
+        ok = oneProjA(c, px + O.R[k] * ca + O.U[k] * sa, py + O.R[k + 1] * ca + O.U[k + 1] * sa, pz + O.R[k + 2] * ca + O.U[k + 2] * sa, O.rl, v * 3); }
+      if(!ok) continue;
+      const zf = O.rl[2]; g.globalAlpha = Math.min(1, (ring ? .5 + .4 * cl : .75) * sm01((zf - .25) / .6) * (1 - sm01((dz - 6) / 3)));
+      g.lineWidth = Math.max(1, Math.min(5, fl * .012 / zf)); g.beginPath();
+      for(let v = 0; v <= m; v++) g.lineTo(O.rl[v * 3], O.rl[v * 3 + 1]);
+      g.stroke();
+    }
+  }
+  if(lv){ // 浮かぶ図形
+    const Q = O.ph; let j = oneLB(Q.i, iA);
+    g.lineWidth = 1.4;
+    for(; j < Q.i.length && Q.i[j] < iB; j++){
+      if(Q.rk[j] > show) continue;
+      const kd = Q.k[j], V = ONE_POLY.v[kd], E = ONE_POLY.e[kd], a = now * Q.w[j] + Q.p[j], ca = Math.cos(a), sa = Math.sin(a), s = Q.s[j] * (1 + .25 * pulse * cl);
+      let ok = true;
+      for(let v = 0; v < V.length && ok; v++){ const vx = V[v][0], vy = V[v][1], vz = V[v][2], rx = vx * ca - vz * sa, rz = vx * sa + vz * ca, ry = vy * .9 + rz * .3;
+        ok = oneProjA(c, Q.x[j] + rx * s, Q.y[j] + ry * s, Q.z[j] + rz * s, O.rl, v * 3); }
+      if(!ok) continue;
+      const zf = O.rl[2]; g.globalAlpha = .55 * sm01((zf - .5) / 1) * (1 - sm01((zf - 14) / 8));
+      if(g.globalAlpha < .02) continue;
+      g.beginPath(); for(let e = 0; e < E.length; e += 2){ g.moveTo(O.rl[E[e] * 3], O.rl[E[e] * 3 + 1]); g.lineTo(O.rl[E[e + 1] * 3], O.rl[E[e + 1] * 3 + 1]); } g.stroke();
+    }
+    // 光の流れ（レールの外を前へ流れる粒）。山場で増える
+    const ns = 2 + Math.round(2 * cl), sp = .5 / ds;
+    for(let s = 0; s < ns; s++){
+      const ox = (s & 1 ? 1 : -1) * (s < 2 ? .85 : 1.35), oy = s < 2 ? .3 : -.25, off = ((now * (1.5 + .3 * s) / O.dt) % sp + sp) % sp, base = Math.floor((ui - 3 * sp - off) / sp) * sp + off;
+      g.globalAlpha = .55 * (s < 2 ? 1 : cl);
+      for(let q = 0; q < 22; q++){
+        const ii = base + q * sp; if(ii < 0 || ii >= O.n - 1) continue;
+        const p = onePos(O, ii), k = Math.floor(ii) * 3;
+        if(!oneProjA(c, p[0] + O.R[k] * ox + O.U[k] * oy, p[1] + O.R[k + 1] * ox + O.U[k + 1] * oy, p[2] + O.R[k + 2] * ox + O.U[k + 2] * oy, pv, 0)) continue;
+        const r = Math.max(1, Math.min(3.5, fl * .012 / pv[2])); g.fillRect(pv[0] - r, pv[1] - r, r * 2, r * 2);
+      }
+    }
+  }
+  // レール：手前 2.5 から 先 8 まで。奥行きの順に箱に分けて、奥から描く（宙返りで重なっても前のレールが上に）
+  const ja = Math.max(0, Math.floor(ui - 2.5 / ds)), jb = Math.min(O.n - 1, Math.ceil(ui + 8 / ds)), rl = O.rl, rv = O.rv, NBN = 16, bh = O.bh, bn = O.bn;
+  bh.fill(-1);
+  const lzn = Math.log(ONE_ZN), lzs = NBN / (Math.log(40) - lzn);
+  for(let j = ja; j <= jb; j++){
+    const q = j - ja, k = j * 3, hw = ONE_HW, x = O.PX[j], y = O.PY[j], z = O.PZ[j], rx = O.R[k] * hw, ry = O.R[k + 1] * hw, rz = O.R[k + 2] * hw;
+    rv[q] = oneProjA(c, x - rx, y - ry, z - rz, rl, q * 7) && oneProjA(c, x + rx, y + ry, z + rz, rl, q * 7 + 3) ? 1 : 0;
+    if(q && rv[q] && rv[q - 1]){
+      const u = (j - ui) * ds, zz = Math.min(rl[q * 7 + 2], rl[(q - 1) * 7 + 2]);
+      const b = u > 6 ? 16 + Math.min(3, Math.floor((u - 6) / .5)) : u < -1.5 ? 20 : Math.max(0, Math.min(NBN - 1, Math.floor((Math.log(zz) - lzn) * lzs)));   // 0＝近い … 15＝遠い、16〜19＝先の端（だんだん消える）、20＝後ろ
+      bn[q] = bh[b]; bh[b] = q;
+    }
+  }
+  const glowK = 1 + (lv ? .9 * cl + .5 * pulse * (.3 + cl) : .2 * pulse);
+  for(let bi = 0; bi < 21; bi++){
+    const b = ONE_BORD[bi]; let q = bh[b]; if(q < 0) continue;
+    const zz = rl[q * 7 + 2], fa = b >= 16 && b < 20 ? 1 - (b - 15) * .2 : b === 20 ? .5 : 1, wpx = Math.max(1, fl * ONE_HW / Math.max(ONE_ZN, zz));
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = .8 * fa; g.fillStyle = col.dark; g.beginPath();
+    for(q = bh[b]; q >= 0; q = bn[q]){ const a = (q - 1) * 7, e = q * 7; g.moveTo(rl[a], rl[a + 1]); g.lineTo(rl[e], rl[e + 1]); g.lineTo(rl[e + 3], rl[e + 4]); g.lineTo(rl[a + 3], rl[a + 4]); }
+    g.fill();
+    g.globalCompositeOperation = 'lighter';
+    g.beginPath();
+    for(q = bh[b]; q >= 0; q = bn[q]){ const a = (q - 1) * 7, e = q * 7; g.moveTo(rl[a], rl[a + 1]); g.lineTo(rl[e], rl[e + 1]); g.moveTo(rl[a + 3], rl[a + 4]); g.lineTo(rl[e + 3], rl[e + 4]); g.moveTo((rl[a] + rl[a + 3]) / 2, (rl[a + 1] + rl[a + 4]) / 2); g.lineTo((rl[e] + rl[e + 3]) / 2, (rl[e + 1] + rl[e + 4]) / 2); }
+    g.strokeStyle = col.glow; g.globalAlpha = Math.min(1, .28 * fa * glowK); g.lineWidth = Math.min(14, wpx * 1.1 + 3) * (1 + .3 * cl); g.stroke();
+    g.strokeStyle = col.rail; g.globalAlpha = Math.min(1, .85 * fa); g.lineWidth = Math.max(1.2, Math.min(3.2, wpx * .22)); g.stroke();
+    // 目盛り（拍・小節の頭は明るく）
+    g.beginPath(); let nb = 0;
+    for(q = bh[b]; q >= 0; q = bn[q]){ const kk = O.tk[q + ja]; if(kk === 1){ const e = q * 7; g.moveTo(rl[e], rl[e + 1]); g.lineTo(rl[e + 3], rl[e + 4]); } else if(kk > 1) nb++; }
+    g.globalAlpha = .3 * fa; g.lineWidth = 1; g.stroke();
+    if(nb){ g.beginPath(); for(q = bh[b]; q >= 0; q = bn[q]){ const kk = O.tk[q + ja]; if(kk > 1){ const e = q * 7, x0 = rl[e], y0 = rl[e + 1], x1 = rl[e + 3], y1 = rl[e + 4], ex = (x1 - x0) * (kk === 3 ? .9 : .4), ey = (y1 - y0) * (kk === 3 ? .9 : .4); g.moveTo(x0 - ex, y0 - ey); g.lineTo(x1 + ex, y1 + ey); } }
+      g.globalAlpha = Math.min(1, (.55 + .3 * pulse) * fa); g.lineWidth = Math.max(1.5, Math.min(4, wpx * .3)); g.stroke(); }
+  }
+  g.globalCompositeOperation = 'lighter';
+  // 長押し：太く光るレール
+  const notes = P.notes, tA = now - .3, tB = now + 3.2 / spd;
+  let n0 = P.head; while(n0 < notes.length && notes[n0].t < tA && !notes[n0].end) n0++;
+  for(let i = n0; i < notes.length && notes[i].t < tB; i++){
+    const nt = notes[i]; if(!nt.end || nt.st === 1 || nt.st === 5 && now - nt.ht > .4) continue;
+    const a = Math.max(nt.oi, nt.st === 4 ? ui : nt.oi), b = (nt.end - O.t0) / O.dt; if(b <= a) continue;
+    g.beginPath(); const zz = onePoly(O, c, a, b);
+    const w = Math.max(4, Math.min(22, fl * ONE_HW * 2.4 / zz)), dim = nt.st === 5 ? .35 : 1, on = nt.st === 4 ? 1.25 : 1;
+    g.strokeStyle = col.hold; g.globalAlpha = .35 * dim * on; g.lineWidth = w * 1.9; g.stroke();
+    g.globalAlpha = .9 * dim; g.lineWidth = w * .55; g.stroke();
+  }
+  // 記号（輪）と、近づくと縮む輪：奥のものから
+  let n1 = n0; while(n1 < notes.length && notes[n1].t < tB) n1++;
+  g.globalCompositeOperation = 'source-over';
+  for(let i = n1 - 1; i >= n0; i--){
+    const nt = notes[i]; if(nt.st === 1 || nt.st === 4 || nt.st === 5) continue;
+    if(!oneProjA(c, nt.ox, nt.oy, nt.oz, pv, 0)) continue;
+    const dtn = nt.t - now, ahead = dtn * spd, r = Math.max(7, Math.min(40, fl * ONE_NR / pv[2]));
+    let a = ahead < 0 ? Math.max(0, 1 + dtn / .15) : 1 - sm01((ahead - 2.3) / .9);
+    if(nt.st === 2) a *= .35;
+    if(a <= .01) continue;
+    g.globalAlpha = a; const d = r * 3.8; g.drawImage(O.spr[nt.end ? 1 : 0], pv[0] - d / 2, pv[1] - d / 2, d, d);
+    if(dtn > 0 && dtn < .6 && nt.st === 0){
+      const u = dtn / .6; g.globalAlpha = .3 + .6 * (1 - u); g.strokeStyle = nt.end ? col.hold : '#ffffff'; g.lineWidth = 2.5;
+      g.beginPath(); g.arc(pv[0], pv[1], r * (1.15 + 2.3 * u), 0, 7); g.stroke();
+    }
+  }
+  // ランナー（光の頭と短い尾）
+  const rp = onePos(O, ui);
+  let rx = W / 2, ry = H / 2, rz = 2;
+  if(oneProjA(c, rp[0], rp[1], rp[2], pv, 0)){ rx = pv[0]; ry = pv[1]; rz = pv[2]; }
+  O.rx = rx; O.ry = ry;
+  g.globalCompositeOperation = 'lighter';
+  {
+    const tl = .35 / ds;
+    g.strokeStyle = '#ffffff';
+    for(let k = 0; k < 4; k++){
+      g.beginPath(); onePoly(O, c, Math.max(0, ui - tl + k * tl / 4), ui - tl + (k + 1) * tl / 4);
+      g.globalAlpha = .12 + .2 * k; g.lineWidth = Math.max(2, Math.min(14, fl * .03 / rz)) * (.4 + .2 * k); g.stroke();
+    }
+    const hd = Math.max(40, Math.min(150, fl * .26 / rz)) * (1 + .18 * pulse + (P.holding[0] ? .25 : 0));
+    g.globalAlpha = .9; g.drawImage(glowSprite(), rx - hd / 2, ry - hd / 2, hd, hd);
+    g.globalAlpha = 1; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(rx, ry, Math.max(5, Math.min(14, fl * .022 / rz)), 0, 7); g.fill();
+  }
+  // 当たったときの光（PERFECT は大きく）
+  prune(P.fx, now, .5);
+  for(const f of P.fx){
+    if(f.sx === undefined){ f.sx = rx; f.sy = ry; }
+    const k = (now - f.t) / .5, big = f.parts.length >= 12 || !f.parts.length;
+    g.globalAlpha = (1 - k) * (1 - k) * (big ? .7 : .45); const d = (big ? 120 : 80) * (1 + k);
+    g.drawImage(glowSprite(), f.sx - d / 2, f.sy - d / 2, d, d);
+    g.globalAlpha = 1 - k; g.strokeStyle = col.acc; g.lineWidth = 4 * (1 - k) + 1;
+    g.beginPath(); g.arc(f.sx, f.sy, 18 + 70 * (1 - (1 - k) * (1 - k)), 0, 7); g.stroke();
+    if(big && lv && cl > .2){ g.strokeStyle = '#fff4dc'; g.lineWidth = 2; g.globalAlpha = (1 - k) * .7 * cl; g.beginPath();
+      for(let j = 0; j < 10; j++){ const an = j * .628 + f.t * 3, r0 = 26 + 60 * k, r1 = r0 + 30 * (1 - k); g.moveTo(f.sx + Math.cos(an) * r0, f.sy + Math.sin(an) * r0); g.lineTo(f.sx + Math.cos(an) * r1, f.sy + Math.sin(an) * r1); } g.stroke(); }
+    g.fillStyle = col.acc; g.globalAlpha = 1 - k;
+    for(const q of f.parts){ const t2 = now - f.t; g.fillRect(f.sx + q.vx * t2 - q.r * (1 - k), f.sy + q.vy * t2 + 260 * t2 * t2 - q.r * (1 - k), q.r * 2 * (1 - k), q.r * 2 * (1 - k)); }
+  }
+  // 山場に入った瞬間：画面がふわっと明るく、ランナーから光の輪
+  if(lv){ while(O.ei < F.entries.length && F.entries[O.ei] <= now){ if(now - F.entries[O.ei] < .4) O.flash = F.entries[O.ei]; O.ei++; } }
+  if(lv && now - O.flash < .8){
+    const k = (now - O.flash) / .8, q = 1 - k, e = 1 - q * q * q;
+    g.globalAlpha = .14 * q * q; g.fillStyle = '#fff2da'; g.fillRect(0, 0, W, H);
+    g.globalAlpha = .7 * q; g.strokeStyle = '#ffe0a8'; g.lineWidth = 3 + 9 * q; g.beginPath(); g.arc(rx, ry, 30 + Math.max(W, H) * .7 * e, 0, 7); g.stroke();
+  }
+  g.globalCompositeOperation = 'source-over';
+  // 判定の文字（ランナーの上に出す）
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  prune(P.texts, now, .55);
+  g.font = '700 20px "Noto Sans JP","Hiragino Sans",sans-serif';
+  for(const t of P.texts){
+    const k = (now - t.t) / .55, u = Math.min(1, k / .22), sc = 1 + .32 * (1 - u) * (1 - u), rise = 1 - (1 - k) * (1 - k) * (1 - k);
+    g.globalAlpha = k < .55 ? 1 : 1 - sm01((k - .55) / .45); g.fillStyle = t.c;
+    const ty = ry - 46 - rise * 18 < O.top + 14 ? ry + 46 + rise * 18 : ry - 46 - rise * 18;
+    g.save(); g.translate(rx, ty); g.scale(sc, sc); g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 4; g.strokeText(t.s, 0, 0); g.fillText(t.s, 0, 0); g.restore();
+  }
+  // 開始前のカウント
+  if(now < 0){
+    const cn = Math.min(S.built.count, Math.ceil(-now / (S.lead / S.built.count)));
+    g.globalAlpha = .9; g.fillStyle = '#ffffff'; g.font = '800 64px "Noto Sans JP","Hiragino Sans",sans-serif'; g.fillText(String(cn), W / 2, O.top + (H - O.top) * .3);
+  }
+  g.globalAlpha = 1; g.lineCap = 'butt';
+  O.perf[O.pi++ % O.perf.length] = performance.now() - tp0;
+}
+const ONE_BORD = [19, 18, 17, 16, 20, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];   // 奥から描く順
+function onePoly(O, c, a, b){   // レールの中心線 a〜b（表の番号）を今の path に足す。最初に見えた点の奥行きを返す
+  const pv = ONE_SG; let started = false, z0 = 2;
+  for(let u = a; ; u = Math.min(b, Math.floor(u) + 1)){
+    const p = onePos(O, u);
+    if(oneProjA(c, p[0], p[1], p[2], pv, 0)){ if(!started){ g.moveTo(pv[0], pv[1]); started = true; z0 = pv[2]; } else g.lineTo(pv[0], pv[1]); } else started = false;
+    if(u >= b) break;
+  }
+  return z0;
+}
+function oneLB(a, v){ let lo = 0, hi = a.length; while(lo < hi){ const m = (lo + hi) >> 1; if(a[m] < v) lo = m + 1; else hi = m; } return lo; }
+const ONE_SG = new Float64Array(6);
+function oneSeg(c, x0, y0, z0, x1, y1, z1){   // 線分を手前で切って描く（今の path に足す）
+  const q = ONE_SG;
+  let za = (x0 - c[0]) * c[3] + (y0 - c[1]) * c[4] + (z0 - c[2]) * c[5], zb = (x1 - c[0]) * c[3] + (y1 - c[1]) * c[4] + (z1 - c[2]) * c[5];
+  if(za < ONE_ZN && zb < ONE_ZN) return;
+  if(za < ONE_ZN){ const f = (ONE_ZN - za) / (zb - za); x0 += (x1 - x0) * f; y0 += (y1 - y0) * f; z0 += (z1 - z0) * f; }
+  else if(zb < ONE_ZN){ const f = (ONE_ZN - zb) / (za - zb); x1 += (x0 - x1) * f; y1 += (y0 - y1) * f; z1 += (z0 - z1) * f; }
+  if(!oneProjA(c, x0, y0, z0, q, 0) || !oneProjA(c, x1, y1, z1, q, 3)) return;
+  g.moveTo(q[0], q[1]); g.lineTo(q[3], q[4]);
+}
+// 始める：記号をまとめて（同時の2つは1つに）、レールとカメラの予定を作る
+function oneInit(song, built){
+  const P = S.P[0];
+  P.notes.sort((a, b) => a.t - b.t);
+  const m = [];
+  for(const nt of P.notes){ const p = m[m.length - 1]; if(p && Math.abs(nt.t - p.t) < .025){ p.snd = p.snd.concat(nt.snd); if(nt.end && (!p.end || nt.end > p.end)) p.end = nt.end; } else m.push(nt); }
+  for(const nt of m) nt.lane = 0;
+  P.notes = m;
+  S.oneFx = reduceMotion ? 0 : fxPref();
+  S.one = oneBuild(song, built, m, S.lead, S.oneFx, S.speed / 100);
+}
+// 確かめ用：曲全体を step 秒ごとに、読みやすさ（ランナーと1.6秒先までの記号が画面の中・0.12秒以上はなれた記号が28px以上）を調べる
+function oneCheckAll(step){
+  const O = S.one, notes = S.P[0].notes, W = O.W, H = O.H, top = O.top, spd = O.spd, pts = new Float64Array(600), tt = [];
+  let samples = 0, off = 0, close = 0, minSep = Infinity, worst = [], nj = 0, maxRot = 0, prevF = null, prevT = 0;
+  for(let t = -O.lead; t <= O.endT; t += step || .1){
+    const c = oneCam(O, t); samples++;
+    if(prevF){ const d = Math.acos(clampV(prevF[0] * c[3] + prevF[1] * c[4] + prevF[2] * c[5], -1, 1)) / (t - prevT) / D2R;
+      while(nj < notes.length && notes[nj].t < t) nj++;
+      if(nj < notes.length && notes[nj].t - t < .25 && d > maxRot){ maxRot = d; O.rotT = t; } }
+    prevF = [c[3], c[4], c[5]]; prevT = t;
+    while(nj < notes.length && notes[nj].t < t) nj++;
+    const rp = onePos(O, (t - O.t0) / O.dt); let bad = '';
+    if(!oneProjA(c, rp[0], rp[1], rp[2], pts, 0) || !oneIn(pts, 0, W, H, top)) bad = 'runner';
+    let m = 1; tt[0] = t;
+    for(let j = nj; !bad && j < notes.length && notes[j].t <= t + ONE_LOOK / spd; j++){
+      const q = notes[j]; if(!oneProjA(c, q.ox, q.oy, q.oz, pts, m * 3) || !oneIn(pts, m * 3, W, H, top)){ bad = 'note'; break; }
+      tt[m++] = q.t;
+    }
+    if(bad){ off++; if(worst.length < 8) worst.push([+t.toFixed(2), bad]); continue; }
+    let cbad = false;
+    for(let a = 0; a < m; a++) for(let b = a + 1; b < m; b++){
+      if((tt[b] - tt[a]) * spd < ONE_SEPT - 1e-6) continue;
+      const d = Math.hypot(pts[a * 3] - pts[b * 3], pts[a * 3 + 1] - pts[b * 3 + 1]); minSep = Math.min(minSep, d);
+      if(d < ONE_SEPPX && !cbad){ cbad = [+(tt[a] - t).toFixed(2), +(tt[b] - t).toFixed(2), +d.toFixed(1)]; }
+    }
+    if(cbad){ close++; if(worst.length < 8) worst.push([+t.toFixed(2), 'close'].concat(cbad)); }
+  }
+  return {samples, off, close, minSep:+minSep.toFixed(1), worst, maxRotNear:+maxRot.toFixed(1), rotT:O.rotT, planViol:O.planViol, planMs:Math.round(O.planMs), selfX:O.selfX, selfMin:+O.selfMin.toFixed(2), fx:O.fxl, W, H};
+}
+function oneShotAt(t){ const sh = S.one.shots; let k = sh[0].k; for(const s of sh) if(s.t <= t) k = s.k; return k; }
+function finishOne(){
+  const P = S.P[0], practice = S.speed < 100, acc = accOf(P.np, P.ng, P.notes.length, P.ne), rank = rankOf(acc), score = Math.round(P.score);
+  const key = 'br3.one.' + S.song.id + '.' + P.id + '.' + S.level, prev = store.get(key, 0), best = practice ? prev : Math.max(prev, score);
+  if(!practice) store.set(key, best);
+  S.accPct = Math.round(acc * 100);
+  S.tail = setTimeout(stopAll, 1200);
+  cancelAnimationFrame(raf); clearInterval(timer);
+  const rm = $('resMedal'); rm.textContent = '';
+  rm.append(medalEl(rank, ''), MEDAL[rank] ? MEDAL[rank][0] + 'メダルの成績' : 'メダルなしの成績');
+  $('resStars').textContent = '';
+  $('resNew').textContent = practice ? 'れんしゅう（速さ' + S.speed + '%）のため記録されません' : '単音の記録は別に残ります（★・メダル・タペストリーは変わりません）';
+  $('resTp').hidden = true;
+  $('resHead').textContent = S.song.title + '｜' + P.name + '｜単音｜' + LEVELS[S.level].name + (S.speed !== 100 ? '｜速さ' + S.speed + '%' : '');
+  $('resRank').textContent = rank;
+  $('resScore').textContent = score.toLocaleString('ja-JP') + ' 点';
+  $('resBest').textContent = (!practice && score > prev && prev > 0 ? '自己ベスト更新　' : '') + '単音の自己ベスト ' + best.toLocaleString('ja-JP') + ' 点　正確さ ' + Math.round(acc * 100) + '%';
+  $('resP').textContent = P.np; $('resG').textContent = P.ng; $('resM').textContent = P.nm + (P.ne ? '（空振り ' + P.ne + '）' : ''); $('resC').textContent = P.maxCombo;
+  $('resStats').hidden = false; $('resDuo').hidden = true; $('resEns').hidden = true; $('roomBack').hidden = true; $('againBtn').hidden = false;
+  setScenery(S.scene ? 'result' : 'plain', S.scene);
+  $('game').hidden = true; $('result').hidden = false; window.scrollTo(0, 0); $('againBtn').focus();
 }
 /* =====================================================================
    実演奏（ピアノの鍵盤・B♭トランペットの指づかいで、メロディを本物の楽器のように弾く。横向き専用）
@@ -4709,6 +5396,7 @@ function finish(){
   S.done = true; $('rotDlg').hidden = true;
   if(S.auto){ toMenu(); return; }   // おてほんは記録せずメニューへもどる
   if(S.real){ finishReal(); return; }
+  if(S.one){ finishOne(); return; }
   const practice = S.speed < 100;   // 100%より遅いときは練習：結果は見せるが記録しない
   const res = S.P.map(P => {
     const acc = accOf(P.np, P.ng, P.notes.length, P.ne), score = Math.round(P.score), key = 'br3.best.' + S.song.id + '.' + P.id + '.' + sel.level;
@@ -4815,6 +5503,7 @@ cv.addEventListener('pointerdown', e => {
   e.preventDefault(); if(!geo || !S) return;
   if(S.free){ freeDown(e); return; }
   if(S.real){ realDown(e); return; }
+  if(S.one){ pointers.set(e.pointerId, [S.P[0], 0]); press(S.P[0], 0); return; }   // 単音：どこをタップしてもよい（指は何本でも）
   const x = e.clientX - cv.getBoundingClientRect().left, P = S.duo ? S.P[x < W / 2 ? 0 : 1] : S.P[0], G = P.geo;
   const rel = (x - P.x0 - (G.cx - G.fw / 2)) / G.fw;
   const lane = Math.max(0, Math.min(G.nl - 1, Math.floor(rel * G.nl)));   // 道の数で等分（外側は端の道）
@@ -4830,6 +5519,7 @@ const DUO_KEYS5 = {a:[0, 0], s:[0, 1], d:[0, 2], f:[0, 3], g:[0, 4], h:[1, 0], j
 function keyOf(e){
   if(!S) return null;
   const c = e.key.length === 1 ? e.key.toLowerCase() : '';
+  if(S.one) return c === ' ' || c === 'f' || c === 'j' || c === 'd' || c === 'k' ? [S.P[0], 0] : null;   // 単音：スペース・F・J・D・K のどれでも
   if(S.duo){ const k = (S.nl === 5 ? DUO_KEYS5 : DUO_KEYS)[c]; return k ? [S.P[k[0]], k[1]] : null; }
   if(S.nl === 5) return c in KEYS5 ? [S.P[0], KEYS5[c]] : null;
   return e.key in KEYS ? [S.P[0], KEYS[e.key]] : null;
@@ -4902,7 +5592,7 @@ function fixDuo(song){
 }
 function showMode(){
   const box = $('modeList'); box.textContent = '';
-  [['solo', 'ふつう（1パート）'], ['duo', '1人で合奏（2パート）'], ['real', '実演奏（本物の指づかい）'], ['free', '自由演奏（点数なし）']].forEach(([m, label]) => {
+  [['solo', 'ふつう（1パート）'], ['one', '単音（リズムだけ）'], ['duo', '1人で合奏（2パート）'], ['real', '実演奏（本物の指づかい）'], ['free', '自由演奏（点数なし）']].forEach(([m, label]) => {
     const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio');
     b.setAttribute('aria-checked', sel.mode === m ? 'true' : 'false'); b.textContent = label;
     b.addEventListener('click', () => { sel.mode = m; store.set('br.mode', m); showMode(); showParts(); showLevels(); });
@@ -4912,7 +5602,7 @@ function showMode(){
 function showParts(){
   const song = SONGS[sel.song], ps = partsOf(song), duo = sel.mode === 'duo', real = sel.mode === 'real', free = sel.mode === 'free';
   if(!ps.some(p => p.id === sel.part)) sel.part = ps[0].id;
-  $('partList').hidden = duo || real || free; $('duoBox').hidden = !duo; $('realBox').hidden = !real; $('freeBox').hidden = !free;
+  $('partList').hidden = duo || real || free; $('oneHint').hidden = sel.mode !== 'one'; $('duoBox').hidden = !duo; $('realBox').hidden = !real; $('freeBox').hidden = !free;
   $('hPart').textContent = real || free ? '遊び方・楽器' : 'パート';
   $('startBtn').textContent = free ? '自由演奏をはじめる' : 'スタート'; $('demoBtn').hidden = free;
   if(free){ radio($('freeList'), FREE_INST, FREE_INST.findIndex(x => x.id === sel.freeInst), it => { sel.freeInst = it.id; store.set('br.freeInst', it.id); }, x => [x.name, {pf:'鍵盤（和音もOK）', tp:'ピストン＋息の高さ', rc:'ソプラノ・ジャーマン式', fl:'息の強さでオクターブ', cl:'B♭管・レジスターで12度上'}[x.id]]); return; }
@@ -5006,10 +5696,11 @@ fixCat();
 $('shortOnly').addEventListener('click', () => { sel.short = !sel.short; store.set('br.short', sel.short); fixCat(); showCats(); showSongs(); });
 showMode(); showCats(); showSongs();
 function showLevels(){   // 実演奏は かんたん・ふつう だけ（ほかの遊び方のむずかしさとは別に覚える）
-  const real = sel.mode === 'real', box = $('levelList');
+  const real = sel.mode === 'real', one = sel.mode === 'one', box = $('levelList');
   $('hLevel').hidden = box.hidden = sel.mode === 'free';
-  box.classList.toggle('cols4', !real); box.classList.toggle('cols2', real);
-  if(real) radio(box, REAL_LEVELS, sel.realLevel, it => { sel.realLevel = it.id; store.set('br.realLevel', it.id); }, l => [l.name, l.desc]);
+  box.classList.toggle('cols4', !real && !one); box.classList.toggle('cols2', real); box.classList.toggle('cols3', one);
+  if(one) radio(box, LEVELS.slice(0, 3), sel.oneLevel, it => { sel.oneLevel = it.id; store.set('br.oneLevel', it.id); }, l => [l.name, l.desc]);   // 単音は極みなし
+  else if(real) radio(box, REAL_LEVELS, sel.realLevel, it => { sel.realLevel = it.id; store.set('br.realLevel', it.id); }, l => [l.name, l.desc]);
   else radio(box, LEVELS, sel.level, it => { sel.level = it.id; store.set('br.level', it.id); }, l => [l.name, l.desc]);
 }
 showLevels();
@@ -5447,6 +6138,17 @@ window.__br = {SONGS, buildSong, keepNote, density, state:() => S, now:() => S &
   // 動作確認用（?fxdebug）：今のフレームで、奥行き z・道 lane の記号が描かれる位置と大きさ。old：演出なしの式
   proj:(z, lane) => { const q = S && S.fxProj, G = S && S.P[0].geo; if(!q || !G) return null; const s = q.sZ(z), so = scaleAt(z), lx = (lane - G.lc) * G.gap;
     return {now:q.now, cl:q.cl, spk:q.spk, x:G.cx + (lx + q.wZ(z) * G.wg) * s, y:q.yZ(z, s), s, xo:G.cx + (lx + wave(z, q.now) * G.wg) * so, so, yo:G.vy + (G.ty - G.vy) * so}; },
+  // 単音の動作確認：今の時刻・構図・ランナーと見えている記号の画面の位置・1フレームの描く時間
+  one:() => { const O = S && S.one; if(!O) return null; const now = visTime(), c = oneCam(O, now), pv = new Float64Array(3), sp = O.spd, ns = [];
+    for(const n of S.P[0].notes){ if(n.t < now - .1) continue; if(n.t > now + ONE_LOOK / sp) break; ns.push(oneProjA(c, n.ox, n.oy, n.oz, pv, 0) ? {t:+n.t.toFixed(3), x:+pv[0].toFixed(1), y:+pv[1].toFixed(1), st:n.st, hold:!!n.end} : {t:n.t, off:true}); }
+    const pf = Array.from(O.perf.subarray(0, Math.min(O.pi, O.perf.length))).sort((a, b) => a - b);
+    return {now, shot:oneShotAt(now), k:+O.kf[Math.max(0, Math.min(O.n - 1, Math.round((now - O.t0) / O.dt)))].toFixed(2), runner:{x:O.rx, y:O.ry}, notes:ns, fx:O.fxl, spd:sp,
+      ms:pf.length ? {avg:+(pf.reduce((a, b) => a + b, 0) / pf.length).toFixed(2), p95:+pf[Math.floor(pf.length * .95)].toFixed(2), max:+pf[pf.length - 1].toFixed(2)} : null,
+      shots:O.shots.slice(1).map(s => [+s.t.toFixed(2), s.k]), special:O.special.map(s => [+s.a.toFixed(2), +s.b.toFixed(2), s.kind]), climax:O.F.clB.map(r => [+O.F.barT(r[0]).toFixed(2), +O.F.barT(r[1]).toFixed(2)]),
+      selfX:O.selfX, planViol:O.planViol, count:S.P[0].notes.length, holds:S.P[0].notes.filter(n => n.end).map(n => [+n.t.toFixed(2), +n.end.toFixed(2)]).slice(0, 40)}; },
+  oneCheck:step => S && S.one ? oneCheckAll(step) : null,
+  oneSeek:t => { if(!S || !S.one) return; const now = visTime(); S.start -= t - now; for(const n of S.P[0].notes) if(n.t < t - .3 && n.st === 0) n.st = 1;
+    const ev = S.built.ev; let i = 0; while(i < ev.length && ev[i].t < t) i++; S.evIdx = i; S.one.ei = 0; S.one.flash = -9; },
   free:() => S && S.free ? {inst:S.inst, disp:freeDisp(), name:(d => d.w === null || d.w === undefined ? '' : pName(d.w))(freeDisp()), voice:S.F.voice ? {m:S.F.voice.m, id:S.F.voice.id} : null,
     pf:[...S.F.pf.values()].map(o => ({p:o.p, id:o.v.id})), bk:!!S.bk, met:!!S.met, lo:S.F.lo, guide:(q => q && {cur:q.cur && pName(q.cur.w), next:q.next && pName(q.next.w), gt:q.gt})(freeGuideNow())} : null};
 })();
