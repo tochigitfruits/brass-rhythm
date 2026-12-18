@@ -617,7 +617,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-18-3';   // 公開のたびに上げる
+const VERSION = '2026-12-18-4';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -2067,16 +2067,29 @@ function buildSong(song, leadId, speed, opt){
       const cs = sc.ch[b], s0 = pos + b * bar, ca = cs[0];
       harm.push({s0, bar, spb, bpb, cs, v});   // 極みの和音づくりで使う（その小節の和音）
       const chordAt = o => cs[Math.min(cs.length - 1, Math.floor(o * cs.length / bar))], cb = chordAt(bar / 2);
-      if(song.pad){   // のばす伴奏：半小節ごとに和音と低音をのばし、打楽器はごく弱く
-        const pl = cs.length > 2 ? spb : bar / 2;   // 拍ごとに和音を書いた小節は1拍ずつ、ほかは半小節ずつのばす
-        for(let o = 0; o < bar; o += pl){
-          const c = chordAt(o); if(!c) continue;
+      if(song.pad){   // のばす伴奏：和音と低音をのばし、打楽器はごく弱く。区切りはいつも拍の頭
+        // 4拍子・2拍子：半小節ずつ（拍ごとに和音を書いた小節は1拍ずつ）。
+        // 3拍子：和音1つ → 小節全体、2つ → 1〜2拍目と3拍目、3つ → 1拍ずつ（半小節で切ると付点4分2つの 6/8 に聞こえるため）
+        const c3 = bt => cs[cs.length > 2 ? bt : bt < 2 ? 0 : 1];   // 3拍子：その拍の和音
+        const segO = bpb === 3 ? (cs.length > 2 ? [0, spb, 2 * spb] : cs[0] === cs[1] ? [0] : [0, 2 * spb])
+          : Array.from({length:cs.length > 2 ? bpb : 2}, (_, i) => i * (cs.length > 2 ? spb : bar / 2));
+        segO.forEach((o, i) => {
+          const pl = (i + 1 < segO.length ? segO[i + 1] : bar) - o;
+          const c = bpb === 3 ? c3(o / spb) : chordAt(o); if(!c) return;
           const s = s0 + o, d = dur(s, pl) * .95, hl = isHold(pl / spb, dur(s, pl)) ? pl * .9 : 0;
           if(!hasB) add(s, at => bass('tb', c.bass, at, d, v * .8), mk('tb', s, K, {p:c.bass, hold:hl}));
           const ns = mk('hn', s, K, {p:c.v[2], hold:hl});
           for(const n of c.v) add(s, at => horn('hn', n, at, d, v * .5), ns);
-          if(o === 0) add(s, at => kick(at, v * .35), mk('pc', s, K, {lane:0, lane5:0}));
-          else add(s, at => snare(at, v * .12), mk('pc', s, K, {lane:1, lane5:2}));
+          if(bpb !== 3){
+            if(o === 0) add(s, at => kick(at, v * .35), mk('pc', s, K, {lane:0, lane5:0}));
+            else add(s, at => snare(at, v * .12), mk('pc', s, K, {lane:1, lane5:2}));
+          }
+        });
+        if(bpb === 3) for(let bt = 0; bt < 3; bt++){   // 3拍子：1拍目に弱い大太鼓、2・3拍目にごく弱く小太鼓
+          if(!c3(bt)) continue;
+          const s = s0 + bt * spb;
+          if(bt === 0) add(s, at => kick(at, v * .35), mk('pc', s, K, {lane:0, lane5:0}));
+          else add(s, at => snare(at, v * .08), mk('pc', s, K, {lane:1, lane5:2}));
         }
         continue;
       }
@@ -2153,7 +2166,7 @@ function buildSong(song, leadId, speed, opt){
   const beatOf = s => { if(uni) return s / g0.spb; const g = segAt(s); return g.b0 + (s - g.s0) / g.spb; };
   const stepOfBeat = b => { if(uni) return b * g0.spb; const g = segB(b); return g.s0 + (b - g.b0) * g.spb; };
   const beatKind = b => { const g = uni ? g0 : segB(b), x = uni ? b : b - g.b0; return ((x % g.bpb) + g.bpb) % g.bpb === 0 ? 2 : g.bpb === 4 && x % 2 === 0 ? 1 : 0; };
-  return {ev, ch, tOf, T, N, endT, step0, count, spb0:g0.spb, beatOf, stepOfBeat, beatKind};
+  return {ev, ch, tOf, T, N, endT, step0, count, spb0:g0.spb, beatOf, stepOfBeat, beatKind, harm};
 }
 /* 極み（5つの道と和音）
    ・音の高さ → 5つの道：区間ごとの音域を5等分（○△□の3等分と同じ考え方。高い音ほど右）。打楽器は 大太鼓0・1、小太鼓2・3、シンバル4
