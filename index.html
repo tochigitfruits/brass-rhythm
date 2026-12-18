@@ -166,10 +166,12 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 .prog{height:6px;background:rgba(255,255,255,.16);border-radius:3px;overflow:hidden;margin-top:var(--space-1)}
 #progBar{height:100%;width:100%;background:var(--color-primary);transform-origin:left center;transform:scaleX(0)}
 #pauseBtn{
+  position:relative;touch-action:none;
   pointer-events:auto;width:var(--tap-min);height:var(--tap-min);display:grid;place-items:center;
   background:rgba(20,26,69,.8);border:2px solid var(--color-border);border-radius:50%;
 }
 #pauseBtn svg{width:20px;height:20px;fill:var(--color-text)}
+#pauseBtn::before{content:'';position:absolute;inset:-14px}   /* 見た目はそのまま、押せる範囲だけ広げる */
 .dlg{
   position:absolute;inset:0;z-index:var(--z-modal);display:grid;place-items:center;
   background:rgba(7,11,36,.82);padding:var(--space-4);
@@ -615,7 +617,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-18-2';   // 公開のたびに上げる
+const VERSION = '2026-12-18-3';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -5574,7 +5576,10 @@ document.addEventListener('keyup', e => { if($('game').hidden || $('bkDlg').open
 window.addEventListener('resize', () => { if(!$('game').hidden){ resize(); checkRot(); } });
 matchMedia('(orientation: portrait)').addEventListener('change', () => { if(!$('game').hidden) checkRot(); });
 document.addEventListener('visibilitychange', () => { if(document.hidden) pause(); else if(ac && net.on) ac.resume(); });
-$('pauseBtn').addEventListener('click', () => pause());
+// 一時停止は指が触れた瞬間に効かせる：iPhone は別の指が画面に触れている間 click を出さないので、click 待ちだと連打中に止められない
+let pauseAt = 0;
+$('pauseBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); pauseAt = performance.now(); pause(); });
+$('pauseBtn').addEventListener('click', () => { if(performance.now() - pauseAt > 600) pause(); });   // キーボード・読み上げ操作用
 $('resumeBtn').addEventListener('click', resume);
 $('rotBack').addEventListener('click', toMenu);
 $('retryBtn').addEventListener('click', () => { const demo = S && S.auto; if(!demo || sel.mode === 'real') tryLandscape(); startGame(demo ? {demo:true} : undefined); });
