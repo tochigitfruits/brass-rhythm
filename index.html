@@ -6026,7 +6026,7 @@ function renderRoom(song, ps){
   const ul = $('roomMembers'); ul.textContent = '';
   for(const p of net.players){
     const li = document.createElement('li'), pn = ps.find(x => x.id === p.part);
-    li.textContent = p.name + (p.host ? '（ホスト）' : '') + (p.me ? '（自分）' : '') + '｜' + (p.part === 'NA' ? 'この曲は日本国内向けのため、この端末では遊べません' : pn ? pn.name : 'パートを選んでいます');
+    li.textContent = p.name + (p.host ? '（ホスト）' : '') + (p.me ? '（自分）' : '') + '｜' + (p.part === 'NA' ? 'この曲は日本国内向けのため、この端末では遊べません' : miss ? '参加中' : pn ? pn.name : 'パートを選んでいます');
     if(p.me) li.className = 'me';
     ul.append(li);
   }
