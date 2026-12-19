@@ -631,7 +631,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-19-3';   // 公開のたびに上げる
+const VERSION = '2026-12-19-4';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -6387,7 +6387,7 @@ function oneMp(O, c, ui, now){
   if(ox * po[0] + oy * po[1] + oz * po[2] < 0){ ox = -ox; oy = -oy; oz = -oz; }
   ox = po[0] + (ox - po[0]) * .35; oy = po[1] + (oy - po[1]) * .35; oz = po[2] + (oz - po[2]) * .35; l = Math.hypot(ox, oy, oz) || 1;
   ox /= l; oy /= l; oz /= l; po[0] = ox; po[1] = oy; po[2] = oz;
-  const core = Math.max(5, Math.min(14, fl * .022 / rz)), px = clampV(core * 2.3, 17, 27), s = px * rz / fl;   // 1レーンのずれ：画面で 17〜27px
+  const core = Math.max(5, Math.min(14, fl * .022 / rz)), px = clampV(core * 3.6, 30, 44), s = px * rz / fl;   // 1レーンのずれ：画面で 30〜44px（となりの人はさらに離す）
   // 自分のこれからの記号の画面の位置（名前を重ねない・近くの光をさらに暗くするため）
   const P = S.P[0], notes = P.notes, nsx = M.nsx; let nn = 0;
   for(let i = P.head; i < notes.length && nn < 32 && notes[i].t < now + ONE_LOOK / O.spd; i++){
@@ -6399,7 +6399,7 @@ function oneMp(O, c, ui, now){
   const myx = O.rx === undefined ? -1e9 : O.rx, myy = O.ry === undefined ? -1e9 : O.ry;
   for(const r of M.others){
     if(r.gone) continue;
-    const L = r.lane * s, dx = ox * L, dy = oy * L, dz = oz * L;
+    const L = Math.sign(r.lane) * (Math.abs(r.lane) * .8 + .3) * s, dx = ox * L, dy = oy * L, dz = oz * L;
     if(!oneProjA(c, x0 + dx, y0 + dy, z0 + dz, pv, 0)) continue;
     const hx = pv[0], hy = pv[1];
     if(hx < -40 || hx > W + 40 || hy < O.top - 40 || hy > H + 40) continue;
