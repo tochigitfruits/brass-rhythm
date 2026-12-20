@@ -159,7 +159,12 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 }
 
 /* ---------- ゲーム ---------- */
-#game{position:fixed;inset:0;max-width:none;padding:0;overflow:hidden;background:var(--color-bg)}
+#game{position:fixed;inset:0;max-width:none;padding:0;overflow:hidden;background:var(--color-bg);overscroll-behavior:none}
+/* 演奏中はページを動かさない：スクロール・引っぱり（iPhone のゴムのような戻り）・アドレスバーの出し入れで画面の高さが変わり、道が上下しないように。
+   高さはアドレスバーが出ているときの高さ（svh）に固定する（アドレスバーが出入りしても判定の線の位置は変わらない） */
+html.playing,html.playing body{overflow:hidden;overscroll-behavior:none}
+html.playing body{position:fixed;inset:0;width:100%}
+@supports (height:100svh){ #game{bottom:auto;height:100svh} }
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
 .hud{
   position:absolute;left:0;right:0;top:0;z-index:var(--z-hud);
@@ -180,9 +185,9 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
   background:rgba(20,26,69,.8);border:2px solid var(--color-border);border-radius:50%;
 }
 #pauseBtn svg{width:20px;height:20px;fill:var(--color-text)}
-#pauseBtn::before{content:'';position:absolute;inset:-14px}   /* 見た目はそのまま、押せる範囲だけ広げる */
+#pauseBtn::before{content:'';position:absolute;inset:-18px}   /* 見た目はそのまま、押せる範囲だけ広げる（80px）。そのまわりも道のタップにしない（pauseZone） */
 .dlg{
-  position:absolute;inset:0;z-index:var(--z-modal);display:grid;place-items:center;
+  position:absolute;inset:0;z-index:var(--z-modal);display:grid;place-items:center;touch-action:none;
   background:rgba(7,11,36,.82);padding:var(--space-4);
 }
 .dlg .box{
@@ -191,6 +196,7 @@ h1 .code{font-size:56px;font-weight:800;letter-spacing:.12em;font-variant-numeri
 }
 .dlg h2{margin:0 0 var(--space-2);font-size:22px;color:var(--color-text)}
 .dlg .primary{margin-top:var(--space-4)}
+.dlg button,#result button,.rot button{touch-action:manipulation}
 
 /* ---------- 結果 ---------- */
 .rank{font-size:96px;line-height:1;font-weight:800;color:var(--color-primary);text-align:center;margin:var(--space-4) 0 0}
@@ -631,7 +637,7 @@ const LANE_COL = [0, 1, 2, 3, 4].map(i => tok('--lane-' + i));   // 記号の形
 const SHAPE5 = [0, 3, 1, 4, 2];   // 極み（5つの道）：左から ○ ◇ △ ☆ □（○が左・△がまん中・□が右なのは3つの道と同じ）
 const shapeOf = (lane, nl) => nl === 5 ? SHAPE5[lane] : lane;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const VERSION = '2026-12-19-4';   // 公開のたびに上げる
+const VERSION = '2026-12-20-1';   // 公開のたびに上げる
 const AUTO = /[?&]auto\b/.test(location.search);   // 動作確認用：自動演奏
 const AUTO_REC = AUTO && /[?&]rec\b/.test(location.search);   // 動作確認用：自動演奏でも記録する（タペストリーの確認）
 const store = {
@@ -3529,7 +3535,8 @@ function drawStage(P, now, beat, pulse, prog){
     const z = (tOf(S.built.stepOfBeat(bt)) - now) / TRAVEL; if(z > zMax) break;
     marks[nm++] = bt; marks[nm++] = z;
   }
-  const pk = F ? 1 + .45 * cl * amp * pulse : 1, pa = F ? 1 + .5 * cl - .4 * calm : 1;   // 山場：柱が拍に合わせて伸び、明るく
+  // 山場：柱は拍に合わせて明るくする（高さは変えない。拍ごとに柱が伸び縮みすると、道のまわりが上下に弾んで見えるため）
+  const pk = 1, pa = F ? (1 + .5 * cl - .4 * calm) * (1 + .35 * cl * amp * pulse) : 1;
   for(let i = nm - 2; i >= 0; i -= 2){
     const bt = marks[i], z = marks[i + 1], s = sZ(z), y = yZ(z, s), bk = S.built.beatKind(bt), bar = bk === 2, a = fog(z), mx = cx + wZ(z) * wg * s;
     g.globalAlpha = (bar ? .55 : .2) * a; g.strokeStyle = '#ffe2aa'; g.lineWidth = Math.max(1, (bar ? 3 : 1.5) * s);
@@ -4022,6 +4029,7 @@ function oneLayout(){
     const dm = new Float32Array(n); maxf(Dq, dm, dR); blur(dm, dR >> 1); for(let i = 0; i < n; i++) Dq[i] = Math.max(Dq[i], dm[i]);
     for(let i = 0; i < n; i++){ rung(i, kf[i]); build(i, Dq[i], out); for(let c = 0; c < 12; c++) cm[i * 12 + c] = out[c]; }
     for(let c = 10; c < 12; c++){ const tq2 = new Float32Array(n); for(let i = 0; i < n; i++) tq2[i] = cm[i * 12 + c]; blur(tq2, Math.round(.3 / dt)); for(let i = 0; i < n; i++) cm[i * 12 + c] = tq2[i]; }   // 画面の中心のずれもなめらかに
+    oneMend(cm, n, dt);   // 宙返りなどでカメラの表が1コマで飛ぶ所を、前後でなめらかにつなぐ
     // 確かめ：だめな所は1段上げてやり直す
     let bump = 0; viol = 0; nj = 0;
     for(let i = i0; i <= i1; i++){
@@ -4052,6 +4060,28 @@ function oneCam(O, t){   // 時刻 t のカメラ（予定の表を補間）→ 
   c[9] = c[4] * c[8] - c[5] * c[7]; c[10] = c[5] * c[6] - c[3] * c[8]; c[11] = c[3] * c[7] - c[4] * c[6];
   c[12] = fl; c[13] = px; c[14] = py;
   return c;
+}
+// カメラの表（0.05秒きざみ）で、となりとの間に向き（前 15°・上 25° より大きく）か位置が急に変わる所があると、
+// 補間しても数コマで画面が上下に飛ぶ（宙返りで、カメラがレールの下から上へ回りこむ所など）。その前後 0.4 秒を、両はしの間でなめらかにつなぐ
+function oneMend(cm, n, dt){
+  const ang = (a, b, k) => Math.acos(clampV((cm[a + k] * cm[b + k] + cm[a + k + 1] * cm[b + k + 1] + cm[a + k + 2] * cm[b + k + 2]) /
+    (Math.hypot(cm[a + k], cm[a + k + 1], cm[a + k + 2]) * Math.hypot(cm[b + k], cm[b + k + 1], cm[b + k + 2]) || 1), -1, 1));
+  const w = Math.max(2, Math.round(.4 / dt));
+  for(let i = 1; i < n; i++){
+    const a = (i - 1) * 12, b = i * 12;
+    const jump = ang(a, b, 3) > 15 * D2R || ang(a, b, 6) > 25 * D2R || Math.hypot(cm[b] - cm[a], cm[b + 1] - cm[a + 1], cm[b + 2] - cm[a + 2]) > .6;
+    if(!jump) continue;
+    let j = i; for(let k = i + 1; k < Math.min(n, i + w); k++){ const p = (k - 1) * 12, q = k * 12; if(ang(p, q, 3) > 15 * D2R || ang(p, q, 6) > 25 * D2R) j = k; }   // 続けて飛ぶ所はまとめる
+    const lo = Math.max(0, i - 1 - w), hi = Math.min(n - 1, j + w), L = lo * 12, H = hi * 12;
+    for(let k = lo + 1; k < hi; k++){
+      const e = sm01((k - lo) / (hi - lo)), o = k * 12;
+      for(let c = 0; c < 12; c++) if(c !== 9 && c < 10) cm[o + c] = cm[L + c] + (cm[H + c] - cm[L + c]) * e;
+      let l = Math.hypot(cm[o + 3], cm[o + 4], cm[o + 5]) || 1; cm[o + 3] /= l; cm[o + 4] /= l; cm[o + 5] /= l;   // 前を長さ1に、上を前と直角に
+      const d = cm[o + 6] * cm[o + 3] + cm[o + 7] * cm[o + 4] + cm[o + 8] * cm[o + 5]; cm[o + 6] -= d * cm[o + 3]; cm[o + 7] -= d * cm[o + 4]; cm[o + 8] -= d * cm[o + 5];
+      l = Math.hypot(cm[o + 6], cm[o + 7], cm[o + 8]) || 1; cm[o + 6] /= l; cm[o + 7] /= l; cm[o + 8] /= l;
+    }
+    i = hi;
+  }
 }
 // 空（曲の背景の絵を暗くして大きめに1回だけ描く。回転しても端が見えないよう正方形）
 function oneSky(){
@@ -5812,8 +5842,19 @@ function toMenu(){
    1人で合奏では画面の左半分が左のパート、右半分が右のパート（指ごとに pointerId で追うので、両手同時・両方長押しもできる）
    ===================================================================== */
 const pointers = new Map();
+// 一時停止ボタンのまわり（ボタンの外へ 28px、右と上は画面の端まで）は道のタップにしない。
+// ボタンを少し外して押しても □ の道の判定にならず、一時停止になる（判定の線からは遠いので、ふつうのタップには当たらない）。
+// 別の指が道にふれている間は、2本目の指がボタンの上でも canvas へ届く端末がある（Chrome で確認）ので、ここでも一時停止にする
+function pauseZone(e){
+  const b = $('pauseBtn');
+  if(!S || S.net || S.free || S.done || b.hidden || $('game').hidden || $('hud').hidden) return false;
+  const r = b.getBoundingClientRect(); if(!r.width) return false;
+  const pad = S.real ? 18 : 28;   // 実演奏はボタンの押せる範囲（::before）と同じだけ：楽器のはしご・ピストンにかからないように
+  return e.clientX >= r.left - pad && e.clientY <= r.bottom + pad;
+}
 cv.addEventListener('pointerdown', e => {
   e.preventDefault(); if(!geo || !S) return;
+  if(pauseZone(e)){ pauseAt = performance.now(); pause(); return; }
   if(S.free){ freeDown(e); return; }
   if(S.real){ realDown(e); return; }
   if(S.one){ pointers.set(e.pointerId, [S.P[0], 0]); press(S.P[0], 0); return; }   // 単音：どこをタップしてもよい（指は何本でも）
@@ -5859,19 +5900,47 @@ document.addEventListener('keydown', e => {
   if(k && !e.repeat) press(k[0], k[1]);
 });
 document.addEventListener('keyup', e => { if($('game').hidden || $('bkDlg').open) return; if(S && S.free){ freeKey(e, false); return; } if(S && S.real){ realKey(e, false); return; } const k = keyOf(e); if(k){ e.preventDefault(); release(k[0], k[1]); } });   // スペースでボタンが押されないように
-window.addEventListener('resize', () => { if(!$('game').hidden){ resize(); checkRot(); } });
+window.addEventListener('resize', () => {   // 大きさが本当に変わったときだけ道を作り直す（同じ大きさの resize は無視）
+  if($('game').hidden) return;
+  if(cv.clientWidth !== W || cv.clientHeight !== H || !geo || geo.dpr !== Math.min(2, window.devicePixelRatio || 1)) resize();
+  checkRot();
+});
+// 演奏の画面が出ている間はページを固定する（CSS の html.playing）。出すときは一番上へ戻してから
+new MutationObserver(() => { const on = !$('game').hidden; if(on) window.scrollTo(0, 0); document.documentElement.classList.toggle('playing', on); }).observe($('game'), {attributes:true, attributeFilter:['hidden']});
 matchMedia('(orientation: portrait)').addEventListener('change', () => { if(!$('game').hidden) checkRot(); });
 document.addEventListener('visibilitychange', () => { if(document.hidden) pause(); else if(ac && net.on) ac.resume(); });
 // 一時停止は指が触れた瞬間に効かせる：iPhone は別の指が画面に触れている間 click を出さないので、click 待ちだと連打中に止められない
 let pauseAt = 0;
 $('pauseBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); pauseAt = performance.now(); pause(); });
 $('pauseBtn').addEventListener('click', () => { if(performance.now() - pauseAt > 600) pause(); });   // キーボード・読み上げ操作用
-$('resumeBtn').addEventListener('click', resume);
-$('rotBack').addEventListener('click', toMenu);
-$('retryBtn').addEventListener('click', () => { const demo = S && S.auto; if(!demo || sel.mode === 'real') tryLandscape(); startGame(demo ? {demo:true} : undefined); });
-$('quitBtn').addEventListener('click', toMenu);
-$('againBtn').addEventListener('click', () => { if(S && S.tail) clearTimeout(S.tail); tryLandscape(); startGame(); });
-$('backBtn').addEventListener('click', toMenu);
+// 一時停止・結果の画面のボタンは、指を離した瞬間（pointerup）に効かせる。
+// iPhone は別の指が画面にふれている間（長押しの指・持つ手の指）click を出さないので、click だけだと「押しても戻らない」ことがある。
+// 押した指と同じボタンの上で離したときだけ（ずらして外で離したら取り消し）。click はキーボード・マウス・読み上げ用で、指で効いた直後の click は捨てる。
+// ボタンは指の位置で探す（elementFromPoint）：別の指が道にふれたままだと、2本目の指の pointerdown が道（canvas）へ届く端末があるため
+let tapAt = -1e9;
+const tapFn = new Map(), tapDown = new Map();   // ボタン → 動作、指（pointerId）→ 押し始めたボタン
+const tapBtnAt = (x, y) => { const t = document.elementFromPoint(x, y), b = t && t.closest ? t.closest('button') : null; return b && tapFn.has(b) && !b.disabled && b.offsetParent ? b : null; };
+document.addEventListener('pointerdown', e => { if(e.pointerType === 'mouse') return; const b = tapBtnAt(e.clientX, e.clientY); if(b) tapDown.set(e.pointerId, b); else tapDown.delete(e.pointerId); }, true);
+document.addEventListener('pointercancel', e => tapDown.delete(e.pointerId), true);
+document.addEventListener('pointerup', e => {
+  const b = tapDown.get(e.pointerId); if(!b) return; tapDown.delete(e.pointerId);
+  if(tapBtnAt(e.clientX, e.clientY) !== b) return;
+  e.preventDefault(); tapAt = b._tapAt = performance.now();
+  try{ tapFn.get(b)(); }catch(err){ console.error(err); }
+}, true);
+function onTap(el, fn){
+  tapFn.set(el, fn);
+  el.addEventListener('click', () => { if(performance.now() - (el._tapAt || 0) < 800) return; fn(); });
+}
+// 指で効かせた直後（0.45秒）の click は、画面が変わって下に来た別のボタン（曲の一覧など）へ行かないよう捨てる
+document.addEventListener('click', e => { if(performance.now() - tapAt < 450){ e.preventDefault(); e.stopPropagation(); } }, true);
+const retry = () => { const demo = S && S.auto; if(S && S.tail) clearTimeout(S.tail); if(!demo || sel.mode === 'real') tryLandscape(); startGame(demo ? {demo:true} : undefined); };
+onTap($('resumeBtn'), resume);
+onTap($('rotBack'), toMenu);
+onTap($('retryBtn'), retry);
+onTap($('quitBtn'), toMenu);
+onTap($('againBtn'), () => { if(S && S.tail) clearTimeout(S.tail); tryLandscape(); startGame(); });
+onTap($('backBtn'), toMenu);
 $('startBtn').addEventListener('click', () => { tryLandscape(); if(sel.mode === 'free') startFree(); else startGame(); });
 $('demoBtn').addEventListener('click', () => { if(sel.mode === 'real') tryLandscape(); startGame({demo:true}); });
 
@@ -6033,7 +6102,7 @@ FREE_INST.forEach(it => {
   });
   $('fpInst').append(b);
 });
-$('fpBack').addEventListener('click', toMenu);
+onTap($('fpBack'), toMenu);
 $('fpOctL').addEventListener('click', () => freeShift(-1));
 $('fpOctR').addEventListener('click', () => freeShift(1));
 $('fpChartBtn').addEventListener('click', openChart);
@@ -6220,7 +6289,7 @@ $('roomLevelSel').addEventListener('change', hostSet);
 $('roomNear').addEventListener('change', hostSet);
 $('roomModeSel').addEventListener('change', hostSet);
 $('roomLeave').addEventListener('click', toMenu);
-$('roomBack').addEventListener('click', () => { setScenery('title'); $('result').hidden = true; $('room').hidden = false; window.scrollTo(0, 0); net.shown = ''; netTick(); });
+onTap($('roomBack'), () => { setScenery('title'); $('result').hidden = true; $('room').hidden = false; window.scrollTo(0, 0); net.shown = ''; netTick(); });
 $('roomStart').addEventListener('click', async () => {
   const song = SONGS.find(x => x.id === net.room.song) || SONGS[0];
   const bpm = typeof song.tempo === 'number' ? song.tempo : song.tempo[0][1], lead = (song.bpb === 3 ? 3 : 4) * 60 / bpm;
