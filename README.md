@@ -378,7 +378,7 @@ Durable Object（`RoomLive`）の作成は `wrangler.toml` の `[[migrations]]`�
 - 夢のあとに（フォーレ）：第1節と、高まっていく最後の節から結びまで（歌とピアノの楽譜から、約1分39秒）
 - チャールダーシュ（モンティ）：ゆっくりむせび泣くラルゴの主題と、速いアレグロの主題・第2の旋律（室内合奏の楽譜から、約1分6秒）
 - スウェーデン狂詩曲 第1番「夏至の徹夜祭」（主題）（アルヴェーン）：主題・中間の旋律・主題の戻り（旋律だけの楽譜なので和音はこのゲームで付けたもの）　［ショート・約48秒］
-- イージー・ウィナーズ（ジョプリン）：前奏と第1の旋律、第2の旋律、第1の旋律の戻り（約1分16秒）
+- イージー・ウィナーズ（ジョプリン）：前奏と第1の旋律、第2の旋律、第1の旋律の戻り（約1分11秒）
 
 ### ロシア（21曲）
 
@@ -674,7 +674,7 @@ Durable Object（`RoomLive`）の作成は `wrangler.toml` の `[[migrations]]`�
 | スウェーデン狂詩曲 第1番（主題） | The Swedish Rhapsody（f0lk、musescore.com/folk/scores/4970144、旋律のみの楽譜なので和音はこのゲームで付けたもの） | Public Domain Mark |
 | アメリカン・パトロール | F W Meacham - American Patrol（Hearia、musescore.com/user/17172412/scores/4912142、旋律のみの楽譜なので和音はこのゲームで付けたもの。ピアノの楽譜（Trampeltier）は小節の長さが3連符の分だけくずれていたので使わなかった） | Public Domain Mark |
 | サムバディ・ストール・マイ・ギャル | Somebody Stole My Gal（Robipad、musescore.com/user/138202/scores/1434376、1918年の原曲の旋律。旋律のみの楽譜なので和音はこのゲームで付けたもの） | CC0 1.0 |
-| イージー・ウィナーズ | The Easy Winners - Scott Joplin - 1901（James Brigham、musescore.com/james_brigham/scores/529161、旋律は右手のD#4より上の音から） | CC0 1.0 |
+| イージー・ウィナーズ | THE EASY WINNERS piano in G major（James Brigham 編、PDMX。半音上げて原調の変イ長調に。ヴァイオリン版 The Easy Winners (Violin I)（Hilary Day 編）と全小節を照合。以前の版は一部の小節が2倍の長さに壊れていた） | CC0 1.0 |
 
 ### OpenScore（Hugging Face のデータセット）から作った曲
 
