@@ -1,0 +1,85 @@
+{
+ "conclusion": "success",
+ "note": "",
+ "repo": "tochigitfruits/brass-rhythm",
+ "sha": "714de32f5e27f7d2d259b30a671bbcf350e387b6",
+ "event": "schedule",
+ "run_id": "51864346169",
+ "run_url": "https://github.com/tochigitfruits/brass-rhythm/actions/runs/51864346169",
+ "finished_at": "2026-12-25T23:30:31.166Z",
+ "findings_bug": 0,
+ "findings_ux": 0,
+ "findings": [],
+ "tests": [
+  {
+   "title": "起動・メニュー",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "メニューの部品を順に押す",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "おてほん（自動演奏）・一時停止・メニューへ",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "演奏する（叩く）・やりなおし",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "タペストリー・設定",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "表示の確認：Tap!estra・スマホ小（320）",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "表示の確認：Tap!estra・スマホ（390）",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "表示の確認：Tap!estra・スマホ横（844）",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "表示の確認：Tap!estra・タブレット（768）",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "表示の確認：Tap!estra・PC（1280）",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "表示の確認：Tap!estra・PC・ダーク（1280）",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "入力の境界値：曲の検索",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "再読み込み・保存データ",
+   "status": "passed",
+   "error": ""
+  },
+  {
+   "title": "公開ページ：Tap!estra",
+   "status": "passed",
+   "error": ""
+  }
+ ]
+}
